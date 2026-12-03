@@ -30,4 +30,31 @@ npm.cmd start
 
 「自定义输入案例」会列出映射网表、工艺及单元 LEF、匹配的 Liberty、SDC 和案例元数据要求。完整后端目前按登记输入包验证。
 
+## 工具测评（建议性）
+
+评测子 agent 度量生成算法工具的**质量、效率与代价**，输出建议性报告（run 目录下的 `tool-evaluation.json` / `.md`）。它不改变交付与验收：验收权始终在宿主评估器，LLM 判断也会被宿主规则钳制。
+
+报告汇总三层证据：
+
+1. **快照代理**：候选只在 Windows AppContainer 沙箱中执行；受信任的宿主评估器在冻结的请求快照上计算宏中心 HPWL 与合法性。
+2. **代价核算**：模型调用数、prompt/output token 与墙钟时间取自留存的响应记录；沙箱耗时与「每 1% 改进的 token」由记录推导，不做估算。
+3. **原生单阶段回放**：只读纳入服务器上已评审的实验回执，并对候选 DEF 重新哈希核验。例如已记录的 AES met3 实验在冻结 308-net 邻域内 DRC 从 3876 升到 5266，报告如实展示回退，不晋升、不改生产产物。
+
+交付的工具只在请求快照上测试过。**跨设计泛化**是另一次显式复测：在另一个设计快照上只读测量，不修改主设计；认证按复测记录给出，宏作用域不匹配会如实记录为能力缺口。
+
+```powershell
+# 生成建议性报告（不调用模型、不执行原生工具）
+.\.venv-agent\Scripts\python.exe -m macro_agent evaluate runs\generalization-demo
+
+# 追加一次建议性 LLM 判断（宿主规则钳制每条结论）
+.\.venv-agent\Scripts\python.exe -m macro_agent evaluate runs\generalization-demo --judge
+
+# 在另一个设计快照上复测已交付工具
+.\.venv-agent\Scripts\python.exe -m macro_agent generalize runs\generalization-demo <tool_id> --case cases\toy\connected_groups_variant.json
+```
+
+工作台的「工具测评」侧栏面板列出含算法作业或实验回执的 run，只读渲染同一份报告，不能触发模型调用或原生执行。
+
+边界：快照指标是宏中心 HPWL 代理，不是布线后 PPA；原生证据只覆盖一个已评审的单阶段邻域，不是全芯片；跨设计认证只对所复测的快照有效。详见报告自带的 limitations 段落。
+
 [原始架构图](images/agent-architecture.png) · [三个开发阶段](../README.md#development-roadmap) · [验收记录](QUALIFICATION.md)
