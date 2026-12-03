@@ -245,6 +245,7 @@ class RealDeliveryTests(unittest.TestCase):
     def test_evaluation_of_a_real_sandbox_delivery(self):
         from macro_agent.dsh_host import initialize, ROOT
         from macro_agent.windows_sandbox import WindowsSandbox
+        (ROOT / "runs").mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=ROOT / "runs") as temp:
             run = Path(temp) / "run"
             state = initialize(run, ROOT / "cases/toy/connected_groups.json")

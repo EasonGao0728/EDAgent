@@ -110,6 +110,7 @@ const canonical=v=>{
 
 test('generalize retest runs a delivered fixture tool in the real sandbox and updates the report',{skip:process.platform!=='win32'},async()=>{
   const runsDir=path.join(path.dirname(root),'runs');
+  await fs.mkdir(runsDir,{recursive:true});
   const run=await fs.mkdtemp(path.join(runsDir,'eval-gen-'));
   const name=path.basename(run);
   const rid='req_'+'b'.repeat(24);

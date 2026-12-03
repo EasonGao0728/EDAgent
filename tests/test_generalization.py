@@ -65,6 +65,7 @@ class FakeSandbox:
 
 class GeneralizationTests(unittest.TestCase):
     def setUp(self):
+        (ROOT / 'runs').mkdir(parents=True, exist_ok=True)
         self.temp = tempfile.TemporaryDirectory(dir=ROOT / 'runs')
         self.run = Path(self.temp.name) / 'run'
         self.state = initialize(self.run, ROOT / 'cases/toy/connected_groups.json')
@@ -149,6 +150,7 @@ class RealSandboxGeneralizationTests(unittest.TestCase):
     def test_real_sandbox_retest_on_variant(self):
         from macro_agent.windows_sandbox import WindowsSandbox
         sandbox = WindowsSandbox(ROOT, timeout=10)
+        (ROOT / 'runs').mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=ROOT / 'runs') as temp:
             run = Path(temp) / 'run'
             state = initialize(run, ROOT / 'cases/toy/connected_groups.json')
