@@ -144,6 +144,7 @@ def advance(run,request_id,step_id,model='gpt-6.1-sol',effort='xhigh',*,provider
             valid=bool(records) and all(r['legal'] for r in records)
             improvement=any(r.get('improved') for r in records)
             validation={'execution_ok':bool(outcome.get('ok')),'sandbox':outcome.get('sandbox'),
+                'elapsed_seconds':outcome.get('elapsed_seconds'),
                 'error':outcome.get('error'),'legal':valid,'improved':improvement,'records':records,
                 'base_state_id':request['base_state_id'],'source_hash':job['source_hash'],
                 'generalization_tested':False,'evaluation_stage':'toy_macro_center_proxy'}
@@ -216,3 +217,54 @@ def run_tool(run,state,tool_id,*,sandbox=None):
         'parent_state_id':digest(original),'accepted':selected is not original,'before':metrics(original),
         'after':metrics(selected),'evaluated':len(records),'evaluation_records':records,
         'validation_level':'toy_geometry_and_macro_center_proxy'}
+
+
+def retest_generalization(run,state,tool_id,*,sandbox=None):
+    """Advisory retest of a delivered tool on a DIFFERENT design snapshot.
+
+    Measurement only: the passed state is never mutated and no delivery or
+    acceptance artifact changes. Certification is recorded per retest.
+    """
+    matches=[p for p in packages(run) if p['tool_id']==tool_id]
+    if len(matches)!=1:raise ValueError('generated tool unavailable or ambiguous')
+    package=matches[0];directory=job_path(run,package['request_id'])
+    job=read_json(directory/'job.json');source=read_json(directory/'code.json')['source']
+    if hashlib.sha256(source.encode()).hexdigest()!=package['source_hash']:raise ValueError('source hash mismatch')
+    if digest(job['model_spec'])!=package['model_spec_hash']:raise ValueError('ModelSpec hash mismatch')
+    case=state['case'];test_id=digest(case)
+    if test_id==job['request']['base_state_id']:raise ValueError('generalization requires a different design snapshot')
+    if case['adapter']!=package['adapter'] or case['units']!=package['units']:raise ValueError('incompatible tool domain')
+    number=len(list(directory.glob('generalization-*.json')))+1
+    record={'schema_version':'tool-generalization-v1','tool_id':tool_id,'request_id':package['request_id'],
+        'source_hash':package['source_hash'],'origin_state_id':job['request']['base_state_id'],
+        'test_state_id':test_id,'case_id':case.get('case_id'),'main_design_changed':False,
+        'tested_at':time.time(),'validation_level':'toy_geometry_and_macro_center_proxy',
+        'limitations':'Snapshot proxy retest on one other design; not routed PPA and not a universal reuse claim.'}
+    movable={m['id'] for m in case['macros'] if not m.get('fixed')}
+    if not set(package['target_ids'])<=movable:
+        record.update(status='incompatible_scope',execution_ok=False,legal=False,improved=False,
+            cross_design_reuse_certified=False,evaluated=0,records=[],
+            missing_target_ids=sorted(set(package['target_ids'])-movable))
+        write_json(directory/f'generalization-{number}.json',record)
+        return record
+    if sandbox is None:
+        from .windows_sandbox import WindowsSandbox
+        sandbox=WindowsSandbox(ROOT,timeout=10)
+    outcome=sandbox.run({'case':case,'source':source,'seed':7,
+        'budget':{'target_macro_ids':package['target_ids'],'max_candidates':8}})
+    batches=outcome.get('candidates',[]) if outcome.get('ok') else []
+    if not isinstance(batches,list) or len(batches)>8:
+        record.update(status='execution_failed',execution_ok=False,legal=False,improved=False,
+            cross_design_reuse_certified=False,evaluated=0,records=[],error='invalid candidate count')
+        write_json(directory/f'generalization-{number}.json',record)
+        return record
+    records=[evaluate(case,b,package['target_ids'])[1] for b in batches]
+    legal=bool(records) and all(r['legal'] for r in records)
+    improved=any(r.get('improved') for r in records)
+    record.update(status='completed' if outcome.get('ok') else 'execution_failed',
+        execution_ok=bool(outcome.get('ok')),error=outcome.get('error'),
+        elapsed_seconds=outcome.get('elapsed_seconds'),legal=legal,improved=improved,
+        cross_design_reuse_certified=bool(outcome.get('ok')) and legal and improved,
+        evaluated=len(records),records=records)
+    write_json(directory/f'generalization-{number}.json',record)
+    return record

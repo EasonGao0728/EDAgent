@@ -1,0 +1,29 @@
+{
+  "adapter": "toy",
+  "case_id": "connected_groups_variant",
+  "description": "Generalization retest variant: same macro IDs as connected_groups, different placement and net weights. Not the request snapshot.",
+  "units": "abstract_units",
+  "core": {"x": 0, "y": 0, "width": 100, "height": 100},
+  "grid": 1,
+  "min_spacing": 2,
+  "macros": [
+    {"id": "hub", "x": 45, "y": 45, "width": 10, "height": 10, "fixed": true},
+    {"id": "a", "x": 12, "y": 60, "width": 10, "height": 10},
+    {"id": "b", "x": 60, "y": 8, "width": 12, "height": 10},
+    {"id": "c", "x": 70, "y": 60, "width": 10, "height": 10},
+    {"id": "d", "x": 15, "y": 15, "width": 12, "height": 10},
+    {"id": "e", "x": 60, "y": 80, "width": 8, "height": 8}
+  ],
+  "ports": [{"id": "io_w", "x": 0, "y": 50}, {"id": "io_e", "x": 100, "y": 50}],
+  "blockages": [],
+  "nets": [
+    {"id": "ab", "nodes": ["a", "b"], "weight": 5},
+    {"id": "ah", "nodes": ["a", "hub"], "weight": 9},
+    {"id": "bh", "nodes": ["b", "hub"], "weight": 2},
+    {"id": "cd", "nodes": ["c", "d"], "weight": 7},
+    {"id": "ce", "nodes": ["c", "e"], "weight": 4},
+    {"id": "de", "nodes": ["d", "e"], "weight": 6},
+    {"id": "aw", "nodes": ["a", "io_w"], "weight": 2},
+    {"id": "be", "nodes": ["b", "io_e"], "weight": 1}
+  ]
+}
