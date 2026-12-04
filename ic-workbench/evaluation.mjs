@@ -6,18 +6,19 @@ import {fileURLToPath} from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const root=path.dirname(here);
 const runsRoot=path.join(root,'runs');
-const python=()=>process.env.SILICON_PYTHON||path.join(root,'.venv-agent','Scripts','python.exe');
+const python=()=>process.env.SILICON_PYTHON||(process.platform==='win32'?path.join(root,'.venv-agent','Scripts','python.exe'):'python3');
 const RUN_ID=/^[A-Za-z0-9_.-]+$/;
 
 const SCRIPT=`import json,sys
 from pathlib import Path
-from macro_agent.tool_evaluation import evaluate_run
+from macro_agent.tool_evaluation import evaluate_run,report_hash
 run=Path(sys.argv[1])
 report=evaluate_run(run)
 judgment=None
 p=run/'tool-judgment.json'
 if p.exists():
-    judgment=json.loads(p.read_text(encoding='utf-8'))
+    stored=json.loads(p.read_text(encoding='utf-8'))
+    if stored.get('report_hash')==report_hash(report): judgment=stored
 print(json.dumps({'report':report,'judgment':judgment},ensure_ascii=False))
 `;
 
@@ -31,10 +32,20 @@ export async function evaluationRuns(dir=runsRoot){
     if(!stat?.isDirectory())continue;
     const jobs=await fs.readdir(path.join(run,'algorithm')).catch(()=>null);
     const native=await fs.readdir(path.join(run,'decision-experiments')).catch(()=>null);
-    if(!jobs&&!native)continue;
+    let placement=null;
+    for(const relative of ['campaign.json','placement-maker-ppa/campaign.json']){
+      try{
+        const state=JSON.parse(await fs.readFile(path.join(run,relative),'utf8'));
+        if(state.case==='sky130_sram_pair' && state.search_metric==='postroute_ppa'){
+          placement={measured:state.trials.filter(t=>t.status==='completed' && t.ppa).length};
+          break;
+        }
+      }catch(e){if(e.code!=='ENOENT' && !(e instanceof SyntaxError))throw e;}
+    }
+    if(!jobs&&!native&&!placement)continue;
     let totals=null;
     try{totals=JSON.parse(await fs.readFile(path.join(run,'tool-evaluation.json'),'utf8')).totals;}catch{}
-    runs.push({id:name,has_report:totals!==null,totals,updated:stat.mtimeMs});
+    runs.push({id:name,has_report:totals!==null,totals,placement,updated:stat.mtimeMs});
   }
   return {runs:runs.sort((a,b)=>b.updated-a.updated)};
 }
@@ -44,7 +55,7 @@ export function evaluationReport(name,dir=runsRoot){
   const run=path.resolve(dir,name);
   if(path.dirname(run)!==path.resolve(dir))return Promise.reject(Error('invalid run id'));
   return new Promise((resolve,reject)=>{
-    const child=spawn(python(),['-c',SCRIPT,run],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe']});
+    const child=spawn(python(),['-X','utf8','-c',SCRIPT,run],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe']});
     let output='',stderr='';
     const timer=setTimeout(()=>{child.kill();reject(Error('evaluation_timeout'));},60000);
     child.stdout.setEncoding('utf8');

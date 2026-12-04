@@ -1,0 +1,90 @@
+"""Regressions for human dispatch, archived selection and native metric provenance."""
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from macro_agent import workbench_dispatch as dispatch
+from macro_agent.common import write_json
+from macro_agent.dispatch_plans import freeze, full_profiles
+from macro_agent.placement_history import lineage, round_reflections
+from macro_agent.placement_policy import digest
+from macro_agent.workbench_metrics import full_metrics
+from macro_agent.workbench_native_reports import collect
+
+
+class WorkbenchTests(unittest.TestCase):
+    def test_only_case_bound_tools_can_be_dispatched(self):
+        profile = next(p for p in full_profiles() if p["case"] == "s35932_nangate45_t")
+        selected = {s["id"]:s["tools"][0]["id"] for s in profile["stages"]}
+        body = {"tools":selected,"case":profile["case"]}
+        self.assertEqual([s["id"] for s in freeze(body)["stages"]],list(selected))
+        with self.assertRaisesRegex(ValueError,"不兼容"):
+            freeze({**body,"tools":{**selected,"placement":selected["routing"]}})
+        del selected["routing"]
+        with self.assertRaisesRegex(ValueError,"阶段"):
+            freeze(body)
+
+    def test_duplicate_submission_binds_one_worker_and_one_plan(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(dispatch, "RUNS", Path(tmp)), \
+                patch.object(dispatch, "launch") as launch, patch.object(dispatch, "freeze", return_value={"stages":[]}):
+            body = dict(id="dispatch-"+"a"*32,case="fixture",tools={"a":"tool"})
+            first = dispatch.create(body)
+            self.assertEqual(dispatch.create(body),first)
+            with self.assertRaisesRegex(ValueError,"另一份配置"):
+                dispatch.create({**body,"tools":{"a":"different"}})
+            launch.assert_called_once()
+
+    def test_changed_objective_and_original_long_reflection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            a,b = root/"original",root/"continued"
+            trials = [dict(slot=s, job_id=s, hpwl_dbu=h, status="completed",operator=op,round=r,parents=[])
+                      for s,h,op,r in [("seed",100,"seed",0),("r1-mutation",70,"mutation",1)]]
+            first = dict(case="fixture",experiment="old",trials=trials,search_metric="native_ipl_hpwl_dbu")
+            write_json(a/"campaign.json", first)
+            ctx = dict(previous_long_reflection="earlier observation",parents=[],development_archive=[
+                dict(slot="r2-crossover",score=.72)])
+            own = [dict(slot="r2-crossover",round=2,operator="crossover",parents=["seed"],job_id="x",status="completed",score=.72),
+                   dict(slot="r2-mutation",round=2,operator="mutation",parents=["r2-crossover"],job_id="m",status="completed",
+                        score=.65,reflection="persisted long",context_id=digest(ctx))]
+            extended = dict(case="fixture",experiment="new",trials=[dict(t,score=i+1) for i,t in enumerate(trials)]+own,
+                            inherited=2,parent=str(a),search_metric="multi_qor")
+            write_json(b/"contexts/r2-mutation.json",{**ctx,"context_id":digest(ctx)})
+            h=lineage(b,extended,root)
+            self.assertEqual([(r["before"],r["after"]) for r in h["rounds"]],[(None,"seed"),("seed","r1-mutation"),("seed","r2-mutation")])
+            m=round_reflections(b,extended,root,2)["mutation"]
+            self.assertEqual((m["reflection"],m["previous_long"],m["crossover_feedback"]["score"]),("persisted long","earlier observation",.72))
+            write_json(b/"contexts/r2-mutation.json",{**ctx,"previous_long_reflection":"changed","context_id":digest(ctx)})
+            with self.assertRaisesRegex(ValueError,"身份不一致"): round_reflections(b,extended,root,2)
+
+    def test_final_route_and_final_drc_survive_missing_power_and_multiclock_tns(self):
+        route = {"route":{"total_wire_length":80,"total_via_num":10,"routed_net_num":5,"total_net_num":5},
+                 "dr_summary":{"total_violation_num":540}}
+        timing = "| a | CK | max | 2 | 3 | 0 | -0.5 | NA |\n| CLK | max | -1.4 |\n| CLK2 | max | -2.3 |"
+        reports = {"routing":{"text":json.dumps(route)}, "timing":{"text":timing},
+                   "routed_readback":{"text":"| All Instances | 12 | 1 | 172.6 | 1 |"}}
+        values, clocks=full_metrics({"hpwl_microns":50},{"drc":{"violation_count":0}},{"reports":reports})
+        self.assertEqual((values["wire_um"],values["drc_count"],values["cell_area_um2"],values["setup_wns"]),(80,0,172.6,-.5))
+        self.assertNotIn("power_mw",values)
+        self.assertNotIn("setup_tns",values)
+        self.assertEqual(clocks["max"],dict(CLK=-1.4,CLK2=-2.3))
+
+    def test_native_report_rejects_stale_source_or_final_layout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve()
+            results={}
+            for stage,name,data in (("routing","rt/violation_reporter/route_summary.json",'{"route":{}}'),
+                                    ("timing","timing/top.rpt","slack"),("routed_readback","report/routed_readback.rpt","area")):
+                folder=root/"attempts"/stage
+                f=folder/"result"/name; f.parent.mkdir(parents=True)
+                f.write_bytes(data.encode())
+                results[stage]={"receipt_ref":str(folder/"receipt.json"),"artifact_refs":[{"path":str(f),"sha256":hashlib.sha256(f.read_bytes()).hexdigest()}]}
+            write_json(root/"task.json",dict(status="target_met",contract=dict(goal="full_backend",top="top"),
+                                            final_def={"sha256":"original"},results=results))
+            self.assertEqual(len(collect(root,"original")["reports"]),3)
+            with self.assertRaisesRegex(ValueError,"Final layout"): collect(root,"different")
+            f.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError,"changed"): collect(root,"original")

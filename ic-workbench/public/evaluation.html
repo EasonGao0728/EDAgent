@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171b18"><title>工具测评 · EDAgent</title>
+<link rel="stylesheet" href="/evaluation.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top"><a href="/" class="brand" aria-label="返回 EDAgent 设计对话"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>EDAgent</a><span class="top-path">/　工具测评</span><a class="back" href="/">返回设计对话</a></header>
+<div class="shell">
+<aside class="rail"><nav aria-label="测评工作区">
+<button data-view="dispatch">流程调度</button><button data-view="reports">测评报告</button><button data-view="maker">Tool Maker 谱系</button>
+</nav><div class="history-title">最近调度</div><div id="recent"></div><a class="legacy" href="/?evaluation_legacy=1">历史工具回执 ↗</a></aside>
+<main id="space" tabindex="-1"><p class="muted">正在读取工作台…</p></main></div>
+<dialog id="inspection" aria-labelledby="inspection-title"><header><h2 id="inspection-title"></h2><button id="close-inspection" aria-label="关闭详情">关闭</button></header><div id="inspection-body"></div></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<script type="module" src="/evaluation-ui.js"></script>
+</body></html>

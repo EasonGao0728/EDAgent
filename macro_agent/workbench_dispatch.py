@@ -1,0 +1,320 @@
+"""Persistent desktop dispatcher. Native engines run through remote_client only."""
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+from contextlib import contextmanager
+
+from . import remote_client as remote
+from .common import digest, read_json, write_json
+from .dispatch_plans import CASE, RUNS, campaign_folder, catalog, freeze
+from .workbench_metrics import FIELDS, PAPERS, FULL_SCOPE, SRAM_SCOPE, candidate_metrics, full_metrics, html_report
+
+FINISHED = {"completed", "cancelled", "failed"}
+
+
+def directory(identity):
+    if not isinstance(identity, str) or not re.fullmatch(r"dispatch-[a-f0-9]{32}", identity):
+        raise ValueError("无效的调度记录")
+    folder = (RUNS / identity).resolve()
+    if folder.parent != RUNS.resolve():
+        raise ValueError("调度目录越界")
+    return folder
+
+
+@contextmanager
+def lock(path, blocking=False):
+    """OS releases this byte lock even if the local process exits unexpectedly."""
+    with path.open("a+b") as handle:
+        if not handle.seek(0, 2):
+            handle.write(b"0")
+            handle.flush()
+        handle.seek(0)
+        if os.name == "nt":
+            import msvcrt
+            msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK if blocking else msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle, fcntl.LOCK_EX | (0 if blocking else fcntl.LOCK_NB))
+        yield
+
+
+def launch(folder):
+    args = [sys.executable, "-X", "utf8", "-m", "macro_agent.workbench_dispatch", "worker", folder.name]
+    with (folder / "dispatcher.log").open("ab") as log:
+        subprocess.Popen(args, cwd=RUNS.parent, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
+                         close_fds=True, start_new_session=os.name != "nt",
+                         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+
+
+def create(body):
+    folder = directory(body["id"])
+    folder.mkdir(parents=True, exist_ok=True)
+    with lock(folder / "submit.lock", blocking=True):
+        signature = digest({k:body.get(k) for k in ("case","campaign","tools")})
+        target = folder / "dispatch.json"
+        if target.is_file():
+            state = read_json(target)
+            if state["request_hash"] != signature:
+                raise ValueError("此提交编号已经绑定另一份配置")
+            return state
+        plan = freeze(body)
+        state = dict(id=folder.name, plan=plan, request_hash=signature, plan_hash=digest(plan),
+                     created=time.time(), status="queued", stage=None, completed=[], jobs={}, error=None)
+        remote.atomic(target, state)
+        launch(folder)
+        return state
+
+
+def save(folder, s, **fields):
+    s.update(fields, updated=time.time())
+    remote.atomic(folder / "dispatch.json", s)
+
+
+def cancelled(folder):
+    return (folder / "cancel.request").is_file()
+
+
+class Cancelled(Exception):
+    pass
+
+
+def control(identity, op):
+    folder = directory(identity)
+    s = read_json(folder / "dispatch.json")
+    if s["status"] not in FINISHED:
+        if op == "cancel":
+            (folder / "cancel.request").touch()
+        launch(folder)  # The per-run lock makes reconnection idempotent.
+    return s
+
+
+def record_job(folder, s, stage, job):
+    jobs = dict(s["jobs"])
+    jobs[stage] = job
+    save(folder, s, stage=stage, jobs=jobs)
+
+
+def run_full_backend(folder, s):
+    tid = remote.bind(folder)["task_id"]
+    case = s["plan"]["case"]
+    def rpc(op, **kw):
+        return remote.rpc(dict(task_id=tid, operation=op, **kw))
+    view = rpc("observe")
+    if not view:
+        if cancelled(folder): raise Cancelled()
+        try:
+            rpc("start", case_id=case, goal="full_backend")
+        except RuntimeError as exc:
+            if any(reason in str(exc).lower() for reason in ("not admitted", "no intact complete-flow result", "not qualified")):
+                raise ValueError(str(exc)) from exc
+            raise
+        view = rpc("observe")
+    if (view["contract"]["case_id"], view["contract"]["goal"]) != (case, "full_backend"):
+        raise ValueError("服务器合同与冻结配置不同")
+    plan = s["plan"]
+    if [p["stage"] for p in view["plan"]] != [p["id"] for p in plan["stages"]]:
+        raise ValueError("服务器阶段清单与冻结配置不同")
+    while True:
+        done = [p["stage"] for p in view["plan"] if p["status"] == "validated"]
+        stage = next((p["stage"] for p in view["plan"] if p["stage"] not in done), "finish")
+        job = view.get("job") or {}
+        if job.get("status") in ("queued", "running", "waiting"):
+            key = s.get("stage") or stage
+            record_job(folder, s, key, job["job_id"])
+            if cancelled(folder):
+                rpc("job_cancel", job_id=job["job_id"], reason="Human dispatcher cancelled")
+            else:
+                time.sleep(2)
+            reply = rpc("job_status", job_id=job["job_id"])
+            view = dict(reply["task"], job=reply["job"])
+            continue
+        if job.get("status") in ("lost","failed","cancelled"):
+            if job["status"] == "cancelled": raise Cancelled()
+            raise ValueError(job.get("error") or "服务器作业 " + job["status"])
+        save(folder, s, completed=done, stage=stage)
+        if view["status"] == "target_met": break
+        if cancelled(folder):
+            if "stop" in view["allowed_actions"]:
+                rpc("act", action="stop", state_id=view["state_id"], action_id="human-stop", reason="Human dispatcher cancelled")
+            raise Cancelled()
+        if view["status"] != "running" or stage not in view["allowed_actions"]:
+            raise ValueError("服务器工作流无法继续：" + str(view.get("phase")))
+        tool = plan["tools"].get(stage, "ieda.finish")
+        action = dict(action_id="human-" + stage, state_id=view["state_id"], reason="Human dispatch: " + tool)
+        decision = view.get("main_decision", {})
+        pending = decision.get("current_plan")
+        if decision.get("decision_required") or pending:
+            wanted = tool if stage in ("placement", "macro_placement") else "execute_next_stage"
+            if not pending:
+                evidence = rpc("decision_inspect", kind="summary")
+                cards = rpc("decision_catalog")
+                if not any(c["tool_id"] == wanted and c.get("eligible") and c.get("native_stage") == stage for c in cards["tools"]):
+                    raise ValueError("工具当前未获服务器准入：" + wanted)
+                pending = rpc("decision_plan", decision_state_id=cards["decision_state_id"],
+                              tool_id=wanted, evidence_id=evidence["evidence_id"], action_id="plan-" + stage,
+                              reason=action["reason"], expected_effect="Complete " + stage,
+                              uncertainties="Quality depends on the measured stage receipt")
+            if pending["tool_id"] != wanted or pending["tool_card"].get("native_stage") != stage:
+                raise ValueError("服务器待执行计划与人工选择不同")
+            reply = rpc("decision_execute", plan_id=pending["plan_id"], **action)
+        else:
+            reply = rpc("act", action=stage, **action)
+        if reply.get("job"):
+            record_job(folder, s, stage, reply["job"]["job_id"])
+            view = dict(reply["task"], job=reply["job"])
+        else:
+            view = rpc("observe")
+    remote.download(folder, tid)
+    return full_report(folder, tid)
+
+
+def full_report(folder, tid):
+    m, a = (read_json(folder / f) for f in ("metrics.json", "acceptance.json"))
+    layout_hash = a["final_def"]["sha256"]
+    bundle = remote.fullflow_reports(tid, layout_hash)
+    if bundle["task_id"] != tid or bundle["final_def_sha256"] != layout_hash:
+        raise ValueError("原生报告与当前回执不匹配")
+    remote.atomic(folder / "native-reports.json", bundle)
+    values, clocks = full_metrics(m, a, bundle)
+    drc = a["drc"]
+    evidence = dict(server_task=tid, def_sha256=layout_hash, scope=a["scope"],
+                    physical_quality_passed=a.get("physical_quality_passed"), checked_rules=drc.get("checked"),
+                    unsupported_rules=drc.get("unsupported"), tns_by_clock=clocks,
+                    native_report_sha256={k:v["sha256"] for k,v in bundle["reports"].items()},
+                    files=["metrics.json","acceptance.json","native-reports.json","report.html"])
+    return FULL_SCOPE, values, evidence
+
+
+def wait_placement(folder, s, stage, req, post=False):
+    action = "postroute_" if post else ""
+    job = req["job_id"]
+    record_job(folder, s, stage, job)
+    # A retransmitted start binds exactly the same persistent job and payload.
+    if cancelled(folder):
+        return cancel_placement(job, action)
+    while True:
+        try:
+            row = remote.placement_trial(req)
+            break
+        except RuntimeError as exc:
+            if "SERVER_BUSY" not in str(exc): raise
+            if cancelled(folder): raise Cancelled()
+            time.sleep(5)
+    while row["status"] in ("running", "queued"):
+        if cancelled(folder):
+            return cancel_placement(job, action)
+        time.sleep(3)
+        row = remote.placement_trial(dict(action=action + "status", job_id=job))
+    if row["status"] == "cancelled": raise Cancelled()
+    if row["status"] != "completed": raise ValueError(row.get("error") or row["status"])
+    return row
+
+
+def cancel_placement(job, prefix):
+    try:
+        remote.placement_trial(dict(action=prefix + "cancel", job_id=job))
+    except RuntimeError as exc:
+        if "Unknown placement job" not in str(exc): raise
+    raise Cancelled()
+
+
+def run_sram(folder, s):
+    from .placement_evaluation import WEIGHTS, placement_result
+    from .placement_evidence import audit
+    from .placement_policy import PROTOCOL, digest as placement_digest
+    from .placement_congestion import routing_congestion
+    plan = s["plan"]
+    request = dict(protocol=PROTOCOL, case=CASE, policy=plan["policy"], experiment=folder.name, slot="configured")
+    job = "pm-" + placement_digest(request)[:24]
+    request.update(action="start", job_id=job)
+    native_file = folder / "receipts/configured.json"
+    if not native_file.exists():
+        native = wait_placement(folder, s, "macro", request)
+        if native["request"] != request or native["protocol_sha256"] != plan["placement_protocol"]:
+            raise ValueError("布局回执的配置或测量协议不匹配")
+        write_json(native_file, native)
+    native = read_json(native_file)
+    trial = dict(slot="configured", request=request, policy=plan["policy"], job_id=job, round=0,
+                 operator="human", binary_sha256=native["binary_sha256"], def_sha256=native["result"]["files"]["result/iPL_result.def"])
+    patch = folder / "patches/configured.patch"
+    patch.parent.mkdir(exist_ok=True)
+    patch.write_bytes(native["patch"].encode("utf8"))
+    audited = audit(folder, trial, native)
+    write_json(folder / "audits/configured.json", audited)
+    save(folder, s, completed=["input","macro","standard","validate"], stage="routing")
+    raw_path = folder / "postroute/configured.json"
+    if not raw_path.exists():
+        raw = wait_placement(folder, s, "routing", dict(action="postroute_start", job_id=job), post=True)
+        write_json(raw_path, raw)
+    raw = read_json(raw_path)
+    state = dict(case=CASE, protocol=PROTOCOL, weights=WEIGHTS, protocol_sha256=plan["placement_protocol"],
+                 postroute_protocol=plan["postroute_protocol"])
+    item = placement_result(folder, state, trial, raw, plan["baseline"])
+    item["congestion"] = routing_congestion(folder, [trial])["configured"]
+    values = candidate_metrics(item)
+    # These native downstream receipts do not record wall time.
+    evidence = dict(placement_job=job, baseline_job=plan["baseline_job"], input_sources=native["original_sources"],
+                    binary_sha256=item["binary_sha256"], def_sha256=item["def_sha256"], protocol_sha256=item["protocol_sha256"],
+                    ranking_gates=item["gates"], weights=WEIGHTS, drc_types=values["drc_types"],
+                    files=["receipts/configured.json","postroute/configured.json","audits/configured.json","routing-congestion.json"])
+    return SRAM_SCOPE, values, evidence
+
+
+def publish_report(folder, s, scope, values, evidence, reference=None):
+    jobs = list(dict.fromkeys(s["jobs"].values()))
+    title = s["plan"]["case"] + " · 人工调度测评"
+    if reference is None:
+        reference = s["plan"].get("baseline_values")
+    result = dict(id=s["id"], scope=scope, values=values, evidence=evidence,
+                  plan=s["plan"], plan_hash=s["plan_hash"], jobs=jobs, reference=reference)
+    remote.atomic(folder / "dispatch-report.json", result)
+    (folder / "dispatch-report.html").write_text(html_report(title, scope, values, s["plan"], jobs, evidence, reference), encoding="utf8")
+
+
+def worker(folder):
+    with lock(folder / "worker.lock"):
+        s = read_json(folder / "dispatch.json")
+        if s["status"] in FINISHED: return
+        try:
+            if digest(s["plan"]) != s["plan_hash"]: raise ValueError("冻结配置校验失败")
+            save(folder, s, status="running", error=None)
+            runner = run_sram if s["plan"]["case"] == CASE else run_full_backend
+            publish_report(folder, s, *runner(folder, s))
+            save(folder, s, status="completed", stage=None, completed=[a["id"] for a in s["plan"]["stages"]])
+        except Cancelled:
+            save(folder, s, status="cancelled", error=None)
+        except (RuntimeError, subprocess.SubprocessError, OSError) as exc:
+            save(folder, s, status="paused", error=str(exc))
+        except Exception as exc:
+            save(folder, s, status="failed", error=str(exc))
+
+
+def main():
+    op = sys.argv[1]
+    if op == "worker":
+        try: worker(directory(sys.argv[2]))
+        except (PermissionError, BlockingIOError): pass  # An active worker owns this run.
+        return
+    body = json.load(sys.stdin)
+    if op == "catalog": result = dict(profiles=catalog(body.get("campaign")), fields=FIELDS, papers=PAPERS)
+    elif op == "seed-source": result = remote.placement_source(body["stage"])
+    elif op in ("archive","reflections"):
+        from .placement_evaluation import placement_report
+        from .placement_history import lineage, round_reflections
+        folder, state = campaign_folder(body["campaign"])
+        if op == "archive":
+            result = dict(report=placement_report(folder), history=lineage(folder,state,RUNS))
+        else:
+            result = round_reflections(folder,state,RUNS,int(body["round"]))
+    elif op == "submit": result = create(body)
+    elif op in ("cancel", "resume"): result = control(body["id"], op)
+    else: raise ValueError("无效操作")
+    print(json.dumps(result, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

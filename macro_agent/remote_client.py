@@ -43,6 +43,118 @@ def rpc(request):
     return r['value']
 
 
+def fullflow_reports(task_id, final_def_sha256):
+    """Read the accepted task's registered native reports without running an EDA stage."""
+    if not re.fullmatch(r'remote-[a-f0-9]{24}', task_id) or not re.fullmatch(r'[a-f0-9]{64}', final_def_sha256):
+        raise ValueError('Invalid report identity')
+    c = config()
+    command = 'cd ' + shlex.quote(c['server_root']) + ' && ' + shlex.join(
+        ['python3', '-B', '-', task_id, final_def_sha256])
+    collector = Path(__file__).with_name('workbench_native_reports.py').read_bytes()
+    proc = subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=12', c['ssh_host'], command],
+                          input=collector, capture_output=True, timeout=60,
+                          creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    if proc.returncode:
+        raise RuntimeError(proc.stderr.decode('utf8',errors='replace')[-600:] or 'Native report read failed')
+    return json.loads(proc.stdout)
+
+
+def placement_source(stage):
+    """Fetch either registered seed source and verify the same hash used during compilation."""
+    from pathlib import PurePosixPath
+    from .placement_policy import MACRO, ORIGINAL, STANDARD
+    name = {"macro":MACRO, "standard":STANDARD}[stage]
+    c = config()
+    path = PurePosixPath(c["server_root"]).parent / "bp-multi-official-build-v1" / "source" / name
+    result = subprocess.run(["ssh","-o","BatchMode=yes","-o","ConnectTimeout=12",c["ssh_host"],
+                             shlex.join(["cat",str(path)])], capture_output=True, check=True, timeout=30,
+                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if hashlib.sha256(result.stdout).hexdigest() != ORIGINAL[name]:
+        raise ValueError("原始种子文件与登记版本不一致")
+    return dict(path=name, sha256=ORIGINAL[name], text=result.stdout.decode("utf8"))
+
+
+def placement_trial(request):
+    """Submit or observe one bounded placement research job using its persistent ID."""
+    c = config()
+    root = c['server_root']
+    module = 'placement_qor' if request.get('action') == 'qor' else 'placement_trial'
+    if request.get('action') in ('postroute_start','postroute_status','postroute_cancel'):
+        module='placement_postroute'
+    command = ('cd ' + shlex.quote(root) + ' && PYTHONPATH=' +
+               shlex.quote(root + ':' + str(PurePosixPath(root).parent / 'python')) +
+               ' python3 -B -m macro_agent.' + module)
+    argv=['ssh','-o','BatchMode=yes','-o','ConnectTimeout=12','-o','ServerAliveInterval=10',
+          '-o','ServerAliveCountMax=2',c['ssh_host'],command]
+    # A timeout can occur after the server has accepted the persistent identity.
+    # Retrying the same wire request observes that job and never allocates a new ID.
+    for attempt in range(3):
+        try:
+            result=subprocess.run(argv,input=json.dumps(request),capture_output=True,text=True,encoding='utf-8',timeout=45)
+        except subprocess.TimeoutExpired:
+            if attempt==2:raise
+        else:
+            if not result.returncode:break
+            if result.returncode!=255 or attempt==2:
+                raise RuntimeError(result.stderr[-600:] or 'Placement job transport failed')
+        time.sleep(2**attempt)
+    reply = json.loads(result.stdout)
+    if not reply['ok']:
+        raise RuntimeError(reply['error'])
+    return reply['value']
+
+
+def placement_artifacts(folder, receipt):
+    """Fetch the measured DEF and native summary by the SHA-256 in the completed receipt."""
+    import tempfile
+    job = receipt['job_id']
+    if not re.fullmatch(r'pm-[a-f0-9]{24}', job) or receipt['status'] != 'completed':
+        raise ValueError('Expected a completed placement job')
+    c = config()
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    for name in ('result/iPL_result.def', 'result/pl/report/summary_report.txt'):
+        expected = receipt['result']['files'][name]
+        local = folder/Path(name).name
+        if local.exists() and hashlib.sha256(local.read_bytes()).hexdigest() == expected:
+            continue
+        remote = c['server_root'] + '/runs/placement-maker-' + job + '/' + name
+        with tempfile.TemporaryDirectory(dir=folder) as scratch:
+            copy_path = Path(scratch)/local.name
+            subprocess.run(['scp','-q','-o','BatchMode=yes','-o','ConnectTimeout=12',
+                            c['ssh_host']+':'+remote,str(copy_path)], check=True, timeout=60)
+            if hashlib.sha256(copy_path.read_bytes()).hexdigest() != expected:
+                raise ValueError('Placement artifact differs from receipt ' + name)
+            os.replace(copy_path, local)
+
+
+def placement_routing_logs(posts):
+    """Read only the finished evaluator logs identified by its persistent job receipts."""
+    import io
+    import tarfile
+    c=config()
+    root=c['server_root']
+    names={}
+    for slot,r in posts.items():
+        job=r['job_id']
+        method=r['path'].rsplit('/',1)[-1]
+        if not re.fullmatch(r'pm-[0-9a-f]{24}',job) or not re.fullmatch(r'postroute-[0-9a-f]{10}-[0-9a-f]{10}',method):
+            raise ValueError('Invalid placement evaluation identity')
+        folder=f'runs/placement-maker-{job}/{method}'
+        if r['status']!='completed' or r['path']!=root+'/'+folder:
+            raise ValueError('Expected a completed evaluator receipt in the project directory')
+        names[folder+'/console.log']=slot
+    cmd=shlex.join(['tar','-C',root,'-czf','-',*names])
+    p=subprocess.run(['ssh','-o','BatchMode=yes','-o','ConnectTimeout=12',c['ssh_host'],cmd],
+                     capture_output=True,check=True,timeout=120)
+    with tarfile.open(fileobj=io.BytesIO(p.stdout),mode='r:gz') as archive:
+        logs={names[f.name]:archive.extractfile(f).read() for f in archive
+              if f.isfile() and f.name in names}
+    if set(logs)!=set(posts):
+        raise ValueError('Missing native routing logs')
+    return logs
+
+
 def local_folder(value):
     p=Path(value).resolve()
     if not p.is_relative_to((ROOT/'runs').resolve()) or p==(ROOT/'runs').resolve():raise ValueError('Task must be under project runs')

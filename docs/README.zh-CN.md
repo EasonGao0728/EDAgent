@@ -53,7 +53,17 @@ npm.cmd start
 .\.venv-agent\Scripts\python.exe -m macro_agent generalize runs\generalization-demo <tool_id> --case cases\toy\connected_groups_variant.json
 ```
 
-工作台的「工具测评」侧栏面板列出含算法作业或实验回执的 run，只读渲染同一份报告，不能触发模型调用或原生执行。
+### 人工调度与 Tool Maker 谱系
+
+在「工具测评 → 流程调度」选择案例。逐阶段选择已登记的工具，点击「运行服务器全流程」。工作台冻结配置，显示服务器作业编号。关闭浏览器后，桌面调度进程继续执行。返回「最近调度」查看已验收的阶段、连接同一作业或取消剩余流程。普通网表案例按服务器当前准入运行至布线 DEF、网表与抽象 GDS。
+
+双 SRAM 采用冻结的布局输入和单 TT 布线后协议。实验档案中的宏布局与标准单元算法可独立组合，其他阶段沿用登记的测量工具。在「测评报告」查看原生与 DEF 引脚 HPWL、功耗分项、面积、Setup/Hold、布线长度、过孔、拥塞、连通与 DRC。页面标注工艺、测量阶段和缺测项，并提供 HTML、JSON 和原始回执。「历史工具回执」保留快照与跨设计复测入口。
+
+「Tool Maker 谱系」按原来的选优目标重现每轮父代、交叉、变异与精英。可展开全程图、查看种子源码与补丁，或打开某轮的短期和长期反思。按当前 PPA 协议重排的结果在测评报告中查看。
+
+对接自己的双 SRAM 环境时，在桌面和 worker 上准备哈希匹配的 `cases/sky130_sram_pair` 工艺、网表和时序输入。worker 需要相邻的 `bp-multi-official-build-v1/{source,build}`（原始 iEDA 源码、CMake 编译数据库、静态库及 Ninja 链接配方）、已配置的 iEDA 运行时和有许可的 Innovus。将已验证的输入 DEF、config、script 和 readback.tcl 按原目录结构放在 worker 的 `qualification-evidence/placement-fixtures/sky130_sram_pair`。运行账户通过 worker 的 `environments/remote-server.json` 配置。程序校验种子、输入、布局版本和测量协议。
+
+将已有的完整布线后实验档案及原始父档放在桌面 `runs/`，或在已配置环境中用 `python -m macro_agent.placement_maker continue-ppa runs/<实验名> --rounds 3` 初始化，再用 `python -m macro_agent.placement_maker evolve runs/<实验名>` 通过现有本地提案模型迭代。同一档案中的版本应由同一测量协议产生。工艺库、商业工具和个人运行结果由部署方提供。
 
 边界：快照指标是宏中心 HPWL 代理，不是布线后 PPA；原生证据只覆盖一个已评审的单阶段邻域，不是全芯片；跨设计认证只对所复测的快照有效。详见报告自带的 limitations 段落。
 

@@ -7,10 +7,14 @@ Acceptance stays with the host evaluator; this report changes no delivery state.
 from __future__ import annotations
 
 import hashlib
+import json
+import tempfile
 import time
 from pathlib import Path
 
-from .common import digest, read_json, write_json
+from .common import digest, read_json
+
+from .placement_evaluation import assess_placement, placement_report
 
 SCHEMA_VERSION = "tool-evaluation-v1"
 VALIDATION_LEVEL = "toy_geometry_and_macro_center_proxy"
@@ -228,6 +232,26 @@ def render_markdown(report, judgment=None):
             lines.append(f"| {v['request_id']} | {v['recommendation']} | "
                          f"{'yes' if v.get('host_clamped') else 'no'} | {v['reason']} |")
         lines += ["", judgment["summary"]]
+    placement = report.get("placement")
+    if placement:
+        from .workbench_metrics import FIELDS, SRAM_SCOPE, candidate_metrics
+        lines += ["", "## iEDA 布局测评", "",
+                  f"案例 `{placement['case']}`，按当前布线后协议重排的研发首选为 `{placement['best']}`。", "", SRAM_SCOPE,
+                  "", "| 候选 | iPL / DEF HPWL µm | 功耗 mW | Setup WNS / TNS ns | Hold WNS / TNS ns | 实例面积 µm² | 实布线 µm | 布线 DRC | 综合分 | 测后首选 |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+        for c in placement["candidates"]:
+            m = candidate_metrics(c)
+            lines.append(f"| {c['slot']} | {m.get('native_hpwl_um','未测')} / {m.get('def_hpwl_um','未测')} | "
+                         f"{m['power_mw']:.5f} | {m['setup_wns']} / {m['setup_tns']} | "
+                         f"{m['hold_wns']} / {m['hold_tns']} | {m['cell_area_um2']:.4f} | "
+                         f"{m['wire_um']} | {m['drc_count']} | {c['score']:.7f} | {c['selection']['after']} |")
+        leader = next((c for c in placement["candidates"] if c["slot"] == placement["best"]), None)
+        if leader:
+            lines += ["", "### 研发首选的完整指标", "", "| 类别 | 指标 | 实测 | 单位 |", "|---|---|---:|---|"]
+            result = candidate_metrics(leader)
+            for key, name, unit, group in FIELDS:
+                value = result.get(key)
+                lines.append(f"| {group} | {name} | {value if value is not None else '未测'} | {unit} |")
     lines += ["", "## Limitations", "", report["limitations"], ""]
     return "\n".join(lines)
 
@@ -254,14 +278,29 @@ def evaluate_run(run):
               "requests": requests,
               "native_experiments": native,
               "limitations": LIMITATIONS}
-    write_json(run / "tool-evaluation.json", report)
+    placement = placement_report(run)
+    if placement is not None:
+        report["placement"] = placement
+        report["validation_level"] = "placement_postroute"
+        report["totals"]["placement_candidates"] = len(placement["candidates"])
+        scope = "Placement results use fixed single-TT post-route timing, vectorless power and LEF-based signal routing DRC. Ranking applies to this development design."
+        report["limitations"] = (LIMITATIONS+" "+scope) if requests or native else scope
     judgment_path = run / "tool-judgment.json"
     judgment = None
     if judgment_path.exists():
         stored = read_json(judgment_path)
         if stored.get("report_hash") == report_hash(report):
             judgment = stored
-    (run / "tool-evaluation.md").write_text(render_markdown(report, judgment), encoding="utf-8")
+    # Overlapping desktop refreshes must not share a temporary filename or
+    # expose a partially written report to the run list.
+    with tempfile.TemporaryDirectory(dir=run) as tmp:
+        for name, content in (
+            ("tool-evaluation.md", render_markdown(report, judgment)),
+            ("tool-evaluation.json", json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"),
+        ):
+            file = Path(tmp) / name
+            file.write_text(content, encoding="utf-8")
+            file.replace(run / name)
     return report
 
 
