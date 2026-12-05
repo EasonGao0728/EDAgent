@@ -102,7 +102,7 @@ export async function evaluationLab(req, res, url, json) {
       return json(res,404,{error:'没有这个演化资源'});
     }
     if (req.method === 'GET' && area === 'seed-source' && parts.length === 2 && ['macro','standard'].includes(id))
-      return json(res,200,await bridge('seed-source',{stage:id}));
+      return json(res,200,await bridge('seed-source',{stage:id,seed:url.searchParams.get('seed')}));
     if (req.method === 'GET' && area === 'index' && parts.length === 1) {
       const [records,dispatches] = await Promise.all([evaluationRuns(),recent()]);
       return json(res,200,{campaigns:records.runs.filter(r=>r.placement),dispatches});

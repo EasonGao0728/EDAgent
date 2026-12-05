@@ -367,7 +367,9 @@ def main():
             else:p=present[case["id"]]
             p["layout_ready"]=case["ready"]
         result=dict(profiles=profiles,fields=FIELDS,papers=PAPERS)
-    elif op == "seed-source": result = remote.placement_source(body["stage"])
+    elif op == "seed-source":
+        from .evolution_catalog import seed_source
+        result = seed_source(body["stage"],body.get("seed"))
     elif op in ("archive","reflections"):
         from .placement_evaluation import placement_report
         from .placement_history import lineage, round_reflections

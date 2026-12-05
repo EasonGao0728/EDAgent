@@ -1,5 +1,6 @@
 """One inventory for the human dispatcher and placement evolution."""
 from dataclasses import asdict
+from hashlib import sha256
 from pathlib import Path
 import subprocess
 import time
@@ -71,6 +72,19 @@ def seed_menu(history):
         for stage in KEYS:
             add(stage,rec["policy"],("iMP" if stage=="macro" else "iPL")+" · "+rec["case"]+" "+rec["elite"],rec["task"])
     return {k:list(v.values()) for k,v in result.items()}
+
+
+def seed_source(stage, identity=None):
+    if identity is None:
+        return remote.placement_source(stage)
+    seed = next((s for s in seed_menu(archives())[stage] if s['id'] == identity), None)
+    if seed is None:
+        raise ValueError('未登记的布局种子')
+    original = remote.placement_source(stage)
+    policy = Policy(**seed['values'])
+    generated = policy.render(original['path'], original['text'])
+    return dict(path=original['path'], text=generated, sha256=sha256(generated.encode()).hexdigest(),
+                base_sha256=original['sha256'], seed=seed['label'])
 
 
 def catalog(refresh=False):

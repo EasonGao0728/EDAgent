@@ -97,6 +97,9 @@ class LayoutPicker extends HTMLElement {
   origins(){
     const out=['macro','standard'].map(k=>this.data.seeds[k].find(s=>s.id===this.element(k).value)).filter(Boolean);
     this.querySelector('[data-origin]').textContent=out.map(v=>v.source+' · '+Object.values(v.values).join(' / ')+'%').join('　｜　');
+    this.sourceRequest=null;
+    this.querySelector('[data-code-text]').textContent='';
+    for(const button of this.querySelectorAll('[data-code]'))button.disabled=this.element(button.dataset.code).disabled;
   }
   changed(e){
     if(e.target.name==='pdk'){this.pdk=e.target.value;this.updateMenu();}
@@ -117,7 +120,15 @@ class LayoutPicker extends HTMLElement {
     }
     if(e.target.closest('[data-refresh]'))await this.load(true);
     const button=e.target.closest('[data-code]');
-    if(button){const out=this.querySelector('[data-code-text]');out.textContent='正在核对源码…';const p=await request('/api/lab/seed-source/'+button.dataset.code);out.textContent=p.path+'\nSHA-256 '+p.sha256+'\n\n'+p.text;}
+    if(button){
+      const stage=button.dataset.code,seed=this.element(stage).value,out=this.querySelector('[data-code-text]');
+      const token=this.sourceRequest=Symbol();
+      out.textContent='正在核对所选种子的源码…';
+      try{
+        const p=await request('/api/lab/seed-source/'+stage+'?seed='+encodeURIComponent(seed));
+        if(this.sourceRequest===token)out.textContent=p.seed+'\n'+p.path+'\nSHA-256 '+p.sha256+'\n\n'+p.text;
+      }catch(e){if(this.sourceRequest===token)out.textContent=e.message;}
+    }
   }
   async submit(){
     if(this.busy||!this.row?.ready)return;
