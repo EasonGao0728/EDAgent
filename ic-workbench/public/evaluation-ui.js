@@ -10,7 +10,7 @@ const archivePage=location.pathname==='/evolution/archive';
 const views = ['layout','dispatch','reports','maker'];
 const state = {view:archivePage?'maker':views.includes(query.get('view'))?query.get('view'):(query.has('evaluation')?'reports':query.has('run')?'dispatch':'layout'),
   campaigns:[],recent:[],campaign:query.get('evaluation')||'',slot:query.get('candidate')||'',baseline:'baseline',
-  run:query.get('run')||'',record:null,receipt:null,catalog:null,archive:null,case:'',tools:{},requestId:null,
+  run:query.get('run')||'',record:null,receipt:null,catalog:null,archive:null,case:query.get('case')||'',tools:{},requestId:null,
   submitting:false,round:Number.NaN,overview:false,source:'archive',error:''};
 let archiveVersion=0, jobVersion=0, memoVersion=0, catalogVersion=0, refreshing=false;
 const enc=encodeURIComponent;
@@ -66,10 +66,10 @@ function dispatchPage() {
   const p=profile();
   const menu=`<label class="form-field">设计案例<select id="case">${cat.profiles.map(o=>opt(o.case,o.name+(o.available?'':' · 未就绪'),state.case)).join('')}</select></label>`;
   const rows=(p?.stages||[]).map((s,i)=>`<div class="stage"><span class="num">${String(i+1).padStart(2,'0')}</span><label for="tool-${esc(s.id)}">${esc(s.label)}</label><select id="tool-${esc(s.id)}" data-tool="${esc(s.id)}" ${state.submitting?'disabled':''}>${s.tools.map(o=>opt(o.id,o.label,state.tools[s.id])).join('')}</select></div>`).join('');
-  return header+`<div class="split"><section class="sheet"><div class="sheet-head"><h2>阶段与工具</h2><small>${p?.stages.length??0} 个阶段</small></div>${rows}</section>
+  return header+`<div class="split"><section class="sheet"><div class="sheet-head"><h2>阶段与工具</h2><small>${p?.stages.length??0} 个阶段</small></div>${rows || '<p class="pad">此案例尚无已登记的全流程阶段。</p>'}</section>
    <aside class="sheet brief"><div class="pad"><h2>执行配置</h2><hr class="rule">${menu}
    ${state.case==='sky130_sram_pair'?`<div class="toolbar">${archiveMenu()}</div>`:''}
-   <p>${esc(p?.scope)}。${p?.case==='sky130_sram_pair'?'两个布局版本可独立组合，同协议复测。':'每步沿用该案例获准的工具与输入。'}</p>
+   ${p?.layout_ready?`<a href="/evaluation?view=layout&case=${enc(p.case)}">用此案例做布局测评</a>`:''}<p>${esc(p?.scope)}。${p?.case==='sky130_sram_pair'?'两个布局版本可独立组合，同协议复测。':'每步沿用该案例获准的工具与输入。'}</p>
    ${p&&!p.available?`<p class="warn">${cat.pending?'服务器准入清单正在核对。':'此案例当前缺少可用的服务器准入证据。'} <button data-do="catalog">刷新</button></p>`:''}
    <button class="action" data-do="submit" ${!p?.available||state.submitting||p.stages.some(s=>!state.tools[s.id])?'disabled':''}>${state.submitting?'正在冻结配置…':'运行服务器全流程'}</button></div></aside></div>
    <section><div class="section-heading"><h2>运行状态</h2><div class="toolbar">${jobMenu()}</div></div><div id="job-status-region">${jobPanel()}</div></section>`;

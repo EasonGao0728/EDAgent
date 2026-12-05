@@ -355,7 +355,18 @@ def main():
     if op.startswith("evolution-"):
         from .evolution_tasks import api
         result=api(op[10:],body)
-    elif op == "catalog": result = dict(profiles=catalog(body.get("campaign")), fields=FIELDS, papers=PAPERS)
+    elif op == "catalog":
+        from .evolution_catalog import catalog as layout_catalog
+        profiles=catalog(body.get("campaign"))
+        present={p["case"]:p for p in profiles}
+        for case in layout_catalog()["cases"]:
+            if case["id"] not in present:
+                p=dict(case=case["id"],name=str(case.get("pdk") or "")+" · "+case["id"],
+                       stages=[],registered=False,scope="此案例尚无登记的网表至 GDS 流程")
+                profiles.append(p)
+            else:p=present[case["id"]]
+            p["layout_ready"]=case["ready"]
+        result=dict(profiles=profiles,fields=FIELDS,papers=PAPERS)
     elif op == "seed-source": result = remote.placement_source(body["stage"])
     elif op in ("archive","reflections"):
         from .placement_evaluation import placement_report

@@ -80,6 +80,7 @@ async function serveFile(res, file, download) {
 }
 
 function available(profile, remote) {
+  if(profile.registered===false)return false;
   if (profile.case === 'sky130_sram_pair') return !!remote.online;
   return !!remote.online && (remote.runnable_cases || []).includes(profile.case);
 }
