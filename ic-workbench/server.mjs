@@ -11,6 +11,7 @@ import {bridge as dshBridge} from '../dsh/runtime.mjs';
 import {apiBridge} from './provider.mjs';
 import {modelWithRecovery} from '../dsh/model-recovery.mjs';
 import {catalog,searchTools} from '../dsh/tool-library.mjs';
+import {evaluationLab} from './evaluation-lab.mjs';
 import {evaluationRuns,evaluationReport,toyCases,generalizeRetest} from './evaluation.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
@@ -54,6 +55,13 @@ export function createServer({hub=new AgentHub()}={}){let ready;return http.crea
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','no-referrer');
   const url=new URL(req.url,`http://127.0.0.1:${port}`);
+  if(req.method==='GET' && url.pathname==='/evaluation' && url.searchParams.get('view')==='maker'){
+    url.searchParams.delete('view'); res.writeHead(302,{Location:'/evolution/archive'+url.search,'Cache-Control':'no-store'});return res.end();
+  }
+  if(url.pathname.startsWith('/api/lab/'))return evaluationLab(req,res,url,json);
+  if(req.method==='GET' && url.pathname==='/' && url.searchParams.has('evaluation') && !url.searchParams.has('evaluation_legacy')){
+    res.writeHead(302,{Location:'/evaluation'+url.search,'Cache-Control':'no-store'});return res.end();
+  }
   if(url.pathname==='/api/health')return json(res,200,{ok:true,edaConnected:null,source:'shared-dsh-main-agent',execution:'remote-server',defaultModel:'gpt-6-astra',defaultEffort:'high'});
   if(req.method==='GET' && url.pathname==='/api/remote-status'){
     const remote=await remoteStatus();
@@ -120,7 +128,7 @@ export function createServer({hub=new AgentHub()}={}){let ready;return http.crea
     if(!req.headers['content-type']?.startsWith('application/json'))return json(res,415,{error:'json_required'});
     try{let size=0;const chunks=[];for await(const c of req){size+=c.length;if(size>180000)return json(res,413,{error:'request_too_large'});chunks.push(c)}const body=validateChat(JSON.parse(Buffer.concat(chunks).toString('utf8')));return bridge(req,res,body,true)}catch(e){return json(res,400,{error:e instanceof SyntaxError?'invalid_json':e.message})}
   }
-  const files={'/':'agent.html','/index.html':'agent.html','/markdown.js':'markdown.js','/agent-app.js':'agent-app.js','/agent.css':'agent.css','/prototype':'index.html','/app.js':'app.js','/style.css':'style.css','/chat.css':'chat.css','/session-seed.json':'session-seed.json'};
+  const files={'/evolution':'evolution.html','/evolution/archive':'evaluation.html','/evolution.js':'evolution.js','/layout-picker.js':'layout-picker.js','/evolution.css':'evolution.css','/evaluation':'evaluation.html','/evaluation-ui.js':'evaluation-ui.js','/lineage.js':'lineage.js','/evaluation.css':'evaluation.css','/':'agent.html','/index.html':'agent.html','/markdown.js':'markdown.js','/agent-app.js':'agent-app.js','/agent.css':'agent.css','/prototype':'index.html','/app.js':'app.js','/style.css':'style.css','/chat.css':'chat.css','/session-seed.json':'session-seed.json'};
   if(req.method!=='GET'||!files[url.pathname])return json(res,404,{error:'not_found'});
   try{const file=files[url.pathname],data=await readFile(path.join(here,'public',file));res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':file.endsWith('.json')?'application/json; charset=utf-8':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; frame-ancestors 'none'; base-uri 'none'"});res.end(data)}catch{json(res,500,{error:'asset_unavailable'})}
 })}

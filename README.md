@@ -77,7 +77,9 @@ A delivered tool is tested on its request snapshot only. **Cross-design generali
 .\.venv-agent\Scripts\python.exe -m macro_agent generalize runs\generalization-demo <tool_id> --case cases\toy\connected_groups_variant.json
 ```
 
-In the workbench, the **工具测评 (Tool evaluation)** side panel lists runs with algorithm jobs or experiment receipts and renders the same report read-only. It cannot trigger model calls or native execution.
+Open **工具测评 → 全流程调度** to select the registered tool for each stage of a design, submit the frozen configuration to the authorized Linux worker, and track the same job through delivery. The report includes measured HPWL, area, timing, power, routing and rule checks with their units and coverage. Missing measurements are labeled. The dual-SRAM placement experiment supports independent macro- and standard-cell tool versions and a fixed post-route evaluator.
+
+Open **算法演化** to choose a placement checkpoint and macro / standard-cell seeds, run an evolution task, and follow each candidate to its evaluation receipt. Short-term feedback guides the current task. Completed tasks contribute independent observations to a cross-task library grouped by case characteristics and measurement protocol. Historical lineage remains available from this workspace. **历史工具回执** opens the earlier snapshot evaluation and generalization tools. See the [Chinese operating guide](docs/README.zh-CN.md#人工调度与-tool-maker-谱系).
 
 Limitations: snapshot metrics are macro-center HPWL proxies, not routed PPA; native evidence covers one reviewed single-stage neighborhood, not the full chip; a cross-design certificate applies only to the retested snapshot. See the report's own limitations section for the exact scope.
 

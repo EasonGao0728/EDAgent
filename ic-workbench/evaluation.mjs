@@ -32,10 +32,20 @@ export async function evaluationRuns(dir=runsRoot){
     if(!stat?.isDirectory())continue;
     const jobs=await fs.readdir(path.join(run,'algorithm')).catch(()=>null);
     const native=await fs.readdir(path.join(run,'decision-experiments')).catch(()=>null);
-    if(!jobs&&!native)continue;
+    let placement=null;
+    for(const relative of ['campaign.json','placement-maker-ppa/campaign.json']){
+      try{
+        const state=JSON.parse(await fs.readFile(path.join(run,relative),'utf8'));
+        if(state.case==='sky130_sram_pair' && state.search_metric==='postroute_ppa'){
+          placement={measured:state.trials.filter(t=>t.status==='completed' && t.ppa).length};
+          break;
+        }
+      }catch(e){if(e.code!=='ENOENT' && !(e instanceof SyntaxError))throw e;}
+    }
+    if(!jobs&&!native&&!placement)continue;
     let totals=null;
     try{totals=JSON.parse(await fs.readFile(path.join(run,'tool-evaluation.json'),'utf8')).totals;}catch{}
-    runs.push({id:name,has_report:totals!==null,totals,updated:stat.mtimeMs});
+    runs.push({id:name,has_report:totals!==null,totals,placement,updated:stat.mtimeMs});
   }
   return {runs:runs.sort((a,b)=>b.updated-a.updated)};
 }

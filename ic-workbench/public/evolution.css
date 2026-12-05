@@ -1,0 +1,18 @@
+.nav-link{display:block;text-decoration:none;color:var(--muted);border-radius:5px;padding:7px 10px}
+.nav-link:hover,.nav-link[aria-current=page]{background:#2b362e;color:var(--green)}
+a[hidden]{display:none}
+.evo-form{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);gap:20px}
+.evo-form .brief{grid-row:auto;align-self:start}.evo-form .brief .pad{display:block}
+.evo-form .pad{padding:20px 23px}.evo-form label{display:grid;gap:6px;min-width:0;color:var(--muted);font-size:13px}
+.evo-form select,.evo-form input,.history-filter{width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:8px 9px;font:inherit}
+.evo-form button:disabled{opacity:.56}.picker-search,.picker-pair{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:12px;margin:0 0 16px}
+.picker-search{grid-template-columns:minmax(0,2fr) minmax(94px,.8fr)}.evo-form .note{margin:10px 0 18px}
+.experience{padding:16px 8px;border-bottom:1px solid var(--line)}.experience h3,.experience p{margin:.35em 0}.experience a{display:inline-block;margin-top:7px}
+.numbers,td,.evo-data{font-variant-numeric:tabular-nums}.evo-data{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 var(--mono)}
+.evo-section{margin-top:25px}.evo-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px}
+.evo-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:12px 0}
+.evo-facts div{padding:8px 0;border-bottom:1px solid var(--line)}.evo-facts small{display:block;color:var(--muted)}.evo-facts strong{font-variant-numeric:tabular-nums}
+.task-list{width:100%;border-collapse:collapse}.task-list a,.experience a,.evo-section a{color:var(--green);text-underline-offset:3px}.history-filter{max-width:370px}
+#reflection-body{padding:16px 22px;overflow-wrap:anywhere}#notice-line{color:var(--gold)}.recent{text-decoration:none}
+@media(max-width:920px){.evo-form{grid-template-columns:1fr}.evo-form .brief{position:static;grid-row:auto}.evo-form .brief .pad{display:block}}
+@media(max-width:570px){.picker-pair{grid-template-columns:1fr}.evo-form .pad{padding:16px}.evo-form{gap:12px}}
