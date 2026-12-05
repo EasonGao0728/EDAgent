@@ -34,7 +34,7 @@ if {[catch {
         analysis {
             run_sta -output $result/timing/
             set_pwr_design_workspace $result/power
-            run_power -output $result/power/ -toggle 0.1
+            run_power -output $result/power/ -allow_default_toggle -toggle 0.1
         }
         default {error "Unknown dispatch stage"}
     }
