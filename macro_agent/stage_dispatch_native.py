@@ -196,8 +196,12 @@ def collect_metrics(stage, engine, folder, values):
         if not values["routed_nets"]:
             raise ValueError("路由器没有导出已布信号网")
         if engine == "innovus":
-            values["wire_um"] = value(r"^#Total wire length = ([\d.]+) um", text)
-            values["vias"] = value(r"^#Total number of vias = (\d+)", text, int)
+            # NanoRoute emits the same summaries during global and detailed routing.
+            lengths = re.findall(r"^#Total wire length = ([\d.]+) um", text, re.M)
+            vias = re.findall(r"^#Total number of vias = (\d+)", text, re.M)
+            if not lengths or len(lengths) != len(vias):
+                raise ValueError("NanoRoute 最终线长与过孔汇总缺失")
+            values.update(wire_um=float(lengths[-1]), vias=int(vias[-1]))
         else:
             report = folder/"rt/violation_reporter/route_summary.json"
             if report.is_file():
@@ -228,8 +232,12 @@ def collect_metrics(stage, engine, folder, values):
             for phase, tag in (("setup",""), ("hold","_hold")):
                 file, = (folder/"timing").rglob("dual_sram" + tag + ".summary.gz")
                 summary = gzip.decompress(file.read_bytes()).decode()
-                for key in ("wns","tns"):
-                    values[phase+"_"+key] = value(key.upper() + r" \(ns\):\|\s*([-\d.]+)", summary)
+                for key, label, cast in (("wns",r"WNS \(ns\)",float), ("tns",r"TNS \(ns\)",float),
+                                         ("violating_paths","Violating Paths",int), ("paths","All Paths",int)):
+                    values[phase+"_"+key] = value(label + r":\|\s*([-\d.]+)", summary, cast)
+                if phase == "setup":
+                    for key in ("max_cap", "max_tran", "max_fanout"):
+                        values[key] = value(r"^\|\s*" + key + r"\s*\|\s*(\d+)", summary, int)
         else:
             timing = (folder/"timing/gcd.rpt").read_text()
             data, _ = full_metrics({}, {"drc":{"violation_count": None}}, {"reports":{"timing":{"text":timing}}})
@@ -240,6 +248,23 @@ def collect_metrics(stage, engine, folder, values):
                 values[field] = 1000 * value(name + r"\s*==\s*([\d.eE+-]+)", power)
             if "setup_wns" not in values or "hold_wns" not in values:
                 raise ValueError("iSTA 未产生双 SRAM 的 setup/hold 时序结果")
+
+
+def verified_measurements(work, row):
+    """Rebuild final metrics from the frozen native reports on delivery or reconnect."""
+    if sha(work/"routing/native.def") != row["final_def_sha256"]:
+        raise ValueError("服务器最终 DEF 与回执不符")
+    values = dict(row["values"])
+    for receipt in row["receipts"]:
+        stage = receipt["stage"]
+        if stage not in ("routing", "drc", "analysis"):
+            continue
+        folder = work/stage
+        for name, expected in {"console.log":receipt["log_sha256"], **receipt["reports"]}.items():
+            if sha(folder/name) != expected:
+                raise ValueError(stage + " 原生报告与回执不符：" + name)
+        collect_metrics(stage, receipt["tool"].split(".")[0], folder, values)
+    return values
 
 
 def run_stage(work, stage, engine, source, policy, values):

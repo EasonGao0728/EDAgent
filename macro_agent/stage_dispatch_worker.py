@@ -74,7 +74,10 @@ def existing_job(work, path, req):
                     os.killpg(row["pid"], signal.SIGTERM)
                 row.update(status="cancelled" if alive else "lost", finished=time.time())
                 atomic(path, row)
-        return row
+    if row["status"] == "completed":
+        from .stage_dispatch_native import verified_measurements
+        row["values"] = verified_measurements(work, row)
+    return row
 
 
 def dispatch(req):

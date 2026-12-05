@@ -42,9 +42,12 @@ class WorkbenchTests(unittest.TestCase):
         receipts = [dict(stage=k,tool=v,input_sha256=str(i),output_sha256=str(i+1)) for i,(k,v) in enumerate(tools.items())]
         row = dict(request=dict(**req,job_id=job,action="start"),job_id=job,status="completed",receipts=receipts,
                    values={"drc_count":7},final_def_sha256=receipts[-1]["output_sha256"])
-        with tempfile.TemporaryDirectory() as tmp, patch.object(dispatch.remote,"stage_dispatch",return_value=row), \
-                patch.object(dispatch.remote,"fetch_dispatch_def") as fetch:
+        with tempfile.TemporaryDirectory() as tmp, patch.object(dispatch.remote,"stage_dispatch",return_value=row) as rpc, \
+                patch.object(dispatch.time,"sleep"), patch.object(dispatch.remote,"fetch_dispatch_def") as fetch:
+            rpc.side_effect = [RuntimeError("Connection closed by worker"), row]
             scope, values, evidence = dispatch.run_stage_dispatch(Path(tmp),state)
+            self.assertEqual(rpc.call_args_list[0],rpc.call_args_list[1])
+            rpc.side_effect = None
             self.assertEqual(values["drc_count"],7)
             self.assertEqual(evidence["tools"],tools)
             fetch.assert_called_once()
@@ -111,6 +114,26 @@ class WorkbenchTests(unittest.TestCase):
         self.assertNotIn("power_mw",values)
         self.assertNotIn("setup_tns",values)
         self.assertEqual(clocks["max"],dict(CLK=-1.4,CLK2=-2.3))
+
+    def test_native_delivery_uses_last_routing_pass_and_authenticates_its_log(self):
+        from macro_agent.stage_dispatch_native import verified_measurements
+        from macro_agent.placement_trial import sha
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            routing = work/"routing"
+            routing.mkdir()
+            routed = routing/"native.def"
+            routed.write_text("NETS 1 ;\n- a ( x Y ) + ROUTED m1 ( 0 0 ) ( 1 0 ) ;\nEND NETS\n")
+            log = routing/"console.log"
+            log.write_text("#Total wire length = 3 um.\n#Total number of vias = 1\n"
+                           "#Total wire length = 483977 um.\n#Total number of vias = 1571\n")
+            receipt = dict(stage="routing", tool="innovus.routing", log_sha256=sha(log), reports={})
+            row = dict(values={}, final_def_sha256=sha(routed), receipts=[receipt])
+            self.assertEqual(verified_measurements(work,row),
+                             dict(wire_um=483977, vias=1571, route_nets=1, routed_nets=1))
+            log.write_text("#Total wire length = 4 um.\n#Total number of vias = 1\n")
+            with self.assertRaisesRegex(ValueError,"回执"):
+                verified_measurements(work,row)
 
     def test_native_report_rejects_stale_source_or_final_layout(self):
         with tempfile.TemporaryDirectory() as tmp:

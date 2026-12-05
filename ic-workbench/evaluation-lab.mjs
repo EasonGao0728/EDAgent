@@ -79,7 +79,7 @@ async function serveFile(res, file, download) {
   res.on('close',()=>stream.destroy()); stream.on('error',error=>res.destroy(error)); stream.pipe(res);
 }
 
-function available(profile, remote) {
+export function available(profile, remote) {
   if(profile.registered===false)return false;
   if (profile.case === 'sky130_sram_pair') return !!(profile.native_online || remote.online) && (!profile.stages || profile.stages.every(s=>s.tools.some(t=>t.available!==false)));
   return !!remote.online && (remote.runnable_cases || []).includes(profile.case);

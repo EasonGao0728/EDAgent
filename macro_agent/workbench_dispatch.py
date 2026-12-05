@@ -331,19 +331,29 @@ def run_stage_dispatch(folder, s):
     job = "ds-" + policy_digest(request)[:24]
     request.update(action="start", job_id=job)
     query = request
+    interruptions = 0
     while True:
         cancel = cancelled(folder)
         try:
             row = remote.stage_dispatch(dict(action="cancel",job_id=job) if cancel else query)
-        except RuntimeError as exc:
-            if cancel and "Unknown dispatch job" in str(exc):
+        except (RuntimeError, subprocess.TimeoutExpired) as exc:
+            message = str(exc)
+            if cancel and "Unknown dispatch job" in message:
                 raise Cancelled() from exc
-            if "BUSY" not in str(exc):
+            if "BUSY" in message:
+                interruptions = 0
+                waiting, delay = "等待服务器执行槽", 8
+            elif (isinstance(exc, subprocess.TimeoutExpired) or any(t in message.lower() for t in
+                  ("connection closed", "connection reset", "timed out", "broken pipe", "服务器连接中断"))) and interruptions < 5:
+                interruptions += 1
+                waiting, delay = "正在重连同一服务器作业", min(30, 2**interruptions)
+            else:
                 raise
-            if not s.get("waiting"):
-                save(folder, s, waiting="等待服务器执行槽")
-            time.sleep(3)
+            if s.get("waiting") != waiting:
+                save(folder, s, waiting=waiting)
+            time.sleep(delay)
             continue
+        interruptions = 0
         if row["request"] != request or row["job_id"] != job:
             raise ValueError("服务器回执与冻结的调度配置不同")
         receipts = row["receipts"]

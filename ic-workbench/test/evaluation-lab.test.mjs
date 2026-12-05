@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from '../server.mjs';
+import {available} from '../evaluation-lab.mjs';
 import {allGraph, reflectionMarkup} from '../public/lineage.js';
 
 test('evaluation links open the human dispatcher and viewing a run cannot start one',async()=>{
@@ -39,4 +40,11 @@ test('overview shows a carried elite and reflection displays the original text s
   const memo=reflectionMarkup({mutation:{reflection:'compare A < B',parents:['r1-crossover'],source:'campaign.json'}});
   assert.match(memo,/compare A &lt; B/);
   assert.match(memo,/本轮未留存该阶段记录/);
+});
+
+test('dual SRAM can use its own live worker when the separate full-backend probe times out',()=>{
+  const p={case:'sky130_sram_pair',native_online:true,stages:[{tools:[{available:true}]}]};
+  assert.equal(available(p,{online:false}),true);
+  assert.equal(available({...p,stages:[{tools:[{available:false}]}]},{online:true}),false);
+  assert.equal(available({case:'tinyram'},{online:true,runnable_cases:[]}),false);
 });
