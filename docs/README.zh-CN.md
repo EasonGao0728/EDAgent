@@ -71,4 +71,15 @@ iBench 布局优化从已核验的 DEF 副本开始。基准中的硬宏可重�
 
 边界：快照指标是宏中心 HPWL 代理，不是布线后 PPA；原生证据只覆盖一个已评审的单阶段邻域，不是全芯片；跨设计认证只对所复测的快照有效。详见报告自带的 limitations 段落。
 
+## 两人协作与 Pull Request
+
+`main` 用来保存双方已评审、能运行的版本。你和伙伴都按功能开分支，例如 `feature/placement-evolution`。PR 是从源分支向目标分支提出的一次合并请求。在同一源分支继续提交并推送，GitHub 会把改动追加到原 PR。
+
+1. 开始独立任务前，运行 `git switch main` 和 `git pull --ff-only`，再运行 `git switch -c feature/<功能名>`。代码在项目的 Git 检出目录中提交，实验网表、私有工艺库和大体积运行产物留在工作目录或服务器。
+2. 提交本地改动后，用 `git push -u origin feature/<功能名>` 发布分支。在 GitHub 新建 PR，选择自己的分支作为源、`main` 作为目标，说明用什么案例和测试验证了什么结果。
+3. 对方查看 **Files changed**、测试状态和案例回执，然后选择 **Approve** 或 **Request changes**。发生冲突时，作者在自己的功能分支运行 `git fetch origin` 和 `git merge origin/main`，解决冲突、测试并普通推送。原 PR 会随之更新。
+4. 合并并验证后，删除已合并的功能分支，下一项任务从更新后的 `main` 起步。当两个未合并功能互相依赖时，可以临时建 `integration/...` 联调。先合入依赖，再合后续功能。若保留了嵌套分支的提交历史，后一个 PR 只需评审剩余差异。
+
+只有仓库维护者需要设置主分支保护。两人项目可要求一位其他成员批准，并让 Linux 与 Windows 检查都通过。[GitHub 的分支协作说明](https://docs.github.com/en/get-started/using-github/github-flow)
+
 [原始架构图](images/agent-architecture.png) · [三个开发阶段](../README.md#development-roadmap) · [验收记录](QUALIFICATION.md)
