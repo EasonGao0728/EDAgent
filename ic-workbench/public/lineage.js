@@ -1,5 +1,5 @@
 export const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const seedNames = {baseline:'iEDA 原版', repeat:'基线独立复测', 'seed-macro':'宏平移种子', 'seed-standard':'Nesterov 种子'};
+const seedNames = {seed:'所选种子',companion:'对照种子',baseline:'iEDA 原版', repeat:'基线独立复测', 'seed-macro':'宏平移种子', 'seed-standard':'Nesterov 种子'};
 const names = {macro_x:'宏 X 行程', macro_y:'宏 Y 行程', momentum_curve:'动量混合', momentum_cap:'动量上限'};
 export const opName = n => seedNames[n.slot] || ({crossover:'交叉',mutation:'精英变异'}[n.operator] ?? n.operator);
 const svgStart = (w,h,label) => `<svg class="graph" viewBox="0 0 ${w} ${h}" role="group" aria-label="${esc(label)}"><defs><marker id="family-arrow-${h}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="#a5bda5"/></marker></defs>`;
@@ -99,11 +99,11 @@ export function detail(n,h,c,evidence) {
 export function reflectionMarkup(memos) {
   return ['crossover','mutation'].map((op,i)=>{
     const m=memos[op];
-    const title=i?'长期反思 · Long-term reflection':'短期反思 · Short-term reflection';
+    const title=i?'历史轮内变异反思':'历史双亲短期反思';
     if (!m) return `<article class="memo"><h3>${title}</h3><p>本轮未留存该阶段记录。</p></article>`;
     return `<article class="memo"><h3>${title}</h3><small>${esc((m.parents||[]).join('、'))} → ${esc(m.slot)} · ${esc(m.author||'作者未留存')}</small>
     <p>${esc(m.reflection||'未留存反思文本')}</p>${m.hypothesis?`<small>提案中的待验证假设</small><p>${esc(m.hypothesis)}</p>`:''}
     ${m.crossover_feedback?`<p class="note">已纳入交叉回执 · ${esc(m.crossover_feedback.slot)} · ${m.crossover_feedback.score!=null?'当轮分数 '+esc(m.crossover_feedback.score.toFixed(6)):'HPWL '+esc(m.crossover_feedback.hpwl_dbu)+' DBU'}</p>`:''}
-    <details><summary>查看输入与来源</summary><p>上次长期反思 · ${esc(m.previous_long||'无已存输入')}</p><p>来源 · ${esc(m.source)}</p><code>${esc(m.context_id)}</code></details></article>`;
+    <details><summary>查看输入与来源</summary><p>历史同任务的上轮变异反思 · ${esc(m.previous_long||'无已存输入')}</p><p>来源 · ${esc(m.source)}</p><code>${esc(m.context_id)}</code></details></article>`;
   }).join('');
 }

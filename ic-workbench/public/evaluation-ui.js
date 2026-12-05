@@ -1,3 +1,4 @@
+import './layout-picker.js';
 import {esc, roundGraph, allGraph, detail, reflectionMarkup} from './lineage.js';
 
 const $ = id => document.getElementById(id);
@@ -5,8 +6,9 @@ const space = $('space'), dialog = $('inspection');
 const url = new URL(location.href);
 const query = url.searchParams;
 const labels = {queued:'已排队',running:'执行中',paused:'等待重连',failed:'失败',completed:'已完成',cancelled:'已取消'};
-const views = ['dispatch','reports','maker'];
-const state = {view:views.includes(query.get('view'))?query.get('view'):(query.has('evaluation')?'reports':'dispatch'),
+const archivePage=location.pathname==='/evolution/archive';
+const views = ['layout','dispatch','reports','maker'];
+const state = {view:archivePage?'maker':views.includes(query.get('view'))?query.get('view'):(query.has('evaluation')?'reports':query.has('run')?'dispatch':'layout'),
   campaigns:[],recent:[],campaign:query.get('evaluation')||'',slot:query.get('candidate')||'',baseline:'baseline',
   run:query.get('run')||'',record:null,receipt:null,catalog:null,archive:null,case:'',tools:{},requestId:null,
   submitting:false,round:Number.NaN,overview:false,source:'archive',error:''};
@@ -34,7 +36,7 @@ function syncUrl() {
   if(state.campaign && state.view!=='dispatch')p.set('evaluation',state.campaign);
   if(state.slot && state.view!=='dispatch')p.set('candidate',state.slot);
   if(state.run && (state.view==='dispatch'||state.view==='reports'&&state.source==='dispatch'))p.set('run',state.run);
-  history.replaceState(null,'','/evaluation?'+p);
+  if(state.view==='maker'){p.delete('view');history.replaceState(null,'','/evolution/archive?'+p);}else history.replaceState(null,'','/evaluation?'+p);
 }
 function download(name,data) {
   const href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
@@ -48,7 +50,8 @@ function renderRail() {
 function render() {
   renderRail();
   const error=state.error?`<div class="banner error" role="alert">${esc(state.error)}　<button data-do="retry">重新读取</button></div>`:'';
-  space.innerHTML=error+(state.view==='dispatch'?dispatchPage():state.view==='maker'?makerPage():reportPage());
+  if(state.view==='layout' && space.querySelector('layout-picker') && !error)return;
+  space.innerHTML=error+(state.view==='layout'?title('布局工具测评','选择案例和布局工具，按同一配置在服务器测量一次。')+'<layout-picker mode="evaluate"></layout-picker>':state.view==='dispatch'?dispatchPage():state.view==='maker'?makerPage():reportPage());
 }
 function archiveMenu() {
   return `<label>实验档案<select id="campaign" class="archive-select">${state.campaigns.map(c=>opt(c.id,c.id+' · '+c.placement.measured+' 份',state.campaign)).join('')}</select></label>`;
@@ -82,7 +85,7 @@ function jobPanel() {
   }).join('');
   const ids=Object.entries(r.jobs).map(([k,v])=>esc(k)+' · '+esc(v)).join('<br>');
   return `<div class="sheet pad" id="job-detail"><div class="section-heading"><h3>${esc(r.plan.case)}</h3><span class="status ${r.status==='completed'?'':'warn'}">${esc(labels[r.status])} · ${complete} / ${total}</span></div><div class="stages-progress"><i style="width:${100*complete/total}%"></i></div><p class="note mono">${esc(r.id)}</p>
-  ${r.error?`<p class="error">${esc(r.error)}</p>`:''}<div class="actions">
+  ${r.waiting?`<p class="note">${esc(r.waiting)}</p>`:''}${r.error?`<p class="error">${esc(r.error)}</p>`:''}<div class="actions">
   ${r.status==='completed'?'<button data-do="job-report">打开测评报告</button>':''}
   ${!terminal?'<button data-do="refresh-job">刷新状态</button><button data-do="resume">连接同一作业</button><button data-do="cancel">取消剩余流程</button>':''}</div>
   <details class="sources" id="job-evidence"><summary>冻结配置与阶段进度</summary><p class="note">配置 SHA-256 · <code>${esc(r.plan_hash)}</code></p>${r.plan.case==='sky130_sram_pair'?'<p class="note">双 SRAM 以两组原生回执确认进度，第一组覆盖输入至布局回读，第二组覆盖布线至时序与功耗。</p>':''}<table>${steps}</table><p class="note mono">${ids}</p></details></div>`;
@@ -109,7 +112,8 @@ function reportPage() {
     const r=state.receipt;
     if(!r)return head+toolbar+jobPanel();
     const sram=r.plan.case==='sky130_sram_pair';
-    const downloads=[...new Set(['dispatch-report.html','dispatch-report.json',...(r.evidence.files||[]),...(sram?['artifacts/configured/iPL_result.def','patches/configured.patch']:['final.def','final.v','final.gds'])])];
+    const bench=r.plan.family==='ibench-ipl-refinement-v1';
+    const downloads=[...new Set(['dispatch-report.html','dispatch-report.json',...(r.evidence.files||[]),...(sram?['artifacts/configured/iPL_result.def','patches/configured.patch']:bench?[]:['final.def','final.v','final.gds'])])];
     const summary=[r.values.drc_count!=null?'最终 DRC '+num(r.values.drc_count)+' 个':'',r.values.setup_wns!=null?'Setup 最差裕量 '+num(r.values.setup_wns)+' ns':'',r.values.routed_nets!=null?'已布网络 '+num(r.values.routed_nets)+' / '+num(r.values.route_nets):''].filter(Boolean);
     const baseline=r.reference||r.plan.baseline||null;
     return head+toolbar+`<h2>${esc(r.plan.case)}</h2><p>${esc(summary.join('　·　'))}</p><p class="note">${esc(r.scope)}</p><div class="evidence">${downloads.map(f=>`<a href="${reportUrl(r.id,f)}" target="_blank" rel="noopener">${esc(f)}</a>`).join('')}</div>`+metricTable(r.values,baseline,'原始基线')+sources();
@@ -138,7 +142,7 @@ function roundComparison(round,report) {
     }).join('')+'</tbody></table></div></details>';
 }
 function makerPage() {
-  const intro=title('Tool Maker 演化谱系','沿父子连线查看算法改动、当轮精英与两阶段反思。');
+  const intro=title('历史演化谱系','沿父子连线查看种子、算法改动与当轮精英。', '<a class="nav-link" href="/evolution">返回算法演化</a>');
   if(!state.archive)return intro+`<div class="toolbar">${archiveMenu()}</div><p class="note">${state.campaign?'正在读取谱系…':'暂无 Tool Maker 实验。'}</p>`;
   const {history:h,report:p}=state.archive;
   const r=h.rounds.find(a=>a.round===state.round), n=h.nodes.find(v=>v.slot===state.slot);
@@ -146,7 +150,7 @@ function makerPage() {
   const controls=`<div class="graph-controls"><button data-do="seeds">种子</button><button aria-label="上一轮" data-do="prev" ${r===h.rounds[0]?'disabled':''}>‹</button><label>轮次 <select id="round">${h.rounds.map(o=>opt(String(o.round),o.round?'第 '+o.round+' 轮':'初始种群',String(r.round))).join('')}</select></label><button aria-label="下一轮" data-do="next" ${r===h.rounds.at(-1)?'disabled':''}>›</button></div>`;
   return intro+`<div class="toolbar">${archiveMenu()}</div><section class="sheet"><div class="sheet-head"><h2>${r.round?'第 '+r.round+' 轮':'初始种群'}</h2>${controls}</div>
    <div class="graph-area"><p class="note">当轮目标 · ${esc(r.objective||'未留存')}　 轮末精英 · <strong>${esc(r.after||'未留存')}</strong></p><div class="graph-scroll">${roundGraph(h,r,n.slot)}</div>
-   <div class="legend"><span>实际父子关系</span><span>轮末选择</span></div></div><div class="sheet-head actions"><button data-do="reflections" ${r.round?'':'disabled'}>查看本轮双重反思</button><button data-do="overview" aria-expanded="${state.overview}">${state.overview?'收起':'展开'}全程谱系 · ${h.rounds.length-1} 轮</button></div>
+   <div class="legend"><span>实际父子关系</span><span>轮末选择</span></div></div><div class="sheet-head actions"><button data-do="reflections" ${r.round?'':'disabled'}>查看历史轮内反思</button><button data-do="overview" aria-expanded="${state.overview}">${state.overview?'收起':'展开'}全程谱系 · ${h.rounds.length-1} 轮</button></div>
    ${state.overview?`<div class="overview">${allGraph(h,n.slot)}</div>`:''}${roundComparison(r,p)}</section>
    ${detail(n,h,p.candidates.find(c=>c.slot===n.slot),kind=>archived(n.slot,kind))}${sources()}`;
 }
@@ -191,6 +195,7 @@ async function selectJob(id,background=false) {
   if(open&&$('job-evidence'))$('job-evidence').open=true;
 }
 function visit(view) {
+  if(archivePage && view!=='maker'){const next=new URLSearchParams({view});if(state.campaign)next.set('evaluation',state.campaign);if(state.slot)next.set('candidate',state.slot);location.assign('/evaluation?'+next);return;}
   state.error='';$('notice').textContent='';state.view=view;syncUrl();render();
   window.scrollTo(0,0);
   if((view==='maker'||view==='reports'&&state.source==='archive')&&!state.archive&&state.campaign)getArchive(state.slot).catch(message);
@@ -202,7 +207,7 @@ function setRound(number) {
 }
 async function openMemos() {
   const ver=++memoVersion;
-  $('inspection-title').textContent='第 '+state.round+' 轮 · ReEvo 双重反思';
+  $('inspection-title').textContent='第 '+state.round+' 轮 · 历史轮内反思';
   $('inspection-body').innerHTML='<p class="note">正在读取提案与上下文…</p>';dialog.showModal();
   try {
     const m=await api('/api/lab/archive/'+enc(state.campaign)+'/reflection/'+state.round);
@@ -255,7 +260,7 @@ async function interact(e) {
   if(op==='overview'){state.overview=!state.overview;render();return;}
   if(op==='seeds'){setRound(0);return;}
   if(op==='prev'||op==='next'){setRound(state.round+(op==='prev'?-1:1));return;}
-  if(op==='to-maker'){state.round=state.archive.history.nodes.find(n=>n.slot===state.slot).round;visit('maker');return;}
+  if(op==='to-maker'){location.assign('/evolution/archive?evaluation='+enc(state.campaign)+'&candidate='+enc(state.slot));return;}
   if(op==='export'){
     const {report,history}=state.archive,c=report.candidates.find(r=>r.slot===state.slot);
     download(state.campaign+'-'+c.slot+'.json',{experiment:state.campaign,scope:history.scope,weights:report.weights,
@@ -308,4 +313,9 @@ setInterval(async()=>{
     }
   }catch(e){$('notice').textContent=e.message;}finally{refreshing=false;}
 },5000);
+if(archivePage){
+  document.title='历史演化谱系 · 算法演化';
+  document.querySelector('.top-path').textContent='/　算法演化　/　历史谱系';
+  document.querySelector('.rail nav').innerHTML='<a class="nav-link" href="/evolution">演化任务</a><a class="nav-link" href="/evolution?view=knowledge">跨任务经验</a><a class="nav-link" aria-current="page" href="/evolution/archive">历史谱系</a><a class="nav-link" href="/evaluation">工具测评</a>';
+}
 boot().catch(message);

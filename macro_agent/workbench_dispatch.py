@@ -51,17 +51,31 @@ def launch(folder):
 
 
 def create(body):
-    folder = directory(body["id"])
+    if body.get("mode")=="layout":
+        from .evolution_catalog import candidate_plan, catalog as layout_catalog, contract, select
+        def resolve():
+            data=layout_catalog()
+            if not data["live"]:raise RuntimeError("服务器目录离线，请重连后启动")
+            item, _, policy = select(data,body["case"],body["macro"],body["standard"])
+            return candidate_plan(contract(item),item,policy)
+        signature = digest({k:body.get(k) for k in ("mode","case","macro","standard")})
+    else:
+        resolve = lambda: freeze(body)
+        signature = digest({k:body.get(k) for k in ("case","campaign","tools")})
+    return create_planned(body["id"],signature,resolve)
+
+
+def create_planned(identity, signature, resolve):
+    folder = directory(identity)
     folder.mkdir(parents=True, exist_ok=True)
     with lock(folder / "submit.lock", blocking=True):
-        signature = digest({k:body.get(k) for k in ("case","campaign","tools")})
         target = folder / "dispatch.json"
         if target.is_file():
             state = read_json(target)
             if state["request_hash"] != signature:
                 raise ValueError("此提交编号已经绑定另一份配置")
             return state
-        plan = freeze(body)
+        plan = resolve()
         state = dict(id=folder.name, plan=plan, request_hash=signature, plan_hash=digest(plan),
                      created=time.time(), status="queued", stage=None, completed=[], jobs={}, error=None)
         remote.atomic(target, state)
@@ -194,31 +208,34 @@ def wait_placement(folder, s, stage, req, post=False):
     job = req["job_id"]
     record_job(folder, s, stage, job)
     # A retransmitted start binds exactly the same persistent job and payload.
-    if cancelled(folder):
-        return cancel_placement(job, action)
+    query=req
     while True:
+        if cancelled(folder):return cancel_placement(job, action)
         try:
-            row = remote.placement_trial(req)
-            break
+            row = remote.placement_trial(query)
         except RuntimeError as exc:
-            if "SERVER_BUSY" not in str(exc): raise
-            if cancelled(folder): raise Cancelled()
+            if not any(flag in str(exc) for flag in ("SERVER_BUSY","TASK_BUSY")): raise
+            if not s.get("waiting"):save(folder,s,waiting="等待服务器执行槽")
             time.sleep(5)
-    while row["status"] in ("running", "queued"):
-        if cancelled(folder):
-            return cancel_placement(job, action)
+            continue
+        if s.get("waiting"):save(folder,s,waiting=None)
+        if row["status"] not in ("running", "queued"):break
         time.sleep(3)
-        row = remote.placement_trial(dict(action=action + "status", job_id=job))
+        query=dict(action=action + "status", job_id=job)
     if row["status"] == "cancelled": raise Cancelled()
     if row["status"] != "completed": raise ValueError(row.get("error") or row["status"])
     return row
 
 
 def cancel_placement(job, prefix):
-    try:
-        remote.placement_trial(dict(action=prefix + "cancel", job_id=job))
-    except RuntimeError as exc:
-        if "Unknown placement job" not in str(exc): raise
+    while True:
+        try:
+            remote.placement_trial(dict(action=prefix + "cancel", job_id=job))
+            break
+        except RuntimeError as exc:
+            if "Unknown placement job" in str(exc):break
+            if not any(flag in str(exc) for flag in ("SERVER_BUSY","TASK_BUSY")):raise
+            time.sleep(3)
     raise Cancelled()
 
 
@@ -264,6 +281,40 @@ def run_sram(folder, s):
     return SRAM_SCOPE, values, evidence
 
 
+def run_benchmark(folder,s):
+    from .placement_policy import digest as policy_digest
+    plan=s["plan"]
+    req={k:plan[k] for k in ("case","family","policy","checkpoint")}
+    req["identity"]=s["id"]
+    job="bp-"+policy_digest(req)[:24]
+    req.update(job_id=job,action="start")
+    record_job(folder,s,"standard",job)
+    query=req
+    while True:
+        cancel=cancelled(folder)
+        try:
+            row=remote.benchmark_placement(dict(action="cancel",job_id=job) if cancel else query)
+        except RuntimeError as exc:
+            if cancel and "Unknown placement job" in str(exc):raise Cancelled() from exc
+            if "BUSY" not in str(exc):raise
+            if not s.get("waiting"):save(folder,s,waiting="等待服务器执行槽")
+            time.sleep(3)
+            continue
+        if s.get("waiting"):save(folder,s,waiting=None)
+        if row["request"]!=req or row["job_id"]!=job:raise ValueError("服务器作业与候选不匹配")
+        if row["status"]=="completed":break
+        if row["status"]=="cancelled":raise Cancelled()
+        if row["status"] in ("failed","lost"):raise ValueError(row.get("error",row["status"]))
+        query=dict(action="status",job_id=job)
+        time.sleep(3)
+    r=row["result"]
+    if r["checkpoint"]!=plan["checkpoint"]:raise ValueError("布局输入不一致")
+    write_json(folder/"benchmark-receipt.json",row)
+    return r["scope"],r["values"],dict(placement_job=job,**{k:r[k] for k in
+        ("binary_sha256","def_sha256","summary_sha256","checkpoint","protocol_sha256","instances","macros","nets")},
+        files=["benchmark-receipt.json"])
+
+
 def publish_report(folder, s, scope, values, evidence, reference=None):
     jobs = list(dict.fromkeys(s["jobs"].values()))
     title = s["plan"]["case"] + " · 人工调度测评"
@@ -282,7 +333,8 @@ def worker(folder):
         try:
             if digest(s["plan"]) != s["plan_hash"]: raise ValueError("冻结配置校验失败")
             save(folder, s, status="running", error=None)
-            runner = run_sram if s["plan"]["case"] == CASE else run_full_backend
+            from .evolution_catalog import BENCH_FAMILY
+            runner = run_benchmark if s["plan"].get("family")==BENCH_FAMILY else run_sram if s["plan"]["case"]==CASE else run_full_backend
             publish_report(folder, s, *runner(folder, s))
             save(folder, s, status="completed", stage=None, completed=[a["id"] for a in s["plan"]["stages"]])
         except Cancelled:
@@ -300,7 +352,10 @@ def main():
         except (PermissionError, BlockingIOError): pass  # An active worker owns this run.
         return
     body = json.load(sys.stdin)
-    if op == "catalog": result = dict(profiles=catalog(body.get("campaign")), fields=FIELDS, papers=PAPERS)
+    if op.startswith("evolution-"):
+        from .evolution_tasks import api
+        result=api(op[10:],body)
+    elif op == "catalog": result = dict(profiles=catalog(body.get("campaign")), fields=FIELDS, papers=PAPERS)
     elif op == "seed-source": result = remote.placement_source(body["stage"])
     elif op in ("archive","reflections"):
         from .placement_evaluation import placement_report

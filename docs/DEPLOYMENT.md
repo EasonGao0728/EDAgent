@@ -41,6 +41,12 @@ The public checkout contains the controller, adapters, validation code and case 
 
 The Python and npm install commands install the desktop software. Provisioning a fresh worker still requires the compatible binaries and original design packages. The public source distribution includes neither the lab's registered SWERV bundle nor a ready-made worker image. Operators with their own build or netlist must qualify that combination before offering it as a full-backend profile. Pin source revisions and retain matching input and output digests.
 
+## Placement evolution
+
+Install the same worker modules as the desktop checkout, including `macro_agent/benchmark_placement.py` and `macro_agent/benchmark_pl_config.json`. Point `IEDA_BENCHMARK_ROOT` in the worker environment at the read-only iBench directory containing `designs/` and `common/`. The default is `/srv/benchmarks/iBench/benchmarks`. The inventory checks each design's placement manifest, audited DEF identity and LEFs. Provision the permitted public supplemental LEFs in `qualification-evidence/placement-pdks/<pdk>/lef/` using the existing library receipts. The worker writes each candidate into its own run directory and uses the same compiled iEDA source build as the placement evaluator. Archived dual-SRAM measurements and that protocol's downstream tools are needed for the routed PPA option.
+
+The desktop offers the local Ollama model `qwen3.5:4b` and a measured-feedback policy. One campaign freezes its chosen case, programs, metric family and previously completed task evidence. Each candidate links to a dispatcher report. Reconnecting a campaign queries the same candidate and server job. The workbench reads permanent task and experience records under the run directory.
+
 ## Upstream resources and data rights
 
 - [iEDA](https://github.com/OSCC-Project/iEDA) supplies the native physical-design tools. The tested research deployment uses a specific build.

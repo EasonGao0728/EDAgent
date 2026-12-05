@@ -45,17 +45,22 @@ def stage(key, label, *options):
 
 def full_profiles():
     from .catalog_backend import CASES as registered
+    from .aes_backend import CASES as aes_cases
     packages = read_json(ROOT / "ic-workbench/case-packages.json")
     profiles = []
     for p in packages:
         case = p["id"]
-        if case not in {*registered, GCD}:
+        if case not in {*registered,*aes_cases,GCD,"swerv_nangate45"}:
             continue
         ids = list(GCD_STAGES)
         if p["macros"]:
             ids.insert(ids.index("fanout"), "macro_placement")
         bindings = {"placement": "ieda_ipl_ibench_gcd" if case == GCD else "ieda_standard_cell_placement_" + case,
                     "macro_placement": "ieda_macro_placement_" + case}
+        if case=="swerv_nangate45":
+            bindings={"placement":"ieda_ipl_swerv","macro_placement":"ieda_imp_swerv"}
+        elif case in aes_cases:
+            bindings["placement"]="ieda_ipl_"+case
         profiles.append({"case": case, "name": p["pdk"] + " · " + case,
                          "scope": "门级网表 → 布线 DEF、网表与抽象 GDS",
                          "stages":[stage(k, STAGE_TOOLS[k][0], (bindings.get(k,"ieda." + k), STAGE_TOOLS[k][1])) for k in ids]})

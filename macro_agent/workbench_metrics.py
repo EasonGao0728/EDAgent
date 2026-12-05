@@ -5,6 +5,9 @@ import json
 # (key, display name, unit, evidence stage)
 FIELDS = [
     ("native_hpwl_um", "HPWL · iPL 原生引脚", "µm", "布局"),
+    ("stwl_um", "iPL Steiner 线长估计", "µm", "布局"), ("peak_density","峰值网格密度","","布局"),
+    ("overlap_count","重叠违规","项","布局"), ("boundary_count","核心边界违规","项","布局"),
+    ("row_count","行与站点对齐违规","项","布局"), ("rail_count","电源轨对齐违规","项","布局"),
     ("def_hpwl_um", "HPWL · DEF 独立引脚复算", "µm", "布局"),
     ("area_std_um2", "标准单元面积", "µm²", "面积"), ("area_macro_um2", "宏单元面积", "µm²", "面积"),
     ("cell_area_um2", "实例总面积", "µm²", "面积"), ("die_area_um2", "Die 面积", "µm²", "面积"),

@@ -11,7 +11,7 @@ const runs = path.join(root, 'runs');
 const runId = /^dispatch-[0-9a-f]{32}$/;
 const campaignId = /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,159}$/;
 const published = new Set(['dispatch-report.json','dispatch-report.html','metrics.json','acceptance.json','report.html',
-  'final.def','final.gds','final.v','receipts/configured.json','postroute/configured.json','audits/configured.json',
+  'final.def','final.gds','final.v','benchmark-receipt.json','receipts/configured.json','postroute/configured.json','audits/configured.json',
   'routing-congestion.json','native-reports.json','artifacts/configured/iPL_result.def','patches/configured.patch']);
 
 function bridge(op, payload) {
@@ -88,6 +88,18 @@ export async function evaluationLab(req, res, url, json) {
   const parts = url.pathname.slice('/api/lab/'.length).split('/');
   const [area,id,op] = parts;
   try {
+    if (area==='evolution') {
+      if(req.method==='GET' && parts.length===2 && ['catalog','list','knowledge','reference'].includes(id))
+        return json(res,200,await bridge('evolution-'+id,{case:url.searchParams.get('case'),refresh:url.searchParams.get('refresh')==='1'}));
+      if(req.method==='POST' && parts.length===1)return json(res,202,await bridge('evolution-create',await body(req)));
+      if(/^evolution-[a-f0-9]{32}$/.test(id||'')){
+        if(req.method==='GET' && parts.length===2)return json(res,200,await bridge('evolution-get',{id}));
+        if(req.method==='POST' && parts.length===3 && ['resume','cancel'].includes(op)){
+          await body(req);return json(res,202,await bridge('evolution-'+op,{id}));
+        }
+      }
+      return json(res,404,{error:'没有这个演化资源'});
+    }
     if (req.method === 'GET' && area === 'seed-source' && parts.length === 2 && ['macro','standard'].includes(id))
       return json(res,200,await bridge('seed-source',{stage:id}));
     if (req.method === 'GET' && area === 'index' && parts.length === 1) {
@@ -118,7 +130,7 @@ export async function evaluationLab(req, res, url, json) {
         if (!runId.test(plan.id || '')) throw Error('无效调度编号');
         let existing;
         try {existing = await state(plan.id);} catch(e) {if(e.code!=='ENOENT')throw e;}
-        if (!existing && !available({case:plan.case},await remoteStatus())) throw Error('服务器未就绪或该案例尚未获全流程准入，请刷新案例目录');
+        if (!existing && plan.mode!=='layout' && !available({case:plan.case},await remoteStatus())) throw Error('服务器未就绪或该案例尚未获全流程准入，请刷新案例目录');
         return json(res,202,await bridge('submit',plan));
       }
       if (id && runId.test(id)) {

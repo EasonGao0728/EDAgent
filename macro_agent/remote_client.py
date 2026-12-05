@@ -74,6 +74,33 @@ def placement_source(stage):
     return dict(path=name, sha256=ORIGINAL[name], text=result.stdout.decode("utf8"))
 
 
+def benchmark_placement(request):
+    """Read the server inventory or control a persistent native benchmark placement job."""
+    from pathlib import PurePosixPath
+    cfg = config()
+    root = cfg['server_root']
+    pythonpath = root + ':' + str(PurePosixPath(root).parent / 'python')
+    command = 'cd ' + shlex.quote(root) + ' && ' + shlex.join(
+        ['env', 'PYTHONPATH=' + pythonpath, 'python3', '-B', '-m', 'macro_agent.benchmark_placement'])
+    args=['ssh','-T','-o','BatchMode=yes','-o','ConnectTimeout=10','-o','ServerAliveInterval=10',
+          '-o','ServerAliveCountMax=2',cfg['ssh_host'],command]
+    for attempt in range(3):
+        try:
+            p=subprocess.run(args,input=json.dumps(request),capture_output=True,text=True,encoding='utf8',timeout=45,
+                             creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        except subprocess.TimeoutExpired:
+            if attempt==2:raise
+        else:
+            if p.returncode!=255 or attempt==2:break
+        time.sleep(2**attempt)
+    if p.returncode:
+        raise RuntimeError(p.stderr[-600:] or '服务器连接中断')
+    reply = json.loads(p.stdout)
+    if not reply['ok']:
+        raise RuntimeError(reply['error'])
+    return reply['value']
+
+
 def placement_trial(request):
     """Submit or observe one bounded placement research job using its persistent ID."""
     c = config()

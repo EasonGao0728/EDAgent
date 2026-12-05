@@ -12,7 +12,12 @@ test('evaluation links open the human dispatcher and viewing a run cannot start 
     assert.equal(old.status,302);
     assert.equal(old.headers.get('location'),'/evaluation?evaluation=test-fixture&candidate=seed');
     const page=await fetch(base+'/evaluation');
-    assert.match(await page.text(),/流程调度[\s\S]+测评报告[\s\S]+Tool Maker 谱系/);
+    assert.match(await page.text(),/全流程调度[\s\S]+测评报告[\s\S]+算法演化/);
+    const evo=await fetch(base+'/evolution');
+    assert.match(await evo.text(),/演化任务[\s\S]+跨任务经验[\s\S]+历史演化谱系/);
+    const previous=await fetch(base+'/evaluation?view=maker&evaluation=history&candidate=r2-mutation',{redirect:'manual'});
+    assert.equal(previous.headers.get('location'),'/evolution/archive?evaluation=history&candidate=r2-mutation');
+    assert.equal((await fetch(base+'/api/lab/evolution/evolution-'+'f'.repeat(32)+'/resume')).status,404);
     const wrongMethod=await fetch(base+'/api/lab/runs/dispatch-'+'f'.repeat(32)+'/resume');
     assert.equal(wrongMethod.status,404);
     const crossOrigin=await fetch(base+'/api/lab/runs',{method:'POST',headers:{Origin:'https://other.invalid'}});
