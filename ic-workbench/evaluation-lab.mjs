@@ -12,7 +12,7 @@ const runId = /^dispatch-[0-9a-f]{32}$/;
 const campaignId = /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,159}$/;
 const published = new Set(['dispatch-report.json','dispatch-report.html','metrics.json','acceptance.json','report.html',
   'final.def','final.gds','final.v','benchmark-receipt.json','receipts/configured.json','postroute/configured.json','audits/configured.json',
-  'routing-congestion.json','native-reports.json','artifacts/configured/iPL_result.def','patches/configured.patch']);
+  'routing-congestion.json','native-reports.json','stage-receipts.json','artifacts/configured/iPL_result.def','patches/configured.patch']);
 
 function bridge(op, payload) {
   const python = process.env.SILICON_PYTHON || (process.platform === 'win32' ? path.join(root,'.venv-agent','Scripts','python.exe') : 'python3');
@@ -81,7 +81,7 @@ async function serveFile(res, file, download) {
 
 function available(profile, remote) {
   if(profile.registered===false)return false;
-  if (profile.case === 'sky130_sram_pair') return !!remote.online;
+  if (profile.case === 'sky130_sram_pair') return !!remote.online && (!profile.stages || profile.stages.every(s=>s.tools.some(t=>t.available!==false)));
   return !!remote.online && (remote.runnable_cases || []).includes(profile.case);
 }
 

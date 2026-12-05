@@ -1,5 +1,6 @@
 """Regressions for human dispatch, archived selection and native metric provenance."""
 import hashlib
+import itertools
 import json
 from pathlib import Path
 import tempfile
@@ -9,6 +10,8 @@ from unittest.mock import patch
 from macro_agent import workbench_dispatch as dispatch
 from macro_agent.common import write_json
 from macro_agent.dispatch_plans import freeze, full_profiles
+from macro_agent import dispatch_tools
+from macro_agent.placement_policy import CASE
 from macro_agent.placement_history import lineage, round_reflections
 from macro_agent.placement_policy import digest
 from macro_agent.workbench_metrics import full_metrics
@@ -16,6 +19,43 @@ from macro_agent.workbench_native_reports import collect
 
 
 class WorkbenchTests(unittest.TestCase):
+    def test_seven_native_stages_and_every_provider_combination_without_local_archive(self):
+        from macro_agent.dispatch_plans import sram_profile
+        menu = sram_profile()["stages"]
+        self.assertEqual([s["id"] for s in menu], list(dispatch_tools.STAGES))
+        with tempfile.TemporaryDirectory() as tmp:
+            for choices in itertools.product(*(s["tools"] for s in menu)):
+                tools = {stage["id"]:tool["id"] for stage,tool in zip(menu,choices)}
+                p = freeze({"case": CASE, "tools": tools}, Path(tmp))
+                self.assertEqual(p["engines"], tools)
+                self.assertEqual(p["family"], dispatch_tools.FAMILY)
+            with self.assertRaisesRegex(ValueError,"不兼容"):
+                freeze({"case": CASE, "tools": {**tools,"drc":"innovus.routing"}}, Path(tmp))
+
+    def test_cross_engine_report_requires_every_receipt_and_matching_def(self):
+        from macro_agent.placement_policy import digest as job_digest
+        tools = {k:("ieda" if i%2 else "innovus")+"."+k for i,k in enumerate(dispatch_tools.STAGES)}
+        plan = freeze({"case":CASE,"tools":tools})
+        state = dict(id="dispatch-"+"1"*32, plan=plan)
+        req = dict(case=CASE, identity=state["id"], family=plan["family"], policy=plan["policy"], tools=tools)
+        job = "ds-"+job_digest(req)[:24]
+        receipts = [dict(stage=k,tool=v,input_sha256=str(i),output_sha256=str(i+1)) for i,(k,v) in enumerate(tools.items())]
+        row = dict(request=dict(**req,job_id=job,action="start"),job_id=job,status="completed",receipts=receipts,
+                   values={"drc_count":7},final_def_sha256=receipts[-1]["output_sha256"])
+        with tempfile.TemporaryDirectory() as tmp, patch.object(dispatch.remote,"stage_dispatch",return_value=row), \
+                patch.object(dispatch.remote,"fetch_dispatch_def") as fetch:
+            scope, values, evidence = dispatch.run_stage_dispatch(Path(tmp),state)
+            self.assertEqual(values["drc_count"],7)
+            self.assertEqual(evidence["tools"],tools)
+            fetch.assert_called_once()
+            receipts[2]["input_sha256"] = "unrelated"
+            with self.assertRaisesRegex(ValueError,"交接"):
+                dispatch.run_stage_dispatch(Path(tmp),state)
+            receipts[2]["input_sha256"] = "2"
+            receipts.pop()
+            with self.assertRaisesRegex(ValueError,"七份"):
+                dispatch.run_stage_dispatch(Path(tmp),state)
+
     def test_only_case_bound_tools_can_be_dispatched(self):
         profile = next(p for p in full_profiles() if p["case"] == "s35932_nangate45_t")
         selected = {s["id"]:s["tools"][0]["id"] for s in profile["stages"]}

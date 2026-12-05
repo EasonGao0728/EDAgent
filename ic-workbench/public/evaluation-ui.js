@@ -8,7 +8,7 @@ const query = url.searchParams;
 const labels = {queued:'已排队',running:'执行中',paused:'等待重连',failed:'失败',completed:'已完成',cancelled:'已取消'};
 const archivePage=location.pathname==='/evolution/archive';
 const views = ['layout','dispatch','reports','maker'];
-const state = {view:archivePage?'maker':views.includes(query.get('view'))?query.get('view'):(query.has('evaluation')?'reports':query.has('run')?'dispatch':'layout'),
+const state = {view:archivePage?'maker':views.includes(query.get('view'))?query.get('view'):(query.has('evaluation')?'reports':'dispatch'),
   campaigns:[],recent:[],campaign:query.get('evaluation')||'',slot:query.get('candidate')||'',baseline:'baseline',
   run:query.get('run')||'',record:null,receipt:null,catalog:null,archive:null,case:query.get('case')||'',tools:{},requestId:null,
   submitting:false,round:Number.NaN,overview:false,source:'archive',error:''};
@@ -17,7 +17,7 @@ const enc=encodeURIComponent;
 const reportUrl=(id,file) => '/api/lab/runs/'+enc(id)+'/file/'+file;
 const archived=(slot,kind)=>'/api/lab/archive/'+enc(state.campaign)+'/evidence/'+enc(slot)+'/'+kind;
 const profile=()=>state.catalog?.profiles.find(p=>p.case===state.case);
-const opt=(id,label,selected)=>`<option value="${esc(id)}" ${id===selected?'selected':''}>${esc(label)}</option>`;
+const opt=(id,label,selected,disabled=false)=>`<option value="${esc(id)}" ${id===selected?'selected':''} ${disabled?'disabled':''}>${esc(label)}</option>`;
 const num=v=>typeof v==='boolean'?(v?'通过':'未通过'):v==null?'未测':typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:8}):String(v);
 const title=(name,sub,other='')=>`<div class="lead"><div><h1>${esc(name)}</h1><p>${esc(sub)}</p></div>${other}</div>`;
 async function api(path,body) {
@@ -65,13 +65,13 @@ function dispatchPage() {
   if(!cat)return header+'<p class="muted">正在读取可执行案例…</p>';
   const p=profile();
   const menu=`<label class="form-field">设计案例<select id="case">${cat.profiles.map(o=>opt(o.case,o.name+(o.available?'':' · 未就绪'),state.case)).join('')}</select></label>`;
-  const rows=(p?.stages||[]).map((s,i)=>`<div class="stage"><span class="num">${String(i+1).padStart(2,'0')}</span><label for="tool-${esc(s.id)}">${esc(s.label)}</label><select id="tool-${esc(s.id)}" data-tool="${esc(s.id)}" ${state.submitting?'disabled':''}>${s.tools.map(o=>opt(o.id,o.label,state.tools[s.id])).join('')}</select></div>`).join('');
+  const rows=(p?.stages||[]).map((s,i)=>`<div class="stage"><span class="num">${String(i+1).padStart(2,'0')}</span><label for="tool-${esc(s.id)}">${esc(s.label)}</label><select id="tool-${esc(s.id)}" data-tool="${esc(s.id)}" ${state.submitting?'disabled':''}>${s.tools.map(o=>opt(o.id,o.label+(o.available===false?' · '+o.reason:''),state.tools[s.id],o.available===false)).join('')}</select></div>`).join('');
   return header+`<div class="split"><section class="sheet"><div class="sheet-head"><h2>阶段与工具</h2><small>${p?.stages.length??0} 个阶段</small></div>${rows || '<p class="pad">此案例尚无已登记的全流程阶段。</p>'}</section>
    <aside class="sheet brief"><div class="pad"><h2>执行配置</h2><hr class="rule">${menu}
-   ${state.case==='sky130_sram_pair'?`<div class="toolbar">${archiveMenu()}</div>`:''}
-   ${p?.layout_ready?`<a href="/evaluation?view=layout&case=${enc(p.case)}">用此案例做布局测评</a>`:''}<p>${esc(p?.scope)}。${p?.case==='sky130_sram_pair'?'两个布局版本可独立组合，同协议复测。':'每步沿用该案例获准的工具与输入。'}</p>
+   ${state.case==='sky130_sram_pair'&&state.campaigns.length?`<div class="toolbar">${archiveMenu()}</div>`:''}
+   ${p?.layout_ready?`<a href="/evaluation?view=layout&case=${enc(p.case)}">用此案例做布局测评</a>`:''}<p>${esc(p?.scope)}。${p?.case==='sky130_sram_pair'?'七个阶段分别选择 iEDA 或 Innovus。每步使用上一步的 DEF，报告保留工具和交接记录。':'每步沿用该案例获准的工具与输入。'}</p>
    ${p&&!p.available?`<p class="warn">${cat.pending?'服务器准入清单正在核对。':'此案例当前缺少可用的服务器准入证据。'} <button data-do="catalog">刷新</button></p>`:''}
-   <button class="action" data-do="submit" ${!p?.available||state.submitting||p.stages.some(s=>!state.tools[s.id])?'disabled':''}>${state.submitting?'正在冻结配置…':'运行服务器全流程'}</button></div></aside></div>
+   <button class="action" data-do="submit" ${!p?.available||state.submitting||p.stages.some(s=>!s.tools.some(o=>o.id===state.tools[s.id]&&o.available!==false))?'disabled':''}>${state.submitting?'正在冻结配置…':'运行服务器全流程'}</button></div></aside></div>
    <section><div class="section-heading"><h2>运行状态</h2><div class="toolbar">${jobMenu()}</div></div><div id="job-status-region">${jobPanel()}</div></section>`;
 }
 function jobPanel() {
@@ -112,8 +112,8 @@ function reportPage() {
     const r=state.receipt;
     if(!r)return head+toolbar+jobPanel();
     const sram=r.plan.case==='sky130_sram_pair';
-    const bench=r.plan.family==='ibench-ipl-refinement-v1';
-    const downloads=[...new Set(['dispatch-report.html','dispatch-report.json',...(r.evidence.files||[]),...(sram?['artifacts/configured/iPL_result.def','patches/configured.patch']:bench?[]:['final.def','final.v','final.gds'])])];
+    const bench=r.plan.family==='ibench-ipl-refinement-v1', mixed=r.plan.family==='dual-sram-stage-dispatch-v1';
+    const downloads=[...new Set(['dispatch-report.html','dispatch-report.json',...(r.evidence.files||[]),...(mixed?[]:sram?['artifacts/configured/iPL_result.def','patches/configured.patch']:bench?[]:['final.def','final.v','final.gds'])])];
     const summary=[r.values.drc_count!=null?'最终 DRC '+num(r.values.drc_count)+' 个':'',r.values.setup_wns!=null?'Setup 最差裕量 '+num(r.values.setup_wns)+' ns':'',r.values.routed_nets!=null?'已布网络 '+num(r.values.routed_nets)+' / '+num(r.values.route_nets):''].filter(Boolean);
     const baseline=r.reference||r.plan.baseline||null;
     return head+toolbar+`<h2>${esc(r.plan.case)}</h2><p>${esc(summary.join('　·　'))}</p><p class="note">${esc(r.scope)}</p><div class="evidence">${downloads.map(f=>`<a href="${reportUrl(r.id,f)}" target="_blank" rel="noopener">${esc(f)}</a>`).join('')}</div>`+metricTable(r.values,baseline,'原始基线')+sources();
@@ -157,7 +157,7 @@ function makerPage() {
 function setDefaults(id) {
   const p=state.catalog.profiles.find(v=>v.case===id)||state.catalog.profiles.find(v=>v.available)||state.catalog.profiles[0];
   state.case=p?.case||'';
-  state.tools=Object.fromEntries((p?.stages||[]).map(s=>[s.id,s.tools[0]?.id||'']));
+  state.tools=Object.fromEntries((p?.stages||[]).map(s=>[s.id,s.tools.find(o=>o.available!==false)?.id||'']));
   state.requestId=null;
 }
 async function getCatalog() {

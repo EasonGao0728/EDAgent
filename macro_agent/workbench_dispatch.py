@@ -9,6 +9,7 @@ import time
 from contextlib import contextmanager
 
 from . import remote_client as remote
+from . import dispatch_tools
 from .common import digest, read_json, write_json
 from .dispatch_plans import CASE, RUNS, campaign_folder, catalog, freeze
 from .workbench_metrics import FIELDS, PAPERS, FULL_SCOPE, SRAM_SCOPE, candidate_metrics, full_metrics, html_report
@@ -60,7 +61,15 @@ def create(body):
             return candidate_plan(contract(item),item,policy)
         signature = digest({k:body.get(k) for k in ("mode","case","macro","standard")})
     else:
-        resolve = lambda: freeze(body)
+        def resolve():
+            plan = freeze(body)
+            if plan.get("family") == dispatch_tools.FAMILY:
+                inventory = remote.stage_dispatch({"action":"inventory"})
+                for tool in plan["engines"].values():
+                    entry = inventory.get(tool, {})
+                    if not entry.get("available"):
+                        raise ValueError(tool + " · " + (entry.get("reason") or "服务器未登记此工具"))
+            return plan
         signature = digest({k:body.get(k) for k in ("case","campaign","tools")})
     return create_planned(body["id"],signature,resolve)
 
@@ -315,6 +324,57 @@ def run_benchmark(folder,s):
         files=["benchmark-receipt.json"])
 
 
+def run_stage_dispatch(folder, s):
+    from .placement_policy import digest as policy_digest
+    plan = s["plan"]
+    request = dict(identity=s["id"], case=plan["case"], family=dispatch_tools.FAMILY, tools=plan["engines"], policy=plan["policy"])
+    job = "ds-" + policy_digest(request)[:24]
+    request.update(action="start", job_id=job)
+    query = request
+    while True:
+        cancel = cancelled(folder)
+        try:
+            row = remote.stage_dispatch(dict(action="cancel",job_id=job) if cancel else query)
+        except RuntimeError as exc:
+            if cancel and "Unknown dispatch job" in str(exc):
+                raise Cancelled() from exc
+            if "BUSY" not in str(exc):
+                raise
+            if not s.get("waiting"):
+                save(folder, s, waiting="等待服务器执行槽")
+            time.sleep(3)
+            continue
+        if row["request"] != request or row["job_id"] != job:
+            raise ValueError("服务器回执与冻结的调度配置不同")
+        receipts = row["receipts"]
+        completed = [r["stage"] for r in receipts]
+        if completed != list(dispatch_tools.STAGES)[:len(completed)]:
+            raise ValueError("阶段回执的顺序与配置不同")
+        prev = None
+        for r in receipts:
+            if r["tool"] != plan["engines"][r["stage"]] or (prev is not None and r["input_sha256"] != prev):
+                raise ValueError("阶段工具或 DEF 交接校验失败")
+            prev = r["output_sha256"]
+        save(folder, s, waiting=None, stage=row.get("stage"), jobs={"flow":job}, completed=completed)
+        write_json(folder/"stage-receipts.json", row)
+        if row["status"] == "completed":
+            break
+        if row["status"] == "cancelled":
+            raise Cancelled()
+        if row["status"] in ("lost","failed"):
+            raise ValueError(row.get("error") or row["status"])
+        query = dict(action="status", job_id=job)
+        time.sleep(3)
+    if completed != list(dispatch_tools.STAGES) or prev != row["final_def_sha256"]:
+        raise ValueError("最终 DEF 没有绑定七份阶段回执")
+    remote.fetch_dispatch_def(folder, job, prev)
+    analysis = ("Innovus 布线后 RC 提取、TT 时序和无矢量功耗" if plan["engines"]["analysis"] == "innovus.analysis"
+                else "iSTA 单元延时时序与 iPower 无矢量功耗，无提取 SPEF")
+    scope = "双 SRAM · " + analysis + "。DRC 采用所选引擎的规则范围，跨引擎不计算历史协议的归一化分。"
+    return scope, row["values"], dict(server_job=job, def_sha256=prev, tools=plan["engines"],
+                                     files=["stage-receipts.json","final.def"])
+
+
 def publish_report(folder, s, scope, values, evidence, reference=None):
     jobs = list(dict.fromkeys(s["jobs"].values()))
     title = s["plan"]["case"] + " · 人工调度测评"
@@ -334,7 +394,13 @@ def worker(folder):
             if digest(s["plan"]) != s["plan_hash"]: raise ValueError("冻结配置校验失败")
             save(folder, s, status="running", error=None)
             from .evolution_catalog import BENCH_FAMILY
-            runner = run_benchmark if s["plan"].get("family")==BENCH_FAMILY else run_sram if s["plan"]["case"]==CASE else run_full_backend
+            family = s["plan"].get("family")
+            if family == dispatch_tools.FAMILY:
+                runner = run_stage_dispatch
+            elif family == BENCH_FAMILY:
+                runner = run_benchmark
+            else:
+                runner = run_sram if s["plan"]["case"] == CASE else run_full_backend
             publish_report(folder, s, *runner(folder, s))
             save(folder, s, status="completed", stage=None, completed=[a["id"] for a in s["plan"]["stages"]])
         except Cancelled:
@@ -358,6 +424,15 @@ def main():
     elif op == "catalog":
         from .evolution_catalog import catalog as layout_catalog
         profiles=catalog(body.get("campaign"))
+        try:
+            native = remote.stage_dispatch({"action":"inventory"})
+            problem = "服务器未登记此工具"
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+            native, problem = {}, "无法读取服务器七阶段执行器：" + str(exc)
+        for stage in profiles[0]["stages"]:
+            for tool in stage["tools"]:
+                if tool["id"].startswith(("ieda.","innovus.")):
+                    tool.update(native.get(tool["id"],dict(available=False,reason=problem)))
         present={p["case"]:p for p in profiles}
         for case in layout_catalog()["cases"]:
             if case["id"] not in present:

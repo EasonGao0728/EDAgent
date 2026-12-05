@@ -76,12 +76,37 @@ def placement_source(stage):
 
 def benchmark_placement(request):
     """Read the server inventory or control a persistent native benchmark placement job."""
+    return _worker_query("benchmark_placement", request)
+
+
+def stage_dispatch(request):
+    """Control one seven-stage job on the configured iEDA/Innovus worker."""
+    return _worker_query("stage_dispatch_worker", request)
+
+
+def fetch_dispatch_def(folder, job, expected):
+    import tempfile
+    if not re.fullmatch(r'ds-[a-f0-9]{24}', job) or not re.fullmatch(r'[a-f0-9]{64}', expected):
+        raise ValueError('Invalid final DEF receipt')
+    cfg = config()
+    source = cfg['server_root'] + '/runs/stage-' + job + '/routing/native.def'
+    with tempfile.TemporaryDirectory(dir=folder) as temp:
+        target = Path(temp)/'final.def'
+        subprocess.run(['scp','-q','-o','BatchMode=yes','-o','ConnectTimeout=12',
+                        cfg['ssh_host']+':'+source, str(target)], check=True, timeout=90)
+        with target.open('rb') as stream:
+            if hashlib.file_digest(stream, 'sha256').hexdigest() != expected:
+                raise ValueError('下载的布线 DEF 与服务器回执不同')
+        os.replace(target, folder/'final.def')
+
+
+def _worker_query(module, request):
     from pathlib import PurePosixPath
     cfg = config()
     root = cfg['server_root']
     pythonpath = root + ':' + str(PurePosixPath(root).parent / 'python')
     command = 'cd ' + shlex.quote(root) + ' && ' + shlex.join(
-        ['env', 'PYTHONPATH=' + pythonpath, 'python3', '-B', '-m', 'macro_agent.benchmark_placement'])
+        ['env', 'PYTHONPATH=' + pythonpath, 'python3', '-B', '-m', 'macro_agent.' + module])
     args=['ssh','-T','-o','BatchMode=yes','-o','ConnectTimeout=10','-o','ServerAliveInterval=10',
           '-o','ServerAliveCountMax=2',cfg['ssh_host'],command]
     for attempt in range(3):

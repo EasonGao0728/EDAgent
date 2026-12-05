@@ -47,6 +47,12 @@ Install the same worker modules as the desktop checkout, including `macro_agent/
 
 The desktop offers the local Ollama model `qwen3.5:4b` and a measured-feedback policy. One campaign freezes its chosen case, programs, metric family and previously completed task evidence. Each candidate links to a dispatcher report. Reconnecting a campaign queries the same candidate and server job. The workbench reads permanent task and experience records under the run directory.
 
+## Seven-stage iEDA and Innovus dispatch
+
+The Sky130 dual-SRAM dispatcher runs on the configured worker. Install the Python modules and both Tcl files from `macro_agent/`. Provision the registered `cases/sky130_sram_pair` bundle and the frozen floorplan and configuration in `qualification-evidence/placement-fixtures/sky130_sram_pair/{result,config}`. The floorplan must match the digest of `iFP_result.def` in `placement_trial.py`. Install the pinned iEDA runtime, the macro partitioner from the case manifest and the Sky130 router in `environments/ieda-aes-router/`. Innovus requires an authorized installation and license accessible from the worker account, its login-shell environment, and the en_US.UTF-8 locale data. Selecting an archived iEDA placement variant also needs the existing source build.
+
+The full-flow tab probes the worker for each native tool. License checkout is confirmed by execution. Each submission uses a persistent server job and a separate directory. The stage receipts record the engine, Tcl entry, executable, input and output DEF, and native report hashes. The desktop verifies the downloaded routed DEF. iSTA/iPower gives diagnostic timing and power without extracted SPEF. Innovus analysis gives post-route RC extraction, timing and vectorless power. Archived evolution campaigns retain their original scoring protocol.
+
 ## Upstream resources and data rights
 
 - [iEDA](https://github.com/OSCC-Project/iEDA) supplies the native physical-design tools. The tested research deployment uses a specific build.

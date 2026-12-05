@@ -1,8 +1,10 @@
 """Case-bound stage menus and frozen execution plans for human dispatch."""
 from pathlib import Path
+from dataclasses import asdict
 import re
 
 from .common import read_json
+from . import dispatch_tools
 from .full_backend import STAGES as GCD_STAGES
 from .placement_policy import CASE, PROTOCOL, Policy
 
@@ -78,24 +80,30 @@ def placement_options(trials, keys, tool):
     return list(options.values())
 
 
-def sram_profile(state):
-    rows = state["trials"]
-    return {"case": CASE, "name": "Sky130 双 SRAM", "scope": "冻结的宏布局输入 → 详细布线、RC、PPA 与 DRC",
-            "stages": [
-                stage("input", "布局输入", ("frozen_def", "已核验的双 SRAM DEF")),
-                stage("macro", "宏单元布局", *placement_options(rows, ("macro_x", "macro_y"), "iMP")),
-                stage("standard", "标准单元布局", *placement_options(rows, ("momentum_curve", "momentum_cap"), "iPL")),
-                stage("validate", "布局检查与回读", ("ipl_def", "iPL 与独立 DEF 检查")),
-                stage("routing", "详细布线", ("nanoroute", "Innovus · NanoRoute")),
-                stage("drc", "布线与连通检查", ("verify_regular", "Innovus · verify_drc / verifyConnectivity")),
-                stage("analysis", "RC、时序与功耗", ("tt_power_sta", "Innovus · postRoute RC / TT"))]}
+def sram_profile(state=None):
+    stages = []
+    archive = {
+        "input": [("frozen_def","存档协议 · 冻结的布局输入")],
+        "validate": [("ipl_def","存档协议 · iPL 与独立 DEF 检查")],
+        "routing":[("nanoroute","存档协议 · Innovus NanoRoute")],
+        "drc":[("verify_regular","存档协议 · Innovus DRC / 连通性")],
+        "analysis":[("tt_power_sta","存档协议 · Innovus RC / TT")],
+    }
+    if state:
+        archive["macro"] = placement_options(state["trials"], ("macro_x","macro_y"), "iMP")
+        archive["standard"] = placement_options(state["trials"], ("momentum_curve","momentum_cap"), "iPL")
+    for key, (label, _, _) in dispatch_tools.STAGES.items():
+        options = dispatch_tools.native_options(key)
+        if key in ("routing","drc","analysis"):
+            options.reverse()
+        stages.append(stage(key, label, *options, *(archive[key] if state else [])))
+    return dict(case=CASE, name="Sky130 双 SRAM", scope="冻结的平面规划 DEF → 宏布局、标准单元布局、详细布线与测评", stages=stages)
 
 
 def catalog(campaign=None, runs=RUNS):
     profiles = full_profiles()
-    if campaign:
-        _, state = campaign_folder(campaign, runs)
-        profiles.insert(0, sram_profile(state))
+    state = campaign_folder(campaign, runs)[1] if campaign else None
+    profiles.insert(0, sram_profile(state))
     return profiles
 
 
@@ -113,6 +121,20 @@ def freeze(body, runs=RUNS):
             raise ValueError("阶段与工具不兼容：" + s["label"])
     result = dict(case=case, scope=profile["scope"], tools=selections,
                   stages=[{"id":s["id"], "label":s["label"], "tool":selections[s["id"]]} for s in profile["stages"]])
+    if case == CASE and any(tool.startswith(("ieda.","innovus.")) for tool in selections.values()):
+        policy = asdict(Policy())
+        engines = {}
+        for key, tool in selections.items():
+            if tool.startswith(("iMP/", "iPL/")):
+                _, state = campaign_folder(campaign, runs)
+                item = next(t for t in state["trials"] if t["slot"] == tool.split("/")[1])
+                fields = ("macro_x","macro_y") if key == "macro" else ("momentum_curve","momentum_cap")
+                policy.update({k:item["policy"][k] for k in fields})
+                engines[key] = "ieda." + key
+            else:
+                engines[key] = dispatch_tools.LEGACY.get(tool, tool)
+        dispatch_tools.check_selection(case, engines, policy)
+        return dict(**result, family=dispatch_tools.FAMILY, engines=engines, policy=policy)
     if case == CASE:
         from .placement_evaluation import placement_report
         from .workbench_metrics import candidate_metrics
