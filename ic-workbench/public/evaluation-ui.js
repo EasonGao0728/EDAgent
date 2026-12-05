@@ -107,7 +107,7 @@ function sources() {
 function values(c) {return {...c.ppa,...c.hpwl,...c.congestion,macro_s:c.stage_seconds?.macro,standard_s:c.stage_seconds?.standard,score:c.score};}
 function reportPage() {
   const head=title('测评报告','按测量阶段核对 HPWL、PPA、布线质量与 DRC。');
-  const toolbar=`<div class="toolbar"><label>报告来源<select id="source">${opt('archive','Tool Maker 实验',state.source)}${opt('dispatch','人工调度',state.source)}</select></label>${state.source==='archive'?archiveMenu():jobMenu()}</div>`;
+  const toolbar=`<div class="toolbar"><label>报告来源<select id="source">${opt('archive','历史 Tool Maker 实验',state.source)}${opt('dispatch','共享测评器 · 人工与演化任务',state.source)}</select></label>${state.source==='archive'?archiveMenu():jobMenu()}</div>`;
   if(state.source==='dispatch'){
     const r=state.receipt;
     if(!r)return head+toolbar+jobPanel();
