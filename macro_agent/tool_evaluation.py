@@ -7,10 +7,12 @@ Acceptance stays with the host evaluator; this report changes no delivery state.
 from __future__ import annotations
 
 import hashlib
+import json
+import tempfile
 import time
 from pathlib import Path
 
-from .common import digest, read_json, write_json
+from .common import digest, read_json
 
 SCHEMA_VERSION = "tool-evaluation-v1"
 VALIDATION_LEVEL = "toy_geometry_and_macro_center_proxy"
@@ -254,14 +256,22 @@ def evaluate_run(run):
               "requests": requests,
               "native_experiments": native,
               "limitations": LIMITATIONS}
-    write_json(run / "tool-evaluation.json", report)
     judgment_path = run / "tool-judgment.json"
     judgment = None
     if judgment_path.exists():
         stored = read_json(judgment_path)
         if stored.get("report_hash") == report_hash(report):
             judgment = stored
-    (run / "tool-evaluation.md").write_text(render_markdown(report, judgment), encoding="utf-8")
+    # Overlapping desktop refreshes must not share a temporary filename or
+    # expose a partially written report to the run list.
+    with tempfile.TemporaryDirectory(dir=run) as tmp:
+        for name, content in (
+            ("tool-evaluation.md", render_markdown(report, judgment)),
+            ("tool-evaluation.json", json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"),
+        ):
+            file = Path(tmp) / name
+            file.write_text(content, encoding="utf-8")
+            file.replace(run / name)
     return report
 
 
