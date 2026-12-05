@@ -57,6 +57,8 @@ The pinned iSTA reader expects explicit bit entries for the six OpenRAM buses. T
 
 The full-flow tab probes the worker for each native tool. License checkout is confirmed by execution. Each submission uses a persistent server job and a separate directory. The stage receipts record the engine, Tcl entry, executable, input and output DEF, and native report hashes. The desktop verifies the downloaded routed DEF. iSTA/iPower gives diagnostic timing and power without extracted SPEF. Innovus analysis gives post-route RC extraction, timing and vectorless power. Archived evolution campaigns retain their original scoring protocol.
 
+After a failed seven-stage job, **从失败阶段重试** creates a separate attempt with the same selections. The worker verifies the preceding DEFs and raw report digests before reusing their receipts and running the remaining stages. The first attempt stays accessible. iPower uses an explicit 0.1 vectorless toggle and retains its activity-source report.
+
 ## Upstream resources and data rights
 
 - [iEDA](https://github.com/OSCC-Project/iEDA) supplies the native physical-design tools. The tested research deployment uses a specific build.

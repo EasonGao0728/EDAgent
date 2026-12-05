@@ -78,17 +78,22 @@ function jobPanel() {
   const r=state.record;
   if(!r)return '<p class="note">提交后可在这里查看阶段、服务器作业编号与报告。</p>';
   const complete=r.completed.length, total=r.plan.stages.length, terminal=['completed','cancelled','failed'].includes(r.status);
+  const native=r.plan.family==='dual-sram-stage-dispatch-v1';
+  const receiptNote=native?'每个阶段分别记录所选原生工具及其输入、输出 DEF 的哈希。':
+    r.plan.case==='sky130_sram_pair'?'存档协议以两组回执记录布局阶段和布线后测评。':'';
   const steps=r.plan.stages.map((s,i)=>{
     const finished=r.completed.includes(s.id);
     const active=r.stage===s.id&&!finished;
-    return `<tr><td>${i+1}</td><th class="rowlabel">${esc(s.label)}</th><td>${esc(s.tool)}</td><td class="${finished?'success':active?'warn':''}">${finished?'已验收':active?esc(labels[r.status]):'待执行'}</td></tr>`;
+    const status=r.reused?.includes(s.id)?'已核验沿用':finished?'已验收':active?labels[r.status]:'待执行';
+    return `<tr><td>${i+1}</td><th class="rowlabel">${esc(s.label)}</th><td>${esc(s.tool)}</td><td class="${finished?'success':active?'warn':''}">${esc(status)}</td></tr>`;
   }).join('');
   const ids=Object.entries(r.jobs).map(([k,v])=>esc(k)+' · '+esc(v)).join('<br>');
   return `<div class="sheet pad" id="job-detail"><div class="section-heading"><h3>${esc(r.plan.case)}</h3><span class="status ${r.status==='completed'?'':'warn'}">${esc(labels[r.status])} · ${complete} / ${total}</span></div><div class="stages-progress"><i style="width:${100*complete/total}%"></i></div><p class="note mono">${esc(r.id)}</p>
   ${r.waiting?`<p class="note">${esc(r.waiting)}</p>`:''}${r.error?`<p class="error">${esc(r.error)}</p>`:''}<div class="actions">
   ${r.status==='completed'?'<button data-do="job-report">打开测评报告</button>':''}
-  ${!terminal?'<button data-do="refresh-job">刷新状态</button><button data-do="resume">连接同一作业</button><button data-do="cancel">取消剩余流程</button>':''}</div>
-  <details class="sources" id="job-evidence"><summary>冻结配置与阶段进度</summary><p class="note">配置 SHA-256 · <code>${esc(r.plan_hash)}</code></p>${r.plan.case==='sky130_sram_pair'?'<p class="note">双 SRAM 以两组原生回执确认进度，第一组覆盖输入至布局回读，第二组覆盖布线至时序与功耗。</p>':''}<table>${steps}</table><p class="note mono">${ids}</p></details></div>`;
+  ${!terminal?'<button data-do="refresh-job">刷新状态</button><button data-do="resume">连接同一作业</button><button data-do="cancel">取消剩余流程</button>':''}
+  ${native&&r.status==='failed'&&r.jobs.flow?'<button data-do="retry-stages">从失败阶段重试</button>':''}</div>
+  <details class="sources" id="job-evidence"><summary>冻结配置与阶段进度</summary><p class="note">配置 SHA-256 · <code>${esc(r.plan_hash)}</code></p>${receiptNote?`<p class="note">${esc(receiptNote)}</p>`:''}<table>${steps}</table><p class="note mono">${ids}</p></details></div>`;
 }
 function metricTable(values,base,baseLabel) {
   if(!state.catalog)return '';
@@ -255,6 +260,7 @@ async function interact(e) {
   if(op==='retry')return boot();
   if(op==='job-report'){state.source='dispatch';visit('reports');return;}
   if(op==='refresh-job')return selectJob(state.run);
+  if(op==='retry-stages'){const r=await api('/api/lab/runs/'+enc(state.run)+'/retry',{});await refreshList();await selectJob(r.id);syncUrl();return;}
   if(op==='cancel'||op==='resume'){await api('/api/lab/runs/'+enc(state.run)+'/'+op,{});await selectJob(state.run);return;}
   if(op==='reflections')return openMemos();
   if(op==='overview'){state.overview=!state.overview;render();return;}

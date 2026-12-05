@@ -139,7 +139,7 @@ export async function evaluationLab(req, res, url, json) {
         if (req.method === 'GET' && parts.length === 2) return json(res,200,await state(id));
         if (req.method === 'GET' && op === 'file' && published.has(parts.slice(3).join('/')))
           return await serveFile(res,path.join(runs,id,...parts.slice(3)),url.searchParams.has('download'));
-        if (req.method === 'POST' && parts.length === 3 && ['resume','cancel'].includes(op)) {
+        if (req.method === 'POST' && parts.length === 3 && ['resume','cancel','retry'].includes(op)) {
           await body(req);
           return json(res,202,await bridge(op,{id}));
         }

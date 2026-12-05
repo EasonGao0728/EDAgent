@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import signal
+import shutil
 import subprocess
 import sys
 import time
@@ -28,6 +29,44 @@ def update(work, path, **changes):
             atomic(path, {**row, **changes})
 
 
+def accepted_prefix(work, req):
+    """Copy the audited outputs of a failed identical plan into a new, isolated attempt."""
+    from .stage_dispatch_native import collect_metrics
+    parent, state_file = paths(req["retry_from"])
+    previous = json.loads(state_file.read_bytes())
+    if previous["status"] != "failed" or any(previous["request"][k] != req[k] for k in ("case","family","tools","policy")):
+        raise ValueError("只能从同一配置的失败作业恢复")
+    rows = previous["receipts"]
+    if [r["stage"] for r in rows] != list(STAGES)[:len(rows)]:
+        raise ValueError("来源阶段回执不连续")
+    def copy_checked(path, expected):
+        origin, destination = parent/path, work/path
+        if path.is_absolute() or ".." in path.parts or sha(origin) != expected:
+            raise ValueError("恢复来源文件与阶段回执不符：" + str(path))
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(origin, destination)
+        if sha(destination) != expected:
+            raise ValueError("恢复文件校验失败：" + str(path))
+    source = work/"input.def"
+    receipts, values = [], dict(previous["values"])
+    for row in rows:
+        stage = row["stage"]
+        if row["tool"] != req["tools"][stage] or sha(source) != row["input_sha256"]:
+            raise ValueError("恢复来源的已选工具或输入 DEF 不符")
+        for name, expected in {"console.log":row["log_sha256"], **row["reports"]}.items():
+            copy_checked(Path(stage)/name, expected)
+        if stage in ("macro","standard","routing"):
+            output = Path("routing/native.def") if stage == "routing" else Path(stage+".def")
+            copy_checked(output, row["output_sha256"])
+            source = work/output
+        elif sha(source) != row["output_sha256"]:
+            raise ValueError("只读阶段改变了 DEF")
+        if stage in ("routing","drc","analysis"):
+            collect_metrics(stage,row["tool"].split(".")[0],work/stage,values)
+        receipts.append({**row, "source_job": row.get("source_job", previous["job_id"])})
+    return source, values, receipts
+
+
 def worker(job):
     import resource
     from . import stage_dispatch_native as native
@@ -46,12 +85,15 @@ def worker(job):
             raise ValueError("iEDA 可执行文件与登记版本不同")
         native.prepare(work, policy)
         source, values, receipts = work/"input.def", {}, []
-        for stage in STAGES:
+        if "retry_from" in req:
+            source, values, receipts = accepted_prefix(work, req)
+            update(work, path, receipts=receipts, values=values)
+        for stage in list(STAGES)[len(receipts):]:
             update(work, path, stage=stage)
             source, receipt = native.run_stage(work, stage, tools[stage].split(".")[0], source, policy, values)
             receipts.append(receipt)
             update(work, path, receipts=receipts, values=values)
-        values["flow_s"] = round(time.time()-row["started"], 3)
+        values["flow_s"] = round(time.time()-row["started"] + sum(r["seconds"] for r in receipts if "source_job" in r), 3)
         update(work, path, status="completed", finished=time.time(), values=values, final_def_sha256=sha(source))
     except Exception as exc:
         import traceback
@@ -103,6 +145,9 @@ def dispatch(req):
         if path.exists():
             return existing_job(work, path, req)
         payload = {k:req[k] for k in ("identity","case","family","tools","policy")}
+        if "retry_from" in req:
+            paths(req["retry_from"])
+            payload["retry_from"] = req["retry_from"]
         if (not re.fullmatch(r"dispatch-[a-f0-9]{32}", payload["identity"]) or payload["family"] != FAMILY
                 or job != "ds-" + digest(payload)[:24]):
             raise ValueError("作业编号与配置不符")

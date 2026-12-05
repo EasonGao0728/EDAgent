@@ -136,6 +136,50 @@ class WorkbenchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"回执"):
                 verified_measurements(work,row)
 
+    def test_failed_stage_retry_preserves_evidence_and_refuses_a_changed_prefix(self):
+        from macro_agent import stage_dispatch_worker as server
+        from macro_agent.placement_trial import sha
+        with tempfile.TemporaryDirectory() as tmp, patch.object(server,"ROOT",Path(tmp)):
+            job="ds-"+"1"*24
+            parent, state=server.paths(job)
+            state.parent.mkdir(parents=True)
+            work=Path(tmp)/"retry"
+            work.mkdir()
+            design=work/"input.def"
+            design.write_text("frozen input")
+            (parent/"input").mkdir()
+            log=parent/"input/console.log"
+            log.write_text("native input")
+            req=dict(case=CASE, family=dispatch_tools.FAMILY, policy={}, tools={"input":"ieda.input"})
+            row=dict(stage="input",tool="ieda.input",input_sha256=sha(design),output_sha256=sha(design),
+                     log_sha256=sha(log),reports={})
+            write_json(state,dict(job_id=job,status="failed",request=req,receipts=[row],values={}))
+            source,_,receipts=server.accepted_prefix(work,{**req,"retry_from":job})
+            self.assertEqual(source,design)
+            self.assertEqual(receipts[0]["source_job"],job)
+            self.assertEqual((work/"input/console.log").read_text(),"native input")
+            self.assertEqual(json.loads(state.read_bytes())["status"],"failed")
+            log.write_text("changed")
+            with self.assertRaisesRegex(ValueError,"回执"):
+                server.accepted_prefix(work,{**req,"retry_from":job})
+            with self.assertRaisesRegex(ValueError,"同一配置"):
+                server.accepted_prefix(work,{**req,"tools":{"input":"innovus.input"},"retry_from":job})
+
+    def test_repeat_retry_click_creates_one_attempt_for_a_frozen_failed_run(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(dispatch,"RUNS",Path(tmp)), patch.object(dispatch,"launch") as launch:
+            parent = "dispatch-"+"b"*32
+            plan = dict(family=dispatch_tools.FAMILY,case=CASE)
+            previous = dict(id=parent,status="failed",plan=plan,plan_hash=dispatch.digest(plan),jobs={"flow":"ds-"+"a"*24})
+            write_json(Path(tmp)/parent/"dispatch.json",previous)
+            retry = dispatch.retry_failed(parent)
+            self.assertEqual(dispatch.retry_failed(parent),retry)
+            self.assertNotEqual(retry["id"],parent)
+            self.assertEqual(retry["plan"]["retry_from"],previous["jobs"]["flow"])
+            launch.assert_called_once()
+            write_json(Path(tmp)/parent/"dispatch.json",{**previous,"status":"cancelled"})
+            with self.assertRaisesRegex(ValueError,"失败调度"):
+                dispatch.retry_failed(parent)
+
     def test_ieda_drc_and_physical_connectivity_remain_distinct_measurements(self):
         from macro_agent.stage_dispatch_native import collect_metrics
         with tempfile.TemporaryDirectory() as tmp:

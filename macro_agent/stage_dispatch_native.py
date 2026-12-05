@@ -322,6 +322,10 @@ def collect_metrics(stage, engine, folder, values):
             data, _ = full_metrics({}, {"drc":{"violation_count": None}}, {"reports":{"timing":{"text":timing}}})
             values.update({k:v for k,v in data.items() if k.startswith(("setup_", "hold_")) and v is not None})
             power = (folder/"power/gcd.pwr").read_text(errors="replace")
+            activity = json.loads((folder/"power/activity_source.json").read_bytes())
+            if activity.get("refused") is not False or activity.get("toggle_default") != 0.1:
+                raise ValueError("iPower 缺少 0.1 显式翻转率的活动来源回执")
+            values["power_activity"] = activity
             values["power_mw"] = 1000 * value(r"Total Power\s*==\s*([\d.eE+-]+)\s+W", power)
             for field, name in (("switching_mw", "Net Switch Power"), ("internal_mw", "Cell Internal Power"), ("leakage_mw", "Cell Leakage Power")):
                 values[field] = 1000 * value(name + r"\s*==\s*([\d.eE+-]+)", power)
@@ -375,7 +379,7 @@ def run_stage(work, stage, engine, source, policy, values):
         values[stage+"_s"] = seconds
     record.update(stage=stage, tool=engine+"."+stage, seconds=seconds, input_sha256=sha(source), output_sha256=sha(target),
                   reports={str(f.relative_to(folder)):sha(f) for f in sorted(folder.rglob("*")) if f.is_file()
-                           and (f.suffix in (".rpt",".pwr") or f.name.endswith(".summary.gz") or f.name in ("route_summary.json","drc_summary.json"))})
+                           and (f.suffix in (".rpt",".pwr") or f.name.endswith(".summary.gz") or f.name in ("route_summary.json","drc_summary.json","activity_source.json"))})
     return target, record
 
 

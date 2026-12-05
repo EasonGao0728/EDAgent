@@ -115,6 +115,17 @@ def control(identity, op):
     return s
 
 
+def retry_failed(identity):
+    previous = read_json(directory(identity)/"dispatch.json")
+    plan = previous["plan"]
+    if (previous["status"] != "failed" or plan.get("family") != dispatch_tools.FAMILY
+            or digest(plan) != previous["plan_hash"] or not previous["jobs"].get("flow")):
+        raise ValueError("请选择一项有原生阶段回执的失败调度")
+    signature = digest({"retry_of":identity,"plan_hash":previous["plan_hash"]})
+    return create_planned("dispatch-"+signature[:32], signature,
+                          lambda: {**plan,"retry_of":identity,"retry_from":previous["jobs"]["flow"]})
+
+
 def record_job(folder, s, stage, job):
     jobs = dict(s["jobs"])
     jobs[stage] = job
@@ -328,6 +339,8 @@ def run_stage_dispatch(folder, s):
     from .placement_policy import digest as policy_digest
     plan = s["plan"]
     request = dict(identity=s["id"], case=plan["case"], family=dispatch_tools.FAMILY, tools=plan["engines"], policy=plan["policy"])
+    if "retry_from" in plan:
+        request["retry_from"] = plan["retry_from"]
     job = "ds-" + policy_digest(request)[:24]
     request.update(action="start", job_id=job)
     query = request
@@ -365,7 +378,8 @@ def run_stage_dispatch(folder, s):
             if r["tool"] != plan["engines"][r["stage"]] or (prev is not None and r["input_sha256"] != prev):
                 raise ValueError("阶段工具或 DEF 交接校验失败")
             prev = r["output_sha256"]
-        save(folder, s, waiting=None, stage=row.get("stage"), jobs={"flow":job}, completed=completed)
+        reused = [r["stage"] for r in receipts if "source_job" in r]
+        save(folder, s, waiting=None, stage=row.get("stage"), jobs={"flow":job}, completed=completed, reused=reused)
         write_json(folder/"stage-receipts.json", row)
         if row["status"] == "completed":
             break
@@ -381,8 +395,12 @@ def run_stage_dispatch(folder, s):
     analysis = ("Innovus 布线后 RC 提取、TT 时序和无矢量功耗" if plan["engines"]["analysis"] == "innovus.analysis"
                 else "iSTA 单元延时时序与 iPower 无矢量功耗，无提取 SPEF")
     scope = "双 SRAM · " + analysis + "。DRC 采用所选引擎的规则范围，跨引擎不计算历史协议的归一化分。"
-    return scope, row["values"], dict(server_job=job, def_sha256=prev, tools=plan["engines"],
-                                     files=["stage-receipts.json","final.def"])
+    if "retry_of" in plan:
+        scope += f" 本次复用了 {len(reused)} 个已核验阶段。流程耗时包含这些阶段的原始耗时。"
+    evidence = dict(server_job=job, def_sha256=prev, tools=plan["engines"], files=["stage-receipts.json","final.def"])
+    if reused:
+        evidence["reused_stages"] = {r["stage"]:r["source_job"] for r in receipts if "source_job" in r}
+    return scope, row["values"], evidence
 
 
 def publish_report(folder, s, scope, values, evidence, reference=None):
@@ -465,6 +483,7 @@ def main():
         else:
             result = round_reflections(folder,state,RUNS,int(body["round"]))
     elif op == "submit": result = create(body)
+    elif op == "retry": result = retry_failed(body["id"])
     elif op in ("cancel", "resume"): result = control(body["id"], op)
     else: raise ValueError("无效操作")
     print(json.dumps(result, ensure_ascii=False))
