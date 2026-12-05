@@ -55,6 +55,7 @@ class EvolutionTests(unittest.TestCase):
                 self.assertIn("native_hpwl_um",ctx["short"][-1]["delta"])
                 self.assertEqual(ctx["prior"],[])
                 self.assertEqual(len(memory.records()),1)
+                self.assertEqual(len(memory.records()[0]["observations"]),4)
                 self.assertEqual(memory.retrieve(item(),exclude=params["id"]),[])
                 self.assertEqual(memory.retrieve({**item(),"pdk":"sky130"}),[])
                 self.assertEqual(memory.retrieve({**item(),"id":"other","macros":2}),[])

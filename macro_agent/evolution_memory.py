@@ -39,7 +39,10 @@ def records():
     result=[]
     for f in RUNS.glob("evolution-*/experience.json"):
         r=read_json(f)
-        if read_json(f.parent/"evolution.json")["status"]=="completed":
+        state=read_json(f.parent/"evolution.json")
+        if state["status"]=="completed":
+            r["observations"]=[{k:t[k] for k in ("slot","policy","score","gates","evaluation")}
+                               for t in state["trials"] if t["status"]=="completed"]
             result.append(r)
     for folder,s in archives():
         base=s["trials"][0]
@@ -79,8 +82,8 @@ def patterns(rows):
     groups={}
     for record in rows:
         f=record["features"]
-        tested=[dict(policy=record["policy"],score=1-record["gain"],gates=record["gate_after"]),
-                *record.get("rejected",[])]
+        tested=record.get("observations") or [dict(policy=record["policy"],score=1-record["gain"],gates=record["gate_after"]),
+                                               *record.get("rejected",[])]
         for t in tested:
             key=(record["family"],f["pdk"],f["topology"],tuple(sorted(t["policy"].items())))
             g=groups.setdefault(key,dict(family=key[0],pdk=key[1],topology=key[2],policy=t["policy"],
