@@ -206,6 +206,26 @@ class WorkbenchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"时序模型"):
             ista_sram_library(original.replace("din0[43:0]","din0[42:0]"))
 
+    def test_ipower_requires_the_recorded_vectorless_activity_before_publishing(self):
+        from macro_agent.stage_dispatch_native import collect_metrics
+        with tempfile.TemporaryDirectory() as tmp:
+            stage=Path(tmp)
+            (stage/"timing").mkdir()
+            (stage/"power").mkdir()
+            (stage/"console.log").touch()
+            (stage/"timing/gcd.rpt").write_text("| a | CK | max | 2 | 3 | 0 | -0.5 | NA |\n"
+                                                "| b | CK | min | 2 | 3 | 0 | 0.02 | NA |")
+            (stage/"power/gcd.pwr").write_text("Total Power == 0.005 W\nNet Switch Power == 0.001\n"
+                                               "Cell Internal Power == 0.003\nCell Leakage Power == 0.001\n")
+            activity=stage/"power/activity_source.json"
+            write_json(activity,{"refused":False,"toggle_default":0.10000000149})
+            values={}
+            collect_metrics("analysis","ieda",stage,values)
+            self.assertEqual((values["power_mw"],values["setup_wns"],values["hold_wns"]), (5,-0.5,0.02))
+            write_json(activity,{"refused":True,"toggle_default":None})
+            with self.assertRaisesRegex(ValueError,"活动来源"):
+                collect_metrics("analysis","ieda",stage,{})
+
     def test_native_report_rejects_stale_source_or_final_layout(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp).resolve()

@@ -1,6 +1,7 @@
 """Server implementations of the seven DEF handoffs for the registered dual SRAM."""
 import gzip
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -323,7 +324,8 @@ def collect_metrics(stage, engine, folder, values):
             values.update({k:v for k,v in data.items() if k.startswith(("setup_", "hold_")) and v is not None})
             power = (folder/"power/gcd.pwr").read_text(errors="replace")
             activity = json.loads((folder/"power/activity_source.json").read_bytes())
-            if activity.get("refused") is not False or activity.get("toggle_default") != 0.1:
+            toggle = activity.get("toggle_default")
+            if activity.get("refused") is not False or type(toggle) not in (float,int) or not math.isclose(toggle, 0.1, rel_tol=1e-6):
                 raise ValueError("iPower 缺少 0.1 显式翻转率的活动来源回执")
             values["power_activity"] = activity
             values["power_mw"] = 1000 * value(r"Total Power\s*==\s*([\d.eE+-]+)\s+W", power)
