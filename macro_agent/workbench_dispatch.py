@@ -429,6 +429,7 @@ def main():
             problem = "服务器未登记此工具"
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
             native, problem = {}, "无法读取服务器七阶段执行器：" + str(exc)
+        profiles[0]["native_online"] = bool(native)
         for stage in profiles[0]["stages"]:
             for tool in stage["tools"]:
                 if tool["id"].startswith(("ieda.","innovus.")):

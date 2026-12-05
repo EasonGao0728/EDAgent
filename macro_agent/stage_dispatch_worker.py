@@ -61,6 +61,22 @@ def worker(job):
         (work/"build/iEDA").unlink(missing_ok=True)
 
 
+def existing_job(work, path, req):
+    from .remote_native import identity
+    with job_lock(work/"state.lock"):
+        row = json.loads(path.read_bytes())
+        if req["action"] == "start" and row["request"] != req:
+            raise ValueError("调度编号已绑定另一份配置")
+        if row["status"] not in TERMINAL:
+            alive = identity(row["pid"]) == row["start_ticks"]
+            if not alive or req["action"] == "cancel":
+                if alive:
+                    os.killpg(row["pid"], signal.SIGTERM)
+                row.update(status="cancelled" if alive else "lost", finished=time.time())
+                atomic(path, row)
+        return row
+
+
 def dispatch(req):
     from .remote_native import identity
     from .remote_platform import locked
@@ -76,22 +92,13 @@ def dispatch(req):
         raise ValueError("未知调度操作")
     job = req["job_id"]
     work, path = paths(job)
+    if path.exists():
+        return existing_job(work, path, req)
+    if action != "start":
+        raise ValueError("Unknown dispatch job")
     with locked(ROOT/"scheduler"):
         if path.exists():
-            with job_lock(work/"state.lock"):
-                row = json.loads(path.read_bytes())
-                if action == "start" and row["request"] != req:
-                    raise ValueError("调度编号已绑定另一份配置")
-                if row["status"] not in TERMINAL:
-                    alive = identity(row["pid"]) == row["start_ticks"]
-                    if not alive or action == "cancel":
-                        if alive:
-                            os.killpg(row["pid"], signal.SIGTERM)
-                        row.update(status="cancelled" if alive else "lost", finished=time.time())
-                        atomic(path, row)
-                return row
-        if action != "start":
-            raise ValueError("Unknown dispatch job")
+            return existing_job(work, path, req)
         payload = {k:req[k] for k in ("identity","case","family","tools","policy")}
         if (not re.fullmatch(r"dispatch-[a-f0-9]{32}", payload["identity"]) or payload["family"] != FAMILY
                 or job != "ds-" + digest(payload)[:24]):

@@ -81,7 +81,7 @@ async function serveFile(res, file, download) {
 
 function available(profile, remote) {
   if(profile.registered===false)return false;
-  if (profile.case === 'sky130_sram_pair') return !!remote.online && (!profile.stages || profile.stages.every(s=>s.tools.some(t=>t.available!==false)));
+  if (profile.case === 'sky130_sram_pair') return !!(profile.native_online || remote.online) && (!profile.stages || profile.stages.every(s=>s.tools.some(t=>t.available!==false)));
   return !!remote.online && (remote.runnable_cases || []).includes(profile.case);
 }
 
@@ -109,7 +109,7 @@ export async function evaluationLab(req, res, url, json) {
     }
     if (req.method === 'GET' && area === 'catalog' && parts.length === 1) {
       const [data,remote] = await Promise.all([bridge('catalog',{campaign:url.searchParams.get('campaign')}),remoteStatus()]);
-      return json(res,200,{...data,online:remote.online,pending:!!remote.catalogPending,profiles:data.profiles.map(p=>({...p,available:available(p,remote)}))});
+      return json(res,200,{...data,online:remote.online || data.profiles.some(p=>p.native_online),pending:!!remote.catalogPending,profiles:data.profiles.map(p=>({...p,available:available(p,remote)}))});
     }
     if (req.method === 'GET' && area === 'archive' && campaignId.test(id || '')) {
       if (parts.length === 2) return json(res,200,await bridge('archive',{campaign:id}));
@@ -131,7 +131,8 @@ export async function evaluationLab(req, res, url, json) {
         if (!runId.test(plan.id || '')) throw Error('无效调度编号');
         let existing;
         try {existing = await state(plan.id);} catch(e) {if(e.code!=='ENOENT')throw e;}
-        if (!existing && plan.mode!=='layout' && !available({case:plan.case},await remoteStatus())) throw Error('服务器未就绪或该案例尚未获全流程准入，请刷新案例目录');
+        const stageDispatch=plan.case==='sky130_sram_pair' && Object.values(plan.tools||{}).some(id=>typeof id==='string' && /^(ieda|innovus)\./.test(id));
+        if (!existing && plan.mode!=='layout' && !stageDispatch && !available({case:plan.case},await remoteStatus())) throw Error('服务器未就绪或该案例尚未获全流程准入，请刷新案例目录');
         return json(res,202,await bridge('submit',plan));
       }
       if (id && runId.test(id)) {
