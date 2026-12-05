@@ -16,7 +16,7 @@ async function makeRun(dir,name){
   const job=path.join(run,'algorithm','req_'+'a'.repeat(24));
   await fs.mkdir(job,{recursive:true});
   await fs.writeFile(path.join(job,'job.json'),JSON.stringify({
-    request:{request_id:'req_'+'a'.repeat(24),capability_gap:'test gap'},
+    request:{request_id:'req_'+'a'.repeat(24),capability_gap:'布局质量'},
     status:'delivered',model_calls:1,code_attempts:1,
     tool_package:{tool_id:'generated_test',source_hash:'abc'}}));
   await fs.writeFile(path.join(job,'response-1.json'),JSON.stringify({
@@ -37,14 +37,18 @@ test('evaluation lists only runs with algorithm jobs or native experiments',asyn
   assert.deepEqual(runs.map(r=>r.id).sort(),['run-a','run-native']);
 });
 
-test('evaluation report aggregates a synthetic job through the Python layer',async()=>{
+test('evaluation report aggregates a job in UTF-8 and omits advice from an older measurement',async()=>{
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'eval-report-'));
-  await makeRun(dir,'run-a');
+  const run=await makeRun(dir,'run-a');
+  await fs.writeFile(path.join(run,'tool-judgment.json'),JSON.stringify({
+    status:'completed',report_hash:'older-measurement',summary:'Previous assessment',verdicts:[]
+  }));
   const {report,judgment}=await evaluationReport('run-a',dir);
   assert.equal(report.totals.requests,1);
   assert.equal(report.totals.delivered,1);
   assert.equal(report.totals.total_tokens,500);
   assert.equal(report.requests[0].efficiency.sandbox_seconds,0.25);
+  assert.equal(report.requests[0].capability_gap,'布局质量');
   assert.equal(report.requests[0].cost_effectiveness.best_improvement_ratio,0.1);
   assert.equal(judgment,null);
   assert.ok((await fs.stat(path.join(dir,'run-a','tool-evaluation.json'))).isFile());

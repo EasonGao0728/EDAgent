@@ -2,6 +2,7 @@ import hashlib
 import os
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from macro_agent import algorithm_agent as aa
@@ -48,6 +49,15 @@ class SyntheticArtifactTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_simultaneous_report_refreshes_keep_complete_files(self):
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            reports = list(pool.map(te.evaluate_run, [self.run] * 12))
+        expected = te.report_hash(reports[0])
+        self.assertTrue(all(te.report_hash(report) == expected for report in reports))
+        self.assertEqual(te.report_hash(read_json(self.run / "tool-evaluation.json")), expected)
+        self.assertEqual((self.run / "tool-evaluation.md").read_text(encoding="utf-8"),
+                         te.render_markdown(reports[0]))
 
     def test_delivered_job_aggregates_quality_efficiency_cost(self):
         make_job(self.run)

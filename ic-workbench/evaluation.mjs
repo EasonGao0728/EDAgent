@@ -103,7 +103,7 @@ export async function generalizeRetest(name,toolId,caseId,dir=runsRoot){
   retesting=true;
   try{
     return await new Promise((resolve,reject)=>{
-      const child=spawn(python(),['-c',RETEST_SCRIPT,run,toolId,path.join(casesRoot,caseId+'.json')],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe']});
+      const child=spawn(python(),['-X','utf8','-c',RETEST_SCRIPT,run,toolId,path.join(casesRoot,caseId+'.json')],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe']});
       let output='',stderr='';
       const timer=setTimeout(()=>{child.kill();reject(Error('retest_timeout'));},90000);
       child.stdout.setEncoding('utf8');
