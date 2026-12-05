@@ -21,6 +21,30 @@ REF = ROOT / "cases" / CASE
 ROUTER = ROOT / "environments/ieda-aes-router/iEDA"
 FLOORPLAN = FIXTURE / "result/iFP_result.def"
 MACROS = {"mem0", "mem1"}
+SRAM_LIB = "sky130_sram_1rw1r_44x64_8_TT_1p8V_25C.lib"
+SRAM_LIB_SHA256 = "e92808d1dd8d3cc4d827e36e64fc07c7c080a93e7d62853c4f28e6a5ad3cd26f"
+
+
+def ista_sram_library(source):
+    """Express six uniform OpenRAM pin ranges as native bus arcs and explicitly indexed bits."""
+    widths = {"din0":44, "dout0":44, "addr0":6, "wmask0":6, "dout1":44, "addr1":6}
+    ranges = list(re.finditer(r"\bpin\s*\(\s*(\w+)\[(\d+):0\]\s*\)\s*\{", source))
+    if len(ranges) != len(widths) or {m[1]:int(m[2])+1 for m in ranges} != widths:
+        raise ValueError("SRAM Liberty 引脚范围与注册的时序模型不符")
+    for header in reversed(ranges):
+        depth = 1
+        for brace in re.finditer(r'[{}]', source[header.end():]):
+            depth += 1 if brace[0] == "{" else -1
+            if not depth:
+                end = header.end() + brace.start()
+                break
+        else:
+            raise ValueError("不完整的 SRAM Liberty 引脚组")
+        # The original range applies the same timing groups to every bit. Keep the
+        # tables once at their enclosing bus and populate iSTA's bit-indexed vector.
+        pins = "\n".join(f"        pin({header[1]}[{bit}]) {{ }}" for bit in range(widths[header[1]]))
+        source = source[:header.start()] + source[header.end():end] + "\n" + pins + source[end+1:]
+    return source
 
 
 def prepare(work, policy):
@@ -131,14 +155,20 @@ def innovus_command(work, folder, source, stage):
 def execute(work, folder, source, stage, provider, refined=False):
     folder.mkdir()
     checker = build_connectivity_checker(folder) if (stage, provider) == ("drc", "ieda") else None
+    if (stage, provider) == ("analysis", "ieda"):
+        original = REF/"pdk/lib"/SRAM_LIB
+        if sha(original) != SRAM_LIB_SHA256:
+            raise ValueError("SRAM Liberty 与已注册的时序输入不同")
+        (folder/"sram-bit-pins.lib").write_text(ista_sram_library(original.read_text()))
     for sub in {"standard": ["pl/report"], "routing": ["rt"], "drc": ["drc", "report"], "analysis": ["timing", "power"]}.get(stage, []):
         (folder/sub).mkdir(parents=True)
     script = work/("dispatch_" + provider + ".tcl")
     args, binary_hash = (ieda_command(work, folder, source, stage, refined) if provider == "ieda"
                          else innovus_command(work, folder, source, stage))
     log = folder/"console.log"
+    timeout = json.loads((REF/"manifest.json").read_bytes())["budget"]["wall_seconds"] if stage == "routing" and provider == "ieda" else 900
     with log.open("wb") as out:
-        rc = subprocess.run(["timeout", "--foreground", "--kill-after=10", "900", *args], cwd=folder, stdout=out, stderr=out).returncode
+        rc = subprocess.run(["timeout", "--foreground", "--kill-after=10", str(timeout), *args], cwd=folder, stdout=out, stderr=out).returncode
     output = log.read_text(errors="replace")
     if rc or "DISPATCH_STAGE_OK " + stage not in output.splitlines():
         raise ValueError(f"{stage} · {provider} 退出码 {rc}\n" + output[-1400:])
@@ -150,6 +180,8 @@ def execute(work, folder, source, stage, provider, refined=False):
         result.update(launcher_sha256=binary_hash, executable_sha256=identity[1])
     if checker:
         result["idb_connectivity"] = checker
+    if (stage, provider) == ("analysis", "ieda"):
+        result["sram_liberty"] = {"source_sha256":SRAM_LIB_SHA256, "adapted_sha256":sha(folder/"sram-bit-pins.lib")}
     return result
 
 

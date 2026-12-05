@@ -3,6 +3,7 @@ import hashlib
 import itertools
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -147,6 +148,19 @@ class WorkbenchTests(unittest.TestCase):
             self.assertEqual((measured["drc_count"],measured["disconnected_nets"],measured["connectivity_clean"]), (7,3,False))
             with self.assertRaisesRegex(ValueError,"网络数"):
                 collect_metrics("drc","ieda",stage,{"route_nets":298})
+
+    def test_ista_uniform_bus_ranges_preserve_lookup_tables_and_all_bit_indices(self):
+        from macro_agent.stage_dispatch_native import ista_sram_library
+        buses = {"din0":44,"dout0":44,"addr0":6,"wmask0":6,"dout1":44,"addr1":6}
+        arc = 'timing() { related_pin : "clk0"; cell_rise(CELL_TABLE) { values("0.3"); } }'
+        original = "\n".join(f"bus({name}) {{ pin({name}[{size-1}:0]) {{ {arc} }} }}" for name,size in buses.items())
+        explicit = ista_sram_library(original)
+        self.assertEqual(explicit.count(arc), len(buses))
+        for name,size in buses.items():
+            bits = re.findall(r'pin\('+name+r'\[(\d+)\]\)',explicit)
+            self.assertEqual([int(i) for i in bits], list(range(size)))
+        with self.assertRaisesRegex(ValueError,"时序模型"):
+            ista_sram_library(original.replace("din0[43:0]","din0[42:0]"))
 
     def test_native_report_rejects_stale_source_or_final_layout(self):
         with tempfile.TemporaryDirectory() as tmp:

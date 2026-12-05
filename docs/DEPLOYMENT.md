@@ -53,6 +53,8 @@ The Sky130 dual-SRAM dispatcher runs on the configured worker. Install the Pytho
 
 The iEDA rule-check stage runs iDRC and checks routed net connectivity with iDB's native `isAllNetConnected()`. Install `macro_agent/dispatch_connectivity.cpp` and the official build described above, including its Ninja compilation database and `libidm.a`. The worker compiles the checker using that build and records its executable digest.
 
+The pinned iSTA reader expects explicit bit entries for the six OpenRAM buses. The analysis stage verifies the registered SRAM Liberty digest, keeps the original timing tables at bus scope and enumerates all 150 bits in an analysis-local copy. The receipt identifies both Liberty files. The routed design and the Innovus timing libraries use their original pin names and bit indices.
+
 The full-flow tab probes the worker for each native tool. License checkout is confirmed by execution. Each submission uses a persistent server job and a separate directory. The stage receipts record the engine, Tcl entry, executable, input and output DEF, and native report hashes. The desktop verifies the downloaded routed DEF. iSTA/iPower gives diagnostic timing and power without extracted SPEF. Innovus analysis gives post-route RC extraction, timing and vectorless power. Archived evolution campaigns retain their original scoring protocol.
 
 ## Upstream resources and data rights

@@ -5,7 +5,11 @@ if {[catch {
     db_init -config /work/config/db_default_config.json
     tech_lef_init -path /reference/pdk/lef/sky130_fd_sc_hs.tlef
     lef_init -path [list /reference/pdk/lef/sky130_fd_sc_hs_merged.lef /reference/pdk/lef/sky130_sram_1rw1r_44x64_8.lef]
-    db_init -lib_path [glob /reference/pdk/lib/*.lib]
+    if {$stage eq "analysis"} {
+        db_init -lib_path [list /work/result/sram-bit-pins.lib /reference/pdk/lib/sky130_fd_sc_hs__tt_025C_1v80.lib]
+    } else {
+        db_init -lib_path [glob /reference/pdk/lib/*.lib]
+    }
     db_init -sdc_path /work/ieda-constraints.sdc
     def_init -path /stage-input.def
     switch -exact -- $stage {
@@ -29,6 +33,7 @@ if {[catch {
         }
         analysis {
             run_sta -output $result/timing/
+            set_pwr_design_workspace $result/power
             run_power -output $result/power/
         }
         default {error "Unknown dispatch stage"}
