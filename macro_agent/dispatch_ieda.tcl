@@ -6,7 +6,7 @@ if {[catch {
     tech_lef_init -path /reference/pdk/lef/sky130_fd_sc_hs.tlef
     lef_init -path [list /reference/pdk/lef/sky130_fd_sc_hs_merged.lef /reference/pdk/lef/sky130_sram_1rw1r_44x64_8.lef]
     db_init -lib_path [glob /reference/pdk/lib/*.lib]
-    db_init -sdc_path /work/constraints.sdc
+    db_init -sdc_path /work/ieda-constraints.sdc
     def_init -path /stage-input.def
     switch -exact -- $stage {
         input {}
@@ -23,7 +23,9 @@ if {[catch {
         }
         drc {
             run_drc -config /work/config/drc_default_config.json -path $result/drc.rpt
-            check_all_net
+            exec $result/idb-connectivity /reference/pdk/lef/sky130_fd_sc_hs.tlef \
+                /reference/pdk/lef/sky130_fd_sc_hs_merged.lef /reference/pdk/lef/sky130_sram_1rw1r_44x64_8.lef \
+                /stage-input.def $result/connectivity.rpt > $result/connectivity.log 2>@1
         }
         analysis {
             run_sta -output $result/timing/

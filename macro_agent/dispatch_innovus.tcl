@@ -1,6 +1,7 @@
 # Each invocation imports the preceding stage's DEF into the same logical design.
 if {[catch {
     set ref $::env(PPA_REF)
+    puts "DISPATCH_NATIVE_SHA256 [lindex [exec sha256sum [file readlink /proc/self/exe]] 0]"
     setMultiCpuUsage -localCpu 2
     set init_top_cell gcd
     set init_verilog $::env(DISPATCH_DIR)/linked.v

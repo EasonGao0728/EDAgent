@@ -135,6 +135,19 @@ class WorkbenchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"回执"):
                 verified_measurements(work,row)
 
+    def test_ieda_drc_and_physical_connectivity_remain_distinct_measurements(self):
+        from macro_agent.stage_dispatch_native import collect_metrics
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp)
+            (stage/"console.log").touch()
+            write_json(stage/"drc_summary.json", dict(checked=["metal_short"], execution_started=True, violation_count=7))
+            (stage/"connectivity.rpt").write_text("nets 299\ndisconnected 3\nsingle_pin 0\nclean 0\n")
+            measured = {"route_nets":299}
+            collect_metrics("drc","ieda",stage,measured)
+            self.assertEqual((measured["drc_count"],measured["disconnected_nets"],measured["connectivity_clean"]), (7,3,False))
+            with self.assertRaisesRegex(ValueError,"网络数"):
+                collect_metrics("drc","ieda",stage,{"route_nets":298})
+
     def test_native_report_rejects_stale_source_or_final_layout(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp).resolve()

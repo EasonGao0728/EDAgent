@@ -13,7 +13,7 @@ from .def_validation import lef_cells, read_def, section, validate_placement
 from .dispatch_tools import CASE, STAGES
 from .placement_evidence import used_lef
 from .placement_postroute import MMMC, SDC
-from .placement_trial import FIXTURE, INPUTS, ROOT, compile_version, sha
+from .placement_trial import BUILD, FIXTURE, INPUTS, ROOT, compile_version, sha
 from .remote_native import RUNTIME
 
 CODE = Path(__file__).parent
@@ -33,6 +33,13 @@ def prepare(work, policy):
     (work / "result").mkdir()
     shutil.copyfile(FLOORPLAN, work / "input.def")
     (work / "constraints.sdc").write_text((REF / "sdc/gcd.sdc").read_text() + SDC)
+    # iSTA has no remove_from_collection. Enumerate the same non-clock inputs from the frozen DEF.
+    pins = read_def(FLOORPLAN)["pins"]
+    ports = sorted(name for name, row in pins.items() if name != "clk" and "+ DIRECTION INPUT" in row)
+    if not ports or any(not re.fullmatch(r"[\w\[\]]+", name) for name in ports):
+        raise ValueError("无法展开双 SRAM 输入端口约束")
+    sdc = SDC.replace("[remove_from_collection [all_inputs] [get_ports clk]]", "[get_ports {" + " ".join(ports) + "}]")
+    (work/"ieda-constraints.sdc").write_text((REF/"sdc/gcd.sdc").read_text() + sdc)
     (work / "mmmc.tcl").write_text(MMMC.replace("[file normalize constraints.sdc]", "[file join $::env(DISPATCH_DIR) constraints.sdc]"))
     # Bind opposite Verilog and Liberty bus directions by explicit bit indices.
     def bus(m):
@@ -49,6 +56,34 @@ def prepare(work, policy):
     (work/"tech.lef").write_text(tech.replace("\nLAYER li1\n", "\nLAYER unused_well_cut\n  TYPE CUT ;\nEND unused_well_cut\n\nLAYER li1\n"))
     if policy.macro_x or policy.macro_y or policy.momentum_curve or policy.momentum_cap != 100:
         compile_version(work, policy)
+
+
+def build_connectivity_checker(folder):
+    """Use the official iEDA build's own headers, compiler flags and iDB libraries."""
+    build = BUILD/"build"
+    origin = BUILD/"source/src/platform/data_manager/idm_checker.cpp"
+    commands = json.loads((build/"compile_commands.json").read_bytes())
+    entry, = (item for item in commands if item["file"] == str(origin))
+    argv = shlex.split(entry["command"])
+    local_source = folder/"dispatch_connectivity.cpp"
+    shutil.copyfile(CODE/local_source.name, local_source)
+    obj = folder/"connectivity.o"
+    argv[argv.index(str(origin))] = str(local_source)
+    argv[argv.index("-o") + 1] = str(obj)
+    argv[1:1] = ["-iquote", str(origin.parent)]
+    binary = folder/"idb-connectivity"
+    with (folder/"connectivity-build.log").open("w") as log:
+        subprocess.run(argv, cwd=entry["directory"], check=True, timeout=120, stdout=log, stderr=log)
+        command = subprocess.check_output(["ninja", "-t", "commands", "iEDA"], cwd=build, text=True).splitlines()[-1]
+        args = shlex.split(command)
+        if args[:2] != [":", "&&"] or args[-2:] != ["&&", ":"]:
+            raise ValueError("无法识别 iEDA 的原生链接命令")
+        args = args[2:-2]
+        main, = (v for v in args if v.endswith("/ieda_main.cpp.o"))
+        args[args.index(main)] = str(obj)
+        args[args.index("-o") + 1] = str(binary)
+        subprocess.run(args, cwd=build, check=True, timeout=120, stdout=log, stderr=log)
+    return {"source_sha256":sha(local_source), "executable_sha256":sha(binary)}
 
 
 def ieda_command(work, folder, source, stage, refined=False):
@@ -95,6 +130,7 @@ def innovus_command(work, folder, source, stage):
 
 def execute(work, folder, source, stage, provider, refined=False):
     folder.mkdir()
+    checker = build_connectivity_checker(folder) if (stage, provider) == ("drc", "ieda") else None
     for sub in {"standard": ["pl/report"], "routing": ["rt"], "drc": ["drc", "report"], "analysis": ["timing", "power"]}.get(stage, []):
         (folder/sub).mkdir(parents=True)
     script = work/("dispatch_" + provider + ".tcl")
@@ -106,7 +142,15 @@ def execute(work, folder, source, stage, provider, refined=False):
     output = log.read_text(errors="replace")
     if rc or "DISPATCH_STAGE_OK " + stage not in output.splitlines():
         raise ValueError(f"{stage} · {provider} 退出码 {rc}\n" + output[-1400:])
-    return {"entry_sha256": sha(script), "executable_sha256": binary_hash, "log_sha256": sha(log)}
+    result = {"entry_sha256": sha(script), "executable_sha256": binary_hash, "log_sha256": sha(log)}
+    if provider == "innovus":
+        identity = re.search(r"^DISPATCH_NATIVE_SHA256 ([a-f0-9]{64})$", output, re.M)
+        if not identity:
+            raise ValueError("缺少 Innovus 原生进程版本回执")
+        result.update(launcher_sha256=binary_hash, executable_sha256=identity[1])
+    if checker:
+        result["idb_connectivity"] = checker
+    return result
 
 
 def io_shapes(design):
@@ -218,10 +262,13 @@ def collect_metrics(stage, engine, folder, values):
             if report.get("execution_started") is not True or not report.get("checked") or type(report.get("violation_count")) is not int:
                 raise ValueError("iDRC 未返回有效的规则覆盖与最终计数")
             values["drc_count"] = report["violation_count"]
-            if "disconnected" in text.lower():
-                match = re.search(r"(?i)(\d+)\s+(?:disconnected|unconnected) nets", text)
-                if match:
-                    values["connectivity_clean"] = int(match[1]) == 0
+            connection = (folder/"connectivity.rpt").read_text()
+            count = value(r"^nets (\d+)$", connection, int)
+            opens = value(r"^disconnected (\d+)$", connection, int)
+            clean = value(r"^clean ([01])$", connection, int) == 1
+            if count != values.get("route_nets") or clean != (opens == 0):
+                raise ValueError("iDB 连通性检查的网络数或状态不符")
+            values.update(connectivity_clean=clean, disconnected_nets=opens)
     elif stage == "analysis":
         if engine == "innovus":
             power = (folder/"power.rpt").read_text()
@@ -315,6 +362,9 @@ def inventory():
                     requirements.append(("宏布局分区器", (REF/"tools/hmetis2.0pre1").is_file()))
                 if stage == "routing":
                     requirements.append(("Sky130 iRT", ROUTER.is_file()))
+                if stage == "drc":
+                    requirements.append(("iDB 原生连通检查构建", (BUILD/"build/lib/libidm.a").is_file()
+                                         and (BUILD/"build/compile_commands.json").is_file() and bool(shutil.which("ninja"))))
             else:
                 requirements.append(("Innovus", bool(shutil.which("innovus"))))
             missing = [name for name, ok in requirements if not ok]
