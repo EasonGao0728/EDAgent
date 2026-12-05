@@ -42,6 +42,15 @@ def main():
     smoke.add_argument("--profile")
     report = sub.add_parser("report", help="re-render recorded results without any model or operator execution")
     report.add_argument("directory", type=Path)
+    evaluate = sub.add_parser("evaluate", help="advisory quality/efficiency/cost report for generated tools; no execution")
+    evaluate.add_argument("directory", type=Path, help="run directory containing algorithm/req_* jobs")
+    evaluate.add_argument("--judge", action="store_true", help="add an advisory LLM judgment over the report (one model call)")
+    evaluate.add_argument("--model")
+    evaluate.add_argument("--profile")
+    generalize = sub.add_parser("generalize", help="advisory retest of a delivered tool on a different design snapshot; main design unchanged")
+    generalize.add_argument("directory", type=Path, help="run directory containing the delivered algorithm/req_* job")
+    generalize.add_argument("tool_id", help="delivered generated tool ID")
+    generalize.add_argument("--case", type=Path, required=True, help="different toy design snapshot JSON")
     run = sub.add_parser("run", help="run an actual model-driven optimization loop")
     run.add_argument("--case", type=Path, default=root / "cases/toy/connected_groups.json")
     run.add_argument("--provider", choices=["ollama", "chatgpt"], default="ollama")
@@ -98,6 +107,22 @@ def execute(args, root):
         if result != {"ok": True}:
             raise ValueError("smoke response did not match the expected result")
         print(json.dumps({"result": result, "usage": usage}, ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "evaluate":
+        from .tool_evaluation import evaluate_run
+        directory = args.directory.resolve()
+        report = evaluate_run(directory)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        if args.judge:
+            from .tool_judgment import judge_run
+            judgment = judge_run(directory, provider=chatgpt_provider(args))
+            print(json.dumps(judgment, ensure_ascii=False, indent=2))
+        print(str(directory / "tool-evaluation.md"))
+        return 0
+    if args.command == "generalize":
+        from .algorithm_agent import retest_generalization
+        record = retest_generalization(args.directory.resolve(), {"case": load_case(args.case.resolve())}, args.tool_id)
+        print(json.dumps(record, ensure_ascii=False, indent=2))
         return 0
     if args.command == "report":
         directory = args.directory.resolve()

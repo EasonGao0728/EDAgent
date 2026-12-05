@@ -54,6 +54,33 @@ The main placement agent owns the design state and the next decision. Its dispat
 
 The figure also shows the target **Algorithm Agent**. When the library lacks a suitable tool, the proposed interface hands this agent a scoped problem, inputs and acceptance criteria. It builds and tests a candidate tool for later reuse. This handoff and tool evolution belong to the later research milestones.
 
+## Tool evaluation (advisory)
+
+The evaluation sub-agent measures the **quality, efficiency and cost** of generated algorithm tools and writes an advisory report. It never changes delivery or acceptance: the host evaluator keeps that authority, and every LLM judgment is clamped by host rules.
+
+Three evidence levels feed one report (`tool-evaluation.json` / `.md` in the run directory):
+
+1. **Snapshot proxy** — candidates run only in the Windows AppContainer sandbox; the trusted host evaluator scores macro-center HPWL and legality on the frozen request snapshot.
+2. **Cost accounting** — model calls, prompt/output tokens and wall time are read from the recorded responses; sandbox seconds and tokens per 1% improvement are derived, never estimated.
+3. **Native single-stage replay** — reviewed worker experiment receipts are ingested read-only and the candidate DEF is re-hashed. The recorded AES met3 experiment, for example, regressed DRC from 3876 to 5266 in the frozen 308-net neighborhood; the report shows the regression as-is, with no promotion and production untouched.
+
+A delivered tool is tested on its request snapshot only. **Cross-design generalization** is a separate, explicit retest on a different design snapshot; it is measurement-only and never modifies the main design. Certification is per retest record, and an incompatible macro scope is recorded as a capability gap rather than fabricated success.
+
+```powershell
+# Advisory report for a run (no model or native execution)
+.\.venv-agent\Scripts\python.exe -m macro_agent evaluate runs\generalization-demo
+
+# Add one advisory LLM judgment (host rules clamp every verdict)
+.\.venv-agent\Scripts\python.exe -m macro_agent evaluate runs\generalization-demo --judge
+
+# Retest a delivered tool on a different design snapshot
+.\.venv-agent\Scripts\python.exe -m macro_agent generalize runs\generalization-demo <tool_id> --case cases\toy\connected_groups_variant.json
+```
+
+In the workbench, the **工具测评 (Tool evaluation)** side panel lists runs with algorithm jobs or experiment receipts and renders the same report read-only. It cannot trigger model calls or native execution.
+
+Limitations: snapshot metrics are macro-center HPWL proxies, not routed PPA; native evidence covers one reviewed single-stage neighborhood, not the full chip; a cross-design certificate applies only to the retested snapshot. See the report's own limitations section for the exact scope.
+
 ## Development roadmap
 
 | Stage | Planned work | How we will evaluate it |
