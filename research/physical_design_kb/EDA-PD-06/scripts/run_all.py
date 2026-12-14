@@ -24,6 +24,7 @@ CHECKSUM_TARGETS = [
     "src/promotion_gate.py",
     "src/long_term_store.py",
     "src/closed_loop_demo.py",
+    "src/batch_ingest.py",
     "scripts/run_all.py",
     "tests/test_pd06_dual_reflexion.py",
     "reports/rework_l1_pass_receipt.json",

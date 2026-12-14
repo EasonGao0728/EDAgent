@@ -1,7 +1,7 @@
 {
   "schema_version": "pd07-isolation-audit-report-v1",
   "audited_at": "2026-12-13T01:30:00+08:00",
-  "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+  "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
   "all_passed": true,
   "pd03_kb_audit": {
     "entry_count": 48,

@@ -76,6 +76,82 @@ class TestPD05SweepAndEarlyStop(unittest.TestCase):
         self.assertEqual(cal["metrics"]["false_stops"], 1)
         self.assertAlmostEqual(cal["metrics"]["false_stop_rate"], 0.5, places=6)
 
+    def test_03_remote_worker_tcl_generation_and_ipl_parser(self):
+        from sweep_remote_worker import build_sweep_tcl, parse_ipl_summary_report
+
+        matrix = build_sweep_matrix()
+        run0 = matrix["runs"][0]
+        tcl = build_sweep_tcl(
+            run0,
+            lef_mounts=["/in/cell_0.lef"],
+            lib_mounts=["/in/lib_0.lib"],
+            die_rect_um=[0.0, 0.0, 98.23, 106.4],
+            core_rect_um=run0["derived_core_rect_um"],
+            top_module="tinyram",
+        )
+        self.assertIn("placer_run_mp", tcl)
+        self.assertIn("placer_run_pl", tcl)
+        self.assertIn("PD05_SWEEP_RUN_OK", tcl)
+
+        sample_report = (
+            "| Instances Count | 3053 |\n"
+            "| Total HPWL | 555380 |\n"
+            "| Core Range Violated Count | 0 |\n"
+            "| Row/Site Alignment Violated Count | 0 |\n"
+            "| Power Alignment Violated Count | 0 |\n"
+            "| Overlap Violated Count | 0 |\n"
+        )
+        parsed = parse_ipl_summary_report(sample_report)
+        self.assertEqual(parsed["hpwl_dbu"], 555380)
+        self.assertEqual(parsed["total_legality_violations"], 0)
+        self.assertTrue(parsed["placement_checks_passed"])
+
+    def test_04_sweep_runner_safety_gate_block_resume_and_simulated_36_run_pipeline(self):
+        import tempfile
+        from sweep_runner import run_sweep_pipeline, simulate_single_run_local
+
+        matrix = build_sweep_matrix()
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            # 1. Gate block halts immediately with 0 runs executed
+            blocked = run_sweep_pipeline(
+                matrix,
+                results_path=td_path / "blocked.json",
+                calibration_path=td_path / "blocked_cal.json",
+                executor=simulate_single_run_local,
+                gate_checker=lambda: {"allowed": False, "blocked_reasons": ["ACTIVE_LXQ_INTERN_IEDA_PROCS (count=4)"]},
+                is_live=False,
+            )
+            self.assertEqual(blocked["results"]["completed_runs"], 0)
+            self.assertIn("ACTIVE_LXQ_INTERN_IEDA_PROCS", blocked["results"]["blocked_reasons"][0])
+
+            # 2. Partial execution (10 runs) -> resume remaining 26 -> exact 36/36 idempotency
+            res_p1 = run_sweep_pipeline(
+                matrix,
+                results_path=td_path / "sim_results.json",
+                calibration_path=td_path / "sim_cal.json",
+                executor=simulate_single_run_local,
+                resume=True,
+                limit=10,
+                is_live=False,
+            )
+            self.assertEqual(res_p1["results"]["completed_runs"], 10)
+            self.assertEqual(res_p1["results"]["newly_executed"], 10)
+
+            res_full = run_sweep_pipeline(
+                matrix,
+                results_path=td_path / "sim_results.json",
+                calibration_path=td_path / "sim_cal.json",
+                executor=simulate_single_run_local,
+                resume=True,
+                is_live=False,
+            )
+            self.assertEqual(res_full["results"]["completed_runs"], 36)
+            self.assertEqual(res_full["results"]["newly_executed"], 26)
+            self.assertFalse(res_full["results"]["is_live_server_result"])
+            self.assertEqual(res_full["calibration"]["sample_count"], 36)
+            self.assertEqual(res_full["calibration"]["metrics"]["false_stop_rate"], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -17,6 +17,7 @@ CHECKSUM_TARGETS = [
     "src/__init__.py",
     "src/sweep_matrix.py",
     "src/early_stop_calibrator.py",
+    "src/sweep_remote_worker.py",
     "src/sweep_runner.py",
     "scripts/run_all.py",
     "tests/test_pd05_sweep_and_early_stop.py",

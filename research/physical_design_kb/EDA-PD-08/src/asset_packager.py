@@ -101,15 +101,25 @@ def verify_upstream_modules(workspace_root: Path = WORKSPACE_ROOT) -> dict[str, 
     }
 
 
-def consolidate_verified_kb_assets(workspace_root: Path = WORKSPACE_ROOT) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Consolidate PD-03 static KB (48) + PD-06 verified overlay (2) + PD-08 M4 expansion (36) read-only."""
+def consolidate_verified_kb_assets(
+    workspace_root: Path = WORKSPACE_ROOT,
+    *,
+    live_overlay_path: Path | None = None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Consolidate PD-03 static KB (48) + PD-06 demo & optional live overlay + PD-08 M4 expansion (36) read-only."""
     pd03_path = workspace_root / "EDA-PD-03/data/knowledge_base_v1.json"
     pd06_path = workspace_root / "EDA-PD-06/reports/demo_overlay_kb.json"
+    pd06_live_path = live_overlay_path or (workspace_root / "EDA-PD-06/reports/live_overlay_kb.json")
     pd08_m4_path = ROOT / "data/kb_expansion_m4_static_v1.json"
 
     static_entries: list[dict[str, Any]] = json.loads(pd03_path.read_text(encoding="utf-8"))
     overlay_raw = json.loads(pd06_path.read_text(encoding="utf-8"))
     overlay_entries: list[dict[str, Any]] = overlay_raw.get("entries", [])
+    live_overlay_entries: list[dict[str, Any]] = (
+        json.loads(pd06_live_path.read_text(encoding="utf-8")).get("entries", [])
+        if pd06_live_path.is_file()
+        else []
+    )
     m4_entries: list[dict[str, Any]] = json.loads(pd08_m4_path.read_text(encoding="utf-8")) if pd08_m4_path.is_file() else []
 
     combined: list[dict[str, Any]] = []
@@ -121,6 +131,7 @@ def consolidate_verified_kb_assets(workspace_root: Path = WORKSPACE_ROOT) -> tup
     for origin_tag, batch in (
         ("pd03_static_v1", static_entries),
         ("pd06_reflexion_overlay_v1", overlay_entries),
+        ("pd06_live_sweep_overlay_v1", live_overlay_entries),
         ("pd08_m4_static_expansion_v1", m4_entries),
     ):
         for entry in batch:
@@ -142,6 +153,12 @@ def consolidate_verified_kb_assets(workspace_root: Path = WORKSPACE_ROOT) -> tup
         "pd03_knowledge_base_v1": {"path": "EDA-PD-03/data/knowledge_base_v1.json", "sha256": sha256_file(pd03_path), "count": len(static_entries)},
         "pd06_demo_overlay_kb": {"path": "EDA-PD-06/reports/demo_overlay_kb.json", "sha256": sha256_file(pd06_path), "count": len(overlay_entries)},
     }
+    if pd06_live_path.is_file():
+        snapshots["pd06_live_overlay_kb"] = {
+            "path": "EDA-PD-06/reports/live_overlay_kb.json",
+            "sha256": sha256_file(pd06_live_path),
+            "count": len(live_overlay_entries),
+        }
     if pd08_m4_path.is_file():
         snapshots["pd08_kb_expansion_m4_static_v1"] = {
             "path": "EDA-PD-08/data/kb_expansion_m4_static_v1.json",
@@ -165,7 +182,7 @@ def consolidate_verified_kb_assets(workspace_root: Path = WORKSPACE_ROOT) -> tup
     summary = {
         "verified_static_count": len(static_entries),
         "verified_m4_expansion_count": len(m4_entries),
-        "verified_reflexion_overlay_count": len(overlay_entries),
+        "verified_reflexion_overlay_count": len(overlay_entries) + len(live_overlay_entries),
         "total_verified_active_entries": len(combined),
         "m4_target_entries": m4_target,
         "remaining_gap_to_m4_target": gap,
@@ -245,6 +262,7 @@ def collect_key_verified_metrics(workspace_root: Path = WORKSPACE_ROOT) -> dict[
             "tier_b_cases": man7["holdout_set"]["tier_b_cases"],
             "isolation_audit_all_passed": aud7["all_passed"],
             "pd06_gate_holdout_probes_blocked": f"{len(aud7['pd06_audit']['gate_probes'])}/{len(aud7['pd06_audit']['gate_probes'])}",
+            "live_ablation_available": (workspace_root / "EDA-PD-07/reports/live_ablation_summary_v1.json").is_file(),
         },
     }
 

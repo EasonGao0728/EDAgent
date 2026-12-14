@@ -5,7 +5,7 @@
   "module_scope": "EDA-PD-01 ~ EDA-PD-08 中期答辩成果总包",
   "upstream_integrity_audit": {
     "all_checksum_manifests_passed": true,
-    "total_verified_files": 119,
+    "total_verified_files": 128,
     "failed_files": [],
     "modules": [
       {
@@ -18,7 +18,7 @@
       {
         "module_id": "EDA-PD-02",
         "status": "DRAFT_PENDING_REVIEW",
-        "checksum_entries": 0,
+        "checksum_entries": 13,
         "verified_ok": true,
         "notes": "三套接口 Schema 与 10/10 单测完成，待智能体板块签认"
       },
@@ -39,14 +39,14 @@
       {
         "module_id": "EDA-PD-05",
         "status": "LOCAL_READY_PENDING_SERVER",
-        "checksum_entries": 13,
+        "checksum_entries": 14,
         "verified_ok": true,
         "notes": "36 组开发集矩阵与首版历史早停标定完成；真机扫描待磁盘 >=20 GB"
       },
       {
         "module_id": "EDA-PD-06",
         "status": "LOCAL_READY_PENDING_SERVER",
-        "checksum_entries": 18,
+        "checksum_entries": 19,
         "verified_ok": true,
         "notes": "双层 Reflexion 与 8 重门禁闭环完成（10/10 对抗拦截）；30+ 真机批量入库待 PD-05"
       },
@@ -76,7 +76,7 @@
       "success_case": 8,
       "failure_postmortem": 8
     },
-    "consolidated_kb_sha256": "ab25d53bcd3d997054acc7ab9c502f5be3c286c320e338e26c38073e34bd3732",
+    "consolidated_kb_sha256": "447a9315efe7588df4a63f805ce217e347db45bac947e7bf96d5615dd2f86dd9",
     "expansion_roadmap": [
       {
         "source_stream": "EDA-PD-05 开发集 36 组真机参数扫描经 EDA-PD-06 8 重门禁沉淀（可直接跨过 >=120 目标：86+36=122）",
@@ -134,7 +134,7 @@
       "adversarial_attacks_blocked": "10/10 (100%)"
     },
     "pd07_holdout_isolation": {
-      "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+      "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
       "tier_a_cases": [
         "ariane133",
         "ariane136"
@@ -146,7 +146,8 @@
         "bp_quad"
       ],
       "isolation_audit_all_passed": true,
-      "pd06_gate_holdout_probes_blocked": "5/5"
+      "pd06_gate_holdout_probes_blocked": "5/5",
+      "live_ablation_available": false
     }
   },
   "pending_server_unlock_items": [

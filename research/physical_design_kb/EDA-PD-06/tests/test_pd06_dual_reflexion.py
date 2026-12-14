@@ -197,6 +197,74 @@ class TestPD06DualReflexion(unittest.TestCase):
         # Guarantee read-only PD-03 baseline KB was never modified
         self.assertEqual(file_sha256(PD03_KB), before_kb_sha)
 
+    def test_06_batch_ingest_pd05_36_runs_crosses_120_with_zero_regression_and_holdout_armor(self):
+        pd05_src = ROOT.parent / "EDA-PD-05/src"
+        if str(pd05_src) not in sys.path:
+            sys.path.insert(0, str(pd05_src))
+        from batch_ingest import run_batch_ingest
+        from sweep_matrix import build_sweep_matrix
+        from sweep_runner import run_sweep_pipeline, simulate_single_run_local
+
+        matrix = build_sweep_matrix()
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            sim_results_path = td_path / "sim_sweep.json"
+            run_sweep_pipeline(
+                matrix,
+                results_path=sim_results_path,
+                calibration_path=td_path / "sim_cal.json",
+                executor=simulate_single_run_local,
+                is_live=False,
+            )
+
+            # 1. Refuses writing simulated runs into production live_overlay_kb.json
+            with self.assertRaisesRegex(ValueError, "REFUSED_SIMULATED_TO_PRODUCTION"):
+                run_batch_ingest(sim_results_path, allow_simulated=False)
+
+            # 2. Full 36-run batch ingest into temp dir crosses >= 120 verified entries (86 + 36 = 122) with 0 regression
+            rep = run_batch_ingest(
+                sim_results_path,
+                overlay_path=td_path / "sim_overlay.json",
+                audit_log_path=td_path / "sim_audit.jsonl",
+                report_path=td_path / "sim_report.json",
+                allow_simulated=True,
+            )
+            self.assertEqual(rep["admitted_count"], 36)
+            self.assertEqual(rep["rejected_count"], 0)
+            self.assertEqual(rep["consolidated_kb_total_entries"], 122)
+            self.assertTrue(rep["m4_target_120_reached"])
+            self.assertTrue(rep["pd03_76query_regression"]["zero_regression_passed"])
+
+            # 3. Re-running on same overlay is 100% idempotent (36 SKIPPED_DUPLICATE)
+            rep2 = run_batch_ingest(
+                sim_results_path,
+                overlay_path=td_path / "sim_overlay.json",
+                audit_log_path=td_path / "sim_audit.jsonl",
+                report_path=td_path / "sim_report2.json",
+                allow_simulated=True,
+            )
+            self.assertEqual(rep2["admitted_count"], 0)
+            self.assertEqual(rep2["duplicate_count"], 36)
+
+            # 4. Injecting a holdout case (ariane133) into sweep input MUST be blocked at Gate 3
+            raw = json.loads(sim_results_path.read_text(encoding="utf-8"))
+            ho = copy.deepcopy(raw["receipts"][0])
+            ho["run_id"] = "SWP-HOLDOUT-PROBE"
+            ho["case_id"] = "ariane133"
+            raw["receipts"] = [ho]
+            ho_path = td_path / "holdout_probe.json"
+            ho_path.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
+            rep_ho = run_batch_ingest(
+                ho_path,
+                overlay_path=td_path / "ho_overlay.json",
+                audit_log_path=td_path / "ho_audit.jsonl",
+                report_path=td_path / "ho_report.json",
+                allow_simulated=True,
+            )
+            self.assertEqual(rep_ho["admitted_count"], 0)
+            self.assertEqual(rep_ho["rejected_count"], 1)
+            self.assertIn("holdout_case_promotion_blocked", rep_ho["decisions"][0]["rejection_codes"])
+
 
 if __name__ == "__main__":
     unittest.main()

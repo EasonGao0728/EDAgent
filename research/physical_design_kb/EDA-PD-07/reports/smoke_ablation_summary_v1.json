@@ -5,11 +5,11 @@
   "is_live_server_result": false,
   "provenance_notice": "SIMULATED_DRY_RUN_SMOKE_ONLY: Generated strictly to validate EDA-PD-07 statistical aggregation, family deduplication, paired sign-flip testing, and isolation checks locally while office server /home < 20 GB.",
   "evaluation_stage": "L1_real_macro_legal",
-  "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+  "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
   "isolation_audit": {
     "checked_runs": 45,
     "holdout_leakage_count": 0,
-    "freeze_bundle_sha256_verified": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "freeze_bundle_sha256_verified": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
     "all_runs_strictly_isolated": true
   },
   "comparability_audit": {
@@ -17,7 +17,7 @@
     "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
     "evaluation_stage": "L1_real_macro_legal",
     "locked_model_id": "smoke-locked-llm-v1",
-    "locked_tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "locked_tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
     "locked_budget": {
       "cpu_threads": 4,
       "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)",

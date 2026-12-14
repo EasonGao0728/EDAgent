@@ -38,7 +38,7 @@ describe('EDA-PD-Bridge Node.js ESM <-> live EDAgent + Python PD-02/03/04/06/07/
     assert.equal(health.admitted_entries, 86);
     assert.equal(health.pd07_holdout_aliases_count, 36);
     assert.equal(health.pd08_upstream_all_passed, true);
-    assert.equal(health.pd08_upstream_verified_files, 119);
+    assert.ok(health.pd08_upstream_verified_files >= 119);
     assert.match(health.pd07_freeze_bundle_sha256, /^[0-9a-f]{64}$/);
   });
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "eda-pd-bridge-verification-v1",
-  "verified_at": "2026-12-15T01:00:09+08:00",
+  "verified_at": "2026-12-15T01:52:29+08:00",
   "python_executable": "python.exe",
   "python_tests_passed": true,
   "node_tests_passed": true,
@@ -9,9 +9,9 @@
     "bridge_version": "1.0.0",
     "kb_mode": "consolidated",
     "admitted_entries": 86,
-    "pd07_freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "pd07_freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
     "pd07_holdout_aliases_count": 36,
-    "pd08_upstream_verified_files": 119,
+    "pd08_upstream_verified_files": 128,
     "pd08_upstream_all_passed": true
   },
   "python_summary_tail": [
@@ -27,6 +27,6 @@
     "ℹ cancelled 0",
     "ℹ skipped 0",
     "ℹ todo 0",
-    "ℹ duration_ms 920.9392"
+    "ℹ duration_ms 1139.7609"
   ]
 }

@@ -9,7 +9,7 @@
     },
     "pd06_demo_overlay_kb": {
       "path": "EDA-PD-06/reports/demo_overlay_kb.json",
-      "sha256": "87d3c99b3711cf471bcedf928f19c3d031780147917d0ed164f00caaf1bfd5fe",
+      "sha256": "c7f2ffd273b32cc681115986685b519a17139c9e8763258aae57777b1341277f",
       "count": 2
     },
     "pd08_kb_expansion_m4_static_v1": {
@@ -4618,7 +4618,7 @@
       "polarity": "positive",
       "authority": "reference_data_only",
       "source": {
-        "source_ref": "D:\\YT\\SRTP-EDA\\EDA-PD-06\\reports\\rework_l1_pass_receipt.json",
+        "source_ref": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-06\\reports\\rework_l1_pass_receipt.json",
         "section_or_page": "EDA-PD-04 L1 independent check receipt (15/15 PASS)",
         "content_version": "d82af9e0b1c0",
         "citation": "EDA-PD-06 Dual-Reflexion Rework Verification (L1_real_macro_legal)"
@@ -4675,7 +4675,7 @@
         "state_id": "d82af9e0b1c060d5527b4b81",
         "evidence_refs": [
           {
-            "path": "D:\\YT\\SRTP-EDA\\EDA-PD-06\\reports\\rework_l1_pass_receipt.json",
+            "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-06\\reports\\rework_l1_pass_receipt.json",
             "sha256": "d82af9e0b1c060d5527b4b8197456168b22ebea48a9a6531db00ddc984357563",
             "kind": "stage_receipt"
           }
