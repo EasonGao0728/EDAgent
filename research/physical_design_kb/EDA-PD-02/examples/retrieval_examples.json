@@ -1,0 +1,57 @@
+{
+  "in_scope_matched": {
+    "request": {
+      "schema_version": "pd02-retrieval-request-v1",
+      "query": "bp_fe 11宏 宏占比 宏布局失败 扩核",
+      "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+      "state_id": "2bf4a5c745110e8ee430320f5c3f815931f783228d25b8398add88e84d6c2596",
+      "filters": {
+        "pdk": "nangate45",
+        "stage": "placement",
+        "case_id": "bp_fe",
+        "macro_count": 11,
+        "include_cross_case": true
+      },
+      "top_k": 3,
+      "min_score": 0.2
+    },
+    "expected_status": "matched",
+    "expected_top_entry_id": "KB-FP-001"
+  },
+  "out_of_scope_no_match": {
+    "request": {
+      "schema_version": "pd02-retrieval-request-v1",
+      "query": "3D 混合键合 TSV 散热与热应力签核规则",
+      "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+      "state_id": "2bf4a5c745110e8ee430320f5c3f815931f783228d25b8398add88e84d6c2596",
+      "filters": {
+        "pdk": "nangate45",
+        "stage": "verification",
+        "include_cross_case": true
+      },
+      "top_k": 3,
+      "min_score": 0.2
+    },
+    "expected_status": "no_match",
+    "expected_hits_len": 0
+  },
+  "version_mismatch_blocked": {
+    "request": {
+      "schema_version": "pd02-retrieval-request-v1",
+      "query": "tinyram DRC 金属短路 基线",
+      "backend_version": "legacy-innovus-v0-unsupported",
+      "state_id": "3bef2b4c287e5596b148e4b2dedb0342d4d831ab148f36b7f5e458cdde2aa5f6",
+      "filters": {
+        "pdk": "nangate45",
+        "stage": "verification",
+        "case_id": "tinyram",
+        "macro_count": 2,
+        "include_cross_case": false
+      },
+      "top_k": 3,
+      "min_score": 0.2
+    },
+    "expected_status": "incompatible_version",
+    "expected_hits_len": 0
+  }
+}

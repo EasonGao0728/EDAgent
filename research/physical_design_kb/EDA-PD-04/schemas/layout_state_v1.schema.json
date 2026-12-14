@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srtp-eda.local/schemas/pd04-layout-state-v1.schema.json",
+  "title": "PD04 Canonical Layout State Schema v1",
+  "description": "Canonical geometry state input for the standalone ModelSpec checker (supporting L0 toy geometry and L1-L3 DBU/um physical layouts).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "evaluation_stage",
+    "units",
+    "core_rect",
+    "macros"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "pd04-layout-state-v1" },
+    "case_id": { "type": "string", "minLength": 1 },
+    "state_id": { "type": "string" },
+    "evaluation_stage": {
+      "type": "string",
+      "enum": ["L0_toy_geometry", "L1_real_macro_legal", "L2_std_placement_proxy", "L3_full_backend"]
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["distance_unit", "dbu_per_micron"],
+      "properties": {
+        "distance_unit": { "type": "string", "enum": ["um", "dbu", "grid_unit"] },
+        "dbu_per_micron": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "core_rect": { "$ref": "#/$defs/rect4" },
+    "die_rect": { "anyOf": [{ "$ref": "#/$defs/rect4" }, { "type": "null" }] },
+    "site": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["name", "width", "height"],
+      "properties": {
+        "name": { "type": "string" },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "site", "x", "y", "orient", "count", "step"],
+        "properties": {
+          "name": { "type": "string" },
+          "site": { "type": "string" },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "orient": { "type": "string", "enum": ["N", "S", "E", "W", "FN", "FS", "FE", "FW"] },
+          "count": { "type": "integer", "minimum": 1 },
+          "step": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    "macros": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "width", "height"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "master": { "type": "string" },
+          "x": { "type": ["number", "null"] },
+          "y": { "type": ["number", "null"] },
+          "width": { "type": "number", "exclusiveMinimum": 0 },
+          "height": { "type": "number", "exclusiveMinimum": 0 },
+          "orientation": { "type": "string", "enum": ["N", "S", "E", "W", "FN", "FS", "FE", "FW", "R0"] },
+          "status": { "type": "string", "enum": ["PLACED", "FIXED", "COVER", "UNPLACED"] },
+          "fixed": { "type": "boolean" },
+          "allowed_orientations": { "type": "array", "items": { "type": "string" } },
+          "pin_sides": { "type": "array", "items": { "type": "string", "enum": ["N", "S", "E", "W"] } },
+          "pins": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "stdcells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "x", "y", "width", "height"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "master": { "type": "string" },
+          "x": { "type": ["number", "null"] },
+          "y": { "type": ["number", "null"] },
+          "width": { "type": "number", "exclusiveMinimum": 0 },
+          "height": { "type": "number", "exclusiveMinimum": 0 },
+          "orientation": { "type": "string" },
+          "status": { "type": "string", "enum": ["PLACED", "FIXED", "COVER", "UNPLACED"] },
+          "site": { "type": ["string", "null"] },
+          "is_filler": { "type": "boolean" },
+          "pins": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "stdcell_total_area": { "type": ["number", "null"], "minimum": 0 },
+    "blockages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rect"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["placement", "macro", "routing", "region", "group"] },
+          "rect": { "$ref": "#/$defs/rect4" }
+        }
+      }
+    },
+    "ports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "x", "y"],
+        "properties": {
+          "id": { "type": "string" },
+          "x": { "type": "number" },
+          "y": { "type": "number" }
+        }
+      }
+    },
+    "nets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "endpoints"],
+        "properties": {
+          "id": { "type": "string" },
+          "weight": { "type": "number", "minimum": 0 },
+          "endpoints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["inst"],
+              "properties": {
+                "inst": { "type": "string" },
+                "pin": { "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "baseline_snapshot": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "instance_masters": { "type": "object" },
+        "fixed_positions": { "type": "object" },
+        "macro_positions": { "type": "object" },
+        "net_signature": { "type": ["string", "null"] },
+        "top_pin_names": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "rect4": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "number" }
+    }
+  }
+}

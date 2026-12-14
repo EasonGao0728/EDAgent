@@ -1,0 +1,298 @@
+{
+  "schema_version": "pd07-holdout-freeze-manifest-v1",
+  "manifest_version": "v1.0",
+  "frozen_at": "2026-12-13T01:30:00+08:00",
+  "freeze_policy": {
+    "split_granularity": "rtl_design_family",
+    "variant_dedup_rule": "PDK variants (nangate45/sky130/asap7/ics55) and micro-perturbed core/constraint variants of the same chip collapse into a single base_design_id and rtl_family before computing family-level aggregate N.",
+    "no_backflow_to_dev": true,
+    "holdout_promotion_blocked": true,
+    "two_tier_stratification": "Tier-A (ariane family) is strictly unseen across PD-01~PD-06; Tier-B (bp_be/bp_multi/bp/bp_quad) is excluded from PD-05/06 but shares BlackParrot RTL family with dev-touched bp_fe and must be reported in a separate stratum."
+  },
+  "dev_set": {
+    "dev_cases": [
+      "tinyram",
+      "sky130_sram_pair",
+      "swerv_nangate45"
+    ],
+    "dev_touched_rtl_families": [
+      "tinyram",
+      "sky130_sram_pair",
+      "swerv",
+      "blackparrot_fe_only"
+    ],
+    "shared_family_disclosure": {
+      "family": "blackparrot",
+      "dev_touched_case": "bp_fe",
+      "kb_entry_ids": [
+        "KB-LIT-006",
+        "KB-HEU-004",
+        "KB-SUC-003",
+        "KB-FP-001",
+        "KB-FAIL-001",
+        "KB-FAIL-004"
+      ],
+      "calibration_case_ids": [
+        "bp_fe_orig",
+        "bp_fe_1p6x_bringup"
+      ],
+      "mitigation": "Separate Tier-A (ariane, zero BlackParrot overlap) from Tier-B (bp_be/bp_multi/bp/bp_quad) in all primary generalization tables; prohibit pooling Tier-B into strict unseen-RTL claims."
+    }
+  },
+  "holdout_set": {
+    "total_cases": 6,
+    "independent_rtl_families": [
+      "ariane",
+      "blackparrot"
+    ],
+    "tier_a_cases": [
+      "ariane133",
+      "ariane136"
+    ],
+    "tier_b_cases": [
+      "bp_be",
+      "bp_multi",
+      "bp",
+      "bp_quad"
+    ],
+    "cases": [
+      {
+        "case_id": "ariane133",
+        "base_design_id": "ariane133",
+        "rtl_family": "ariane",
+        "tier": "tier_a_strict_unseen_rtl_family",
+        "pdk": "nangate45",
+        "standard_cells": 168949,
+        "hard_macros": 132,
+        "workbench_profile": "Input audit",
+        "qualification_status": "NOT_AVAILABLE (native import failed exit 139; retained normalized DEF endpoints matched)",
+        "ready_for_full_backend": false,
+        "eligible_stages": [
+          "L0_toy_geometry",
+          "L1_real_macro_legal"
+        ],
+        "aliases_and_variants": [
+          "ariane133",
+          "ariane133_holdout",
+          "ariane133_nangate45",
+          "ariane133_sky130",
+          "ariane133_asap7",
+          "ariane133_ics55"
+        ],
+        "notes": "Strict unseen Ariane/CVA6 RTL family (zero presence in PD-01~PD-06); Sky130/ASAP7/ICS55 variants share base_design_id for deduplication."
+      },
+      {
+        "case_id": "ariane136",
+        "base_design_id": "ariane136",
+        "rtl_family": "ariane",
+        "tier": "tier_a_strict_unseen_rtl_family",
+        "pdk": "nangate45",
+        "standard_cells": 174893,
+        "hard_macros": 136,
+        "workbench_profile": "Input audit",
+        "qualification_status": "NOT_AVAILABLE (native import failed exit 139; retained normalized DEF endpoints matched)",
+        "ready_for_full_backend": false,
+        "eligible_stages": [
+          "L0_toy_geometry",
+          "L1_real_macro_legal"
+        ],
+        "aliases_and_variants": [
+          "ariane136",
+          "ariane136_holdout",
+          "ariane136_nangate45",
+          "ariane136_sky130",
+          "ariane136_asap7",
+          "ariane136_ics55"
+        ],
+        "notes": "Strict unseen Ariane/CVA6 RTL family (136-macro configuration); grouped under rtl_family='ariane' in family-deduplicated aggregation."
+      },
+      {
+        "case_id": "bp_be",
+        "base_design_id": "bp_be",
+        "rtl_family": "blackparrot",
+        "tier": "tier_b_intra_family_cross_scale",
+        "pdk": "nangate45",
+        "standard_cells": 42264,
+        "hard_macros": 10,
+        "workbench_profile": "Input audit",
+        "qualification_status": "Native import DEF (54,103 nets; endpoints matched); full backend NOT_AVAILABLE",
+        "ready_for_full_backend": false,
+        "eligible_stages": [
+          "L0_toy_geometry",
+          "L1_real_macro_legal",
+          "L2_std_placement_proxy"
+        ],
+        "aliases_and_variants": [
+          "bp_be",
+          "bp_be_holdout",
+          "bp_be_nangate45",
+          "bp_be_sky130",
+          "bp_be_asap7",
+          "bp_be_ics55"
+        ],
+        "notes": "Excluded from PD-05/06; disclosed as Tier-B because dev-touched bp_fe shares the BlackParrot RTL family."
+      },
+      {
+        "case_id": "bp_multi",
+        "base_design_id": "bp_multi",
+        "rtl_family": "blackparrot",
+        "tier": "tier_b_intra_family_cross_scale",
+        "pdk": "nangate45",
+        "standard_cells": 70634,
+        "hard_macros": 26,
+        "workbench_profile": "Input audit",
+        "qualification_status": "Native import DEF (92,108 nets; endpoints matched); archived routing AUDITED",
+        "ready_for_full_backend": false,
+        "eligible_stages": [
+          "L0_toy_geometry",
+          "L1_real_macro_legal",
+          "L2_std_placement_proxy"
+        ],
+        "aliases_and_variants": [
+          "bp_multi",
+          "bp_multi_holdout",
+          "bp_multi_nangate45",
+          "bp_multi_sky130",
+          "bp_multi_asap7",
+          "bp_multi_ics55"
+        ],
+        "notes": "Excluded from PD-05/06; disclosed as Tier-B cross-scale subsystem in BlackParrot family."
+      },
+      {
+        "case_id": "bp",
+        "base_design_id": "bp",
+        "rtl_family": "blackparrot",
+        "tier": "tier_b_intra_family_cross_scale",
+        "pdk": "nangate45",
+        "standard_cells": 120146,
+        "hard_macros": 24,
+        "workbench_profile": "Input audit",
+        "qualification_status": "Native import DEF (154,082 nets; endpoints matched); archived routing AUDITED",
+        "ready_for_full_backend": false,
+        "eligible_stages": [
+          "L0_toy_geometry",
+          "L1_real_macro_legal",
+          "L2_std_placement_proxy"
+        ],
+        "aliases_and_variants": [
+          "bp",
+          "bp_holdout",
+          "bp_nangate45",
+          "bp_sky130",
+          "bp_asap7",
+          "bp_ics55"
+        ],
+        "notes": "Excluded from PD-05/06; disclosed as Tier-B full-core BlackParrot configuration."
+      },
+      {
+        "case_id": "bp_quad",
+        "base_design_id": "bp_quad",
+        "rtl_family": "blackparrot",
+        "tier": "tier_b_intra_family_cross_scale",
+        "pdk": "nangate45",
+        "standard_cells": 1235389,
+        "hard_macros": 220,
+        "workbench_profile": "Input audit",
+        "qualification_status": "NOT_AVAILABLE (native import failed exit 134; retained normalized DEF endpoints matched)",
+        "ready_for_full_backend": false,
+        "eligible_stages": [
+          "L0_toy_geometry",
+          "L1_real_macro_legal"
+        ],
+        "aliases_and_variants": [
+          "bp_quad",
+          "bp_quad_holdout",
+          "bp_quad_nangate45",
+          "bp_quad_sky130",
+          "bp_quad_asap7",
+          "bp_quad_ics55"
+        ],
+        "notes": "Excluded from PD-05/06; disclosed as Tier-B 220-macro quad-core scale-up in BlackParrot family."
+      }
+    ]
+  },
+  "frozen_baseline_artifacts": [
+    {
+      "artifact_id": "pd01_physical_profile_summary",
+      "module": "EDA-PD-01",
+      "relative_path": "EDA-PD-01/reports/physical_profile_summary.csv",
+      "sha256": "8207422b867ef6541027ff38f1c7800ed979b2515d6bb3719a453e02134a4520",
+      "size_bytes": 1332,
+      "role": "Development baseline static layout profile summary"
+    },
+    {
+      "artifact_id": "pd03_knowledge_base_v1",
+      "module": "EDA-PD-03",
+      "relative_path": "EDA-PD-03/data/knowledge_base_v1.json",
+      "sha256": "27a3bb7bb03cb59b7ef96b1eb13cc384747bdc23170fde23d245ea5e9dcaa2a1",
+      "size_bytes": 166245,
+      "role": "Frozen 48-entry static expert knowledge base"
+    },
+    {
+      "artifact_id": "pd03_source_registry",
+      "module": "EDA-PD-03",
+      "relative_path": "EDA-PD-03/data/source_registry.json",
+      "sha256": "ceff3a2618945aed31dd877f4c0141abf4afaf509986379d7ad27ff0fe7c2687",
+      "size_bytes": 18107,
+      "role": "Frozen KB source traceability registry"
+    },
+    {
+      "artifact_id": "pd03_eval_benchmark_v1",
+      "module": "EDA-PD-03",
+      "relative_path": "EDA-PD-03/eval/benchmark_v1.json",
+      "sha256": "b689bbd4ed615b21b2fe594c4464621879efa72b9ded5731e99b2badec64322a",
+      "size_bytes": 50491,
+      "role": "Retrieval evaluation benchmark (76 queries)"
+    },
+    {
+      "artifact_id": "pd04_modelspec_rules_v1",
+      "module": "EDA-PD-04",
+      "relative_path": "EDA-PD-04/data/modelspec_rules_v1.json",
+      "sha256": "d9ee00273c1eab5aaf8388e8b60e2e651d75c252f898cc747dd0a5c18147bcfc",
+      "size_bytes": 50422,
+      "role": "Frozen 19-rule ModelSpec constraint & objective catalog"
+    },
+    {
+      "artifact_id": "pd05_sweep_matrix_v1",
+      "module": "EDA-PD-05",
+      "relative_path": "EDA-PD-05/data/sweep_matrix_v1.json",
+      "sha256": "63704146996127d7e29a81441ec0d35cfdbdf476412319072cad6bb157a8cb72",
+      "size_bytes": 33390,
+      "role": "36-run development-set sweep matrix"
+    },
+    {
+      "artifact_id": "pd05_early_stop_calibration_v1",
+      "module": "EDA-PD-05",
+      "relative_path": "EDA-PD-05/reports/early_stop_calibration_v1.json",
+      "sha256": "03d67d29bf8d5f5d1ed297792cdbae6611edeedbef91edf213fb2ccc7d2934ae",
+      "size_bytes": 3523,
+      "role": "Development-set early-stop threshold calibration"
+    },
+    {
+      "artifact_id": "pd06_demo_overlay_kb",
+      "module": "EDA-PD-06",
+      "relative_path": "EDA-PD-06/reports/demo_overlay_kb.json",
+      "sha256": "87d3c99b3711cf471bcedf928f19c3d031780147917d0ed164f00caaf1bfd5fe",
+      "size_bytes": 7929,
+      "role": "Pre-holdout verified Reflexion overlay KB snapshot"
+    },
+    {
+      "artifact_id": "pd06_promotion_audit_log",
+      "module": "EDA-PD-06",
+      "relative_path": "EDA-PD-06/reports/promotion_audit_log.jsonl",
+      "sha256": "b7f7511e770497c7847202e5100ae9d7bce2192a10ba7ae05f67c17585838317",
+      "size_bytes": 10519,
+      "role": "Pre-holdout 8-gate admission audit log"
+    }
+  ],
+  "isolation_audit_summary": {
+    "all_passed": true,
+    "pd03_kb_holdout_leak_count": 0,
+    "pd05_sweep_holdout_leak_count": 0,
+    "pd05_calibration_holdout_leak_count": 0,
+    "pd06_overlay_holdout_leak_count": 0,
+    "pd06_gate_holdout_block_verified": true,
+    "dev_family_overlap_disclosed": true
+  },
+  "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3"
+}

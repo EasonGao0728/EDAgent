@@ -1,0 +1,203 @@
+{
+  "schema_version": "pd08-midterm-asset-manifest-v1",
+  "generated_at": "2026-12-13T01:55:00+08:00",
+  "owner": "汤彬武（东南大学 SRTP · 4. 物理设计与知识库）",
+  "module_scope": "EDA-PD-01 ~ EDA-PD-08 中期答辩成果总包",
+  "upstream_integrity_audit": {
+    "all_checksum_manifests_passed": true,
+    "total_verified_files": 119,
+    "failed_files": [],
+    "modules": [
+      {
+        "module_id": "EDA-PD-01",
+        "status": "LOCAL_READY_PENDING_SERVER",
+        "checksum_entries": 23,
+        "verified_ok": true,
+        "notes": "物理基线与输入冻结完成；仅余 E4-L2 待服务器磁盘 >=20 GB"
+      },
+      {
+        "module_id": "EDA-PD-02",
+        "status": "DRAFT_PENDING_REVIEW",
+        "checksum_entries": 0,
+        "verified_ok": true,
+        "notes": "三套接口 Schema 与 10/10 单测完成，待智能体板块签认"
+      },
+      {
+        "module_id": "EDA-PD-03",
+        "status": "COMPLETE",
+        "checksum_entries": 15,
+        "verified_ok": true,
+        "notes": "48 条专家知识库与检索器完成（Recall@3=1.0, 版本拦截=100%）"
+      },
+      {
+        "module_id": "EDA-PD-04",
+        "status": "COMPLETE",
+        "checksum_entries": 23,
+        "verified_ok": true,
+        "notes": "19 条 ModelSpec 规则库与独立检查器完成（11/11 冲突零放松，4/4 iEDA 轨道通过）"
+      },
+      {
+        "module_id": "EDA-PD-05",
+        "status": "LOCAL_READY_PENDING_SERVER",
+        "checksum_entries": 13,
+        "verified_ok": true,
+        "notes": "36 组开发集矩阵与首版历史早停标定完成；真机扫描待磁盘 >=20 GB"
+      },
+      {
+        "module_id": "EDA-PD-06",
+        "status": "LOCAL_READY_PENDING_SERVER",
+        "checksum_entries": 18,
+        "verified_ok": true,
+        "notes": "双层 Reflexion 与 8 重门禁闭环完成（10/10 对抗拦截）；30+ 真机批量入库待 PD-05"
+      },
+      {
+        "module_id": "EDA-PD-07",
+        "status": "LOCAL_READY_PENDING_SERVER",
+        "checksum_entries": 21,
+        "verified_ok": true,
+        "notes": "留出集两层冻结清单（9a7534ae93cc）、消融协议与统计脚手架完成（9/9 单测）；实测待解锁"
+      }
+    ]
+  },
+  "kb_asset_summary": {
+    "verified_static_count": 48,
+    "verified_m4_expansion_count": 36,
+    "verified_reflexion_overlay_count": 2,
+    "total_verified_active_entries": 86,
+    "m4_target_entries": 120,
+    "remaining_gap_to_m4_target": 34,
+    "duplicate_entry_ids": 0,
+    "holdout_leak_count": 0,
+    "category_breakdown": {
+      "literature": 18,
+      "expert_heuristic": 16,
+      "backend_doc": 14,
+      "project_api": 22,
+      "success_case": 8,
+      "failure_postmortem": 8
+    },
+    "consolidated_kb_sha256": "ab25d53bcd3d997054acc7ab9c502f5be3c286c320e338e26c38073e34bd3732",
+    "expansion_roadmap": [
+      {
+        "source_stream": "EDA-PD-05 开发集 36 组真机参数扫描经 EDA-PD-06 8 重门禁沉淀（可直接跨过 >=120 目标：86+36=122）",
+        "planned_entries": 36,
+        "dependency": "办公室服务器 /home 磁盘恢复 >= 20 GB 且 lxq_intern 空闲",
+        "verification_gate": "HostPromotionGate 8 重门禁 + EDA-PD-04 独立重算 + 留出集零泄漏校验"
+      }
+    ]
+  },
+  "key_verified_metrics": {
+    "pd01_physical_baselines": {
+      "benchmark_count": 4,
+      "full_17stage_macro_baseline": "tinyram (2 macros, 17.75% macro ratio, DRC=1041)",
+      "high_risk_macro_ratio_cases": {
+        "swerv_nangate45": 0.4742,
+        "bp_fe_orig": 0.4724,
+        "bp_fe_1p6x": 0.1843
+      },
+      "stage_matrix_coverage": "40/40 cells (37/37 non-empty SHA-256 bound), UNKNOWN=0"
+    },
+    "pd03_retrieval": {
+      "active_kb_entries": 48,
+      "eval_queries": 76,
+      "recall_at_3": 1.0,
+      "hit_at_1": 1.0,
+      "mrr_at_3": 1.0,
+      "no_match_accuracy": 1.0,
+      "version_interception_rate": 1.0,
+      "version_interception_gain_vs_pd02_pp": 90.0,
+      "source_traceability_rate": 1.0
+    },
+    "pd04_modelspec": {
+      "total_rules": 19,
+      "hard_constraints": 14,
+      "soft_preferences": 1,
+      "formal_objectives": 4,
+      "ieda_consistency_all_passed": true,
+      "conflict_cases_never_relaxed": "11/11 ABORT_SPEC_CONFLICT (relaxed=false)"
+    },
+    "pd05_early_stop_historical_calibration": {
+      "planned_dev_sweep_runs": 36,
+      "historical_calibration_samples": 5,
+      "false_stop_rate": 0.0,
+      "true_stop_recall": 1.0,
+      "saved_backend_seconds": 11401.61,
+      "saved_time_ratio": 0.956052
+    },
+    "pd06_dual_reflexion": {
+      "short_term_cross_task_leakage": 0,
+      "unverified_admitted_count": 0,
+      "overlay_entry_ids": [
+        "KB-RFL-001",
+        "KB-RFL-002"
+      ],
+      "adversarial_attacks_blocked": "10/10 (100%)"
+    },
+    "pd07_holdout_isolation": {
+      "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+      "tier_a_cases": [
+        "ariane133",
+        "ariane136"
+      ],
+      "tier_b_cases": [
+        "bp_be",
+        "bp_multi",
+        "bp",
+        "bp_quad"
+      ],
+      "isolation_audit_all_passed": true,
+      "pd06_gate_holdout_probes_blocked": "5/5"
+    }
+  },
+  "pending_server_unlock_items": [
+    "办公室服务器 /home 磁盘清理至 >= 20 GB（2026-12-13 实测仅余 12 GB，100% 已用）且 lxq_intern 空闲",
+    "EDA-PD-01 E4-L2 受控微扰回读：cd D:\\YT\\SRTP-EDA\\EDA-PD-01 && py -3 .\\scripts\\run_e4.py --run-l2",
+    "EDA-PD-05 开发集 36 组真机扫描与早停再标定：cd D:\\YT\\SRTP-EDA\\EDA-PD-05 && py -3 .\\src\\sweep_runner.py --execute",
+    "EDA-PD-06 批量沉淀 36 组真机知识条目以跨过 M4 >=120 条目标（当前已核验 86 条，余缺口 34 条）",
+    "协同高熙辰/潘岩/万俊翔在留出集完成 EDA-PD-07 三组 x >=3 次真实运行并产出 LIVE_SERVER_VERIFIED 报告"
+  ],
+  "deliverables_index": [
+    {
+      "deliverable_id": "DEL-01",
+      "title": "中期资产清单与已核验知识库总包（86 条实证条目 = 48 基线 + 2 Reflexion + 36 M4 静扩）",
+      "relative_path": "data/kb_assets_consolidated_v1.json",
+      "kind": "knowledge_asset_bundle",
+      "status": "VERIFIED_LOCAL_86_OF_120_PENDING_PD05"
+    },
+    {
+      "deliverable_id": "DEL-02",
+      "title": "中期答辩工作台四幕可复现演示脚本与运行回执",
+      "relative_path": "reports/workbench_demo_transcript.json",
+      "kind": "reproducible_demo",
+      "status": "LIVE_LOCAL_VERIFIED"
+    },
+    {
+      "deliverable_id": "DEL-03",
+      "title": "离线单文件交互式答辩工作台展示页（零外部 CDN 依赖）",
+      "relative_path": "reports/midterm_workbench_showcase.html",
+      "kind": "interactive_showcase_html",
+      "status": "LIVE_LOCAL_VERIFIED"
+    },
+    {
+      "deliverable_id": "DEL-04",
+      "title": "国家发明专利技术交底书初稿（Markdown + Word .docx 正式版）",
+      "relative_path": "docs/PATENT_DISCLOSURE_EXCLUDED_PRE_FILING.md",
+      "kind": "patent_disclosure_docx",
+      "status": "EXCLUDED_FROM_PUBLIC_REPO_PRE_FILING"
+    },
+    {
+      "deliverable_id": "DEL-05",
+      "title": "12 页 16:9 中期答辩正式演示文稿（.pptx 含演讲者备注）",
+      "relative_path": "docs/EDA-PD-08_中期答辩演示文稿_物理设计与知识库.pptx",
+      "kind": "defense_slides_pptx",
+      "status": "COMPLETE_V1"
+    },
+    {
+      "deliverable_id": "DEL-06",
+      "title": "物理设计与知识库板块中期实验总报告与 86 条检索回归评测",
+      "relative_path": "reports/EDA-PD-08_中期实验总报告_物理设计与知识库.md",
+      "kind": "midterm_technical_report",
+      "status": "COMPLETE_WITH_PENDING_DISCLOSURE"
+    }
+  ]
+}

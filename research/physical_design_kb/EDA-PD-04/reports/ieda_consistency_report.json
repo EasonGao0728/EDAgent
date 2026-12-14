@@ -1,0 +1,194 @@
+{
+  "tracks": {
+    "track_a_tinyram_ieda_def": {
+      "passed": true,
+      "native_parity_status": "PASS",
+      "ieda_equivalent_flags": {
+        "core_range_ok": true,
+        "overlap_ok": true,
+        "row_site_alignment_ok": true,
+        "power_alignment_ok": true,
+        "ieda_native_subset_passed": true
+      },
+      "expected_acceptance_passed": true,
+      "physical_extension_status": "FAIL_HARD_CONSTRAINT",
+      "physical_extension_violated_rules": [
+        "MS-CHANNEL_WIDTH",
+        "MS-MACRO_HALO"
+      ],
+      "tinyram_observed_channel_um": 3.9425,
+      "tinyram_halo_stdcell_intrusions": 552
+    },
+    "track_b_tinyram_fault_mutations": {
+      "passed": true,
+      "cases": [
+        {
+          "case": "out_of_core",
+          "passed": true,
+          "expected_rule": "MS-CORE_BOUNDARY",
+          "actual_rules": [
+            "MS-CORE_BOUNDARY"
+          ]
+        },
+        {
+          "case": "macro_overlap",
+          "passed": true,
+          "expected_rule": "MS-NON_OVERLAP",
+          "actual_rules": [
+            "MS-NON_OVERLAP"
+          ]
+        },
+        {
+          "case": "stdcell_off_site",
+          "passed": true,
+          "expected_rule": "MS-GRID",
+          "actual_rules": [
+            "MS-GRID"
+          ]
+        },
+        {
+          "case": "stdcell_power_orient_mismatch",
+          "passed": true,
+          "expected_rule": "MS-GRID",
+          "actual_rules": [
+            "MS-GRID"
+          ]
+        },
+        {
+          "case": "fixed_macro_moved",
+          "passed": true,
+          "expected_rule": "MS-FIXED_MACROS",
+          "actual_rules": [
+            "MS-FIXED_MACROS"
+          ]
+        },
+        {
+          "case": "def_blockage_intrusion",
+          "passed": true,
+          "expected_rule": "MS-BLOCKAGES",
+          "actual_rules": [
+            "MS-BLOCKAGES"
+          ]
+        }
+      ]
+    },
+    "track_c_pd01_benchmarks": {
+      "passed": true,
+      "cases": [
+        {
+          "case": "sky130_sram_pair",
+          "expected_pass": true,
+          "actual_pass": true,
+          "status": "PASS",
+          "macro_area_ratio": 0.096518,
+          "violated_rule_ids": [],
+          "passed": true
+        },
+        {
+          "case": "tinyram",
+          "expected_pass": true,
+          "actual_pass": true,
+          "status": "PASS",
+          "macro_area_ratio": 0.177481,
+          "violated_rule_ids": [],
+          "passed": true
+        },
+        {
+          "case": "swerv_nangate45",
+          "expected_pass": false,
+          "actual_pass": false,
+          "status": "ABORT_SPEC_CONFLICT",
+          "macro_area_ratio": 0.474169,
+          "violated_rule_ids": [
+            "MS-CORE_BOUNDARY",
+            "MS-MACRO_AREA_RATIO_CAP"
+          ],
+          "passed": true
+        },
+        {
+          "case": "bp_fe",
+          "expected_pass": false,
+          "actual_pass": false,
+          "status": "ABORT_SPEC_CONFLICT",
+          "macro_area_ratio": 0.472411,
+          "violated_rule_ids": [
+            "MS-CORE_BOUNDARY",
+            "MS-MACRO_AREA_RATIO_CAP"
+          ],
+          "passed": true
+        },
+        {
+          "case": "bp_fe_1p6x",
+          "expected_pass": true,
+          "actual_pass": true,
+          "status": "PASS",
+          "macro_area_ratio": 0.184285,
+          "violated_rule_ids": [],
+          "passed": true
+        }
+      ]
+    },
+    "track_d_l0_toy_geometry_parity": {
+      "passed": true,
+      "cases": [
+        {
+          "case": "connected_groups:baseline",
+          "legacy_passed": true,
+          "pd04_passed": true,
+          "hpwl_match": true,
+          "passed": true
+        },
+        {
+          "case": "connected_groups:outside_core",
+          "legacy_passed": false,
+          "pd04_passed": false,
+          "hpwl_match": true,
+          "passed": true
+        },
+        {
+          "case": "connected_groups:overlap_spacing",
+          "legacy_passed": false,
+          "pd04_passed": false,
+          "hpwl_match": true,
+          "passed": true
+        },
+        {
+          "case": "connected_groups:off_grid",
+          "legacy_passed": false,
+          "pd04_passed": false,
+          "hpwl_match": true,
+          "passed": true
+        },
+        {
+          "case": "blocked_channel:baseline",
+          "legacy_passed": true,
+          "pd04_passed": true,
+          "hpwl_match": true,
+          "passed": true
+        },
+        {
+          "case": "blocked_channel:outside_core",
+          "legacy_passed": false,
+          "pd04_passed": false,
+          "hpwl_match": true,
+          "passed": true
+        },
+        {
+          "case": "blocked_channel:overlap_spacing",
+          "legacy_passed": false,
+          "pd04_passed": false,
+          "hpwl_match": true,
+          "passed": true
+        },
+        {
+          "case": "blocked_channel:off_grid",
+          "legacy_passed": false,
+          "pd04_passed": false,
+          "hpwl_match": true,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "all_passed": true
+}

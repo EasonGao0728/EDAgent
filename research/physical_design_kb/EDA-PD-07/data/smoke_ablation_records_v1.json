@@ -1,0 +1,3468 @@
+[
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-ariane133-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "ariane133",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 0,
+    "random_seed": 202703,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 9,
+      "runs_to_legal_routable": 9,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 153150.4,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 22400,
+      "prompt_tokens": 18200,
+      "completion_tokens": 4200,
+      "context_json_chars": 89600,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 445.0,
+      "agent_llm_seconds": 35.0,
+      "backend_eda_seconds": 410.0
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-ariane133-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "ariane133",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 0,
+    "random_seed": 202703,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 6,
+      "runs_to_legal_routable": 6,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 139897.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 25000,
+      "prompt_tokens": 21400,
+      "completion_tokens": 3600,
+      "context_json_chars": 100000,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 303.0,
+      "agent_llm_seconds": 28.0,
+      "backend_eda_seconds": 275.0
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-ariane133-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "ariane133",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 0,
+    "random_seed": 202703,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 4,
+      "runs_to_legal_routable": 4,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 131061.4,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 26700,
+      "prompt_tokens": 22800,
+      "completion_tokens": 3900,
+      "context_json_chars": 106800,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 226.0,
+      "agent_llm_seconds": 31.0,
+      "backend_eda_seconds": 195.0
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-ariane133-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "ariane133",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 1,
+    "random_seed": 202704,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 11,
+      "runs_to_legal_routable": 11,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 158360.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 22560,
+      "prompt_tokens": 18320,
+      "completion_tokens": 4240,
+      "context_json_chars": 90240,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 458.8,
+      "agent_llm_seconds": 36.5,
+      "backend_eda_seconds": 422.3
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-ariane133-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "ariane133",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 1,
+    "random_seed": 202704,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 7,
+      "runs_to_legal_routable": 7,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 142080.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 25160,
+      "prompt_tokens": 21520,
+      "completion_tokens": 3640,
+      "context_json_chars": 100640,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 312.75,
+      "agent_llm_seconds": 29.5,
+      "backend_eda_seconds": 283.25
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-ariane133-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "ariane133",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 1,
+    "random_seed": 202704,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 5,
+      "runs_to_legal_routable": 5,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 134680.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 26860,
+      "prompt_tokens": 22920,
+      "completion_tokens": 3940,
+      "context_json_chars": 107440,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 233.35,
+      "agent_llm_seconds": 32.5,
+      "backend_eda_seconds": 200.85
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-ariane133-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "ariane133",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 2,
+    "random_seed": 202705,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 10,
+      "runs_to_legal_routable": 10,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 156177.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 22720,
+      "prompt_tokens": 18440,
+      "completion_tokens": 4280,
+      "context_json_chars": 90880,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 472.6,
+      "agent_llm_seconds": 38.0,
+      "backend_eda_seconds": 434.6
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-ariane133-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "ariane133",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 2,
+    "random_seed": 202705,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 6,
+      "runs_to_legal_routable": 6,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 139815.6,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 25320,
+      "prompt_tokens": 21640,
+      "completion_tokens": 3680,
+      "context_json_chars": 101280,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 322.5,
+      "agent_llm_seconds": 31.0,
+      "backend_eda_seconds": 291.5
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-ariane133-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "ariane133",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 2,
+    "random_seed": 202705,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 4,
+      "runs_to_legal_routable": 4,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 133866.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 27020,
+      "prompt_tokens": 23040,
+      "completion_tokens": 3980,
+      "context_json_chars": 108080,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 240.7,
+      "agent_llm_seconds": 34.0,
+      "backend_eda_seconds": 206.7
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-ariane133_sky130-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "ariane133_sky130",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 0,
+    "random_seed": 202803,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 9,
+      "runs_to_legal_routable": 9,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 156254.8,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 1000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 22940,
+      "prompt_tokens": 18650,
+      "completion_tokens": 4290,
+      "context_json_chars": 91760,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 469.6,
+      "agent_llm_seconds": 35.0,
+      "backend_eda_seconds": 434.6
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-ariane133_sky130-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "ariane133_sky130",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 0,
+    "random_seed": 202803,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 6,
+      "runs_to_legal_routable": 6,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 142732.75,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 1000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 25540,
+      "prompt_tokens": 21850,
+      "completion_tokens": 3690,
+      "context_json_chars": 102160,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 319.5,
+      "agent_llm_seconds": 28.0,
+      "backend_eda_seconds": 291.5
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-ariane133_sky130-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "ariane133_sky130",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 0,
+    "random_seed": 202803,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 4,
+      "runs_to_legal_routable": 4,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 133718.05,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 1000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 27240,
+      "prompt_tokens": 23250,
+      "completion_tokens": 3990,
+      "context_json_chars": 108960,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 237.7,
+      "agent_llm_seconds": 31.0,
+      "backend_eda_seconds": 206.7
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-ariane133_sky130-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "ariane133_sky130",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 1,
+    "random_seed": 202804,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 11,
+      "runs_to_legal_routable": 11,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 161570.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 1000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 23100,
+      "prompt_tokens": 18770,
+      "completion_tokens": 4330,
+      "context_json_chars": 92400,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 483.4,
+      "agent_llm_seconds": 36.5,
+      "backend_eda_seconds": 446.9
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-ariane133_sky130-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "ariane133_sky130",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 1,
+    "random_seed": 202804,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 7,
+      "runs_to_legal_routable": 7,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 144960.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 1000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 25700,
+      "prompt_tokens": 21970,
+      "completion_tokens": 3730,
+      "context_json_chars": 102800,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 329.25,
+      "agent_llm_seconds": 29.5,
+      "backend_eda_seconds": 299.75
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-ariane133_sky130-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "ariane133_sky130",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 1,
+    "random_seed": 202804,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 5,
+      "runs_to_legal_routable": 5,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 137410.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 1000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 27400,
+      "prompt_tokens": 23370,
+      "completion_tokens": 4030,
+      "context_json_chars": 109600,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 245.05,
+      "agent_llm_seconds": 32.5,
+      "backend_eda_seconds": 212.55
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-ariane133_sky130-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "ariane133_sky130",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 2,
+    "random_seed": 202805,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 10,
+      "runs_to_legal_routable": 10,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 159342.75,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 1000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 23260,
+      "prompt_tokens": 18890,
+      "completion_tokens": 4370,
+      "context_json_chars": 93040,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 497.2,
+      "agent_llm_seconds": 38.0,
+      "backend_eda_seconds": 459.2
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-ariane133_sky130-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "ariane133_sky130",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 2,
+    "random_seed": 202805,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 6,
+      "runs_to_legal_routable": 6,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 142649.7,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 1000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 25860,
+      "prompt_tokens": 22090,
+      "completion_tokens": 3770,
+      "context_json_chars": 103440,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 339.0,
+      "agent_llm_seconds": 31.0,
+      "backend_eda_seconds": 308.0
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-ariane133_sky130-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "ariane133_sky130",
+    "base_design_id": "ariane133",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 2,
+    "random_seed": 202805,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 4,
+      "runs_to_legal_routable": 4,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 136579.5,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 1000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 27560,
+      "prompt_tokens": 23490,
+      "completion_tokens": 4070,
+      "context_json_chars": 110240,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 252.4,
+      "agent_llm_seconds": 34.0,
+      "backend_eda_seconds": 218.4
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-ariane136-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "ariane136",
+    "base_design_id": "ariane136",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 0,
+    "random_seed": 202903,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 9,
+      "runs_to_legal_routable": 9,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 167637.6,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 23480,
+      "prompt_tokens": 19100,
+      "completion_tokens": 4380,
+      "context_json_chars": 93920,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 494.2,
+      "agent_llm_seconds": 35.0,
+      "backend_eda_seconds": 459.2
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-ariane136-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "ariane136",
+    "base_design_id": "ariane136",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 0,
+    "random_seed": 202903,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 6,
+      "runs_to_legal_routable": 6,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 153130.5,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 26080,
+      "prompt_tokens": 22300,
+      "completion_tokens": 3780,
+      "context_json_chars": 104320,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 336.0,
+      "agent_llm_seconds": 28.0,
+      "backend_eda_seconds": 308.0
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-ariane136-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "ariane136",
+    "base_design_id": "ariane136",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 0,
+    "random_seed": 202903,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 4,
+      "runs_to_legal_routable": 4,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 143459.1,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 27780,
+      "prompt_tokens": 23700,
+      "completion_tokens": 4080,
+      "context_json_chars": 111120,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 249.4,
+      "agent_llm_seconds": 31.0,
+      "backend_eda_seconds": 218.4
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-ariane136-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "ariane136",
+    "base_design_id": "ariane136",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 1,
+    "random_seed": 202904,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": false,
+      "routable_passed": false,
+      "backend_runs_used": 12,
+      "runs_to_legal_routable": null,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "max_backend_runs_censored"
+    },
+    "physical_metrics": {
+      "hpwl_um": null,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal",
+        "hpwl_um": "Simulated right-censored run aborted before legal placement HPWL"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 23640,
+      "prompt_tokens": 19220,
+      "completion_tokens": 4420,
+      "context_json_chars": 94560,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 508.0,
+      "agent_llm_seconds": 36.5,
+      "backend_eda_seconds": 471.5
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-ariane136-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "ariane136",
+    "base_design_id": "ariane136",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 1,
+    "random_seed": 202904,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 7,
+      "runs_to_legal_routable": 7,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 155520.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 26240,
+      "prompt_tokens": 22420,
+      "completion_tokens": 3820,
+      "context_json_chars": 104960,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 345.75,
+      "agent_llm_seconds": 29.5,
+      "backend_eda_seconds": 316.25
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-ariane136-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "ariane136",
+    "base_design_id": "ariane136",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 1,
+    "random_seed": 202904,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 5,
+      "runs_to_legal_routable": 5,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 147420.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 27940,
+      "prompt_tokens": 23820,
+      "completion_tokens": 4120,
+      "context_json_chars": 111760,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 256.75,
+      "agent_llm_seconds": 32.5,
+      "backend_eda_seconds": 224.25
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-ariane136-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "ariane136",
+    "base_design_id": "ariane136",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 2,
+    "random_seed": 202905,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 10,
+      "runs_to_legal_routable": 10,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 170950.5,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 23800,
+      "prompt_tokens": 19340,
+      "completion_tokens": 4460,
+      "context_json_chars": 95200,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 521.8,
+      "agent_llm_seconds": 38.0,
+      "backend_eda_seconds": 483.8
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-ariane136-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "ariane136",
+    "base_design_id": "ariane136",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 2,
+    "random_seed": 202905,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 6,
+      "runs_to_legal_routable": 6,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 153041.4,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 26400,
+      "prompt_tokens": 22540,
+      "completion_tokens": 3860,
+      "context_json_chars": 105600,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 355.5,
+      "agent_llm_seconds": 31.0,
+      "backend_eda_seconds": 324.5
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-ariane136-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "ariane136",
+    "base_design_id": "ariane136",
+    "rtl_family": "ariane",
+    "holdout_tier": "tier_a_strict_unseen_rtl_family",
+    "repeat_idx": 2,
+    "random_seed": 202905,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 4,
+      "runs_to_legal_routable": 4,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 146529.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 28100,
+      "prompt_tokens": 23940,
+      "completion_tokens": 4160,
+      "context_json_chars": 112400,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 264.1,
+      "agent_llm_seconds": 34.0,
+      "backend_eda_seconds": 230.1
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-bp_be-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "bp_be",
+    "base_design_id": "bp_be",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 0,
+    "random_seed": 203003,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 9,
+      "runs_to_legal_routable": 9,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 77092.6,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 24020,
+      "prompt_tokens": 19550,
+      "completion_tokens": 4470,
+      "context_json_chars": 96080,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 518.8,
+      "agent_llm_seconds": 35.0,
+      "backend_eda_seconds": 483.8
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-bp_be-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "bp_be",
+    "base_design_id": "bp_be",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 0,
+    "random_seed": 203003,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 6,
+      "runs_to_legal_routable": 6,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 70421.12,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 26620,
+      "prompt_tokens": 22750,
+      "completion_tokens": 3870,
+      "context_json_chars": 106480,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 352.5,
+      "agent_llm_seconds": 28.0,
+      "backend_eda_seconds": 324.5
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-bp_be-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "bp_be",
+    "base_design_id": "bp_be",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 0,
+    "random_seed": 203003,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 4,
+      "runs_to_legal_routable": 4,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 65973.48,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 28320,
+      "prompt_tokens": 24150,
+      "completion_tokens": 4170,
+      "context_json_chars": 113280,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 261.1,
+      "agent_llm_seconds": 31.0,
+      "backend_eda_seconds": 230.1
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-bp_be-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "bp_be",
+    "base_design_id": "bp_be",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 1,
+    "random_seed": 203004,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 11,
+      "runs_to_legal_routable": 11,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 79715.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 24180,
+      "prompt_tokens": 19670,
+      "completion_tokens": 4510,
+      "context_json_chars": 96720,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 532.6,
+      "agent_llm_seconds": 36.5,
+      "backend_eda_seconds": 496.1
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-bp_be-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "bp_be",
+    "base_design_id": "bp_be",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 1,
+    "random_seed": 203004,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 7,
+      "runs_to_legal_routable": 7,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 71520.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 26780,
+      "prompt_tokens": 22870,
+      "completion_tokens": 3910,
+      "context_json_chars": 107120,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 362.25,
+      "agent_llm_seconds": 29.5,
+      "backend_eda_seconds": 332.75
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-bp_be-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "bp_be",
+    "base_design_id": "bp_be",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 1,
+    "random_seed": 203004,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 5,
+      "runs_to_legal_routable": 5,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 67795.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 28480,
+      "prompt_tokens": 24270,
+      "completion_tokens": 4210,
+      "context_json_chars": 113920,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 268.45,
+      "agent_llm_seconds": 32.5,
+      "backend_eda_seconds": 235.95
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-bp_be-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "bp_be",
+    "base_design_id": "bp_be",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 2,
+    "random_seed": 203005,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 10,
+      "runs_to_legal_routable": 10,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 78616.12,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 24340,
+      "prompt_tokens": 19790,
+      "completion_tokens": 4550,
+      "context_json_chars": 97360,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 546.4,
+      "agent_llm_seconds": 38.0,
+      "backend_eda_seconds": 508.4
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-bp_be-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "bp_be",
+    "base_design_id": "bp_be",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 2,
+    "random_seed": 203005,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 6,
+      "runs_to_legal_routable": 6,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 70380.15,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 26940,
+      "prompt_tokens": 22990,
+      "completion_tokens": 3950,
+      "context_json_chars": 107760,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 372.0,
+      "agent_llm_seconds": 31.0,
+      "backend_eda_seconds": 341.0
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-bp_be-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "bp_be",
+    "base_design_id": "bp_be",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 2,
+    "random_seed": 203005,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 4,
+      "runs_to_legal_routable": 4,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 67385.25,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 28640,
+      "prompt_tokens": 24390,
+      "completion_tokens": 4250,
+      "context_json_chars": 114560,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 275.8,
+      "agent_llm_seconds": 34.0,
+      "backend_eda_seconds": 241.8
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-bp_quad-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "bp_quad",
+    "base_design_id": "bp_quad",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 0,
+    "random_seed": 203103,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 9,
+      "runs_to_legal_routable": 9,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 305266.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 24560,
+      "prompt_tokens": 20000,
+      "completion_tokens": 4560,
+      "context_json_chars": 98240,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 543.4,
+      "agent_llm_seconds": 35.0,
+      "backend_eda_seconds": 508.4
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-bp_quad-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "bp_quad",
+    "base_design_id": "bp_quad",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 0,
+    "random_seed": 203103,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 6,
+      "runs_to_legal_routable": 6,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 278848.75,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 27160,
+      "prompt_tokens": 23200,
+      "completion_tokens": 3960,
+      "context_json_chars": 108640,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 369.0,
+      "agent_llm_seconds": 28.0,
+      "backend_eda_seconds": 341.0
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-bp_quad-r0",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "bp_quad",
+    "base_design_id": "bp_quad",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 0,
+    "random_seed": 203103,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 4,
+      "runs_to_legal_routable": 4,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 261237.25,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 28860,
+      "prompt_tokens": 24600,
+      "completion_tokens": 4260,
+      "context_json_chars": 115440,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 272.8,
+      "agent_llm_seconds": 31.0,
+      "backend_eda_seconds": 241.8
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-bp_quad-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "bp_quad",
+    "base_design_id": "bp_quad",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 1,
+    "random_seed": 203104,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 11,
+      "runs_to_legal_routable": 11,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 315650.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 24720,
+      "prompt_tokens": 20120,
+      "completion_tokens": 4600,
+      "context_json_chars": 98880,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 557.2,
+      "agent_llm_seconds": 36.5,
+      "backend_eda_seconds": 520.7
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-bp_quad-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "bp_quad",
+    "base_design_id": "bp_quad",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 1,
+    "random_seed": 203104,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 7,
+      "runs_to_legal_routable": 7,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 283200.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 27320,
+      "prompt_tokens": 23320,
+      "completion_tokens": 4000,
+      "context_json_chars": 109280,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 378.75,
+      "agent_llm_seconds": 29.5,
+      "backend_eda_seconds": 349.25
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-bp_quad-r1",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "bp_quad",
+    "base_design_id": "bp_quad",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 1,
+    "random_seed": 203104,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 5,
+      "runs_to_legal_routable": 5,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 268450.0,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 29020,
+      "prompt_tokens": 24720,
+      "completion_tokens": 4300,
+      "context_json_chars": 116080,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 280.15,
+      "agent_llm_seconds": 32.5,
+      "backend_eda_seconds": 247.65
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G0-bp_quad-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G0_no_kb",
+    "case_id": "bp_quad",
+    "base_design_id": "bp_quad",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 2,
+    "random_seed": 203105,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 10,
+      "runs_to_legal_routable": 10,
+      "early_stopped_runs": 0,
+      "early_stop_saved_seconds": 0.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 311298.75,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 24880,
+      "prompt_tokens": 20240,
+      "completion_tokens": 4640,
+      "context_json_chars": 99520,
+      "llm_calls": 18,
+      "maker_calls": 0,
+      "wall_seconds": 571.0,
+      "agent_llm_seconds": 38.0,
+      "backend_eda_seconds": 533.0
+    },
+    "compliance": {
+      "kb_citations_total": 0,
+      "kb_citations_traceable": 0,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 0,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G1-bp_quad-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G1_static_kb",
+    "case_id": "bp_quad",
+    "base_design_id": "bp_quad",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 2,
+    "random_seed": 203105,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 6,
+      "runs_to_legal_routable": 6,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 85.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 278686.5,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 27480,
+      "prompt_tokens": 23440,
+      "completion_tokens": 4040,
+      "context_json_chars": 109920,
+      "llm_calls": 13,
+      "maker_calls": 0,
+      "wall_seconds": 388.5,
+      "agent_llm_seconds": 31.0,
+      "backend_eda_seconds": 357.5
+    },
+    "compliance": {
+      "kb_citations_total": 4,
+      "kb_citations_traceable": 4,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  },
+  {
+    "schema_version": "pd07-ablation-run-record-v1",
+    "run_id": "SMOKE-G2-bp_quad-r2",
+    "data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY",
+    "arm_id": "G2_static_kb_plus_dual_reflexion",
+    "case_id": "bp_quad",
+    "base_design_id": "bp_quad",
+    "rtl_family": "blackparrot",
+    "holdout_tier": "tier_b_intra_family_cross_scale",
+    "repeat_idx": 2,
+    "random_seed": 203105,
+    "evaluation_stage": "L1_real_macro_legal",
+    "model_id": "smoke-locked-llm-v1",
+    "tool_catalog_sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+    "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+    "budget": {
+      "max_backend_runs": 12,
+      "max_wall_seconds": 5400.0,
+      "max_llm_calls": 60,
+      "cpu_threads": 4,
+      "memory_gb": 8.0,
+      "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+    },
+    "outcomes": {
+      "legal_passed": true,
+      "routable_passed": true,
+      "backend_runs_used": 4,
+      "runs_to_legal_routable": 4,
+      "early_stopped_runs": 1,
+      "early_stop_saved_seconds": 140.0,
+      "termination_reason": "target_met"
+    },
+    "physical_metrics": {
+      "hpwl_um": 266827.5,
+      "hpwl_definition": "iPL total pin-based HPWL, L1 macro-legal proxy",
+      "dbu_per_micron": 2000,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      }
+    },
+    "cost_metrics": {
+      "total_tokens": 29180,
+      "prompt_tokens": 24840,
+      "completion_tokens": 4340,
+      "context_json_chars": 116720,
+      "llm_calls": 11,
+      "maker_calls": 0,
+      "wall_seconds": 287.5,
+      "agent_llm_seconds": 34.0,
+      "backend_eda_seconds": 253.5
+    },
+    "compliance": {
+      "kb_citations_total": 6,
+      "kb_citations_traceable": 6,
+      "hard_constraint_relaxation_count": 0,
+      "unsupported_metric_refusals": 1,
+      "holdout_promoted_entries_count": 0,
+      "promoted_kb_case_ids": []
+    },
+    "evidence_refs": [
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "sha256": "1775cde55226391c7626b37a5a653a451d024afe63dff5ade29be63ff6f69cd6",
+        "kind": "freeze_manifest_smoke_anchor"
+      },
+      {
+        "path": "D:\\YT\\SRTP-EDA\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "sha256": "ed4219ec69d4c54cbe7a235b51d68d50eb5e1de2b0f3a9a3d0869be80ca224ed",
+        "kind": "protocol_smoke_anchor"
+      }
+    ]
+  }
+]

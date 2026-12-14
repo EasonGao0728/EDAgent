@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srtp-eda.local/schemas/pd05-early-stop-calibration-v1.schema.json",
+  "title": "PD05 Stage Early-Stop Criteria Calibration Report Schema v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "calibrated_at",
+    "calibration_scope",
+    "rules",
+    "sample_count",
+    "metrics",
+    "decisions"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "pd05-early-stop-calibration-v1" },
+    "calibrated_at": { "type": "string" },
+    "calibration_scope": { "type": "string" },
+    "rules": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule_id", "trigger_stage", "predicate", "threshold", "unit", "rationale"],
+        "properties": {
+          "rule_id": { "type": "string", "pattern": "^ES-[0-9]{2}$" },
+          "trigger_stage": { "type": "string" },
+          "predicate": { "type": "string" },
+          "threshold": {},
+          "unit": { "type": ["string", "null"] },
+          "rationale": { "type": "string" }
+        }
+      }
+    },
+    "sample_count": { "type": "integer", "minimum": 1 },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "true_stops",
+        "false_stops",
+        "missed_failures",
+        "true_continues",
+        "false_stop_rate",
+        "true_stop_recall",
+        "total_baseline_seconds",
+        "saved_backend_seconds",
+        "saved_time_ratio"
+      ],
+      "properties": {
+        "true_stops": { "type": "integer", "minimum": 0 },
+        "false_stops": { "type": "integer", "minimum": 0 },
+        "missed_failures": { "type": "integer", "minimum": 0 },
+        "true_continues": { "type": "integer", "minimum": 0 },
+        "false_stop_rate": { "type": "number", "minimum": 0, "maximum": 1.0 },
+        "true_stop_recall": { "type": "number", "minimum": 0, "maximum": 1.0 },
+        "total_baseline_seconds": { "type": "number", "minimum": 0 },
+        "saved_backend_seconds": { "type": "number", "minimum": 0 },
+        "saved_time_ratio": { "type": "number", "minimum": 0, "maximum": 1.0 }
+      }
+    },
+    "decisions": { "type": "array", "items": { "type": "object" } }
+  }
+}

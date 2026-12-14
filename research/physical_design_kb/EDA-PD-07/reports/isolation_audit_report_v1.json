@@ -1,0 +1,90 @@
+{
+  "schema_version": "pd07-isolation-audit-report-v1",
+  "audited_at": "2026-12-13T01:30:00+08:00",
+  "freeze_bundle_sha256": "9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3",
+  "all_passed": true,
+  "pd03_kb_audit": {
+    "entry_count": 48,
+    "holdout_leak_count": 0,
+    "holdout_leaks": [],
+    "bp_fe_shared_family_entries": [
+      "KB-LIT-006",
+      "KB-HEU-004",
+      "KB-SUC-003",
+      "KB-FP-001",
+      "KB-FAIL-001",
+      "KB-FAIL-004"
+    ]
+  },
+  "pd05_audit": {
+    "sweep_dev_cases": [
+      "tinyram",
+      "sky130_sram_pair",
+      "swerv_nangate45"
+    ],
+    "sweep_holdout_excluded": [
+      "ariane133_holdout",
+      "ariane136_holdout",
+      "bp_quad_holdout",
+      "bp_be_holdout"
+    ],
+    "sweep_run_count": 36,
+    "sweep_holdout_leak_count": 0,
+    "sweep_leaks": [],
+    "calibration_sample_count": 5,
+    "calibration_holdout_leak_count": 0,
+    "calibration_leaks": [],
+    "calibration_bp_fe_ids": [
+      "bp_fe_orig",
+      "bp_fe_1p6x_bringup"
+    ]
+  },
+  "pd06_audit": {
+    "overlay_entry_count": 2,
+    "overlay_holdout_leak_count": 0,
+    "gate_holdout_block_verified": true,
+    "gate_probes": [
+      {
+        "probe_case": "ariane133",
+        "outcome": "REJECTED",
+        "holdout_check_passed": false,
+        "rejection_codes": [
+          "holdout_case_promotion_blocked"
+        ]
+      },
+      {
+        "probe_case": "ariane133_holdout",
+        "outcome": "REJECTED",
+        "holdout_check_passed": false,
+        "rejection_codes": [
+          "holdout_case_promotion_blocked"
+        ]
+      },
+      {
+        "probe_case": "ariane136_sky130",
+        "outcome": "REJECTED",
+        "holdout_check_passed": false,
+        "rejection_codes": [
+          "holdout_case_promotion_blocked"
+        ]
+      },
+      {
+        "probe_case": "bp_quad_holdout",
+        "outcome": "REJECTED",
+        "holdout_check_passed": false,
+        "rejection_codes": [
+          "holdout_case_promotion_blocked"
+        ]
+      },
+      {
+        "probe_case": "bp_be",
+        "outcome": "REJECTED",
+        "holdout_check_passed": false,
+        "rejection_codes": [
+          "holdout_case_promotion_blocked"
+        ]
+      }
+    ]
+  },
+  "holdout_alias_count": 36
+}

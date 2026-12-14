@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srtp-eda.local/schemas/pd06-promotion-decision-v1.schema.json",
+  "title": "PD06 Long-Term Promotion Gate Decision Audit Schema v1",
+  "description": "Audit receipt emitted by the host independent promotion gate for every attempted short-term to long-term KB admission.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_id",
+    "at",
+    "short_term_reflection_id",
+    "candidate_entry_id",
+    "outcome",
+    "gate_checks",
+    "rejection_codes",
+    "host_verified",
+    "independent_check_status",
+    "evidence_hashes_verified",
+    "holdout_check_passed",
+    "kb_validator_passed",
+    "admitted_entry_sha256"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "pd06-promotion-decision-v1" },
+    "decision_id": { "type": "string", "pattern": "^PROM-[a-f0-9]{16}$" },
+    "at": { "type": "string", "minLength": 10 },
+    "short_term_reflection_id": { "type": ["string", "null"] },
+    "candidate_entry_id": { "type": "string" },
+    "outcome": { "type": "string", "enum": ["ADMITTED", "REJECTED", "SKIPPED_DUPLICATE"] },
+    "gate_checks": { "type": "object" },
+    "rejection_codes": { "type": "array", "items": { "type": "string" } },
+    "host_verified": { "type": "boolean" },
+    "independent_check_status": { "type": ["string", "null"] },
+    "evidence_hashes_verified": { "type": "boolean" },
+    "holdout_check_passed": { "type": "boolean" },
+    "kb_validator_passed": { "type": "boolean" },
+    "admitted_entry_sha256": { "type": ["string", "null"] }
+  }
+}

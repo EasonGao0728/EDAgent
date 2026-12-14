@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srtp-eda.local/schemas/pd08-midterm-asset-manifest-v1.schema.json",
+  "title": "EDA-PD-08 Midterm Delivery Asset Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "owner",
+    "module_scope",
+    "upstream_integrity_audit",
+    "kb_asset_summary",
+    "key_verified_metrics",
+    "pending_server_unlock_items",
+    "deliverables_index"
+  ],
+  "properties": {
+    "schema_version": { "const": "pd08-midterm-asset-manifest-v1" },
+    "generated_at": { "type": "string", "minLength": 10 },
+    "owner": { "type": "string", "minLength": 1 },
+    "module_scope": { "type": "string", "minLength": 1 },
+    "upstream_integrity_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_checksum_manifests_passed",
+        "total_verified_files",
+        "failed_files",
+        "modules"
+      ],
+      "properties": {
+        "all_checksum_manifests_passed": { "type": "boolean" },
+        "total_verified_files": { "type": "integer", "minimum": 1 },
+        "failed_files": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "modules": {
+          "type": "array",
+          "minItems": 7,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["module_id", "status", "checksum_entries", "verified_ok", "notes"],
+            "properties": {
+              "module_id": { "type": "string", "minLength": 1 },
+              "status": { "enum": ["COMPLETE", "LOCAL_READY_PENDING_SERVER", "DRAFT_PENDING_REVIEW"] },
+              "checksum_entries": { "type": "integer", "minimum": 0 },
+              "verified_ok": { "type": "boolean" },
+              "notes": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "kb_asset_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verified_static_count",
+        "verified_m4_expansion_count",
+        "verified_reflexion_overlay_count",
+        "total_verified_active_entries",
+        "m4_target_entries",
+        "remaining_gap_to_m4_target",
+        "duplicate_entry_ids",
+        "holdout_leak_count",
+        "category_breakdown",
+        "consolidated_kb_sha256",
+        "expansion_roadmap"
+      ],
+      "properties": {
+        "verified_static_count": { "type": "integer", "minimum": 1 },
+        "verified_m4_expansion_count": { "type": "integer", "minimum": 0 },
+        "verified_reflexion_overlay_count": { "type": "integer", "minimum": 0 },
+        "total_verified_active_entries": { "type": "integer", "minimum": 1 },
+        "m4_target_entries": { "type": "integer", "minimum": 120 },
+        "remaining_gap_to_m4_target": { "type": "integer", "minimum": 0 },
+        "duplicate_entry_ids": { "type": "integer", "const": 0 },
+        "holdout_leak_count": { "type": "integer", "const": 0 },
+        "category_breakdown": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "consolidated_kb_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "expansion_roadmap": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source_stream", "planned_entries", "dependency", "verification_gate"],
+            "properties": {
+              "source_stream": { "type": "string", "minLength": 1 },
+              "planned_entries": { "type": "integer", "minimum": 1 },
+              "dependency": { "type": "string", "minLength": 1 },
+              "verification_gate": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "key_verified_metrics": { "type": "object" },
+    "pending_server_unlock_items": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "deliverables_index": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["deliverable_id", "title", "relative_path", "kind", "status"],
+        "properties": {
+          "deliverable_id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "relative_path": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

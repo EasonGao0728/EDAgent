@@ -1,0 +1,2 @@
+# Preserve exact bytes across Windows/macOS/Linux so SHA256SUMS.txt and PD-07 freeze_bundle_sha256 remain identical on every OS.
+* -text

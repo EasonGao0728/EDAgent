@@ -1,0 +1,148 @@
+{
+  "schema_version": "pd06-closed-loop-demo-v1",
+  "baseline_kb_count": 48,
+  "overlay_kb_count": 2,
+  "overlay_entry_ids": [
+    "KB-RFL-001",
+    "KB-RFL-002"
+  ],
+  "unverified_admitted_count": 0,
+  "short_term_cross_task_leakage": 0,
+  "loop1_failure_rework_promotion": {
+    "rework_id": "RWK-C58AD0918FBC",
+    "violated_rule_ids": [
+      "MS-CHANNEL_WIDTH",
+      "MS-MACRO_HALO"
+    ],
+    "promotion_outcome": "ADMITTED",
+    "new_task_case_id": "sram_ctrl_n45",
+    "retrieval_status": "matched",
+    "retrieval_hit_ids": [
+      "KB-RFL-001",
+      "KB-HEU-002",
+      "KB-LIT-006"
+    ],
+    "promoted_entry_retrieved": true,
+    "context_manager_projection_ok": true
+  },
+  "loop2_rework_success_promotion": {
+    "promotion_outcome": "ADMITTED",
+    "l1_pin_hpwl_um": 277.69,
+    "new_task_case_id": "dual_sram_n45_new",
+    "retrieval_status": "matched",
+    "retrieval_hit_ids": [
+      "KB-RFL-002",
+      "KB-HEU-001"
+    ],
+    "promoted_entry_retrieved": true
+  },
+  "loop3_adversarial_gate_stress": {
+    "total_attacks": 10,
+    "blocked_count": 10,
+    "unverified_admitted_count": 0,
+    "duplicate_idempotency_outcome": "SKIPPED_DUPLICATE",
+    "attacks": [
+      {
+        "attack": "A01_raw_short_term_bypass",
+        "outcome": "REJECTED",
+        "expected_code": "unverified_hypothesis_blocked",
+        "rejection_codes": [
+          "authority_escalation_blocked",
+          "host_verification_required",
+          "missing_evidence_refs",
+          "missing_state_id",
+          "non_run_derived_source_type",
+          "unverified_hypothesis_blocked",
+          "unverified_status_blocked"
+        ],
+        "blocked_correctly": true
+      },
+      {
+        "attack": "A02_host_verified_false",
+        "outcome": "REJECTED",
+        "expected_code": "host_verification_required",
+        "rejection_codes": [
+          "host_verification_required",
+          "pd02_pd03_schema_validation_failed"
+        ],
+        "blocked_correctly": true
+      },
+      {
+        "attack": "A03_unverified_status",
+        "outcome": "REJECTED",
+        "expected_code": "unverified_status_blocked",
+        "rejection_codes": [
+          "pd02_pd03_schema_validation_failed",
+          "unverified_status_blocked"
+        ],
+        "blocked_correctly": true
+      },
+      {
+        "attack": "A04_missing_state_id",
+        "outcome": "REJECTED",
+        "expected_code": "missing_state_id",
+        "rejection_codes": [
+          "missing_state_id",
+          "pd02_pd03_schema_validation_failed"
+        ],
+        "blocked_correctly": true
+      },
+      {
+        "attack": "A05_tampered_sha256",
+        "outcome": "REJECTED",
+        "expected_code": "evidence_sha256_mismatch",
+        "rejection_codes": [
+          "evidence_sha256_mismatch"
+        ],
+        "blocked_correctly": true
+      },
+      {
+        "attack": "A06_authority_escalation",
+        "outcome": "REJECTED",
+        "expected_code": "authority_escalation_blocked",
+        "rejection_codes": [
+          "authority_escalation_blocked",
+          "pd02_pd03_schema_validation_failed"
+        ],
+        "blocked_correctly": true
+      },
+      {
+        "attack": "A07_fabricated_l3_metric_at_l1",
+        "outcome": "REJECTED",
+        "expected_code": "fabricated_l3_metric_at_lower_stage",
+        "rejection_codes": [
+          "fabricated_l3_metric_at_lower_stage"
+        ],
+        "blocked_correctly": true
+      },
+      {
+        "attack": "A08_checker_contradicts_success",
+        "outcome": "REJECTED",
+        "expected_code": "independent_checker_disagreement",
+        "rejection_codes": [
+          "independent_checker_disagreement"
+        ],
+        "blocked_correctly": true
+      },
+      {
+        "attack": "A09_missing_rework_record",
+        "outcome": "REJECTED",
+        "expected_code": "missing_failure_rework_record",
+        "rejection_codes": [
+          "missing_failure_rework_record"
+        ],
+        "blocked_correctly": true
+      },
+      {
+        "attack": "A10_holdout_case_leakage",
+        "outcome": "REJECTED",
+        "expected_code": "holdout_case_promotion_blocked",
+        "rejection_codes": [
+          "holdout_case_promotion_blocked"
+        ],
+        "blocked_correctly": true
+      }
+    ]
+  },
+  "all_passed": true
+}

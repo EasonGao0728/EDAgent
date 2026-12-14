@@ -1,0 +1,195 @@
+{
+  "schema_version": "pd01-profile-v1",
+  "case_id": "sky130_sram_pair",
+  "status": "observed",
+  "source_mode": "verilog_netlist_and_lef_sdc",
+  "collected_at": "2026-12-12T23:56:38+08:00",
+  "top": "gcd",
+  "units_dbu_per_micron": 1000,
+  "manifest_consistency_checks": [
+    {
+      "check": "macro_names_vs_manifest",
+      "expected": [
+        "mem0",
+        "mem1"
+      ],
+      "actual": [
+        "mem0",
+        "mem1"
+      ],
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "instances": {
+      "value": 66,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e)",
+      "reason": null
+    },
+    "stdcells": {
+      "value": 64,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_fd_sc_hs_merged.lef (sha256:bcf8e2f0c90417b4); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_sram_1rw1r_44x64_8.lef (sha256:d7b002a00fb84d9b)",
+      "reason": null
+    },
+    "hard_macros": {
+      "value": 2,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_fd_sc_hs_merged.lef (sha256:bcf8e2f0c90417b4); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_sram_1rw1r_44x64_8.lef (sha256:d7b002a00fb84d9b)",
+      "reason": null
+    },
+    "macro_masters": {
+      "value": {
+        "mem0": "sky130_sram_1rw1r_44x64_8",
+        "mem1": "sky130_sram_1rw1r_44x64_8"
+      },
+      "unit": "instance->master",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_fd_sc_hs_merged.lef (sha256:bcf8e2f0c90417b4); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_sram_1rw1r_44x64_8.lef (sha256:d7b002a00fb84d9b)",
+      "reason": null
+    },
+    "macro_sizes": {
+      "value": {
+        "sky130_sram_1rw1r_44x64_8": {
+          "count": 2,
+          "width_um": 445.24,
+          "height_um": 237.415,
+          "area_um2": 105706.6546
+        }
+      },
+      "unit": "um / um^2",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_fd_sc_hs_merged.lef (sha256:bcf8e2f0c90417b4); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_sram_1rw1r_44x64_8.lef (sha256:d7b002a00fb84d9b)",
+      "reason": null
+    },
+    "stdcell_area": {
+      "value": 409.1904,
+      "unit": "um^2",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_fd_sc_hs_merged.lef (sha256:bcf8e2f0c90417b4); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_sram_1rw1r_44x64_8.lef (sha256:d7b002a00fb84d9b)",
+      "reason": null
+    },
+    "macro_area": {
+      "value": 211413.3092,
+      "unit": "um^2",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_fd_sc_hs_merged.lef (sha256:bcf8e2f0c90417b4); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_sram_1rw1r_44x64_8.lef (sha256:d7b002a00fb84d9b)",
+      "reason": null
+    },
+    "core_area": {
+      "value": 2190400,
+      "unit": "um^2",
+      "kind": "declared",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/manifest.json (sha256:6997b5045e7dbd3b)",
+      "reason": "core_area_microns=[10, 10, 1490, 1490] (1480 x 1480 um)"
+    },
+    "macro_area_ratio": {
+      "value": 0.096518,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_fd_sc_hs_merged.lef (sha256:bcf8e2f0c90417b4); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_sram_1rw1r_44x64_8.lef (sha256:d7b002a00fb84d9b); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/manifest.json (sha256:6997b5045e7dbd3b)",
+      "reason": "macro_area / core_area; ignores routing halo/blockages"
+    },
+    "nominal_utilization": {
+      "value": 0.096705,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_fd_sc_hs_merged.lef (sha256:bcf8e2f0c90417b4); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_sram_1rw1r_44x64_8.lef (sha256:d7b002a00fb84d9b); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/manifest.json (sha256:6997b5045e7dbd3b)",
+      "reason": "(stdcell_area + macro_area) / core_area; ignores row/site/blockage availability"
+    },
+    "stdcell_util_excl_macro": {
+      "value": 0.000207,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_fd_sc_hs_merged.lef (sha256:bcf8e2f0c90417b4); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_sram_1rw1r_44x64_8.lef (sha256:d7b002a00fb84d9b); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/manifest.json (sha256:6997b5045e7dbd3b)",
+      "reason": "stdcell_area / (core_area - macro_area); ignores halo/blockages"
+    },
+    "nets": {
+      "value": 299,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e)",
+      "reason": null
+    },
+    "net_degree_p50": {
+      "value": 2,
+      "unit": "endpoints/net",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e)",
+      "reason": null
+    },
+    "net_degree_p95": {
+      "value": 3,
+      "unit": "endpoints/net",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e)",
+      "reason": null
+    },
+    "net_degree_max": {
+      "value": 5,
+      "unit": "endpoints/net",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e)",
+      "reason": null
+    },
+    "macro_pin_nets": {
+      "value": {
+        "total": 235,
+        "per_macro": {
+          "mem0": 147,
+          "mem1": 147
+        }
+      },
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e)",
+      "reason": null
+    },
+    "macro_macro_shared_nets": {
+      "value": 59,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v (sha256:996e04d0d7c2923e)",
+      "reason": null
+    },
+    "clock_statements": {
+      "value": [
+        "create_clock -name $clk_name -period $clk_period  $clk_port"
+      ],
+      "unit": "sdc_commands",
+      "kind": "declared",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/sdc/gcd.sdc (sha256:865f3bf0d31df8a0)",
+      "reason": null
+    },
+    "timing": {
+      "value": null,
+      "unit": null,
+      "kind": "unknown",
+      "source": null,
+      "reason": "static input profile; no physical implementation evaluated"
+    },
+    "congestion": {
+      "value": null,
+      "unit": null,
+      "kind": "unknown",
+      "source": null,
+      "reason": "static input profile; no physical implementation evaluated"
+    },
+    "power": {
+      "value": null,
+      "unit": null,
+      "kind": "unknown",
+      "source": null,
+      "reason": "static input profile; no physical implementation evaluated"
+    }
+  },
+  "repeatability": {
+    "run1_sha256": "5e2030ed7a3bea41de22b51a33f47ca2f1a0d723885618e973f989c563506300",
+    "run2_sha256": "5e2030ed7a3bea41de22b51a33f47ca2f1a0d723885618e973f989c563506300",
+    "identical": true
+  }
+}

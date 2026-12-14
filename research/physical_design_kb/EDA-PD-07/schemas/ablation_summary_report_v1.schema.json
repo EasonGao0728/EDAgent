@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srtp-eda.local/schemas/pd07-ablation-summary-report-v1.schema.json",
+  "title": "EDA-PD-07 Ablation Summary Report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "data_provenance",
+    "is_live_server_result",
+    "provenance_notice",
+    "evaluation_stage",
+    "freeze_bundle_sha256",
+    "isolation_audit",
+    "comparability_audit",
+    "record_counts",
+    "arm_summaries_case_level",
+    "arm_summaries_family_dedup",
+    "stratified_by_tier",
+    "per_case_breakdown",
+    "pairwise_comparisons_case_level",
+    "pairwise_comparisons_family_dedup",
+    "milestone_assessment"
+  ],
+  "properties": {
+    "schema_version": { "const": "pd07-ablation-summary-report-v1" },
+    "generated_at": { "type": "string", "minLength": 10 },
+    "data_provenance": {
+      "enum": ["LIVE_SERVER_VERIFIED", "SIMULATED_DRY_RUN_SMOKE_ONLY"]
+    },
+    "is_live_server_result": { "type": "boolean" },
+    "provenance_notice": { "type": "string", "minLength": 10 },
+    "evaluation_stage": {
+      "enum": [
+        "L0_toy_geometry",
+        "L1_real_macro_legal",
+        "L2_std_placement_proxy",
+        "L3_full_backend"
+      ]
+    },
+    "freeze_bundle_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "isolation_audit": { "type": "object" },
+    "comparability_audit": { "type": "object" },
+    "record_counts": { "type": "object" },
+    "arm_summaries_case_level": { "type": "object" },
+    "arm_summaries_family_dedup": { "type": "object" },
+    "stratified_by_tier": { "type": "object" },
+    "per_case_breakdown": { "type": "object" },
+    "pairwise_comparisons_case_level": { "type": "array" },
+    "pairwise_comparisons_family_dedup": { "type": "array" },
+    "milestone_assessment": { "type": "object" }
+  }
+}

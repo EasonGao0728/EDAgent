@@ -1,0 +1,42 @@
+{
+  "schema_version": "pd02-modelspec-v1",
+  "model_spec_id": "MSPEC-TOY-CONNECTED-GROUPS-01",
+  "request_id": "req_toy_connected_groups_01",
+  "base_state_id": "toy_connected_groups_base",
+  "evaluation_stage": "L0_toy_geometry",
+  "units": {
+    "distance_unit": "grid_unit",
+    "dbu_per_micron": null,
+    "area_unit": "grid_unit^2"
+  },
+  "variables": {
+    "movable_macro_ids": ["a", "b", "c", "d", "e"],
+    "fixed_macro_ids": ["hub"],
+    "allow_rotation": false,
+    "allowed_orientations": ["R0"],
+    "allow_core_resize": false,
+    "description": "Bottom-left integer coordinates of movable toy macros a, b, c, d, e"
+  },
+  "objective": {
+    "template_id": "legal_then_min_weighted_hpwl",
+    "primary_metric": "weighted_macro_center_hpwl",
+    "direction": "minimize",
+    "combination_mode": "single",
+    "secondary_terms": []
+  },
+  "hard_constraints": [
+    {"rule_id": "MS-CORE_BOUNDARY", "kind": "core_boundary", "params": {"core_rect": [0, 0, 100, 100]}, "unit": "grid_unit"},
+    {"rule_id": "MS-GRID", "kind": "grid", "params": {"step_x": 1, "step_y": 1, "origin_x": 0, "origin_y": 0, "allowed_orientations": ["R0"]}, "unit": "grid_unit"},
+    {"rule_id": "MS-FIXED_MACROS", "kind": "fixed_macros", "params": {"ids": ["hub"]}, "unit": null},
+    {"rule_id": "MS-NON_OVERLAP", "kind": "non_overlap", "params": {"scope": "macros_only"}, "unit": "grid_unit"},
+    {"rule_id": "MS-MIN_SPACING", "kind": "min_spacing", "params": {"min_gap": 2}, "unit": "grid_unit"},
+    {"rule_id": "MS-BLOCKAGES", "kind": "blockages", "params": {"respect_all_keepouts": true}, "unit": "grid_unit"},
+    {"rule_id": "MS-TARGET_SCOPE", "kind": "target_scope", "params": {"allowed_ids": ["a", "b", "c", "d", "e"]}, "unit": null}
+  ],
+  "soft_preferences": [],
+  "conflict_policy": "report_and_abort_never_relax_hard_constraints",
+  "knowledge_refs": ["KB-LIT-001", "KB-HEU-006"],
+  "assumptions": ["Toy grid_unit macro-center HPWL proxy; matches EDAgent/macro_agent/algorithm_agent.py"],
+  "limitations": ["No standard cells, pin offsets, routing congestion, or DRC"],
+  "host_status": "accepted_template"
+}

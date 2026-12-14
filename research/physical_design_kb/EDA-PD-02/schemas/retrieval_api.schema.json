@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srtp-eda.local/schemas/pd02-retrieval-api-v1.schema.json",
+  "title": "PD02 Knowledge Retrieval API Request & Response Schema v1",
+  "description": "Backward-compatible upgrade of macro_agent/knowledge.py retrieve() and dsh/context-manager.mjs retrieved_knowledge compaction contract.",
+  "type": "object",
+  "$defs": {
+    "RetrievalRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "query", "backend_version", "state_id"],
+      "properties": {
+        "schema_version": { "type": "string", "const": "pd02-retrieval-request-v1" },
+        "query": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "backend_version": { "type": "string", "minLength": 1 },
+        "state_id": { "type": "string", "minLength": 6 },
+        "filters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pdk": { "type": ["string", "null"] },
+            "stage": {
+              "type": ["string", "null"],
+              "enum": [null, "input", "floorplan", "placement", "clock", "routing", "optimization", "verification", "diagnosis", "evolution"]
+            },
+            "case_id": { "type": ["string", "null"] },
+            "macro_count": { "type": ["integer", "null"], "minimum": 0 },
+            "source_types": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["literature", "backend_doc", "project_api", "expert_heuristic", "success_case", "failure_postmortem"] }
+            },
+            "polarity": { "type": ["string", "null"], "enum": [null, "positive", "negative", "neutral_reference"] },
+            "evaluation_level": {
+              "type": ["string", "null"],
+              "enum": [null, "L0_toy_geometry", "L1_real_macro_legal", "L2_std_placement_proxy", "L3_full_backend"]
+            },
+            "include_cross_case": { "type": "boolean", "default": true }
+          }
+        },
+        "top_k": { "type": "integer", "minimum": 1, "maximum": 10, "default": 3 },
+        "min_score": { "type": "number", "minimum": 0.0, "default": 0.2 }
+      }
+    },
+    "RetrievalHit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chunk_id",
+        "entry_id",
+        "source_ref",
+        "section_or_page",
+        "content_version",
+        "backend_version",
+        "applicable_backend_versions",
+        "reviewed_at",
+        "source_type",
+        "polarity",
+        "verification_status",
+        "score",
+        "text"
+      ],
+      "properties": {
+        "chunk_id": { "type": "string", "minLength": 4, "description": "Required by dsh/context-manager.mjs" },
+        "entry_id": { "type": "string", "pattern": "^KB-[A-Z]{2,6}-[0-9]{3,5}$" },
+        "title": { "type": "string" },
+        "source_ref": { "type": "string", "description": "Required by dsh/context-manager.mjs" },
+        "section_or_page": { "type": "string", "description": "Required by dsh/context-manager.mjs" },
+        "content_version": { "type": "string" },
+        "backend_version": { "type": "string" },
+        "applicable_backend_versions": { "type": "array", "items": { "type": "string" } },
+        "reviewed_at": { "type": "string" },
+        "source_type": { "type": "string" },
+        "polarity": { "type": "string" },
+        "verification_status": { "type": "string", "enum": ["reviewed", "verified_from_run"] },
+        "matched_terms": { "type": "array", "items": { "type": "string" } },
+        "score": { "type": "number", "minimum": 0.0 },
+        "text": { "type": "string", "description": "Summary + recommendation text; first 240 chars kept during context compaction" },
+        "related_rule_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "RetrievalResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "query",
+        "status",
+        "authority",
+        "backend_version",
+        "state_id",
+        "hits",
+        "total_matches",
+        "truncated",
+        "excluded",
+        "evidence_ref"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "pd02-retrieval-response-v1" },
+        "query": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["matched", "no_match", "incompatible_version", "invalid_query"],
+          "description": "Explicit refusal contract: out-of-scope queries MUST return 'no_match' with empty hits; version mismatch MUST return 'incompatible_version'"
+        },
+        "no_match_reason": { "type": ["string", "null"] },
+        "authority": { "type": "string", "const": "reference_data_only" },
+        "backend_version": { "type": "string" },
+        "state_id": { "type": "string" },
+        "hits": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/RetrievalHit" }
+        },
+        "total_matches": { "type": "integer", "minimum": 0 },
+        "truncated": { "type": "boolean" },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["entry_id", "source_ref", "reason"],
+            "properties": {
+              "entry_id": { "type": "string" },
+              "source_ref": { "type": "string" },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "document_backend_incompatible",
+                  "unreviewed_content_hash",
+                  "unverified_entry_blocked",
+                  "pdk_mismatch",
+                  "stage_mismatch",
+                  "macro_scale_out_of_range",
+                  "case_scope_mismatch",
+                  "below_score_threshold"
+                ]
+              }
+            }
+          }
+        },
+        "evidence_ref": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

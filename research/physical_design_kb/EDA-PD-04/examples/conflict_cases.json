@@ -1,0 +1,185 @@
+[
+  {
+    "conflict_case_id": "CONF-01-MOVABLE-FIXED-OVERLAP",
+    "description": "Same macro ID placed in both movable_macro_ids and fixed_macro_ids / MS-FIXED_MACROS",
+    "expected_status": "ABORT_SPEC_CONFLICT",
+    "expected_conflicting_rules": ["MS-FIXED_MACROS", "MS-TARGET_SCOPE"],
+    "spec_patch": {
+      "variables": {
+        "movable_macro_ids": ["gen_2946_", "gen_5929_"],
+        "fixed_macro_ids": ["gen_2946_"],
+        "allow_rotation": true,
+        "allowed_orientations": ["N", "FN", "S", "FS"],
+        "allow_core_resize": false
+      },
+      "hard_constraint_updates": {
+        "MS-FIXED_MACROS": {"ids": ["gen_2946_"], "require_fixed_status": true}
+      }
+    },
+    "layout_patch": {
+      "macro_updates": {"gen_2946_": {"status": "FIXED", "fixed": true}}
+    }
+  },
+  {
+    "conflict_case_id": "CONF-02-CORE-VS-ASPECT-RATIO",
+    "description": "Fixed tinyram core H/W=1.0122 conflicts with strict elongated aspect ratio [1.5, 2.0]",
+    "expected_status": "ABORT_SPEC_CONFLICT",
+    "expected_conflicting_rules": ["MS-ASPECT_RATIO_TARGET", "MS-CORE_BOUNDARY"],
+    "spec_patch": {
+      "hard_constraint_updates": {
+        "MS-ASPECT_RATIO_TARGET": {"min_aspect_ratio": 1.5, "max_aspect_ratio": 2.0, "target_ratio": 1.75, "tolerance": 0.25}
+      }
+    },
+    "layout_patch": {}
+  },
+  {
+    "conflict_case_id": "CONF-03-CORE-VS-MACRO-AREA-CAP",
+    "description": "Fixed core with macro_area_ratio=0.1775 conflicts with tighter max_ratio=0.10",
+    "expected_status": "ABORT_SPEC_CONFLICT",
+    "expected_conflicting_rules": ["MS-CORE_BOUNDARY", "MS-MACRO_AREA_RATIO_CAP"],
+    "spec_patch": {
+      "hard_constraint_updates": {
+        "MS-MACRO_AREA_RATIO_CAP": {"max_ratio": 0.10}
+      }
+    },
+    "layout_patch": {}
+  },
+  {
+    "conflict_case_id": "CONF-04-CORE-VS-UTILIZATION-RANGE",
+    "description": "Fixed core nominal_utilization=0.5955 conflicts with max_util=0.45",
+    "expected_status": "ABORT_SPEC_CONFLICT",
+    "expected_conflicting_rules": ["MS-CORE_BOUNDARY", "MS-CORE_UTILIZATION_RANGE"],
+    "spec_patch": {
+      "hard_constraint_updates": {
+        "MS-CORE_UTILIZATION_RANGE": {"min_util": 0.05, "max_util": 0.45, "stdcell_excl_max": 0.45}
+      }
+    },
+    "layout_patch": {}
+  },
+  {
+    "conflict_case_id": "CONF-05-CORE-VS-SITE-GRID",
+    "description": "Non-site-aligned fixed core width (+0.05 um) conflicts with require_core_site_aligned=true",
+    "expected_status": "ABORT_SPEC_CONFLICT",
+    "expected_conflicting_rules": ["MS-CORE_BOUNDARY", "MS-GRID"],
+    "spec_patch": {
+      "hard_constraint_updates": {
+        "MS-CORE_BOUNDARY": {"core_rect": [2.09, 5.6, 96.19, 100.8], "die_rect": [0.0, 0.0, 98.23, 106.4], "include_stdcells": true, "check_die_bounds": true}
+      }
+    },
+    "layout_patch": {
+      "core_rect": [2.09, 5.6, 96.19, 100.8]
+    }
+  },
+  {
+    "conflict_case_id": "CONF-06-FIXED-MACRO-OUT-OF-CORE",
+    "description": "Fixed macro positioned partially outside core_rect",
+    "expected_status": "ABORT_SPEC_CONFLICT",
+    "expected_conflicting_rules": ["MS-CORE_BOUNDARY", "MS-FIXED_MACROS"],
+    "spec_patch": {
+      "variables": {
+        "movable_macro_ids": ["gen_2946_"],
+        "fixed_macro_ids": ["gen_5929_"],
+        "allow_rotation": true,
+        "allowed_orientations": ["N", "FN", "S", "FS"],
+        "allow_core_resize": false
+      },
+      "hard_constraint_updates": {
+        "MS-FIXED_MACROS": {"ids": ["gen_5929_"], "require_fixed_status": true},
+        "MS-TARGET_SCOPE": {"allowed_ids": ["gen_2946_"], "forbid_out_of_scope_moves": true, "require_all_targets_placed": true, "require_netlist_conservation": false}
+      }
+    },
+    "layout_patch": {
+      "macro_updates": {"gen_5929_": {"x": 85.0, "status": "FIXED", "fixed": true}}
+    }
+  },
+  {
+    "conflict_case_id": "CONF-07-FIXED-MACRO-OVERLAPS-BLOCKAGE",
+    "description": "Fixed macro intersects a placement blockage",
+    "expected_status": "ABORT_SPEC_CONFLICT",
+    "expected_conflicting_rules": ["MS-BLOCKAGES", "MS-FIXED_MACROS"],
+    "spec_patch": {
+      "variables": {
+        "movable_macro_ids": ["gen_2946_"],
+        "fixed_macro_ids": ["gen_5929_"],
+        "allow_rotation": true,
+        "allowed_orientations": ["N", "FN", "S", "FS"],
+        "allow_core_resize": false
+      },
+      "hard_constraint_updates": {
+        "MS-FIXED_MACROS": {"ids": ["gen_5929_"], "require_fixed_status": true},
+        "MS-TARGET_SCOPE": {"allowed_ids": ["gen_2946_"], "forbid_out_of_scope_moves": true, "require_all_targets_placed": true, "require_netlist_conservation": false}
+      }
+    },
+    "layout_patch": {
+      "macro_updates": {"gen_5929_": {"status": "FIXED", "fixed": true}},
+      "blockages": [{"id": "blk_fixed_hit", "type": "placement", "rect": [75.0, 20.0, 82.0, 30.0]}]
+    }
+  },
+  {
+    "conflict_case_id": "CONF-08-HALO-EDGE-VS-BOUNDARY-DELTA",
+    "description": "Core-edge halo (4.0 um) makes boundary_affinity_ratio max_dist_delta=0.0 unsatisfiable",
+    "expected_status": "ABORT_SPEC_CONFLICT",
+    "expected_conflicting_rules": ["MS-BOUNDARY_AFFINITY_RATIO", "MS-MACRO_HALO"],
+    "spec_patch": {
+      "hard_constraint_updates": {
+        "MS-MACRO_HALO": {"halo_x": 4.0, "halo_y": 4.0, "halo_pair_mode": "expanded_non_overlap", "check_stdcells": true, "enforce_core_edge": true},
+        "MS-BOUNDARY_AFFINITY_RATIO": {"min_ratio_p": 1.0, "max_dist_delta": 0.0}
+      }
+    },
+    "layout_patch": {}
+  },
+  {
+    "conflict_case_id": "CONF-09-CORE-VS-CHANNEL-WIDTH-FIT",
+    "description": "Two macros plus min_channel=60.0 um exceed fixed core width and height",
+    "expected_status": "ABORT_SPEC_CONFLICT",
+    "expected_conflicting_rules": ["MS-CHANNEL_WIDTH", "MS-CORE_BOUNDARY"],
+    "spec_patch": {
+      "hard_constraint_updates": {
+        "MS-CHANNEL_WIDTH": {"min_channel": 60.0, "allow_abutment": false}
+      }
+    },
+    "layout_patch": {}
+  },
+  {
+    "conflict_case_id": "CONF-10-FIXED-MACRO-VS-BOUNDARY-AFFINITY",
+    "description": "Fixed interior macro renders boundary_affinity_ratio min_ratio_p=1.0 impossible",
+    "expected_status": "ABORT_SPEC_CONFLICT",
+    "expected_conflicting_rules": ["MS-BOUNDARY_AFFINITY_RATIO", "MS-FIXED_MACROS"],
+    "spec_patch": {
+      "variables": {
+        "movable_macro_ids": ["gen_2946_"],
+        "fixed_macro_ids": ["gen_5929_"],
+        "allow_rotation": true,
+        "allowed_orientations": ["N", "FN", "S", "FS"],
+        "allow_core_resize": false
+      },
+      "hard_constraint_updates": {
+        "MS-FIXED_MACROS": {"ids": ["gen_5929_"], "require_fixed_status": true},
+        "MS-TARGET_SCOPE": {"allowed_ids": ["gen_2946_"], "forbid_out_of_scope_moves": true, "require_all_targets_placed": true, "require_netlist_conservation": false},
+        "MS-BOUNDARY_AFFINITY_RATIO": {"min_ratio_p": 1.0, "max_dist_delta": 5.0}
+      }
+    },
+    "layout_patch": {
+      "macro_updates": {"gen_5929_": {"x": 38.0, "y": 28.0, "status": "FIXED", "fixed": true}}
+    }
+  },
+  {
+    "conflict_case_id": "CONF-11-PERIMETER-BLOCKAGE-VS-BOUNDARY",
+    "description": "Perimeter blockage bands along all 4 edges prevent boundary_affinity_ratio",
+    "expected_status": "ABORT_SPEC_CONFLICT",
+    "expected_conflicting_rules": ["MS-BLOCKAGES", "MS-BOUNDARY_AFFINITY_RATIO"],
+    "spec_patch": {
+      "hard_constraint_updates": {
+        "MS-BOUNDARY_AFFINITY_RATIO": {"min_ratio_p": 1.0, "max_dist_delta": 2.0}
+      }
+    },
+    "layout_patch": {
+      "blockages": [
+        {"id": "edge_w", "type": "placement", "rect": [2.09, 5.6, 5.09, 100.8]},
+        {"id": "edge_e", "type": "placement", "rect": [93.14, 5.6, 96.14, 100.8]},
+        {"id": "edge_s", "type": "placement", "rect": [2.09, 5.6, 96.14, 8.6]},
+        {"id": "edge_n", "type": "placement", "rect": [2.09, 97.8, 96.14, 100.8]}
+      ]
+    }
+  }
+]

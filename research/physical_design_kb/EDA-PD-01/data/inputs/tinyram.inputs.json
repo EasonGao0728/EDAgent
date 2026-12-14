@@ -1,0 +1,180 @@
+{
+  "schema_version": "pd01-inputs-v1",
+  "case_id": "tinyram",
+  "collected_at": "2026-12-12T23:38:43+08:00",
+  "deployment_manifest_sha256": "9183415521717967860e14a2097db329c7c7a65cb645795e580dbbdd6e107989",
+  "case_root": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram",
+  "manifest": {
+    "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/manifest.json",
+    "bytes": 2110,
+    "sha256": "5c31e39d3ac7e917d6366f8daf32bd110c3b856fd196650c816bc6f6dc4756d8"
+  },
+  "manifest_summary": {
+    "top": "tinyram",
+    "core_site": "FreePDK45_38x28_10R_NP_162NW_34O",
+    "die_area_microns": [
+      0.0,
+      0.0,
+      98.23,
+      106.4
+    ],
+    "core_area_microns": [
+      2.09,
+      5.6,
+      96.14,
+      100.8
+    ],
+    "expected_instances": 3053,
+    "expected_macro_masters": {
+      "gen_2946_": "fakeram45_32x32",
+      "gen_5929_": "fakeram45_32x32"
+    }
+  },
+  "files": [
+    {
+      "role": "netlist",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v",
+      "bytes": 326794,
+      "sha256": "95602b1943486d7e7983c79032d7444c68fc2c10767b64aadec67e16faa49286",
+      "status": "present",
+      "manifest_rel": "data/input0.v"
+    },
+    {
+      "role": "tech_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input2.lef",
+      "bytes": 19485,
+      "sha256": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+      "status": "present",
+      "manifest_rel": "data/input2.lef"
+    },
+    {
+      "role": "cell_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input3.lef",
+      "bytes": 255903,
+      "sha256": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+      "status": "present",
+      "manifest_rel": "data/input3.lef"
+    },
+    {
+      "role": "cell_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input4.lef",
+      "bytes": 22394,
+      "sha256": "46220bf102a9fdf491a2a3c064c57693004a3309063fa3fcbf8b96ebd1c66509",
+      "status": "present",
+      "manifest_rel": "data/input4.lef"
+    },
+    {
+      "role": "lib",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input5.lib",
+      "bytes": 6692032,
+      "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "status": "present",
+      "manifest_rel": "data/input5.lib"
+    },
+    {
+      "role": "lib",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input6.lib",
+      "bytes": 8353,
+      "sha256": "23ffae4695f2d3d660b6aa92437963dfd6dc5ff8e718a4a8916505bf1e8fce22",
+      "status": "present",
+      "manifest_rel": "data/input6.lib"
+    },
+    {
+      "role": "sdc",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input1.sdc",
+      "bytes": 2576,
+      "sha256": "99ddbf9a41b510ca2817070c4943080a18ea20134d53d36ebff7eac31e9ad7be",
+      "status": "present",
+      "manifest_rel": "data/input1.sdc"
+    }
+  ],
+  "provenance_files": [
+    {
+      "role": "source_ancestry",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/source-ancestry.json",
+      "bytes": 1877,
+      "sha256": "57b335caa1f8d355f12702e5b7a591c5bbed98775527b3a5c6e3c886bd33e15c",
+      "status": "present"
+    },
+    {
+      "role": "source_proof",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/source-proof.json",
+      "bytes": 216,
+      "sha256": "33533d0d03b2124d80f0bfa0d50ebfe49c1bffb371787557a63bb29b1b1ba031",
+      "status": "present"
+    },
+    {
+      "role": "qualification",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/qualification.json",
+      "bytes": 3213,
+      "sha256": "b88510ff406a87eabd5d9f383d685dc9ba002a3d1afd25fd8979114ec40b0169",
+      "status": "present"
+    }
+  ],
+  "catalog_comparison": [
+    {
+      "role": "netlist",
+      "catalog_file": "netlist/tinyram.v",
+      "catalog_sha256": "6a986827bb677a9a76870249a86923678c10b3c500d0a4674c979b720cb26c96",
+      "server_sha256": "95602b1943486d7e7983c79032d7444c68fc2c10767b64aadec67e16faa49286",
+      "match": false,
+      "explanation": "Server data/input0.v is the normalized netlist (+64 LOGIC1_X1, +4 LOGIC0_X1); source-ancestry.json original_netlist_sha256 exactly matches case-packages.json"
+    },
+    {
+      "role": "sdc",
+      "catalog_file": "sdc/tinyram.sdc",
+      "catalog_sha256": "99ddbf9a41b510ca2817070c4943080a18ea20134d53d36ebff7eac31e9ad7be",
+      "server_sha256": "99ddbf9a41b510ca2817070c4943080a18ea20134d53d36ebff7eac31e9ad7be",
+      "match": true,
+      "explanation": "Exact SHA-256 match with case-packages.json"
+    },
+    {
+      "role": "design",
+      "catalog_file": "design.json",
+      "catalog_sha256": "5860d029ead3dc65f26629f3df44e158f1eeffe531d04ff3e2e383f94914965a",
+      "server_sha256": null,
+      "match": false,
+      "explanation": "Server status=not_in_case_dir; no direct SHA-256 match"
+    }
+  ],
+  "missing": [],
+  "notes": [
+    "Server data/input0.v is the normalized netlist (+68 tie cells: 64 LOGIC1_X1 + 4 LOGIC0_X1); original hash recorded in source-ancestry.json."
+  ],
+  "source_ancestry": {
+    "case_id": "tinyram",
+    "original_netlist_sha256": "6a986827bb677a9a76870249a86923678c10b3c500d0a4674c979b720cb26c96",
+    "qualified_netlist_sha256": "95602b1943486d7e7983c79032d7444c68fc2c10767b64aadec67e16faa49286",
+    "import_receipt": {
+      "case": "tinyram",
+      "stage": "import_netlist",
+      "inputs": {
+        "netlist/tinyram.v": "6a986827bb677a9a76870249a86923678c10b3c500d0a4674c979b720cb26c96",
+        "sdc/tinyram.sdc": "99ddbf9a41b510ca2817070c4943080a18ea20134d53d36ebff7eac31e9ad7be",
+        "$PDK/lef/NangateOpenCellLibrary.tech.lef": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+        "$PDK/lef/NangateOpenCellLibrary.macro.mod.lef": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+        "../../common/2d_pdk/nangate45/lef/fakeram45_32x32.lef": "46220bf102a9fdf491a2a3c064c57693004a3309063fa3fcbf8b96ebd1c66509",
+        "$PDK/lib/NangateOpenCellLibrary_typical.lib": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+        "../../common/2d_pdk/nangate45/lib/fakeram45_32x32.lib": "23ffae4695f2d3d660b6aa92437963dfd6dc5ff8e718a4a8916505bf1e8fce22",
+        "normalized_verilog": "95602b1943486d7e7983c79032d7444c68fc2c10767b64aadec67e16faa49286",
+        "normalization_report": "4bd5efe3059c11a417b2e12a09b3e147e6c059c37e1dfc5310571446c4b52dd8"
+      },
+      "binary": "d9ae28962bf622f1139e2b438c6f69deb646d93a48ece783da80a082d607694a",
+      "instances": 3053,
+      "nets": 3207,
+      "def_hash": "39abd13943b4c1ddd245db38a6b3ef0c7101a63b4eca4984e05849e99263ca08",
+      "tie_cells": {
+        "LOGIC1_X1": 64,
+        "LOGIC0_X1": 4
+      },
+      "normalized_import": {
+        "passed": true,
+        "errors": [],
+        "source_instances": 3053,
+        "source_nets": 3207,
+        "aliases_checked": 44,
+        "scope": "Flat structural netlist and bit-exact wire aliases; not RTL/formal functional equivalence"
+      }
+    }
+  }
+}

@@ -17,3 +17,7 @@ node_modules/
 inputs/
 environments/*/bin/
 environments/*/iEDA
+
+# Allow versioned metadata manifests inside research/physical_design_kb
+!research/physical_design_kb/EDA-PD-01/data/inputs/
+!research/physical_design_kb/EDA-PD-01/data/inputs/**

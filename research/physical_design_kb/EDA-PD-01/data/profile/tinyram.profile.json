@@ -1,0 +1,213 @@
+{
+  "schema_version": "pd01-profile-v1",
+  "case_id": "tinyram",
+  "status": "observed",
+  "source_mode": "verilog_netlist_and_lef_sdc",
+  "collected_at": "2026-12-12T23:56:38+08:00",
+  "top": "tinyram",
+  "units_dbu_per_micron": 2000,
+  "manifest_consistency_checks": [
+    {
+      "check": "instances_vs_expected_instances",
+      "expected": 3053,
+      "actual": 3053,
+      "passed": true
+    },
+    {
+      "check": "macro_masters_vs_expected",
+      "expected": {
+        "gen_2946_": "fakeram45_32x32",
+        "gen_5929_": "fakeram45_32x32"
+      },
+      "actual": {
+        "gen_2946_": "fakeram45_32x32",
+        "gen_5929_": "fakeram45_32x32"
+      },
+      "passed": true
+    },
+    {
+      "check": "macro_names_vs_manifest",
+      "expected": [
+        "gen_2946_",
+        "gen_5929_"
+      ],
+      "actual": [
+        "gen_2946_",
+        "gen_5929_"
+      ],
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "instances": {
+      "value": 3053,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e)",
+      "reason": null
+    },
+    "stdcells": {
+      "value": 3051,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input3.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input4.lef (sha256:46220bf102a9fdf4)",
+      "reason": null
+    },
+    "hard_macros": {
+      "value": 2,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input3.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input4.lef (sha256:46220bf102a9fdf4)",
+      "reason": null
+    },
+    "macro_masters": {
+      "value": {
+        "gen_2946_": "fakeram45_32x32",
+        "gen_5929_": "fakeram45_32x32"
+      },
+      "unit": "instance->master",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input3.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input4.lef (sha256:46220bf102a9fdf4)",
+      "reason": null
+    },
+    "macro_sizes": {
+      "value": {
+        "fakeram45_32x32": {
+          "count": 2,
+          "width_um": 19.57,
+          "height_um": 40.6,
+          "area_um2": 794.542
+        }
+      },
+      "unit": "um / um^2",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input3.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input4.lef (sha256:46220bf102a9fdf4)",
+      "reason": null
+    },
+    "stdcell_area": {
+      "value": 3742.62,
+      "unit": "um^2",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input3.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input4.lef (sha256:46220bf102a9fdf4)",
+      "reason": null
+    },
+    "macro_area": {
+      "value": 1589.084,
+      "unit": "um^2",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input3.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input4.lef (sha256:46220bf102a9fdf4)",
+      "reason": null
+    },
+    "core_area": {
+      "value": 8953.56,
+      "unit": "um^2",
+      "kind": "declared",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/manifest.json (sha256:5c31e39d3ac7e917)",
+      "reason": "core_area_microns=[2.09, 5.6, 96.14, 100.8] (94.05 x 95.2 um)"
+    },
+    "macro_area_ratio": {
+      "value": 0.177481,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input3.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input4.lef (sha256:46220bf102a9fdf4); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/manifest.json (sha256:5c31e39d3ac7e917)",
+      "reason": "macro_area / core_area; ignores routing halo/blockages"
+    },
+    "nominal_utilization": {
+      "value": 0.595484,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input3.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input4.lef (sha256:46220bf102a9fdf4); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/manifest.json (sha256:5c31e39d3ac7e917)",
+      "reason": "(stdcell_area + macro_area) / core_area; ignores row/site/blockage availability"
+    },
+    "stdcell_util_excl_macro": {
+      "value": 0.508199,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input3.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input4.lef (sha256:46220bf102a9fdf4); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/manifest.json (sha256:5c31e39d3ac7e917)",
+      "reason": "stdcell_area / (core_area - macro_area); ignores halo/blockages"
+    },
+    "nets": {
+      "value": 3207,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e)",
+      "reason": null
+    },
+    "net_degree_p50": {
+      "value": 3,
+      "unit": "endpoints/net",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e)",
+      "reason": null
+    },
+    "net_degree_p95": {
+      "value": 5,
+      "unit": "endpoints/net",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e)",
+      "reason": null
+    },
+    "net_degree_max": {
+      "value": 97,
+      "unit": "endpoints/net",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e)",
+      "reason": null
+    },
+    "macro_pin_nets": {
+      "value": {
+        "total": 163,
+        "per_macro": {
+          "gen_2946_": 91,
+          "gen_5929_": 96
+        }
+      },
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e)",
+      "reason": null
+    },
+    "macro_macro_shared_nets": {
+      "value": 24,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input0.v (sha256:95602b1943486d7e)",
+      "reason": null
+    },
+    "clock_statements": {
+      "value": [
+        "create_clock -name $clk_name -period $clk_period [get_ports $clk_port]"
+      ],
+      "unit": "sdc_commands",
+      "kind": "declared",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/data/input1.sdc (sha256:99ddbf9a41b510ca)",
+      "reason": null
+    },
+    "timing": {
+      "value": null,
+      "unit": null,
+      "kind": "unknown",
+      "source": null,
+      "reason": "static input profile; no physical implementation evaluated"
+    },
+    "congestion": {
+      "value": null,
+      "unit": null,
+      "kind": "unknown",
+      "source": null,
+      "reason": "static input profile; no physical implementation evaluated"
+    },
+    "power": {
+      "value": null,
+      "unit": null,
+      "kind": "unknown",
+      "source": null,
+      "reason": "static input profile; no physical implementation evaluated"
+    }
+  },
+  "repeatability": {
+    "run1_sha256": "3a50028b4981d4788dd508260b8ada23fa56f20db4a42e52711d31ae7865f1cd",
+    "run2_sha256": "3a50028b4981d4788dd508260b8ada23fa56f20db4a42e52711d31ae7865f1cd",
+    "identical": true
+  }
+}
