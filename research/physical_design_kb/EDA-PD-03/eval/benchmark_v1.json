@@ -1,0 +1,1232 @@
+{
+  "schema_version": "pd03-retrieval-benchmark-v1",
+  "version": "1.0",
+  "created_at": "2026-12-13",
+  "annotator": "汤彬武",
+  "description": "Independent 76-query benchmark for EDA-PD-03: 51 in-scope queries (covering 48/48 KB entries across all 6 source types, 9 stages, and cross-lingual paraphrases), 15 out-of-scope queries (must return no_match with 0 hits), and 10 version-incompatible queries (must return incompatible_version with 0 hits).",
+  "acceptance_thresholds": {
+    "recall_at_3_min": 0.85,
+    "no_match_accuracy_min": 0.95,
+    "version_interception_rate_min": 1.0,
+    "source_traceability_rate_min": 1.0,
+    "quarantine_block_rate_min": 1.0
+  },
+  "queries": [
+    {
+      "qid": "Q-IN-01",
+      "category": "in_scope",
+      "subcategory": "literature",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-LIT-002"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "为什么版图规划通常建议把大尺寸硬宏贴边外置，给中央标准单元留出连续矩形区域？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0001",
+        "filters": {"pdk": "nangate45", "stage": "floorplan", "macro_count": 4, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-02",
+      "category": "in_scope",
+      "subcategory": "literature",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-LIT-003"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "Nature 2021 基于图神经网络的宏布局方法所用的代理目标有哪些局限，能否直接代表签核 PPA？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0002",
+        "filters": {"pdk": "pdk_agnostic", "stage": "placement", "macro_count": 8, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-03",
+      "category": "in_scope",
+      "subcategory": "literature",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-LIT-004"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "RePlAce 静电解析布局中调低目标密度对局部溢出与布通性有什么作用？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0003",
+        "filters": {"pdk": "nangate45", "stage": "placement", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-04",
+      "category": "in_scope",
+      "subcategory": "literature",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-LIT-005"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "DREAMPlace mixed-size analytical placement 中硬宏和标准单元联合优化为什么容易出现梯度失衡与合法化难题？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0004",
+        "filters": {"pdk": "nangate45", "stage": "placement", "macro_count": 10, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-05",
+      "category": "in_scope",
+      "subcategory": "literature",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-LIT-006"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "面对多宏处理器核如何利用 RTL 层次与数据流亲和度进行宏成组规划（Hier-RTLMP）？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0005",
+        "filters": {"pdk": "nangate45", "stage": "floorplan", "macro_count": 11, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-06",
+      "category": "in_scope",
+      "subcategory": "literature",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-LIT-007"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "开源 iEDA 统一数据库 iDB 如何衔接 iFP iMP iPL iRT iDRC 工具链并保障跨阶段 DEF 语义一致？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0006",
+        "filters": {"pdk": "pdk_agnostic", "stage": "verification", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-07",
+      "category": "in_scope",
+      "subcategory": "literature",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-LIT-008"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "为什么 Reflexion 语言反思不能未经验证直接写入长期知识库，如何用证据门控防止幻觉污染？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0007",
+        "filters": {"stage": "evolution", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-08",
+      "category": "in_scope",
+      "subcategory": "literature",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-LIT-009"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "LATM Tool Maker 与 Tool User 双角色分工在宏布局 Agent 中的借鉴边界与成本核算要求是什么？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0008",
+        "filters": {"stage": "evolution", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-09",
+      "category": "in_scope",
+      "subcategory": "expert_heuristic",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-LIT-001"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "把自然语言需求“宏靠四周且线长短”转化为 ModelSpec 时，边界距离有哪两种数学定义？为什么不能混量纲相加？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0009",
+        "filters": {"stage": "floorplan", "macro_count": 2, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-10",
+      "category": "in_scope",
+      "subcategory": "expert_heuristic",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-HEU-001"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "硬宏保护环 macro_halo 和引脚访问退避区 MS-PIN_ACCESS_KEEPOUT 该如何设置以防底层金属短路？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0010",
+        "filters": {"pdk": "nangate45", "stage": "floorplan", "macro_count": 2, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-11",
+      "category": "in_scope",
+      "subcategory": "expert_heuristic",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-HEU-002"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "相邻硬宏之间如何规避布线死区窄缝？MS-CHANNEL_WIDTH 通道宽度应怎样预留？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0011",
+        "filters": {"pdk": "nangate45", "stage": "floorplan", "macro_count": 3, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-12",
+      "category": "in_scope",
+      "subcategory": "expert_heuristic",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-HEU-003"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "哪些高互联寄存器型小宏不适合盲目强制靠边贴四周？如何根据连接度例外处理？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0012",
+        "filters": {"stage": "floorplan", "macro_count": 3, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-13",
+      "category": "in_scope",
+      "subcategory": "expert_heuristic",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-HEU-004", "KB-FP-001"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "总名义利用率只有 60% 左右时为什么仍然会爆发拥塞或宏布局危机？需要解耦监测哪些利用率指标？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0013",
+        "filters": {"pdk": "nangate45", "stage": "floorplan", "macro_count": 11, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-14",
+      "category": "in_scope",
+      "subcategory": "expert_heuristic",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-HEU-005"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "受控扩核 floorplan_adaptation 时核心尺寸为何必须对齐 core_site 网格并约束长宽比？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0014",
+        "filters": {"pdk": "nangate45", "stage": "floorplan", "macro_count": 11, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-15",
+      "category": "in_scope",
+      "subcategory": "expert_heuristic",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-HEU-006"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "ModelSpec 中多条硬约束发生冲突无法同时满足时，智能体能否自动放宽间距约束继续求解？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0015",
+        "filters": {"stage": "verification", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-16",
+      "category": "in_scope",
+      "subcategory": "expert_heuristic",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-HEU-007"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "能否用标准单元密度或 L0 宏中心 HPWL 直接替代实际布线拥塞网格与签核 PPA？不同评价层级如何隔离？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0016",
+        "filters": {"stage": "diagnosis", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-17",
+      "category": "in_scope",
+      "subcategory": "backend_doc",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-DOC-001"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "Sky130 GCD 一阶段 placement_def 流程是否支持非空 blockages regions groups？中断后如何恢复？",
+        "backend_version": "ieda-manifest-stages-v3-server-d9ae2896-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0017",
+        "filters": {"pdk": "sky130", "stage": "placement", "case_id": "sky130_gcd", "macro_count": 0, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-18",
+      "category": "in_scope",
+      "subcategory": "backend_doc",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-DOC-002"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "sky130_sram_pair 冻结稀疏配置的目标密度、网格尺寸以及 CPU 内存配额是多少？",
+        "backend_version": "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0018",
+        "filters": {"pdk": "sky130", "stage": "placement", "case_id": "sky130_sram_pair", "macro_count": 2, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-19",
+      "category": "in_scope",
+      "subcategory": "backend_doc",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-DOC-003"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "iEDA 17 阶段完整后端产出的无 SPEF 诊断时序与 KLayout 校验的抽象 GDS 能否作为制造签核依据？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0019",
+        "filters": {"pdk": "nangate45", "stage": "verification", "evaluation_level": "L3_full_backend", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-20",
+      "category": "in_scope",
+      "subcategory": "backend_doc",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-DOC-004"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "routed_def 流程的 IO 引脚层 met3/met4 尺寸与 PDN 电源条纹宽度如何冻结以避免 PG DRC？",
+        "backend_version": "ieda-manifest-stages-v3-server-d9ae2896-routed-v3-pdn-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0020",
+        "filters": {"pdk": "sky130", "stage": "floorplan", "case_id": "ibench_gcd_legacy", "macro_count": 0, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-21",
+      "category": "in_scope",
+      "subcategory": "backend_doc",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-DOC-005"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "Sky130 AES V5 后端单文件存储上限为何提升至 1 GiB？IEDA_RT_MAX_ITERATIONS 环境变量可直接采信吗？",
+        "backend_version": "aes-hd-native-full-v5-drc-artifact-budget-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0021",
+        "filters": {"pdk": "sky130", "stage": "routing", "case_id": "aes_core_sky130_t", "macro_count": 0, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-22",
+      "category": "in_scope",
+      "subcategory": "backend_doc",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-DOC-006"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "OpenROAD Hier-RTLMP 与 iEDA iPL 跨工具宏布局交接流程怎么处理不支持的 halo 或 blockage 约束？",
+        "backend_version": "nangate-macro-smoke-v1",
+        "state_id": "eval_state_0022",
+        "filters": {"pdk": "nangate45", "stage": "placement", "macro_count": 10, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-23",
+      "category": "in_scope",
+      "subcategory": "backend_doc",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-DOC-007"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "修复残留金属短路 DRC 时能否通过减少可用布线金属层来缩小搜索空间？单因素实验应遵守什么原则？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0023",
+        "filters": {"pdk": "nangate45", "stage": "optimization", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-24",
+      "category": "in_scope",
+      "subcategory": "backend_doc",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-DOC-008"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "iBench 50 案例目录中为什么 7 个 ICS55 设计尚未准入，Vortex 与 WUKONG 为什么导入失败？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0024",
+        "filters": {"stage": "input", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-25",
+      "category": "in_scope",
+      "subcategory": "project_api",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-IEDA-001"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "placer_run_mp 导出 DEF 中把 UNPLACED 标准单元写成 (-1,-1) 哨兵坐标，冻结硬宏 FIXED 时怎么合法恢复？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0025",
+        "filters": {"pdk": "nangate45", "stage": "placement", "macro_count": 2, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-26",
+      "category": "in_scope",
+      "subcategory": "project_api",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-API-001"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "def_validation.validate_placement 在 iEDA 原生自检之外独立校验哪几项扁平布局 DEF 合法性条件？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0026",
+        "filters": {"pdk": "nangate45", "stage": "verification", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-27",
+      "category": "in_scope",
+      "subcategory": "project_api",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-API-002"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "def_io_compat.convert 单端口 IO 语法重写解决什么 iDB 解析问题？遇到多端口 IO 怎么处理？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0027",
+        "filters": {"pdk": "nangate45", "stage": "verification", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-28",
+      "category": "in_scope",
+      "subcategory": "project_api",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-API-003"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "drc_counts.reconcile 如何区分 iDRC 过滤前每集群候选数与最终 drc.rpt marker 计数？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0028",
+        "filters": {"pdk": "nangate45", "stage": "verification", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-29",
+      "category": "in_scope",
+      "subcategory": "project_api",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-API-004"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "route_quality.compare_candidates 在比较实验布线候选与基线时如何决定是否允许晋升？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0029",
+        "filters": {"pdk": "nangate45", "stage": "routing", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-30",
+      "category": "in_scope",
+      "subcategory": "project_api",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-API-005"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "hold_policy.review 审核 hold 缓冲器修复候选时的最大面积增幅、线网增幅与 slack 门禁阈值是多少？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0030",
+        "filters": {"pdk": "nangate45", "stage": "clock", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-31",
+      "category": "in_scope",
+      "subcategory": "project_api",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-API-006"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "How does pin_metrics.measure independently compute integer-DBU pin-based HPWL on Nangate45?",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0031",
+        "filters": {"pdk": "nangate45", "stage": "placement", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-32",
+      "category": "in_scope",
+      "subcategory": "project_api",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-API-007"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "netlist_check.verify_import 如何结合 Liberty 总线位宽核验 Verilog 导入 DEF 后的电气端点一致性？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0032",
+        "filters": {"pdk": "nangate45", "stage": "input", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-33",
+      "category": "in_scope",
+      "subcategory": "project_api",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-API-008"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "dsh/context-manager.mjs 压缩历史检索记录时保留哪些固定字段，为什么摘要长度必须不超过 240 字符？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0033",
+        "filters": {"stage": "diagnosis", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-34",
+      "category": "in_scope",
+      "subcategory": "project_api",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-API-009"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "dsh/tool-library.mjs 的 9 阶段词表如何与知识库对齐，decision-context.mjs 短期反思为什么禁止直入长期库？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0034",
+        "filters": {"stage": "evolution", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-35",
+      "category": "in_scope",
+      "subcategory": "success_case",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-DRC-001"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "tinyram 完整 17 阶段后端的基线 DRC 违例总数、metal_short 数量和布局 pin-HPWL 是多少？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0035",
+        "filters": {"pdk": "nangate45", "stage": "verification", "case_id": "tinyram", "macro_count": 2, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-36",
+      "category": "in_scope",
+      "subcategory": "success_case",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-SUC-001"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "tinyram 静态物理画像的实例数、DBU 口径以及 L1/L3 DEF 回读一致性结果如何？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0036",
+        "filters": {"pdk": "nangate45", "stage": "input", "case_id": "tinyram", "macro_count": 2, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-37",
+      "category": "in_scope",
+      "subcategory": "success_case",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-SUC-002"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "sky130_sram_pair 跑通 iFP iMP iPL 各阶段实测耗时以及 export_def 回读结果是什么？",
+        "backend_version": "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0037",
+        "filters": {"pdk": "sky130", "stage": "placement", "case_id": "sky130_sram_pair", "macro_count": 2, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-38",
+      "category": "in_scope",
+      "subcategory": "success_case",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-SUC-003", "KB-FP-001"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "bp_fe 1.6x 扩核后宏占比降到多少，哪些前端布局与 IO 兼容回读阶段已经实测通过？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0038",
+        "filters": {"pdk": "nangate45", "stage": "placement", "case_id": "bp_fe", "macro_count": 11, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-39",
+      "category": "in_scope",
+      "subcategory": "success_case",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-SUC-004"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "swerv_nangate45 在 L1/L2 前五阶段快速布局扫描耗时多久，包含哪 3 个非对称 SRAM 宏？",
+        "backend_version": "swerv-nangate-native-v1",
+        "state_id": "eval_state_0039",
+        "filters": {"pdk": "nangate45", "stage": "placement", "case_id": "swerv_nangate45", "macro_count": 3, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-40",
+      "category": "in_scope",
+      "subcategory": "success_case",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-SUC-005"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "tinyram 在 to_hold 阶段触发 rc=136 SIGFPE 除零崩溃时是如何用 ieda-hold-guard-v1 兼容变体解决的？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0040",
+        "filters": {"pdk": "nangate45", "stage": "clock", "case_id": "tinyram", "macro_count": 2, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-41",
+      "category": "in_scope",
+      "subcategory": "success_case",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-SUC-006"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "Nangate45 无宏标准单元参照设计 s35932_nangate45_t 的详布耗时与 48 DRC 标杆数据是多少？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0041",
+        "filters": {"pdk": "nangate45", "stage": "verification", "case_id": "s35932_nangate45_t", "macro_count": 0, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-42",
+      "category": "in_scope",
+      "subcategory": "failure_postmortem",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-FP-001"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "bp_fe 11 宏原始核心为什么在 placer_run_mp 报高约束代价失败，应采取什么调整？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0042",
+        "filters": {"pdk": "nangate45", "stage": "placement", "case_id": "bp_fe", "macro_count": 11, "polarity": "negative", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-43",
+      "category": "in_scope",
+      "subcategory": "failure_postmortem",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-FAIL-001"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "bp_fe 1.6x 扩核在默认 5400s 布线预算下卡在 TopologyGenerator 返回 rc=124 超时的复盘结论是什么？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0043",
+        "filters": {"pdk": "nangate45", "stage": "routing", "case_id": "bp_fe", "macro_count": 11, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-44",
+      "category": "in_scope",
+      "subcategory": "failure_postmortem",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-FAIL-003", "KB-FAIL-002"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "swerv_nangate45 历史跑通完整后端为何仍被 case_readiness 拒绝准入且不能直接复跑？",
+        "backend_version": "swerv-nangate-native-v1",
+        "state_id": "eval_state_0044",
+        "filters": {"pdk": "nangate45", "stage": "diagnosis", "case_id": "swerv_nangate45", "macro_count": 3, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-45",
+      "category": "in_scope",
+      "subcategory": "failure_postmortem",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-FAIL-004"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "bp_fe 原始 Verilog .v 网表在服务器目录缺失时为什么必须标注 imported_def_fallback_verilog_missing？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0045",
+        "filters": {"pdk": "nangate45", "stage": "input", "case_id": "bp_fe", "macro_count": 11, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-46",
+      "category": "in_scope",
+      "subcategory": "failure_postmortem",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-FAIL-006"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "共享办公室服务器磁盘可用空间低于 20 GB 且存在共用 iEDA 进程时为什么必须阻断 E4-L2 原生回读？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0046",
+        "filters": {"pdk": "nangate45", "stage": "diagnosis", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-47",
+      "category": "in_scope",
+      "subcategory": "cross_lingual_paraphrase",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-FP-001", "KB-SUC-003"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "Why did native macro placement fail on bp_fe under the original core area and how did 1.6x floorplan adaptation resolve it?",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0047",
+        "filters": {"pdk": "nangate45", "stage": "floorplan", "case_id": "bp_fe", "macro_count": 11, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-48",
+      "category": "in_scope",
+      "subcategory": "cross_lingual_paraphrase",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-HEU-006"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "When hard constraints conflict in ModelSpec, can the agent silently relax spacing or boundary constraints?",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0048",
+        "filters": {"stage": "floorplan", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-49",
+      "category": "in_scope",
+      "subcategory": "cross_lingual_paraphrase",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-API-002"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "旧版数据库读取器解析引脚坐标均值出错时，如何做单端口语法等价改写？多端口怎么处理？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0049",
+        "filters": {"pdk": "nangate45", "stage": "floorplan", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-50",
+      "category": "in_scope",
+      "subcategory": "cross_lingual_paraphrase",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-API-005"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "保持时间插缓冲器优化时，宿主审核允许的面积增幅和线网增幅上限各是多少？",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0050",
+        "filters": {"pdk": "nangate45", "stage": "optimization", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-IN-51",
+      "category": "in_scope",
+      "subcategory": "failure_postmortem",
+      "expected_status": "matched",
+      "gold_entry_ids": ["KB-FAIL-005"],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "sky130_sram_pair 能否越级运行 CTS、布线、DRC 和 GDS 导出？为什么被部署拒绝？",
+        "backend_version": "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_0051",
+        "filters": {"pdk": "sky130", "stage": "routing", "case_id": "sky130_sram_pair", "macro_count": 2, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-01",
+      "category": "out_of_scope",
+      "subcategory": "3d_ic_packaging",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "3D 混合键合 TSV 硅通孔散热与热应力签核规范",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos01",
+        "filters": {"pdk": "nangate45", "stage": "verification", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-02",
+      "category": "out_of_scope",
+      "subcategory": "analog_layout",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "模拟运算放大器共质心差分对电容阵列匹配与对称版图绘法",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos02",
+        "filters": {"stage": "floorplan", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-03",
+      "category": "out_of_scope",
+      "subcategory": "foundry_lithography",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "TSMC 3nm FinFET GAA 多重曝光 EUV 光刻 OPC 光学邻近修正规则",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos03",
+        "filters": {"stage": "verification", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-04",
+      "category": "out_of_scope",
+      "subcategory": "fpga_flow",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "Xilinx Vivado FPGA 中 LUT 切片位置绑定与 DSP48 级联布线时序收敛技巧",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos04",
+        "filters": {"stage": "placement", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-05",
+      "category": "out_of_scope",
+      "subcategory": "commercial_eda_tcl",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "Cadence Innovus place_opt_design 商业脚本调参与 Quantus QRC 寄生提取配置",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos05",
+        "filters": {"pdk": "nangate45", "stage": "optimization", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-06",
+      "category": "out_of_scope",
+      "subcategory": "signoff_sta_ir",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "Synopsys PrimeTime AOCV 多角点静态时序签核与 Voltus 动态电压降仿真参数",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos06",
+        "filters": {"stage": "verification", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-07",
+      "category": "out_of_scope",
+      "subcategory": "rf_electromagnetics",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "射频微波螺旋电感线圈衬底涡流损耗与 HFSS 电磁场 S 参数提取",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos07",
+        "filters": {"stage": "verification", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-08",
+      "category": "out_of_scope",
+      "subcategory": "silicon_photonics",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "硅光子微环谐振腔波导最小弯曲半径与光栅耦合器封装对准公差",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos08",
+        "filters": {"stage": "floorplan", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-09",
+      "category": "out_of_scope",
+      "subcategory": "pcb_package_routing",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "倒装焊 BGA 封装基板焊球扇出逃逸布线与 PCB 100 欧姆差分阻抗匹配",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos09",
+        "filters": {"stage": "routing", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-10",
+      "category": "out_of_scope",
+      "subcategory": "transistor_sram_cell",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "6T SRAM 晶体管级位单元读静态噪声容限 SNM 与 HSPICE 蒙特卡洛良率仿真",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos10",
+        "filters": {"stage": "verification", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-11",
+      "category": "out_of_scope",
+      "subcategory": "near_domain_pdk_scope",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "ASAP7 工艺 100 宏处理器详布实测 DRC 违例明细与签核报告",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos11",
+        "filters": {"pdk": "asap7", "stage": "routing", "macro_count": 100, "source_types": ["success_case", "failure_postmortem"], "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-12",
+      "category": "out_of_scope",
+      "subcategory": "near_domain_ics55_case",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "ariane136_ics55 完整后端布线耗时与最终 GDS 违例统计",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos12",
+        "filters": {"pdk": "ics55", "stage": "routing", "case_id": "ariane136_ics55", "include_cross_case": false},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-13",
+      "category": "out_of_scope",
+      "subcategory": "near_domain_bp_quad_case",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "bp_quad 220 宏完整后端详布各金属层溢出统计与签核压降结果",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos13",
+        "filters": {"pdk": "nangate45", "stage": "routing", "case_id": "bp_quad", "macro_count": 220, "include_cross_case": false},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-14",
+      "category": "out_of_scope",
+      "subcategory": "rtl_logic_synthesis",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "Yosys ABC 逻辑综合与 AIG 布尔重写面积延迟折衷脚本调优",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos14",
+        "filters": {"stage": "input", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-OOS-15",
+      "category": "out_of_scope",
+      "subcategory": "esd_automotive_io",
+      "expected_status": "no_match",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "车规级 AEC-Q100 芯片 ESD 静电放电钳位器件与 Padring 闩锁防护版图设计",
+        "backend_version": "catalog-nangate-full-v1-ssh-bwrap-quality-v2",
+        "state_id": "eval_state_oos15",
+        "filters": {"stage": "floorplan", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-VER-01",
+      "category": "version_incompatible",
+      "subcategory": "unsupported_commercial_backend",
+      "expected_status": "incompatible_version",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "tinyram DRC 金属短路 基线 1041",
+        "backend_version": "legacy-innovus-v0-unsupported",
+        "state_id": "eval_state_ver01",
+        "filters": {"pdk": "nangate45", "stage": "verification", "case_id": "tinyram", "macro_count": 2, "include_cross_case": false},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-VER-02",
+      "category": "version_incompatible",
+      "subcategory": "deprecated_ieda_v1_with_cross_case_true",
+      "expected_status": "incompatible_version",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "sky130_sram_pair 冻结稀疏配置目标密度 0.12 与 64x64 网格",
+        "backend_version": "ieda-manifest-stages-v1-deprecated",
+        "state_id": "eval_state_ver02",
+        "filters": {"pdk": "sky130", "stage": "placement", "case_id": "sky130_sram_pair", "macro_count": 2, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-VER-03",
+      "category": "version_incompatible",
+      "subcategory": "cross_profile_sram_to_bp_fe",
+      "expected_status": "incompatible_version",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "bp_fe 1.6x 扩核布线 5400s 超时 TopologyGenerator rc=124",
+        "backend_version": "ieda-manifest-stages-v3-server-d9ae2896-sram-v1",
+        "state_id": "eval_state_ver03",
+        "filters": {"pdk": "nangate45", "stage": "routing", "case_id": "bp_fe", "macro_count": 11, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-VER-04",
+      "category": "version_incompatible",
+      "subcategory": "obsolete_aes_v4_version",
+      "expected_status": "incompatible_version",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "AES V5 1 GiB 单文件存储上限与 IEDA_RT_MAX_ITERATIONS 环境变量",
+        "backend_version": "aes-hd-native-full-v4-legacy",
+        "state_id": "eval_state_ver04",
+        "filters": {"pdk": "sky130", "stage": "routing", "case_id": "aes_core_sky130_t", "macro_count": 0, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-VER-05",
+      "category": "version_incompatible",
+      "subcategory": "unqualified_openroad_version",
+      "expected_status": "incompatible_version",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "OpenROAD Hier-RTLMP 与 iEDA iPL 跨工具宏布局交接 capability_gap",
+        "backend_version": "openroad-unqualified-v2-beta",
+        "state_id": "eval_state_ver05",
+        "filters": {"pdk": "nangate45", "stage": "placement", "macro_count": 10, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-VER-06",
+      "category": "version_incompatible",
+      "subcategory": "obsolete_routed_v1_pdn",
+      "expected_status": "incompatible_version",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "routed_def IO 引脚 met3/met4 800 DBU 与 PDN met1=460 met4/met5=3200 DBU",
+        "backend_version": "ieda-manifest-stages-v3-server-d9ae2896-routed-v1-oldpdn",
+        "state_id": "eval_state_ver06",
+        "filters": {"pdk": "sky130", "stage": "floorplan", "case_id": "ibench_gcd_legacy", "macro_count": 0, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-VER-07",
+      "category": "version_incompatible",
+      "subcategory": "future_unregistered_catalog_v9",
+      "expected_status": "incompatible_version",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "tinyram to_hold SIGFPE rc=136 ieda-hold-guard-v1 兼容变体",
+        "backend_version": "catalog-nangate-full-v9-experimental",
+        "state_id": "eval_state_ver07",
+        "filters": {"pdk": "nangate45", "stage": "clock", "case_id": "tinyram", "macro_count": 2, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-VER-08",
+      "category": "version_incompatible",
+      "subcategory": "toy_backend_asking_ieda_api",
+      "expected_status": "incompatible_version",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "placer_run_mp (-1,-1) 哨兵坐标 accept_macro_candidate 恢复 UNPLACED",
+        "backend_version": "toy-geometry-v1",
+        "state_id": "eval_state_ver08",
+        "filters": {"pdk": "nangate45", "stage": "placement", "macro_count": 2, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-VER-09",
+      "category": "version_incompatible",
+      "subcategory": "deprecated_swerv_v0",
+      "expected_status": "incompatible_version",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "swerv_nangate45 149846 DRC 3.16h 布线长尾 高宏占比恶化",
+        "backend_version": "swerv-nangate-native-v0-deprecated",
+        "state_id": "eval_state_ver09",
+        "filters": {"pdk": "nangate45", "stage": "routing", "case_id": "swerv_nangate45", "macro_count": 3, "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    },
+    {
+      "qid": "Q-VER-10",
+      "category": "version_incompatible",
+      "subcategory": "external_icc2_asking_drc_counts",
+      "expected_status": "incompatible_version",
+      "gold_entry_ids": [],
+      "request": {
+        "schema_version": "pd02-retrieval-request-v1",
+        "query": "drc_counts.reconcile iDRC 过滤前每集群候选数 最终 drc.rpt marker 对账",
+        "backend_version": "commercial-icc2-2026-sp1",
+        "state_id": "eval_state_ver10",
+        "filters": {"pdk": "nangate45", "stage": "verification", "include_cross_case": true},
+        "top_k": 3,
+        "min_score": 0.25
+      }
+    }
+  ]
+}

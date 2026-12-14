@@ -1,0 +1,278 @@
+{
+  "schema_version": "pd01-profile-v1",
+  "case_id": "bp_fe",
+  "status": "observed_from_import_def",
+  "source_mode": "imported_def_fallback_verilog_missing",
+  "source_caveat": "bp_fe Verilog netlist is not retained under /home/lxq_intern; metrics computed from hash-verified runs/structural-bp_fe/import.def (source-proof passed) + SHA-256-matched Nangate45 LEFs and SDC.",
+  "collected_at": "2026-12-12T23:56:39+08:00",
+  "top": "bp_fe_top",
+  "units_dbu_per_micron": 2000,
+  "manifest_consistency_checks": [
+    {
+      "check": "instances_vs_expected_instances",
+      "expected": 25637,
+      "actual": 25637,
+      "passed": true
+    },
+    {
+      "check": "macro_masters_vs_expected",
+      "expected": {
+        "gen_23324_": "fakeram45_512x64",
+        "gen_47886_": "fakeram45_512x64",
+        "gen_47887_": "fakeram45_512x64",
+        "gen_47888_": "fakeram45_512x64",
+        "gen_47889_": "fakeram45_512x64",
+        "gen_47890_": "fakeram45_512x64",
+        "gen_47891_": "fakeram45_512x64",
+        "gen_47892_": "fakeram45_512x64",
+        "gen_47893_": "fakeram45_512x64",
+        "gen_47894_": "fakeram45_64x7",
+        "gen_47895_": "fakeram45_64x96"
+      },
+      "actual": {
+        "gen_23324_": "fakeram45_512x64",
+        "gen_47886_": "fakeram45_512x64",
+        "gen_47887_": "fakeram45_512x64",
+        "gen_47888_": "fakeram45_512x64",
+        "gen_47889_": "fakeram45_512x64",
+        "gen_47890_": "fakeram45_512x64",
+        "gen_47891_": "fakeram45_512x64",
+        "gen_47892_": "fakeram45_512x64",
+        "gen_47893_": "fakeram45_512x64",
+        "gen_47894_": "fakeram45_64x7",
+        "gen_47895_": "fakeram45_64x96"
+      },
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "instances": {
+      "value": 25637,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e)",
+      "reason": null
+    },
+    "stdcells": {
+      "value": 25626,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_512x64.lef (sha256:2d88d8204b599018); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x7.lef (sha256:dff8ccf9124e87c6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x96.lef (sha256:242402aea41d73ef)",
+      "reason": null
+    },
+    "hard_macros": {
+      "value": 11,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_512x64.lef (sha256:2d88d8204b599018); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x7.lef (sha256:dff8ccf9124e87c6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x96.lef (sha256:242402aea41d73ef)",
+      "reason": null
+    },
+    "macro_masters": {
+      "value": {
+        "gen_23324_": "fakeram45_512x64",
+        "gen_47886_": "fakeram45_512x64",
+        "gen_47887_": "fakeram45_512x64",
+        "gen_47888_": "fakeram45_512x64",
+        "gen_47889_": "fakeram45_512x64",
+        "gen_47890_": "fakeram45_512x64",
+        "gen_47891_": "fakeram45_512x64",
+        "gen_47892_": "fakeram45_512x64",
+        "gen_47893_": "fakeram45_512x64",
+        "gen_47894_": "fakeram45_64x7",
+        "gen_47895_": "fakeram45_64x96"
+      },
+      "unit": "instance->master",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_512x64.lef (sha256:2d88d8204b599018); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x7.lef (sha256:dff8ccf9124e87c6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x96.lef (sha256:242402aea41d73ef)",
+      "reason": null
+    },
+    "macro_sizes": {
+      "value": {
+        "fakeram45_512x64": {
+          "count": 9,
+          "width_um": 152.57,
+          "height_um": 113.4,
+          "area_um2": 17301.438
+        },
+        "fakeram45_64x7": {
+          "count": 1,
+          "width_um": 10.64,
+          "height_um": 36.4,
+          "area_um2": 387.296
+        },
+        "fakeram45_64x96": {
+          "count": 1,
+          "width_um": 54.53,
+          "height_um": 89.4,
+          "area_um2": 4874.982
+        }
+      },
+      "unit": "um / um^2",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_512x64.lef (sha256:2d88d8204b599018); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x7.lef (sha256:dff8ccf9124e87c6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x96.lef (sha256:242402aea41d73ef)",
+      "reason": null
+    },
+    "stdcell_area": {
+      "value": 44589.58,
+      "unit": "um^2",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_512x64.lef (sha256:2d88d8204b599018); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x7.lef (sha256:dff8ccf9124e87c6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x96.lef (sha256:242402aea41d73ef)",
+      "reason": null
+    },
+    "macro_area": {
+      "value": 160975.22,
+      "unit": "um^2",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_512x64.lef (sha256:2d88d8204b599018); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x7.lef (sha256:dff8ccf9124e87c6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x96.lef (sha256:242402aea41d73ef)",
+      "reason": null
+    },
+    "core_area": {
+      "value": 340752.384,
+      "unit": "um^2",
+      "kind": "declared",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/manifest.json (sha256:73dab4f85bfec133)",
+      "reason": "core_area_microns=[2.09, 5.6, 585.77, 589.4] (583.68 x 583.8 um)"
+    },
+    "macro_area_ratio": {
+      "value": 0.472411,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_512x64.lef (sha256:2d88d8204b599018); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x7.lef (sha256:dff8ccf9124e87c6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x96.lef (sha256:242402aea41d73ef); /home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/manifest.json (sha256:73dab4f85bfec133)",
+      "reason": "macro_area / core_area; ignores routing halo/blockages"
+    },
+    "nominal_utilization": {
+      "value": 0.603267,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_512x64.lef (sha256:2d88d8204b599018); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x7.lef (sha256:dff8ccf9124e87c6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x96.lef (sha256:242402aea41d73ef); /home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/manifest.json (sha256:73dab4f85bfec133)",
+      "reason": "(stdcell_area + macro_area) / core_area; ignores row/site/blockage availability"
+    },
+    "stdcell_util_excl_macro": {
+      "value": 0.248027,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_512x64.lef (sha256:2d88d8204b599018); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x7.lef (sha256:dff8ccf9124e87c6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x96.lef (sha256:242402aea41d73ef); /home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/manifest.json (sha256:73dab4f85bfec133)",
+      "reason": "stdcell_area / (core_area - macro_area); ignores halo/blockages"
+    },
+    "nets": {
+      "value": 31856,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e)",
+      "reason": null
+    },
+    "net_degree_p50": {
+      "value": 2,
+      "unit": "endpoints/net",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e)",
+      "reason": null
+    },
+    "net_degree_p95": {
+      "value": 5,
+      "unit": "endpoints/net",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e)",
+      "reason": null
+    },
+    "net_degree_max": {
+      "value": 4327,
+      "unit": "endpoints/net",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e)",
+      "reason": null
+    },
+    "macro_pin_nets": {
+      "value": {
+        "total": 1890,
+        "per_macro": {
+          "gen_23324_": 140,
+          "gen_47886_": 204,
+          "gen_47887_": 204,
+          "gen_47888_": 204,
+          "gen_47889_": 204,
+          "gen_47890_": 204,
+          "gen_47891_": 204,
+          "gen_47892_": 204,
+          "gen_47893_": 204,
+          "gen_47894_": 30,
+          "gen_47895_": 165
+        }
+      },
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e)",
+      "reason": null
+    },
+    "macro_macro_shared_nets": {
+      "value": 14,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e)",
+      "reason": null
+    },
+    "clock_statements": {
+      "value": [
+        "create_clock -name $clk_name -period $clk_period [get_ports $clk_port]"
+      ],
+      "unit": "sdc_commands",
+      "kind": "declared",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/sdc/design.sdc (sha256:6fa93ff130fea068)",
+      "reason": null
+    },
+    "timing": {
+      "value": null,
+      "unit": null,
+      "kind": "unknown",
+      "source": null,
+      "reason": "static input profile; no physical implementation evaluated"
+    },
+    "congestion": {
+      "value": null,
+      "unit": null,
+      "kind": "unknown",
+      "source": null,
+      "reason": "static input profile; no physical implementation evaluated"
+    },
+    "power": {
+      "value": null,
+      "unit": null,
+      "kind": "unknown",
+      "source": null,
+      "reason": "static input profile; no physical implementation evaluated"
+    },
+    "adapted_1p6x_core_area": {
+      "value": 873514.208,
+      "unit": "um^2",
+      "kind": "declared",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/manifest.json (sha256:73dab4f85bfec133)",
+      "reason": "1.6x scaled bringup core_area_microns=[2.09, 5.6, 936.13, 940.8] (934.04 x 935.2 um)"
+    },
+    "adapted_1p6x_macro_area_ratio": {
+      "value": 0.184285,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/manifest.json (sha256:73dab4f85bfec133)",
+      "reason": "macro_area / adapted_1p6x_core_area"
+    },
+    "adapted_1p6x_nominal_utilization": {
+      "value": 0.235331,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/manifest.json (sha256:73dab4f85bfec133)",
+      "reason": "(stdcell_area + macro_area) / adapted_1p6x_core_area; ignores rows/blockages"
+    },
+    "adapted_1p6x_stdcell_util_excl_macro": {
+      "value": 0.062578,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def (sha256:2bf4a5c745110e8e); /home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/manifest.json (sha256:73dab4f85bfec133)",
+      "reason": "stdcell_area / (adapted_1p6x_core_area - macro_area)"
+    }
+  },
+  "repeatability": {
+    "run1_sha256": "d2bf961ca23503749e6c5ac8e3c1e47bc3878c25fb2309edde1a11b0449b488a",
+    "run2_sha256": "d2bf961ca23503749e6c5ac8e3c1e47bc3878c25fb2309edde1a11b0449b488a",
+    "identical": true
+  }
+}

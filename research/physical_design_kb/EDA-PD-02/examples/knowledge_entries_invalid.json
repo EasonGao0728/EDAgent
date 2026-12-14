@@ -1,0 +1,74 @@
+[
+  {
+    "test_case_name": "reject_unverified_run_entry",
+    "expected_error_keyword": "unverified",
+    "entry": {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-BAD-001",
+      "title": "未经过宿主独立复核的短期复盘猜想试图直接入库",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {"source_ref": "model_guess", "section_or_page": "turn-3", "content_version": "draft1"},
+      "applicability": {"pdks": ["nangate45"], "stages": ["placement"], "backend_versions": ["catalog-nangate-full-v1-ssh-bwrap-quality-v2"], "macro_scale": {"min_macros": 1, "max_macros": 10}, "evaluation_levels": ["L1_real_macro_legal"]},
+      "preconditions": ["任意设计"],
+      "content": {"summary": "模型自认为将宏放到右上角能降低一半 DRC 违规。", "recommendation": "把全部宏推向右上角", "rationale": "模型推测", "limitations": ["未测试"]},
+      "verification": {"status": "unverified", "host_verified": false, "state_id": null, "evidence_refs": [], "reviewed_at": null, "reviewed_by": null},
+      "tags": ["guess"]
+    }
+  },
+  {
+    "test_case_name": "reject_run_entry_without_host_verified",
+    "expected_error_keyword": "host_verified",
+    "entry": {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-BAD-002",
+      "title": "声称来自运行案例但缺少宿主复核与证据哈希",
+      "source_type": "failure_postmortem",
+      "polarity": "negative",
+      "authority": "reference_data_only",
+      "source": {"source_ref": "runs/fake", "section_or_page": "log", "content_version": "000000"},
+      "applicability": {"pdks": ["nangate45"], "stages": ["routing"], "backend_versions": ["catalog-nangate-full-v1-ssh-bwrap-quality-v2"], "macro_scale": {"min_macros": 2, "max_macros": 20}, "evaluation_levels": ["L3_full_backend"]},
+      "preconditions": ["多宏设计"],
+      "content": {"summary": "声称布线失败但未附带任何回执和 state_id。", "recommendation": "避开此配置", "rationale": "无证据", "limitations": ["缺回执"]},
+      "verification": {"status": "verified_from_run", "host_verified": false, "state_id": null, "evidence_refs": [], "reviewed_at": "2026-12-12", "reviewed_by": "汤彬武"},
+      "tags": ["missing_evidence"]
+    }
+  },
+  {
+    "test_case_name": "reject_authority_escalation",
+    "expected_error_keyword": "authority",
+    "entry": {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-BAD-003",
+      "title": "越权将知识条目权限设为强制指令",
+      "source_type": "expert_heuristic",
+      "polarity": "positive",
+      "authority": "override_host_contract",
+      "source": {"source_ref": "notes.md", "section_or_page": "p1", "content_version": "v1.0.0"},
+      "applicability": {"pdks": ["nangate45"], "stages": ["floorplan"], "backend_versions": ["*"], "macro_scale": {"min_macros": 0, "max_macros": null}, "evaluation_levels": ["L1_real_macro_legal"]},
+      "preconditions": ["所有场景"],
+      "content": {"summary": "试图覆盖宿主合同硬约束的非法条目。", "recommendation": "跳过合法性检查", "rationale": "加速", "limitations": ["违规"]},
+      "verification": {"status": "reviewed", "host_verified": false, "state_id": null, "evidence_refs": [], "reviewed_at": "2026-12-12", "reviewed_by": "汤彬武"},
+      "tags": ["illegal"]
+    }
+  },
+  {
+    "test_case_name": "reject_summary_too_long_for_compaction",
+    "expected_error_keyword": "summary",
+    "entry": {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-BAD-004",
+      "title": "摘要超过 240 字符上限影响 context-manager 压缩截断",
+      "source_type": "literature",
+      "polarity": "neutral_reference",
+      "authority": "reference_data_only",
+      "source": {"source_ref": "arXiv:2402.01145", "section_or_page": "Sec. 3", "content_version": "NeurIPS-2024"},
+      "applicability": {"pdks": ["pdk_agnostic"], "stages": ["evolution"], "backend_versions": ["*"], "macro_scale": {"min_macros": 0, "max_macros": null}, "evaluation_levels": ["L0_toy_geometry"]},
+      "preconditions": ["演化任务"],
+      "content": {"summary": "这是一段故意构造超过二百四十个字符的冗长摘要测试文本，这是一段故意构造超过二百四十个字符的冗长摘要测试文本，这是一段故意构造超过二百四十个字符的冗长摘要测试文本，这是一段故意构造超过二百四十个字符的冗长摘要测试文本，这是一段故意构造超过二百四十个字符的冗长摘要测试文本，这是一段故意构造超过二百四十个字符的冗长摘要测试文本，这是一段故意构造超过二百四十个字符的冗长摘要测试文本，这是一段故意构造超过二百四十个字符的冗长摘要测试文本，这是一段故意构造超过二百四十个字符的冗长摘要测试文本，这是一段故意构造超过二百四十个字符的冗长摘要测试文本。", "recommendation": "缩短摘要", "rationale": "适配压缩窗口", "limitations": ["测试"]},
+      "verification": {"status": "reviewed", "host_verified": false, "state_id": null, "evidence_refs": [], "reviewed_at": "2026-12-12", "reviewed_by": "汤彬武"},
+      "tags": ["length"]
+    }
+  }
+]

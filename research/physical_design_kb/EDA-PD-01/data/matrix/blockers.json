@@ -1,0 +1,123 @@
+{
+  "schema_version": "pd01-blockers-v1",
+  "collected_at": "2026-12-12T23:48:38+08:00",
+  "blockers": [
+    {
+      "blocker_id": "BLK-01",
+      "case_id": "sky130_sram_pair",
+      "stage": "cts/routing/drc/gds_export",
+      "status": "NOT_SUPPORTED",
+      "category": "NOT_QUALIFIED_ON_DEPLOYMENT",
+      "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/macro_agent/macro_stages.py",
+      "evidence_sha256": "f3a7b19c28c105694798d12595cbff6ba304d7bcf0c99efe07810770d9eb808f",
+      "evidence_date": "2026-11-11",
+      "observed": "仅登记 6 阶段 placement_def 集成测试流程（top=gcd，64 缓冲 + 2 SRAM），非功能处理器，不支持 CTS/布线/DRC/GDS",
+      "next_action": "明确将其限定为 L1 布局/脚本调通基线，不纳入完整后端或时序/功耗评测",
+      "owner_board": "物理设计与知识库"
+    },
+    {
+      "blocker_id": "BLK-02",
+      "case_id": "tinyram",
+      "stage": "routing/drc",
+      "status": "PASS_WITH_QUALITY_DEFECT",
+      "category": "DRC_RESIDUAL",
+      "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/acceptance.json",
+      "evidence_sha256": "349eb18fb9ae631197567af33e39880fc32ff41c3b571d444055dae21fc69e59",
+      "evidence_date": "2026-11-27",
+      "observed": "17/17 阶段工作流通过，但 route_complete=false、原生 DRC 残留 1,041 项（metal_short 986 / nonsufficient_metal_overlap 192 / cut_short 21），physical_quality_passed=false",
+      "next_action": "作为当前唯一在线含宏完整后端基线冻结，在知识库中记录 DRC 热点与宏间距/通道归因，配合智能体与布局算法板块做 DRC 优化对照",
+      "owner_board": "物理设计与知识库 | 智能体 | 布局算法"
+    },
+    {
+      "blocker_id": "BLK-03",
+      "case_id": "swerv_nangate45",
+      "stage": "deployment_admission",
+      "status": "FAIL",
+      "category": "NOT_QUALIFIED_ON_DEPLOYMENT",
+      "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/macro_agent/case_readiness.py",
+      "evidence_sha256": "efaee77adbb9c5039550dd0c210ef46231d924b2fbcef9d337a69383cb76b27d",
+      "evidence_date": "2026-11-21",
+      "observed": "历史全流程任务 remote-ba81f7bdbfebcf944da30462 被 case_readiness.ready() 拒绝：2 个实现文件哈希已变更（swerv_backend.py、aes_transforms.py）且历史 6h 例外预算不满足当前 90 分钟默认配置",
+      "next_action": "待服务器磁盘恢复 ≥20 GB 后，与测评板块协调在当前部署下重跑资格化或申请单案例预算配置，将其重新纳入 runnable_cases",
+      "owner_board": "测评 | 物理设计与知识库"
+    },
+    {
+      "blocker_id": "BLK-04",
+      "case_id": "swerv_nangate45",
+      "stage": "routing",
+      "status": "EXCEEDS_DEFAULT_BUDGET",
+      "category": "RUNTIME_BUDGET",
+      "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/task.json",
+      "evidence_sha256": "11b60b9bfa9f0d0d4272cf504e30cbd39f199794e39e0c77ae20e5d7b129f70a",
+      "evidence_date": "2026-11-15",
+      "observed": "历史全流程布线实测耗时 11,363.61 s（约 3.16 小时），超过当前默认 routing_seconds=5,400 s（90 分钟）与 wall_seconds=7,200 s 预算上限",
+      "next_action": "前期优先在 L1/L2（宏布局+标准单元布局阶段，总耗时 < 25 s）开展扫描与规则验证；全流程复跑须在 tmux 中单列长预算",
+      "owner_board": "测评 | 布局算法"
+    },
+    {
+      "blocker_id": "BLK-05",
+      "case_id": "swerv_nangate45",
+      "stage": "drc",
+      "status": "PASS_WITH_QUALITY_DEFECT",
+      "category": "DRC_RESIDUAL",
+      "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/acceptance.json",
+      "evidence_sha256": "c0642481adcfdc36426f161cff17c2b5e3c79f7c3287c6c5fc92db5499e39858",
+      "evidence_date": "2026-11-15",
+      "observed": "历史全流程残留原生 DRC 149,846 项，physical_quality_passed=false（注：其静态宏面积占比高达 47.42%，总名义利用率 60.14%）",
+      "next_action": "结合 E2 高宏面积占比特征，在 EDA-PD-04/05 重点分析宏通道/halo 预留对后续拥塞与 DRC 的影响",
+      "owner_board": "物理设计与知识库 | 布局算法"
+    },
+    {
+      "blocker_id": "BLK-06",
+      "case_id": "bp_fe",
+      "stage": "inputs_located",
+      "status": "FAIL",
+      "category": "INPUT_MISSING",
+      "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/manifest.json",
+      "evidence_sha256": "73dab4f85bfec133b7d7634d0dac518b191311c6aa3b6a24b8a048292eb4f84a",
+      "evidence_date": "2026-11-21",
+      "observed": "bp_fe 未注册在 cases/ 下；bringup 目录 data/ 下 11 项声明文件未保留，原始/归一化 .v 网表不在 /home/lxq_intern 中（10/11 项 PDK 与 SDC 存在同哈希副本，runs/structural-bp_fe/import.def 保留完整）",
+      "next_action": "向管理员/高熙辰确认原始 benchmark 根目录权限以补全 .v 网表；此前基于冻结 import.def 与同哈希 PDK 开展 E2/E4 静态分析与回读验证",
+      "owner_board": "物理设计与知识库 | 测评"
+    },
+    {
+      "blocker_id": "BLK-07",
+      "case_id": "bp_fe",
+      "stage": "macro_placement",
+      "status": "FAIL",
+      "category": "MACRO_PLACEMENT_FAIL",
+      "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe/attempt-n62jgv8t/macro_placement-evidence.json",
+      "evidence_sha256": "fe96af7802faf39dff578187d9c1433421a76da10634a35c4c21c245e8c25439",
+      "evidence_date": "2026-11-21",
+      "observed": "原始核心尺寸（583.68×583.8 um，11 宏面积占比 47.24%）下 placer_run_mp 失败（rc=1，Macro constraint cost 6.03288e+09，合法摆放空间不足）",
+      "next_action": "将该失败实测沉淀为知识库“高宏占比触发合法性冲突”典型负样本，并量化标定宏面积占比与扩核系数的安全阈值",
+      "owner_board": "物理设计与知识库 | 布局算法"
+    },
+    {
+      "blocker_id": "BLK-08",
+      "case_id": "bp_fe",
+      "stage": "routing",
+      "status": "TIMEOUT",
+      "category": "RUNTIME_BUDGET",
+      "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/routing-evidence.json",
+      "evidence_sha256": "f875b3ac1b16faf85f54975c89449d6e19eb591681e4bea32e3709eb86e10a8b",
+      "evidence_date": "2026-11-21",
+      "observed": "1.6x 扩核变体（core 934.04×935.2 um，宏占比降至 18.43%）通过宏布局至合法化全流程，但在布线阶段 5,400.676 s 超时（rc=124），卡在 TopologyGenerator 约 28,000/29,276 nets，导致下游 DRC/GDS/回读未执行",
+      "next_action": "用于 EDA-PD-05 阶段早停判据与大网表布线预算标定；不将其列为当前在线完整后端可运行案例",
+      "owner_board": "测评 | 布局算法 | 物理设计与知识库"
+    },
+    {
+      "blocker_id": "BLK-09",
+      "case_id": "all_cases",
+      "stage": "server_environment",
+      "status": "WARN",
+      "category": "RESOURCE_LIMIT",
+      "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/qualification.json",
+      "evidence_sha256": "b88510ff406a87eabd5d9f383d685dc9ba002a3d1afd25fd8979114ec40b0169",
+      "evidence_date": "2026-11-21",
+      "observed": "共享服务器根分区当前剩余空间仅 13G（低于规程 20 GB EDA 运行安全线；~/pd01 仅占 24K），阻塞 E4 原生 iEDA 回读与任何新后端实验",
+      "next_action": "尽快联系管理员（<server-admin>）清理服务器公共分区空间，待可用空间恢复 ≥ 20 GB 后启动 E4 原生回读",
+      "owner_board": "物理设计与知识库 | 测评"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "eda-pd-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-invasive cross-module integration bridge connecting EDA-PD-02/03/04/06/07/08 to EDAgent (dsh & macro_agent).",
+  "exports": {
+    ".": "./node/index.mjs",
+    "./context-manager": "./node/context_manager_bridge.mjs",
+    "./decision-context": "./node/decision_context_bridge.mjs",
+    "./tool-library": "./node/tool_library_bridge.mjs",
+    "./python-rpc": "./node/python_rpc.mjs"
+  },
+  "scripts": {
+    "test": "node --test ./tests/test_node_bridge.mjs",
+    "verify": "py -3 -B ./scripts/run_all.py"
+  }
+}

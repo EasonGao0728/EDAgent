@@ -1,0 +1,206 @@
+{
+  "schema_version": "pd06-long-term-overlay-v1",
+  "baseline_kb": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-03\\data\\knowledge_base_v1.json",
+  "entry_count": 2,
+  "entries": [
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-RFL-001",
+      "title": "Nangate45 双宏 3.94um 窄缝通道与零 Halo 诱发 552 次侵入及 1041 DRC 返工复盘",
+      "source_type": "failure_postmortem",
+      "polarity": "negative",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\evidence\\任务交付物-tinyram\\final.def",
+        "section_or_page": "tinyram final.def + acceptance.json (RWK-C58AD0918FBC)",
+        "content_version": "3bef2b4c287e",
+        "citation": "EDA-PD-06 Dual-Reflexion Host-Verified Postmortem from tinyram baseline"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "diagnosis"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "*"
+        ],
+        "macro_scale": {
+          "min_macros": 2,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L1_real_macro_legal",
+          "L3_full_backend"
+        ]
+      },
+      "preconditions": [
+        "Nangate45 含 2-8 个硬宏的设计执行宏布局或通道检查",
+        "ModelSpec 启用 MS-CHANNEL_WIDTH >= 8.0 um 与 MS-MACRO_HALO = 4.0 um"
+      ],
+      "content": {
+        "summary": "Reflexion 实测返工复盘：tinyram 双宏间距仅 3.9425 um 且无 4 um halo，引发 552 次标准单元侵入与 1041 项原生 DRC，须拉开宏通道并保持硬约束不放松。",
+        "recommendation": "Nangate45 双宏或多宏布局在进入 iPL 前必须执行独立几何预检，拦截 <8.0 um 面对面窄缝死区并预留 4.0 um halo，避免标准单元挤入宏引脚走廊诱发金属短路。",
+        "rationale": "EDA-PD-04 独立检查器对真实 tinyram final.def 复算确认窄缝 3.9425 um 与 552 次非填充单元侵入，与 acceptance.json 的 1041 项 DRC 根因一致。",
+        "limitations": [
+          "参数 8.0 um 通道与 4.0 um halo 源于 Nangate45 tinyram 复盘，跨工艺阈值需经 EDA-PD-05 扫描校准"
+        ],
+        "parameter_hints": {
+          "observed_bad_channel_um": 3.9425,
+          "required_min_channel_um": 8.0,
+          "halo_stdcell_intrusions": 552,
+          "baseline_drc_violations": 1041,
+          "rework_id": "RWK-C58AD0918FBC"
+        },
+        "related_rule_ids": [
+          "MS-CHANNEL_WIDTH",
+          "MS-MACRO_HALO"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "3bef2b4c287e5596b148e4b2",
+        "evidence_refs": [
+          {
+            "path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\evidence\\任务交付物-tinyram\\final.def",
+            "sha256": "3bef2b4c287e5596b148e4b2dedb0342d4d831ab148f36b7f5e458cdde2aa5f6",
+            "kind": "stage_receipt"
+          },
+          {
+            "path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\evidence\\任务交付物-tinyram\\acceptance.json",
+            "sha256": "349eb18fb9ae631197567af33e39880fc32ff41c3b571d444055dae21fc69e59",
+            "kind": "acceptance"
+          }
+        ],
+        "metrics_snapshot": {
+          "observed_channel_um": 3.9425,
+          "halo_stdcell_intrusions": 552,
+          "drc_violations": 1041,
+          "wns_ps": null,
+          "congestion": null
+        },
+        "reviewed_at": "2026-12-13",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "reflexion_promoted",
+        "failure_postmortem",
+        "channel_width",
+        "macro_halo",
+        "rework",
+        "nangate45"
+      ],
+      "aliases": [
+        "窄缝通道返工",
+        "3.94um窄缝",
+        "双宏窄通道返工",
+        "halo侵入返工",
+        "Reflexion负样本"
+      ]
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-RFL-002",
+      "title": "Nangate45 双宏对侧贴边与镜像朝向（N/FN）满足全套 15 项 ModelSpec 约束的 L1 返工正样本",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-06\\reports\\rework_l1_pass_receipt.json",
+        "section_or_page": "EDA-PD-04 L1 independent check receipt (15/15 PASS)",
+        "content_version": "d82af9e0b1c0",
+        "citation": "EDA-PD-06 Dual-Reflexion Rework Verification (L1_real_macro_legal)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "*"
+        ],
+        "macro_scale": {
+          "min_macros": 2,
+          "max_macros": 4
+        },
+        "evaluation_levels": [
+          "L1_real_macro_legal"
+        ]
+      },
+      "preconditions": [
+        "Nangate45 双宏 SRAM 具备单侧引脚且允许 N/FN 镜像翻转",
+        "需同时满足 MS-CHANNEL_WIDTH>=8um、MS-MACRO_HALO=4um、MS-BOUNDARY_AFFINITY_RATIO 与 MS-PIN_ACCESS_KEEPOUT"
+      ],
+      "content": {
+        "summary": "Reflexion 返工正样本：将双宏分置左右核边并分别取 N/FN 朝向，实现 0.0 um 边界距离、54.91 um 中央通道、引脚全朝向核中心，L1 全套 15 项 ModelSpec 零违例通过。",
+        "recommendation": "对单侧出线双宏设计优先采用对侧贴边 + N/FN 镜像翻转方案，在零放松硬约束的前提下留出连续中央标准单元区与宽通道。",
+        "rationale": "对侧贴边最大化中央无割裂矩形区域，N/FN 翻转确保两宏引脚出线走廊同时朝向核内，杜绝贴墙阻塞。",
+        "limitations": [
+          "仅在 L1_real_macro_legal 几何层独立验证通过（pin_based_hpwl_um=277.69 um），L3 详布 DRC 与时序未测且记为 null"
+        ],
+        "parameter_hints": {
+          "channel_width_um": 54.91,
+          "mean_boundary_distance_um": 0.0,
+          "boundary_coverage_ratio": 1.0,
+          "pin_based_hpwl_um": 277.69
+        },
+        "related_rule_ids": [
+          "MS-CHANNEL_WIDTH",
+          "MS-MACRO_HALO",
+          "MS-BOUNDARY_AFFINITY_RATIO",
+          "MS-PIN_ACCESS_KEEPOUT"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "d82af9e0b1c060d5527b4b81",
+        "evidence_refs": [
+          {
+            "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-06\\reports\\rework_l1_pass_receipt.json",
+            "sha256": "d82af9e0b1c060d5527b4b8197456168b22ebea48a9a6531db00ddc984357563",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "pin_based_hpwl_um": 277.69,
+          "mean_boundary_distance_um": 0.0,
+          "boundary_coverage_ratio": 1.0,
+          "drc_violations": null,
+          "wns_ps": null,
+          "congestion": null
+        },
+        "reviewed_at": "2026-12-13",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "reflexion_promoted",
+        "success_case",
+        "mirror_orientation",
+        "pin_access",
+        "boundary_affinity",
+        "nangate45"
+      ],
+      "aliases": [
+        "对侧贴边",
+        "镜像朝向N/FN",
+        "引脚朝向核中心",
+        "Reflexion正样本",
+        "双宏L1返工"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": "pd01-inputs-v1",
+  "case_id": "swerv_nangate45",
+  "collected_at": "2026-12-12T23:38:43+08:00",
+  "deployment_manifest_sha256": "9183415521717967860e14a2097db329c7c7a65cb645795e580dbbdd6e107989",
+  "case_root": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45",
+  "manifest": {
+    "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/manifest.json",
+    "bytes": 3272,
+    "sha256": "ce7f3eda70a783aa5f1b83f38282348296f4e6b1379932ede690cf16d802bf5e"
+  },
+  "manifest_summary": {
+    "top": "swerv_wrapper",
+    "core_site": "FreePDK45_38x28_10R_NP_162NW_34O",
+    "die_area_microns": [
+      0.0,
+      0.0,
+      337.63,
+      345.8
+    ],
+    "core_area_microns": [
+      2.09,
+      5.6,
+      335.54,
+      340.2
+    ],
+    "expected_macro_masters": {
+      "gen_11599_": "fakeram45_256x34",
+      "gen_11600_": "fakeram45_64x21",
+      "gen_5613_": "fakeram45_2048x39"
+    }
+  },
+  "files": [
+    {
+      "role": "netlist",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v",
+      "bytes": 891675,
+      "sha256": "c58b2673da6728a642b12a07a0961933c62a71a76bd63d1fdea6abf1ce2b0f0f",
+      "status": "present",
+      "manifest_rel": "netlist/design.v"
+    },
+    {
+      "role": "tech_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/NangateOpenCellLibrary.tech.lef",
+      "bytes": 19485,
+      "sha256": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+      "status": "present",
+      "manifest_rel": "pdk/lef/NangateOpenCellLibrary.tech.lef"
+    },
+    {
+      "role": "cell_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/NangateOpenCellLibrary.macro.mod.lef",
+      "bytes": 255903,
+      "sha256": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+      "status": "present",
+      "manifest_rel": "pdk/lef/NangateOpenCellLibrary.macro.mod.lef"
+    },
+    {
+      "role": "cell_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_2048x39.lef",
+      "bytes": 35140,
+      "sha256": "45deb6479b953073225c88018f164f51f2775d39275246eee5b25241fb797dfa",
+      "status": "present",
+      "manifest_rel": "pdk/lef/fakeram45_2048x39.lef"
+    },
+    {
+      "role": "cell_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_256x34.lef",
+      "bytes": 26973,
+      "sha256": "2445d41d3cd0621a4e8bd9e768ae208b52944a1b66dfe420a7c83e2a34e5025d",
+      "status": "present",
+      "manifest_rel": "pdk/lef/fakeram45_256x34.lef"
+    },
+    {
+      "role": "cell_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_64x21.lef",
+      "bytes": 15707,
+      "sha256": "ff1fba6e051992ad118bff1fc0f115d7068c81ccdf25af909e8c127e1fa6ee4d",
+      "status": "present",
+      "manifest_rel": "pdk/lef/fakeram45_64x21.lef"
+    },
+    {
+      "role": "lib",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lib/NangateOpenCellLibrary_typical.lib",
+      "bytes": 6692032,
+      "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "status": "present",
+      "manifest_rel": "pdk/lib/NangateOpenCellLibrary_typical.lib"
+    },
+    {
+      "role": "lib",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lib/fakeram45_2048x39.lib",
+      "bytes": 8335,
+      "sha256": "d131db4a5eea3f8d945783e0da8de2edd74d089c7611baa651e9480abc88d5c4",
+      "status": "present",
+      "manifest_rel": "pdk/lib/fakeram45_2048x39.lib"
+    },
+    {
+      "role": "lib",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lib/fakeram45_256x34.lib",
+      "bytes": 8319,
+      "sha256": "a927beee6594a4fdba8d752084c811c525421d644288899d52be813e98d21202",
+      "status": "present",
+      "manifest_rel": "pdk/lib/fakeram45_256x34.lib"
+    },
+    {
+      "role": "lib",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lib/fakeram45_64x21.lib",
+      "bytes": 8290,
+      "sha256": "3f1a01bcb63318f2c91b2438ead6b20a5443a7434e428ae0b0f6e156071127ab",
+      "status": "present",
+      "manifest_rel": "pdk/lib/fakeram45_64x21.lib"
+    },
+    {
+      "role": "sdc",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/sdc/design.sdc",
+      "bytes": 2141,
+      "sha256": "6bbffe9815c59fc5537e7ed5df04d1e345641d3d94934b248b4f13bb055a7389",
+      "status": "present",
+      "manifest_rel": "sdc/design.sdc"
+    }
+  ],
+  "provenance_files": [
+    {
+      "role": "design_json",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/design.json",
+      "bytes": 205,
+      "sha256": "41ea2ded146737a1c8966096657ee98f8c5ec22bb22f51e48cdf87200b73ce1c",
+      "status": "present"
+    },
+    {
+      "role": "provenance_sources",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/provenance/sources.json",
+      "bytes": 4214,
+      "sha256": "66167cf9199c850bddf4bea9edeb9abeff5eb072ae3556e0d1a730566c96cce4",
+      "status": "present"
+    },
+    {
+      "role": "provenance_normalization",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/provenance/normalization.json",
+      "bytes": 3149,
+      "sha256": "7a57e7489368d65226c16667f05acb6e961eaf9ba2961485a57165ab107490a7",
+      "status": "present"
+    },
+    {
+      "role": "hmetis_binary",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/tools/hmetis2.0pre1",
+      "bytes": 771600,
+      "sha256": "200ed2efb9243e2f532265b2850e0fcddfa1ec93e180ea1cc339f1a743fd5db9",
+      "status": "present"
+    }
+  ],
+  "catalog_comparison": [
+    {
+      "role": "catalog_filename_set",
+      "catalog_sha256": null,
+      "server_sha256": null,
+      "match": true,
+      "catalog_files_count": 13,
+      "missing_basenames_on_server": [],
+      "explanation": "case-packages.json lists filenames without SHA-256 for this registered case; all declared filenames are present on server"
+    },
+    {
+      "role": "netlist_vs_server_normalization",
+      "catalog_sha256": "f9b1958383897373b7a872102f8fadb213fddcf8f37aee72567b8a5119c9172c",
+      "server_sha256": "c58b2673da6728a642b12a07a0961933c62a71a76bd63d1fdea6abf1ce2b0f0f",
+      "match": true,
+      "explanation": "Server netlist matches provenance/normalization.json output_sha256 (flattened from source_sha256=f9b1958383897373b7a872102f8fadb213fddcf8f37aee72567b8a5119c9172c, cells=6780, tie_cells_added={'LOGIC1_X1': 48, 'LOGIC0_X1': 743})"
+    },
+    {
+      "role": "pdk_vs_provenance_sources",
+      "catalog_sha256": null,
+      "server_sha256": null,
+      "match": true,
+      "checked_files": 11,
+      "mismatches": [],
+      "explanation": "Verified 11 PDK files against provenance/sources.json (mismatches=0)"
+    }
+  ],
+  "missing": [],
+  "notes": [
+    "Server netlist/design.v is Yosys-flattened normalized netlist (6780 cells = 5989 leaf + 791 tie cells); see provenance/normalization.json."
+  ]
+}

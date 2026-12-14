@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srtp-eda.local/schemas/pd04-modelspec-rules-catalog-v1.schema.json",
+  "title": "PD04 ModelSpec Rule Library Catalog Schema v1",
+  "description": "Schema for data/modelspec_rules_v1.json defining all floorplan hard constraints, soft/cluster constraints, and formalized objective rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "catalog_version",
+    "generated_at",
+    "conflict_policy",
+    "supported_metrics_by_stage",
+    "rule_count",
+    "rules"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "pd04-modelspec-catalog-v1" },
+    "catalog_version": { "type": "string", "minLength": 2 },
+    "generated_at": { "type": "string", "minLength": 10 },
+    "conflict_policy": {
+      "type": "string",
+      "const": "report_and_abort_never_relax_hard_constraints"
+    },
+    "supported_metrics_by_stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["L0_toy_geometry", "L1_real_macro_legal", "L2_std_placement_proxy", "L3_full_backend"],
+      "properties": {
+        "L0_toy_geometry": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "L1_real_macro_legal": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "L2_std_placement_proxy": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "L3_full_backend": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "rule_count": { "type": "integer", "minimum": 12 },
+    "rules": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "category",
+          "kind",
+          "title_zh",
+          "title_en",
+          "math_definition",
+          "formula_latex",
+          "unit",
+          "allowed_units",
+          "supported_stages",
+          "default_severity",
+          "params_schema",
+          "ieda_native_equivalence",
+          "conflict_pairs",
+          "kb_refs",
+          "limitations"
+        ],
+        "properties": {
+          "rule_id": { "type": "string", "pattern": "^MS-[A-Z0-9_]+$" },
+          "category": { "type": "string", "enum": ["hard_constraint", "soft_preference", "objective"] },
+          "kind": { "type": "string", "minLength": 2 },
+          "title_zh": { "type": "string", "minLength": 2 },
+          "title_en": { "type": "string", "minLength": 2 },
+          "origin": { "type": "string", "enum": ["legacy_algorithm_agent_7", "pd02_physical_extension_7", "pd04_cluster_extension", "pd02_objective_metric"] },
+          "math_definition": { "type": "string", "minLength": 8 },
+          "formula_latex": { "type": "string", "minLength": 4 },
+          "unit": { "type": ["string", "null"] },
+          "allowed_units": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": ["string", "null"] }
+          },
+          "supported_stages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": ["L0_toy_geometry", "L1_real_macro_legal", "L2_std_placement_proxy", "L3_full_backend"]
+            }
+          },
+          "default_severity": { "type": "string", "enum": ["hard_error", "soft_warning", "objective_metric"] },
+          "params_schema": { "type": "object" },
+          "default_params_example": { "type": "object" },
+          "ieda_native_equivalence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode", "ieda_checks", "notes"],
+            "properties": {
+              "mode": { "type": "string", "enum": ["exact_1_to_1", "subset_plus_stricter_physical", "metric_exact_dbu", "host_policy_extension"] },
+              "ieda_checks": { "type": "array", "items": { "type": "string" } },
+              "notes": { "type": "string", "minLength": 4 }
+            }
+          },
+          "conflict_pairs": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^MS-[A-Z0-9_]+$" }
+          },
+          "kb_refs": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^KB-[A-Z]{2,6}-[0-9]{3,5}$" }
+          },
+          "limitations": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 4 }
+          }
+        }
+      }
+    }
+  }
+}

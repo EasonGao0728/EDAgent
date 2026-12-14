@@ -1,0 +1,1358 @@
+{
+  "schema_version": "pd05-sweep-matrix-v1",
+  "generated_at": "2026-12-13T01:18:00+08:00",
+  "dev_cases": [
+    "tinyram",
+    "sky130_sram_pair",
+    "swerv_nangate45"
+  ],
+  "holdout_cases_excluded": [
+    "ariane133_holdout",
+    "ariane136_holdout",
+    "bp_quad_holdout",
+    "bp_be_holdout"
+  ],
+  "safety_gates": {
+    "min_disk_avail_gb": 20,
+    "max_active_ieda_procs": 0,
+    "max_pd01_mb": 450,
+    "cleanup_large_artifacts": true
+  },
+  "run_count": 36,
+  "runs": [
+    {
+      "run_id": "SWP-001",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "baseline",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.012,
+        "macro_halo_um": 0.0,
+        "min_channel_um": 0.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        96.14,
+        100.8
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.177481,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-002",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-003",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        125.02,
+        128.8
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.104925,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-004",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 1.45,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        139.27,
+        142.8
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.084431,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-005",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "aspect_ratio",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 0.75,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        127.68,
+        99.4
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.134893,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-006",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "aspect_ratio",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.25,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        99.37,
+        127.4
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.134115,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-007",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "aspect_ratio",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.5,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        91.01,
+        138.6
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.134368,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-008",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "macro_halo",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 2.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-009",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "macro_halo",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-010",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "macro_halo",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 6.0,
+        "min_channel_um": 12.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-011",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "channel_width",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 2.0,
+        "min_channel_um": 4.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-012",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "channel_width",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 10.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-013",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "channel_width",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 14.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-014",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "target_density",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.45
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-015",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "target_density",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.75
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-016",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "joint_recommended",
+      "params": {
+        "core_scale": 1.25,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 10.0,
+        "target_density": 0.55
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        120.46,
+        123.2
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.114156,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "cts",
+        "routing",
+        "drc"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1200
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-017",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "baseline",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 0.0,
+        "min_channel_um": 0.0,
+        "target_density": 0.12
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1490,
+        1490
+      ],
+      "pd04_precheck_status": "ABORT_SPEC_CONFLICT",
+      "pd04_precheck_macro_area_ratio": 0.096518,
+      "pd04_precheck_violated_rules": [
+        "MS-ASPECT_RATIO_TARGET",
+        "MS-CORE_BOUNDARY"
+      ],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 2,
+        "memory_gb": 4,
+        "timeout_s": 300
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-018",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 0.85,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 10.0,
+        "min_channel_um": 20.0,
+        "target_density": 0.15
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1268.1,
+        1266.64
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133723,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 2,
+        "memory_gb": 4,
+        "timeout_s": 300
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-019",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 0.75,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 10.0,
+        "min_channel_um": 20.0,
+        "target_density": 0.2
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1119.98,
+        1119.76
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.171628,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 2,
+        "memory_gb": 4,
+        "timeout_s": 300
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-020",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "aspect_ratio",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 0.75,
+        "macro_halo_um": 10.0,
+        "min_channel_um": 20.0,
+        "target_density": 0.12
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1718.9,
+        1291.12
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.096566,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 2,
+        "memory_gb": 4,
+        "timeout_s": 300
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-021",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "aspect_ratio",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.25,
+        "macro_halo_um": 10.0,
+        "min_channel_um": 20.0,
+        "target_density": 0.12
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1333.88,
+        1663.76
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.096563,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 2,
+        "memory_gb": 4,
+        "timeout_s": 300
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-022",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "macro_halo",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 10.0,
+        "min_channel_um": 20.0,
+        "target_density": 0.12
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1489.82,
+        1489.68
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.096551,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 2,
+        "memory_gb": 4,
+        "timeout_s": 300
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-023",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "macro_halo",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 25.0,
+        "min_channel_um": 50.0,
+        "target_density": 0.12
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1489.82,
+        1489.68
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.096551,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 2,
+        "memory_gb": 4,
+        "timeout_s": 300
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-024",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "channel_width",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 10.0,
+        "min_channel_um": 40.0,
+        "target_density": 0.12
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1489.82,
+        1489.68
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.096551,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 2,
+        "memory_gb": 4,
+        "timeout_s": 300
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-025",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "target_density",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 10.0,
+        "min_channel_um": 20.0,
+        "target_density": 0.25
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1489.82,
+        1489.68
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.096551,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 2,
+        "memory_gb": 4,
+        "timeout_s": 300
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-026",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "joint_recommended",
+      "params": {
+        "core_scale": 0.9,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 15.0,
+        "min_channel_um": 30.0,
+        "target_density": 0.15
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1342.16,
+        1342.8
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.119072,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 2,
+        "memory_gb": 4,
+        "timeout_s": 300
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-027",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "baseline",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.003,
+        "macro_halo_um": 0.0,
+        "min_channel_um": 0.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        335.54,
+        340.2
+      ],
+      "pd04_precheck_status": "ABORT_SPEC_CONFLICT",
+      "pd04_precheck_macro_area_ratio": 0.474169,
+      "pd04_precheck_violated_rules": [
+        "MS-CORE_BOUNDARY",
+        "MS-MACRO_AREA_RATIO_CAP"
+      ],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1800
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-028",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.55
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        386.27,
+        389.2
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.358985,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1800
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-029",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.5
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        436.24,
+        439.6
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.280776,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1800
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-030",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 1.45,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.45
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        486.4,
+        490.0
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.225508,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1800
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-031",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "aspect_ratio",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 0.8,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.5
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        487.54,
+        393.4
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.28102,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1800
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-032",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "aspect_ratio",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.25,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.5
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        390.45,
+        491.4
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.280413,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1800
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-033",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "macro_halo",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 2.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.5
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        436.24,
+        439.6
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.280776,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1800
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-034",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "macro_halo",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 6.0,
+        "min_channel_um": 12.0,
+        "target_density": 0.5
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        436.24,
+        439.6
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.280776,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1800
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-035",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "target_density",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        436.24,
+        439.6
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.280776,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1800
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    },
+    {
+      "run_id": "SWP-036",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "joint_recommended",
+      "params": {
+        "core_scale": 1.35,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 10.0,
+        "target_density": 0.45
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        452.96,
+        456.4
+      ],
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.260288,
+      "pd04_precheck_violated_rules": [],
+      "target_stages": [
+        "import_netlist",
+        "floorplan",
+        "macro_placement",
+        "placement",
+        "validate",
+        "export_def"
+      ],
+      "budget": {
+        "cpu_threads": 4,
+        "memory_gb": 8,
+        "timeout_s": 1800
+      },
+      "execution_status": "PENDING_DISK_UNLOCK"
+    }
+  ]
+}

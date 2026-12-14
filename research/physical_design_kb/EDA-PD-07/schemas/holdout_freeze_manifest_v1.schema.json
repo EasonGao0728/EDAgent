@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srtp-eda.local/schemas/pd07-holdout-freeze-manifest-v1.schema.json",
+  "title": "EDA-PD-07 Holdout Isolation & Freeze Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "manifest_version",
+    "frozen_at",
+    "freeze_policy",
+    "dev_set",
+    "holdout_set",
+    "frozen_baseline_artifacts",
+    "isolation_audit_summary",
+    "freeze_bundle_sha256"
+  ],
+  "properties": {
+    "schema_version": { "const": "pd07-holdout-freeze-manifest-v1" },
+    "manifest_version": { "type": "string", "minLength": 1 },
+    "frozen_at": { "type": "string", "minLength": 10 },
+    "freeze_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "split_granularity",
+        "variant_dedup_rule",
+        "no_backflow_to_dev",
+        "holdout_promotion_blocked",
+        "two_tier_stratification"
+      ],
+      "properties": {
+        "split_granularity": { "const": "rtl_design_family" },
+        "variant_dedup_rule": { "type": "string", "minLength": 10 },
+        "no_backflow_to_dev": { "const": true },
+        "holdout_promotion_blocked": { "const": true },
+        "two_tier_stratification": { "type": "string", "minLength": 10 }
+      }
+    },
+    "dev_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dev_cases", "dev_touched_rtl_families", "shared_family_disclosure"],
+      "properties": {
+        "dev_cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "dev_touched_rtl_families": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "shared_family_disclosure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["family", "dev_touched_case", "kb_entry_ids", "calibration_case_ids", "mitigation"],
+          "properties": {
+            "family": { "type": "string", "minLength": 1 },
+            "dev_touched_case": { "type": "string", "minLength": 1 },
+            "kb_entry_ids": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "calibration_case_ids": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "mitigation": { "type": "string", "minLength": 10 }
+          }
+        }
+      }
+    },
+    "holdout_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_cases", "independent_rtl_families", "tier_a_cases", "tier_b_cases", "cases"],
+      "properties": {
+        "total_cases": { "type": "integer", "minimum": 1 },
+        "independent_rtl_families": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "tier_a_cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "tier_b_cases": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/holdout_case_entry" }
+        }
+      }
+    },
+    "frozen_baseline_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["artifact_id", "module", "relative_path", "sha256", "size_bytes", "role"],
+        "properties": {
+          "artifact_id": { "type": "string", "minLength": 1 },
+          "module": { "type": "string", "minLength": 1 },
+          "relative_path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "size_bytes": { "type": "integer", "minimum": 1 },
+          "role": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "isolation_audit_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_passed",
+        "pd03_kb_holdout_leak_count",
+        "pd05_sweep_holdout_leak_count",
+        "pd05_calibration_holdout_leak_count",
+        "pd06_overlay_holdout_leak_count",
+        "pd06_gate_holdout_block_verified",
+        "dev_family_overlap_disclosed"
+      ],
+      "properties": {
+        "all_passed": { "type": "boolean" },
+        "pd03_kb_holdout_leak_count": { "type": "integer", "minimum": 0 },
+        "pd05_sweep_holdout_leak_count": { "type": "integer", "minimum": 0 },
+        "pd05_calibration_holdout_leak_count": { "type": "integer", "minimum": 0 },
+        "pd06_overlay_holdout_leak_count": { "type": "integer", "minimum": 0 },
+        "pd06_gate_holdout_block_verified": { "type": "boolean" },
+        "dev_family_overlap_disclosed": { "type": "boolean" }
+      }
+    },
+    "freeze_bundle_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  },
+  "$defs": {
+    "holdout_case_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "base_design_id",
+        "rtl_family",
+        "tier",
+        "pdk",
+        "standard_cells",
+        "hard_macros",
+        "workbench_profile",
+        "qualification_status",
+        "ready_for_full_backend",
+        "eligible_stages",
+        "aliases_and_variants",
+        "notes"
+      ],
+      "properties": {
+        "case_id": { "type": "string", "minLength": 1 },
+        "base_design_id": { "type": "string", "minLength": 1 },
+        "rtl_family": { "type": "string", "minLength": 1 },
+        "tier": {
+          "enum": ["tier_a_strict_unseen_rtl_family", "tier_b_intra_family_cross_scale"]
+        },
+        "pdk": { "type": "string", "minLength": 1 },
+        "standard_cells": { "type": "integer", "minimum": 1 },
+        "hard_macros": { "type": "integer", "minimum": 1 },
+        "workbench_profile": { "type": "string", "minLength": 1 },
+        "qualification_status": { "type": "string", "minLength": 1 },
+        "ready_for_full_backend": { "type": "boolean" },
+        "eligible_stages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "L0_toy_geometry",
+              "L1_real_macro_legal",
+              "L2_std_placement_proxy",
+              "L3_full_backend"
+            ]
+          }
+        },
+        "aliases_and_variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "notes": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

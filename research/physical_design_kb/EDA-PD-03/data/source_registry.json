@@ -1,0 +1,393 @@
+{
+  "schema_version": "pd03-source-registry-v1",
+  "generated_at": "2026-12-13",
+  "total_entries": 48,
+  "total_unique_sources": 43,
+  "sources": {
+    "Kahng et al., VLSI Physical Design (Springer, 2nd Ed., 2022)": {
+      "origin_kind": "academic_publication",
+      "citation": "A. B. Kahng, J. Lienig, I. L. Markov, J. Hu, VLSI Physical Design: From Graph Partitioning to Timing Closure, 2nd ed., Springer, 2022.",
+      "content_version": "isbn-978-3-030-96415-3-ed2-2022",
+      "referenced_by": [
+        "KB-LIT-002"
+      ]
+    },
+    "Mirhoseini et al., Nature 594 (2021), pp. 207-212": {
+      "origin_kind": "academic_publication",
+      "citation": "A. Mirhoseini et al., A graph placement methodology for fast chip design, Nature, vol. 594, pp. 207-212, 2021.",
+      "content_version": "doi-10.1038-s41586-021-03544-w",
+      "referenced_by": [
+        "KB-LIT-003"
+      ]
+    },
+    "Cheng et al., IEEE TCAD 38(5) (2019), pp. 834-847": {
+      "origin_kind": "academic_publication",
+      "citation": "C.-K. Cheng, A. B. Kahng, I. Kang, L. Wang, RePlAce: Advancing Solution Quality and Routability Validation in Global Placement, IEEE TCAD, 2019.",
+      "content_version": "doi-10.1109-tcad.2018.2859220",
+      "referenced_by": [
+        "KB-LIT-004"
+      ]
+    },
+    "Lin et al., DAC 2019 / IEEE TCAD 40(4) (2021)": {
+      "origin_kind": "academic_publication",
+      "citation": "Y. Lin et al., DREAMPlace: Deep Learning Toolkit-Enabled GPU Acceleration for Modern VLSI Placement, IEEE TCAD, 2021.",
+      "content_version": "doi-10.1109-tcad.2020.3003843",
+      "referenced_by": [
+        "KB-LIT-005"
+      ]
+    },
+    "Kahng et al., ISPD 2022 (RTL-MP / OpenROAD Hier-RTLMP)": {
+      "origin_kind": "academic_publication",
+      "citation": "A. B. Kahng, R. Varadarajan, Z. Wang, RTL-MP: Toward Practical, Human-Quality Chip Planning and Macro Placement, ISPD, 2022.",
+      "content_version": "doi-10.1145-3505170.3506725",
+      "referenced_by": [
+        "KB-LIT-006"
+      ]
+    },
+    "Li et al., iEDA: An Open-Source Infrastructure of EDA (OSCC / ASP-DAC 2024)": {
+      "origin_kind": "academic_publication",
+      "citation": "X. Li et al., iEDA: An Open-Source Infrastructure of EDA, OSCC / ASP-DAC, 2024.",
+      "content_version": "ieda-oscc-aspdac-2024",
+      "referenced_by": [
+        "KB-LIT-007"
+      ]
+    },
+    "Shinn et al., Reflexion: Language Agents with Verbal Reinforcement Learning (NeurIPS 2023)": {
+      "origin_kind": "academic_publication",
+      "citation": "N. Shinn et al., Reflexion: Language Agents with Verbal Reinforcement Learning, NeurIPS, 2023.",
+      "content_version": "arxiv-2303.11366-neurips-2023",
+      "referenced_by": [
+        "KB-LIT-008"
+      ]
+    },
+    "宏单元布局Agent项目设计方案_V4.md": {
+      "origin_kind": "project_design_doc",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\宏单元布局Agent项目设计方案_V4.md",
+      "verified_lf_sha256": "d463b246ba6469de26827f1baf7db083e521e05bab408657ee037b01db5aa7f0",
+      "line_count": 364,
+      "referenced_by": [
+        "KB-LIT-009",
+        "KB-LIT-001",
+        "KB-HEU-003",
+        "KB-HEU-006"
+      ]
+    },
+    "D:/YT/SRTP-EDA/EDA-PD-02/docs/EDA-PD-02_接口约定_v1.md": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "D:\\YT\\SRTP-EDA\\EDA-PD-02\\docs\\EDA-PD-02_接口约定_v1.md",
+      "verified_lf_sha256": "b75656a2fae99dd16286a67dee12f756d32364b241b5e35019ed69132f00a8ca",
+      "line_count": 88,
+      "referenced_by": [
+        "KB-HEU-001",
+        "KB-HEU-002"
+      ]
+    },
+    "D:/YT/SRTP-EDA/EDA-PD-01/reports/physical_baseline_report.md": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "D:\\YT\\SRTP-EDA\\EDA-PD-01\\reports\\physical_baseline_report.md",
+      "verified_lf_sha256": "95a082cd698cbaebe8d8a086fb2d3596a7c3a5969a056459a912b35e5994cb73",
+      "line_count": 56,
+      "referenced_by": [
+        "KB-HEU-004"
+      ]
+    },
+    "docs/QUALIFICATION.md": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\docs\\QUALIFICATION.md",
+      "verified_lf_sha256": "fdf1a439b8d9f202918836df6e512e96b04e561e2045b529aec0e6d2ebdbf319",
+      "line_count": 56,
+      "referenced_by": [
+        "KB-HEU-005",
+        "KB-DOC-008"
+      ]
+    },
+    "dsh/knowledge/main-agent.md": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\dsh\\knowledge\\main-agent.md",
+      "verified_lf_sha256": "fdd5094eb572dc5cd664d4cc9d3aa41049db0c8e747719dbc503d67429957ee2",
+      "line_count": 19,
+      "referenced_by": [
+        "KB-HEU-007"
+      ]
+    },
+    "dsh/knowledge/real-ieda.md": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\dsh\\knowledge\\real-ieda.md",
+      "verified_lf_sha256": "defd0e6d01baae3a72be9132017c603079c2e6b28165f4745406b39179b6a213",
+      "line_count": 36,
+      "referenced_by": [
+        "KB-DOC-001"
+      ]
+    },
+    "dsh/knowledge/sram-ieda.md": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\dsh\\knowledge\\sram-ieda.md",
+      "verified_lf_sha256": "62e183ebc95c6ae893e7caa10421e421db75198ed13a52a06068b25b6a4dd493",
+      "line_count": 16,
+      "referenced_by": [
+        "KB-DOC-002"
+      ]
+    },
+    "dsh/knowledge/full-ieda.md": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\dsh\\knowledge\\full-ieda.md",
+      "verified_lf_sha256": "d28e940c07c94cd8e21a441a6c57d320bdfc6249916a25d5a82720f72c0a57a1",
+      "line_count": 19,
+      "referenced_by": [
+        "KB-DOC-003"
+      ]
+    },
+    "dsh/knowledge/routed-ieda.md": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\dsh\\knowledge\\routed-ieda.md",
+      "verified_lf_sha256": "752e136493763f3a8873e086cb89dbebc0563fb80d6f0c4219167e6b45f7d763",
+      "line_count": 17,
+      "referenced_by": [
+        "KB-DOC-004"
+      ]
+    },
+    "dsh/knowledge/aes-ieda.md": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\dsh\\knowledge\\aes-ieda.md",
+      "verified_lf_sha256": "f3e17047c3a902867e594e998683548f2fb226cd8e6deb092dbc657c87790519",
+      "line_count": 23,
+      "referenced_by": [
+        "KB-DOC-005"
+      ]
+    },
+    "dsh/knowledge/real-openroad.md": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\dsh\\knowledge\\real-openroad.md",
+      "verified_lf_sha256": "2cea00eb5c50e5c4d6aadda05f85b3561c4a98c890694dcaa29d6e7d1a5240bd",
+      "line_count": 19,
+      "referenced_by": [
+        "KB-DOC-006"
+      ]
+    },
+    "dsh/knowledge/main-decision.md": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\dsh\\knowledge\\main-decision.md",
+      "verified_lf_sha256": "3a1ee6e9182cb523f2dec57a4fc5920b8bee5174717484a39411d97a7973a5aa",
+      "line_count": 11,
+      "referenced_by": [
+        "KB-DOC-007"
+      ]
+    },
+    "macro_agent/macro_stages.py": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\macro_agent\\macro_stages.py",
+      "verified_lf_sha256": "f3a7b19c28c105694798d12595cbff6ba304d7bcf0c99efe07810770d9eb808f",
+      "line_count": 121,
+      "referenced_by": [
+        "KB-IEDA-001"
+      ]
+    },
+    "macro_agent/def_validation.py": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\macro_agent\\def_validation.py",
+      "verified_lf_sha256": "d73b25408581eefc9322d3f313e5c407c8124eab90e46356e711afe6cef8e36b",
+      "line_count": 161,
+      "referenced_by": [
+        "KB-API-001"
+      ]
+    },
+    "macro_agent/def_io_compat.py": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\macro_agent\\def_io_compat.py",
+      "verified_lf_sha256": "919ea3ae77debfa7bb81e6e850ec1479c9b7483e49466f134890ea20b6690d9f",
+      "line_count": 102,
+      "referenced_by": [
+        "KB-API-002"
+      ]
+    },
+    "macro_agent/drc_counts.py": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\macro_agent\\drc_counts.py",
+      "verified_lf_sha256": "59e6d9a5dad46f61e027f00b1b59bd6f3b9b857ffcb13665bc44a8ecaa58e627",
+      "line_count": 187,
+      "referenced_by": [
+        "KB-API-003"
+      ]
+    },
+    "macro_agent/route_quality.py": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\macro_agent\\route_quality.py",
+      "verified_lf_sha256": "6d69e13d10c9cf62eed35378efc664e7edbb0b98dff66d3443659c269d80531b",
+      "line_count": 125,
+      "referenced_by": [
+        "KB-API-004"
+      ]
+    },
+    "macro_agent/hold_policy.py": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\macro_agent\\hold_policy.py",
+      "verified_lf_sha256": "70dd147d3107991ec23b5e41d9a48601730b6ed5b6207ed87dc11c4a1ace16fc",
+      "line_count": 49,
+      "referenced_by": [
+        "KB-API-005"
+      ]
+    },
+    "macro_agent/pin_metrics.py": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\macro_agent\\pin_metrics.py",
+      "verified_lf_sha256": "e4e21f7ddc541f1f704872f8953643a21007e3762e41614e0f1dafe4758a4a40",
+      "line_count": 67,
+      "referenced_by": [
+        "KB-API-006"
+      ]
+    },
+    "macro_agent/netlist_check.py": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\macro_agent\\netlist_check.py",
+      "verified_lf_sha256": "e59831656ce25996f3df65dfecbb52d326ef96dc1ccd5112552434c6a0a80bbd",
+      "line_count": 111,
+      "referenced_by": [
+        "KB-API-007"
+      ]
+    },
+    "dsh/context-manager.mjs": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\dsh\\context-manager.mjs",
+      "verified_lf_sha256": "158b4dd1117c4b27ed2bcffcafb536def71acbd09fea8e73c0e7cf606032d880",
+      "line_count": 131,
+      "referenced_by": [
+        "KB-API-008"
+      ]
+    },
+    "dsh/tool-library.mjs": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\dsh\\tool-library.mjs",
+      "verified_lf_sha256": "425d9cfd2a387051571db48bf685f07e09e4cdc2f781080600d351e5f3fa2237",
+      "line_count": 94,
+      "referenced_by": [
+        "KB-API-009"
+      ]
+    },
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/acceptance.json": {
+      "origin_kind": "server_verified_receipt_via_pd01",
+      "server_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/acceptance.json",
+      "pd01_audit_anchor": "D:\\YT\\SRTP-EDA\\EDA-PD-01\\data\\matrix\\stage_matrix.json",
+      "verified_evidence_sha256": "349eb18fb9ae631197567af33e39880fc32ff41c3b571d444055dae21fc69e59",
+      "referenced_by": [
+        "KB-DRC-001"
+      ]
+    },
+    "D:/YT/SRTP-EDA/EDA-PD-01/data/profile/tinyram.profile.json": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "D:\\YT\\SRTP-EDA\\EDA-PD-01\\data\\profile\\tinyram.profile.json",
+      "verified_lf_sha256": "076cd6732c6106ba841140dd610247301687dd2210fdeedd08a8dc8c829c922c",
+      "line_count": 213,
+      "referenced_by": [
+        "KB-SUC-001"
+      ]
+    },
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/tool-ieda_imp_sram_pair.json": {
+      "origin_kind": "server_verified_receipt_via_pd01",
+      "server_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/tool-ieda_imp_sram_pair.json",
+      "pd01_audit_anchor": "D:\\YT\\SRTP-EDA\\EDA-PD-01\\data\\matrix\\stage_matrix.json",
+      "verified_evidence_sha256": "6b1642c754b8b7a9bd8f1cc364501c95d8502a7fb3a468123c2d5b9bb5f69ff8",
+      "referenced_by": [
+        "KB-SUC-002"
+      ]
+    },
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/export_def-io-compatibility.json": {
+      "origin_kind": "server_verified_receipt_via_pd01",
+      "server_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/export_def-io-compatibility.json",
+      "pd01_audit_anchor": "D:\\YT\\SRTP-EDA\\EDA-PD-01\\data\\matrix\\stage_matrix.json",
+      "verified_evidence_sha256": "e4ecce5857369a37019cd6af658cc4f50074f104b9c7e701d2679e42827215de",
+      "referenced_by": [
+        "KB-SUC-003"
+      ]
+    },
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/task.json": {
+      "origin_kind": "server_verified_receipt_via_pd01",
+      "server_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/task.json",
+      "pd01_audit_anchor": "D:\\YT\\SRTP-EDA\\EDA-PD-01\\data\\matrix\\stage_matrix.json",
+      "verified_evidence_sha256": "11b60b9bfa9f0d0d4272cf504e30cbd39f199794e39e0c77ae20e5d7b129f70a",
+      "referenced_by": [
+        "KB-SUC-004"
+      ]
+    },
+    "docs/pilot-tinyram.json": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\docs\\pilot-tinyram.json",
+      "verified_lf_sha256": "8f8acf6c4f6ab57d0742e52a8e177803e4d10351c3152bcca6387bbd5dee2ec8",
+      "line_count": 50,
+      "referenced_by": [
+        "KB-SUC-005"
+      ]
+    },
+    "docs/pilot-s35932_nangate45_t.json": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "C:\\Users\\YT\\Desktop\\SRTP\\EDA\\EDAgent\\docs\\pilot-s35932_nangate45_t.json",
+      "verified_lf_sha256": "051ea246d1ccf96afa1c11b3a8b7bde6c022d0576f11b0c670d829e4b137217e",
+      "line_count": 60,
+      "referenced_by": [
+        "KB-SUC-006"
+      ]
+    },
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe/attempt-n62jgv8t/macro_placement-evidence.json": {
+      "origin_kind": "server_verified_receipt_via_pd01",
+      "server_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe/attempt-n62jgv8t/macro_placement-evidence.json",
+      "pd01_audit_anchor": "D:\\YT\\SRTP-EDA\\EDA-PD-01\\data\\matrix\\stage_matrix.json",
+      "verified_evidence_sha256": "fe96af7802faf39dff578187d9c1433421a76da10634a35c4c21c245e8c25439",
+      "referenced_by": [
+        "KB-FP-001"
+      ]
+    },
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/routing-evidence.json": {
+      "origin_kind": "server_verified_receipt_via_pd01",
+      "server_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/routing-evidence.json",
+      "pd01_audit_anchor": "D:\\YT\\SRTP-EDA\\EDA-PD-01\\data\\matrix\\stage_matrix.json",
+      "verified_evidence_sha256": "f875b3ac1b16faf85f54975c89449d6e19eb591681e4bea32e3709eb86e10a8b",
+      "referenced_by": [
+        "KB-FAIL-001"
+      ]
+    },
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/acceptance.json": {
+      "origin_kind": "server_verified_receipt_via_pd01",
+      "server_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/acceptance.json",
+      "pd01_audit_anchor": "D:\\YT\\SRTP-EDA\\EDA-PD-01\\data\\matrix\\stage_matrix.json",
+      "verified_evidence_sha256": "c0642481adcfdc36426f161cff17c2b5e3c79f7c3287c6c5fc92db5499e39858",
+      "referenced_by": [
+        "KB-FAIL-002"
+      ]
+    },
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/macro_agent/case_readiness.py": {
+      "origin_kind": "server_verified_receipt_via_pd01",
+      "server_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/macro_agent/case_readiness.py",
+      "pd01_audit_anchor": "D:\\YT\\SRTP-EDA\\EDA-PD-01\\data\\matrix\\stage_matrix.json",
+      "verified_evidence_sha256": "efaee77adbb9c5039550dd0c210ef46231d924b2fbcef9d337a69383cb76b27d",
+      "referenced_by": [
+        "KB-FAIL-003"
+      ]
+    },
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/manifest.json": {
+      "origin_kind": "server_verified_receipt_via_pd01",
+      "server_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/manifest.json",
+      "pd01_audit_anchor": "D:\\YT\\SRTP-EDA\\EDA-PD-01\\data\\matrix\\stage_matrix.json",
+      "verified_evidence_sha256": "73dab4f85bfec133b7d7634d0dac518b191311c6aa3b6a24b8a048292eb4f84a",
+      "referenced_by": [
+        "KB-FAIL-004"
+      ]
+    },
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/macro_agent/macro_stages.py": {
+      "origin_kind": "server_verified_receipt_via_pd01",
+      "server_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/macro_agent/macro_stages.py",
+      "pd01_audit_anchor": "D:\\YT\\SRTP-EDA\\EDA-PD-01\\data\\matrix\\stage_matrix.json",
+      "verified_evidence_sha256": "f3a7b19c28c105694798d12595cbff6ba304d7bcf0c99efe07810770d9eb808f",
+      "referenced_by": [
+        "KB-FAIL-005"
+      ]
+    },
+    "D:/YT/SRTP-EDA/EDA-PD-01/data/matrix/blockers.json": {
+      "origin_kind": "edagent_repo_file",
+      "local_path": "D:\\YT\\SRTP-EDA\\EDA-PD-01\\data\\matrix\\blockers.json",
+      "verified_lf_sha256": "f08a30e9f8c4cf0904990fe6391cd4c530d7e64f7c337eb246b5ecb4ef0ed7ef",
+      "line_count": 123,
+      "referenced_by": [
+        "KB-FAIL-006"
+      ]
+    }
+  }
+}

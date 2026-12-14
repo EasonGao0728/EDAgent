@@ -1,0 +1,313 @@
+{
+  "schema_version": "pd01-stage-matrix-v1",
+  "collected_at": "2026-12-12T23:48:38+08:00",
+  "server_disk_avail": "13G",
+  "server_pd01_du": "24K\t/home/lxq_intern/pd01",
+  "stages": [
+    "inputs_located",
+    "native_import",
+    "floorplan",
+    "macro_placement",
+    "std_placement",
+    "cts",
+    "routing",
+    "drc",
+    "gds_export",
+    "def_readback"
+  ],
+  "matrix": {
+    "sky130_sram_pair": {
+      "inputs_located": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/manifest.json",
+        "evidence_sha256": "6997b5045e7dbd3b55f808d338e57d0b4827dba576ddbf062b8aa40e88c8ab1b",
+        "evidence_date": "2026-11-11",
+        "note": "7/7 核心输入文件在服务器就位（E1 已核验哈希）"
+      },
+      "native_import": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/tool-ieda_imp_sram_pair.json",
+        "evidence_sha256": "6b1642c754b8b7a9bd8f1cc364501c95d8502a7fb3a468123c2d5b9bb5f69ff8",
+        "evidence_date": "2026-11-11",
+        "note": "66 instances / 299 nets，独立网表校验通过"
+      },
+      "floorplan": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/tool-ieda_imp_sram_pair.json",
+        "evidence_sha256": "6b1642c754b8b7a9bd8f1cc364501c95d8502a7fb3a468123c2d5b9bb5f69ff8",
+        "evidence_date": "2026-11-11",
+        "note": "1.313 s，core 1480×1480 um"
+      },
+      "macro_placement": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/tool-ieda_imp_sram_pair.json",
+        "evidence_sha256": "6b1642c754b8b7a9bd8f1cc364501c95d8502a7fb3a468123c2d5b9bb5f69ff8",
+        "evidence_date": "2026-11-11",
+        "note": "2.265 s，2 宏 mem0/mem1 通过边界与无重叠检查"
+      },
+      "std_placement": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/tool-ieda_ipl_sram_pair.json",
+        "evidence_sha256": "6b1642c754b8b7a9bd8f1cc364501c95d8502a7fb3a468123c2d5b9bb5f69ff8",
+        "evidence_date": "2026-11-11",
+        "note": "13.875 s，validate 4 项布局检查 0 违规"
+      },
+      "cts": {
+        "status": "NOT_SUPPORTED",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/macro_agent/macro_stages.py",
+        "evidence_sha256": "f3a7b19c28c105694798d12595cbff6ba304d7bcf0c99efe07810770d9eb808f",
+        "evidence_date": "2026-11-11",
+        "note": "已登记为 placement_def 6 阶段集成样例，不含 CTS"
+      },
+      "routing": {
+        "status": "NOT_SUPPORTED",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/macro_agent/macro_stages.py",
+        "evidence_sha256": "f3a7b19c28c105694798d12595cbff6ba304d7bcf0c99efe07810770d9eb808f",
+        "evidence_date": "2026-11-11",
+        "note": "placement_def 流程不含布线"
+      },
+      "drc": {
+        "status": "NOT_SUPPORTED",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/macro_agent/macro_stages.py",
+        "evidence_sha256": "f3a7b19c28c105694798d12595cbff6ba304d7bcf0c99efe07810770d9eb808f",
+        "evidence_date": "2026-11-11",
+        "note": "placement_def 流程不含 DRC"
+      },
+      "gds_export": {
+        "status": "NOT_SUPPORTED",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/macro_agent/macro_stages.py",
+        "evidence_sha256": "f3a7b19c28c105694798d12595cbff6ba304d7bcf0c99efe07810770d9eb808f",
+        "evidence_date": "2026-11-11",
+        "note": "placement_def 流程不含 GDS 导出"
+      },
+      "def_readback": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/tool-ieda_imp_sram_pair.json",
+        "evidence_sha256": "6b1642c754b8b7a9bd8f1cc364501c95d8502a7fb3a468123c2d5b9bb5f69ff8",
+        "evidence_date": "2026-11-11",
+        "note": "布局导出 export_def readback_equal=true（非布线后回读）"
+      }
+    },
+    "tinyram": {
+      "inputs_located": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/manifest.json",
+        "evidence_sha256": "5c31e39d3ac7e917d6366f8daf32bd110c3b856fd196650c816bc6f6dc4756d8",
+        "evidence_date": "2026-11-21",
+        "note": "7/7 核心输入文件就位（归一化网表，溯源链完整）"
+      },
+      "native_import": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/task.json",
+        "evidence_sha256": "2f16122d565816165d7fc08384ef3f71c84469b90531547531c7c7c2ee1add59",
+        "evidence_date": "2026-11-27",
+        "note": "3053 instances / 3207 nets，rc=0"
+      },
+      "floorplan": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/task.json",
+        "evidence_sha256": "2f16122d565816165d7fc08384ef3f71c84469b90531547531c7c7c2ee1add59",
+        "evidence_date": "2026-11-27",
+        "note": "1.003 s，core 94.05×95.2 um"
+      },
+      "macro_placement": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/task.json",
+        "evidence_sha256": "2f16122d565816165d7fc08384ef3f71c84469b90531547531c7c7c2ee1add59",
+        "evidence_date": "2026-11-27",
+        "note": "1.003 s，2 个 fakeram45_32x32 宏验证通过"
+      },
+      "std_placement": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/task.json",
+        "evidence_sha256": "2f16122d565816165d7fc08384ef3f71c84469b90531547531c7c7c2ee1add59",
+        "evidence_date": "2026-11-27",
+        "note": "6.016 s，validate 4 项布局检查 0 违规"
+      },
+      "cts": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/task.json",
+        "evidence_sha256": "2f16122d565816165d7fc08384ef3f71c84469b90531547531c7c7c2ee1add59",
+        "evidence_date": "2026-11-27",
+        "note": "2.006 s，rc=0"
+      },
+      "routing": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/acceptance.json",
+        "evidence_sha256": "349eb18fb9ae631197567af33e39880fc32ff41c3b571d444055dae21fc69e59",
+        "evidence_date": "2026-11-27",
+        "note": "402.46 s 全网覆盖（流程门通过，但 route_complete=false，残留 DRC 1033）"
+      },
+      "drc": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/tinyram/qualification.json",
+        "evidence_sha256": "b88510ff406a87eabd5d9f383d685dc9ba002a3d1afd25fd8979114ec40b0169",
+        "evidence_date": "2026-11-21",
+        "note": "流程执行与统计门通过，但残留原生 DRC 1,041 项（physical_quality_passed=false）"
+      },
+      "gds_export": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/acceptance.json",
+        "evidence_sha256": "349eb18fb9ae631197567af33e39880fc32ff41c3b571d444055dae21fc69e59",
+        "evidence_date": "2026-11-27",
+        "note": "抽象 GDS 10.9 MB 通过 KLayout 校验"
+      },
+      "def_readback": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/acceptance.json",
+        "evidence_sha256": "349eb18fb9ae631197567af33e39880fc32ff41c3b571d444055dae21fc69e59",
+        "evidence_date": "2026-11-27",
+        "note": "布线后 routed_readback readback_equal=true"
+      }
+    },
+    "swerv_nangate45": {
+      "inputs_located": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/manifest.json",
+        "evidence_sha256": "ce7f3eda70a783aa5f1b83f38282348296f4e6b1379932ede690cf16d802bf5e",
+        "evidence_date": "2026-11-14",
+        "note": "11/11 核心输入文件就位，与 provenance 零偏差"
+      },
+      "native_import": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/task.json",
+        "evidence_sha256": "11b60b9bfa9f0d0d4272cf504e30cbd39f199794e39e0c77ae20e5d7b129f70a",
+        "evidence_date": "2026-11-15",
+        "note": "历史任务通过（1.002 s）；当前部署因预算/代码哈希变更未入 runnable_cases"
+      },
+      "floorplan": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/task.json",
+        "evidence_sha256": "11b60b9bfa9f0d0d4272cf504e30cbd39f199794e39e0c77ae20e5d7b129f70a",
+        "evidence_date": "2026-11-15",
+        "note": "历史任务通过（4.008 s）"
+      },
+      "macro_placement": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/task.json",
+        "evidence_sha256": "11b60b9bfa9f0d0d4272cf504e30cbd39f199794e39e0c77ae20e5d7b129f70a",
+        "evidence_date": "2026-11-15",
+        "note": "历史任务通过（1.003 s，3 个 SRAM 宏）"
+      },
+      "std_placement": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/task.json",
+        "evidence_sha256": "11b60b9bfa9f0d0d4272cf504e30cbd39f199794e39e0c77ae20e5d7b129f70a",
+        "evidence_date": "2026-11-15",
+        "note": "历史任务通过（14.036 s）"
+      },
+      "cts": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/task.json",
+        "evidence_sha256": "11b60b9bfa9f0d0d4272cf504e30cbd39f199794e39e0c77ae20e5d7b129f70a",
+        "evidence_date": "2026-11-15",
+        "note": "历史任务通过（3.009 s）"
+      },
+      "routing": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/task.json",
+        "evidence_sha256": "11b60b9bfa9f0d0d4272cf504e30cbd39f199794e39e0c77ae20e5d7b129f70a",
+        "evidence_date": "2026-11-15",
+        "note": "历史 6h 例外预算下通过（耗时 11,363.61 s ≈ 3.16 h），超出当前 5,400 s 默认预算"
+      },
+      "drc": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/acceptance.json",
+        "evidence_sha256": "c0642481adcfdc36426f161cff17c2b5e3c79f7c3287c6c5fc92db5499e39858",
+        "evidence_date": "2026-11-15",
+        "note": "历史流程统计门通过，但残留原生 DRC 149,846 项（physical_quality_passed=false）"
+      },
+      "gds_export": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/acceptance.json",
+        "evidence_sha256": "c0642481adcfdc36426f161cff17c2b5e3c79f7c3287c6c5fc92db5499e39858",
+        "evidence_date": "2026-11-15",
+        "note": "历史任务产出 final.gds 并通过校验"
+      },
+      "def_readback": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-ba81f7bdbfebcf944da30462/acceptance.json",
+        "evidence_sha256": "c0642481adcfdc36426f161cff17c2b5e3c79f7c3287c6c5fc92db5499e39858",
+        "evidence_date": "2026-11-15",
+        "note": "历史任务 routed_readback 通过（1.004 s）"
+      }
+    },
+    "bp_fe": {
+      "inputs_located": {
+        "status": "FAIL",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/manifest.json",
+        "evidence_sha256": "73dab4f85bfec133b7d7634d0dac518b191311c6aa3b6a24b8a048292eb4f84a",
+        "evidence_date": "2026-11-21",
+        "note": "未在 cases/ 注册；bringup data/ 下 11 项未保留，原始/归一化 .v 网表不在账号目录下（10 项 PDK/SDC 在服务器有同哈希副本）"
+      },
+      "native_import": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.json",
+        "evidence_sha256": "6e8abf143c6e19c003c0c76b531cd40122eb1720fdd6290ac60d526e0fadb169",
+        "evidence_date": "2026-11-21",
+        "note": "25,637 instances / 31,856 nets，归一化端点比对通过（aliases_checked=2511）"
+      },
+      "floorplan": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe/attempt-n62jgv8t/floorplan-evidence.json",
+        "evidence_sha256": "74b494e2925f65b7ac5c86694dcd1a1f6a253eec3e0615caf8257d4ea5c697c2",
+        "evidence_date": "2026-11-21",
+        "note": "原始核心尺寸 583.68×583.8 um 与 1.6x 扩核均通过（17.032 s）"
+      },
+      "macro_placement": {
+        "status": "FAIL",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe/attempt-n62jgv8t/macro_placement-evidence.json",
+        "evidence_sha256": "fe96af7802faf39dff578187d9c1433421a76da10634a35c4c21c245e8c25439",
+        "evidence_date": "2026-11-21",
+        "note": "原始尺寸失败（rc=1，宏面积占比 47.24%，constraint cost 6.03e9）；仅 1.6x 扩核变体通过"
+      },
+      "std_placement": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/validation.json",
+        "evidence_sha256": "d0784ac38038a0dfcb4f19f1a4829e3bba2b1b0a24e886b4b4118c4a25f399ba",
+        "evidence_date": "2026-11-21",
+        "note": "仅 1.6x 扩核实验通过（52.135 s，4 项检查 0 违规）；原始尺寸未到达"
+      },
+      "cts": {
+        "status": "PASS",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/cts-evidence.json",
+        "evidence_sha256": "2ecc9ad5c6319d594fea461ba91fbb573a8d4f76e533940f4c284f6260be531b",
+        "evidence_date": "2026-11-21",
+        "note": "仅 1.6x 扩核实验通过（3.009 s，rc=0）"
+      },
+      "routing": {
+        "status": "TIMEOUT",
+        "evidence": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/routing-evidence.json",
+        "evidence_sha256": "f875b3ac1b16faf85f54975c89449d6e19eb591681e4bea32e3709eb86e10a8b",
+        "evidence_date": "2026-11-21",
+        "note": "1.6x 扩核实验在 5,400.676 s 超时（rc=124），卡在 TopologyGenerator 约 28,000/29,276 nets"
+      },
+      "drc": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "evidence_sha256": null,
+        "evidence_date": null,
+        "note": "上游 routing 超时中断，未执行"
+      },
+      "gds_export": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "evidence_sha256": null,
+        "evidence_date": null,
+        "note": "上游 routing 超时中断，未执行"
+      },
+      "def_readback": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "evidence_sha256": null,
+        "evidence_date": null,
+        "note": "上游 routing 超时中断，未执行"
+      }
+    }
+  },
+  "gate": {
+    "total_cells": 40,
+    "missing_evidence_count": 0,
+    "passed": true
+  }
+}

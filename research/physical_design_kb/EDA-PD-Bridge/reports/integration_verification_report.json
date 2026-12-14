@@ -1,0 +1,32 @@
+{
+  "schema_version": "eda-pd-bridge-verification-v1",
+  "verified_at": "2026-12-15T01:52:29+08:00",
+  "python_executable": "python.exe",
+  "python_tests_passed": true,
+  "node_tests_passed": true,
+  "all_passed": true,
+  "bridge_health": {
+    "bridge_version": "1.0.0",
+    "kb_mode": "consolidated",
+    "admitted_entries": 86,
+    "pd07_freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "pd07_holdout_aliases_count": 36,
+    "pd08_upstream_verified_files": 128,
+    "pd08_upstream_all_passed": true
+  },
+  "python_summary_tail": [
+    "Ran 7 tests in 0.149s",
+    "",
+    "OK"
+  ],
+  "node_summary_tail": [
+    "ℹ tests 6",
+    "ℹ suites 1",
+    "ℹ pass 6",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 1139.7609"
+  ]
+}

@@ -1,0 +1,219 @@
+[
+  {
+    "schema_version": "pd02-knowledge-entry-v1",
+    "entry_id": "KB-FP-001",
+    "title": "Nangate45 多宏设计硬宏面积占比过高触发原生 iMP 合法摆放失败（bp_fe 实测负样本）",
+    "source_type": "failure_postmortem",
+    "polarity": "negative",
+    "authority": "reference_data_only",
+    "source": {
+      "source_ref": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe/attempt-n62jgv8t/macro_placement-evidence.json",
+      "section_or_page": "macro_placement-evidence.json + E2 profile (bp_fe)",
+      "content_version": "d2bf961ca235",
+      "citation": "EDA-PD-01 E2/E3 server empirical postmortem (2026-12-12)"
+    },
+    "applicability": {
+      "pdks": ["nangate45"],
+      "stages": ["floorplan", "placement"],
+      "backend_versions": ["catalog-nangate-full-v1-ssh-bwrap-quality-v2", "swerv-nangate-native-v1"],
+      "case_ids": ["*"],
+      "macro_scale": {"min_macros": 8, "max_macros": null},
+      "evaluation_levels": ["L1_real_macro_legal", "L2_std_placement_proxy"]
+    },
+    "preconditions": [
+      "设计含 ≥8 个硬宏且初始核心面积下 macro_area / core_area > 0.45",
+      "采用 iEDA 原生 placer_run_mp 执行宏布局"
+    ],
+    "content": {
+      "summary": "bp_fe（11 宏）在原始核心下宏面积占比达 47.24%（总名义利用率 60.33%），导致 placer_run_mp 约束冲突失败（rc=1）；1.6x 线性扩核将宏占比降至 18.43% 后通过至合法化阶段。",
+      "recommendation": "当多宏设计初始 macro_area_ratio > 0.45 且原生 iMP 报高约束代价失败时，优先评估按 site 网格对齐的受控扩核（须记录 floorplan_adaptation 并在后续核查布线时长预算），而非盲目重跑同参数 iMP。",
+      "rationale": "即使总名义利用率处于常规 60% 区间，11 个大尺寸 SRAM 宏刚性占据近半核心面积后，宏间合法空隙与引脚通道不足，导致宏布局器无法收敛至零重叠解（实测 constraint cost 6.03288e+09）。",
+      "parameter_hints": {
+        "observed_fail_macro_area_ratio": 0.4724,
+        "observed_pass_macro_area_ratio": 0.1843,
+        "observed_linear_scale_factor": 1.6
+      },
+      "related_rule_ids": ["MS-MACRO_AREA_RATIO_CAP", "MS-CORE_BOUNDARY", "MS-NON_OVERLAP"],
+      "limitations": [
+        "仅在 Nangate45 bp_fe 单家族实测，尚未校准通用精确阈值",
+        "1.6x 扩核变体后续布线仍在 5400s 超时，不能外推为全流程可布通结论"
+      ]
+    },
+    "verification": {
+      "status": "verified_from_run",
+      "host_verified": true,
+      "state_id": "2bf4a5c745110e8ee430320f5c3f815931f783228d25b8398add88e84d6c2596",
+      "evidence_refs": [
+        {
+          "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe/attempt-n62jgv8t/macro_placement-evidence.json",
+          "sha256": "fe96af7802faf39dff578187d9c1433421a76da10634a35c4c21c245e8c25439",
+          "kind": "stage_receipt"
+        }
+      ],
+      "metrics_snapshot": {
+        "hard_macros": 11,
+        "original_macro_area_ratio": 0.4724,
+        "adapted_macro_area_ratio": 0.1843,
+        "timing": null,
+        "power": null
+      },
+      "reviewed_at": "2026-12-12",
+      "reviewed_by": "汤彬武"
+    },
+    "tags": ["macro_placement", "macro_area_ratio", "floorplan_adaptation", "bp_fe", "packing_failure"],
+    "aliases": ["宏占比", "扩核", "宏布局失败", "合法摆放空间", "iMP"]
+  },
+  {
+    "schema_version": "pd02-knowledge-entry-v1",
+    "entry_id": "KB-IEDA-001",
+    "title": "iEDA 宏布局冻结后标准单元 (-1,-1) 哨兵坐标恢复规范",
+    "source_type": "project_api",
+    "polarity": "neutral_reference",
+    "authority": "reference_data_only",
+    "source": {
+      "source_ref": "macro_agent/macro_stages.py",
+      "section_or_page": "lines 20-40 & 108-119",
+      "content_version": "f3a7b1900000",
+      "citation": "EDAgent main repository macro_stages.py"
+    },
+    "applicability": {
+      "pdks": ["sky130", "nangate45"],
+      "stages": ["placement", "verification"],
+      "backend_versions": ["ieda-manifest-stages-v3-server-d9ae2896-sram-v1", "catalog-nangate-full-v1-ssh-bwrap-quality-v2", "swerv-nangate-native-v1"],
+      "case_ids": ["*"],
+      "macro_scale": {"min_macros": 1, "max_macros": null},
+      "evaluation_levels": ["L1_real_macro_legal", "L2_std_placement_proxy", "L3_full_backend"]
+    },
+    "preconditions": [
+      "使用 iEDA placer_run_mp 生成 native_macros.def 并准备进入 iPL 标准单元布局"
+    ],
+    "content": {
+      "summary": "placer_run_mp 导出 DEF 时会将原始 UNPLACED 标准单元写为 PLACED (-1,-1) N；冻结硬宏为 FIXED 时仅允许将原 UNPLACED 哨兵还原为 UNPLACED，并校验其余语义不变。",
+      "recommendation": "执行宏位置冻结写回 macros_fixed.def 时，按 accept_macro_candidate 严格区分硬宏 FIXED 改写与 (-1,-1) 哨兵还原，禁止改动任何网表连接、端口或其他单元状态。",
+      "rationale": "该等价变换源于 iEDA 内部坐标导出格式；将其显式登记为 EQUIVALENT_TRANSFORM 可避免 DEF 回读一致性校验误报，同时防止非法坐标泄漏入标准单元布局。",
+      "related_rule_ids": ["MS-FIXED_MACROS"],
+      "limitations": [
+        "仅适用于输入 DEF 中原本为 UNPLACED 的标准单元；若已布局单元出现 (-1,-1) 仍属真实错误"
+      ]
+    },
+    "verification": {
+      "status": "reviewed",
+      "host_verified": false,
+      "state_id": null,
+      "evidence_refs": [],
+      "metrics_snapshot": null,
+      "reviewed_at": "2026-12-12",
+      "reviewed_by": "汤彬武"
+    },
+    "tags": ["iEDA", "DEF", "readback", "sentinel", "macro_freeze"],
+    "aliases": ["回读", "哨兵坐标", "固定宏", "UNPLACED", "macros_fixed"]
+  },
+  {
+    "schema_version": "pd02-knowledge-entry-v1",
+    "entry_id": "KB-LIT-001",
+    "title": "宏靠四周布局的双重数学定义与多目标不可混量纲原则",
+    "source_type": "expert_heuristic",
+    "polarity": "neutral_reference",
+    "authority": "reference_data_only",
+    "source": {
+      "source_ref": "宏单元布局Agent项目设计方案_V4.md",
+      "section_or_page": "Sec. 7 (lines 195-208)",
+      "content_version": "v4-2026-10-29",
+      "citation": "宏单元布局 Agent 项目设计方案 V4 第 7 节"
+    },
+    "applicability": {
+      "pdks": ["pdk_agnostic"],
+      "stages": ["floorplan", "placement", "evolution"],
+      "backend_versions": ["*"],
+      "case_ids": ["*"],
+      "macro_scale": {"min_macros": 1, "max_macros": null},
+      "evaluation_levels": ["L0_toy_geometry", "L1_real_macro_legal", "L2_std_placement_proxy"]
+    },
+    "preconditions": [
+      "任务需求包含“宏靠边/靠四周”等自然语言偏好，需转化为 Tool Maker 可计算的 ModelSpec"
+    ],
+    "content": {
+      "summary": "定义宏 i 到核心最近边界距离 d_i=min(x_i-x_0, y_i-y_0, x_0+W-x_i-w_i, y_0+H-y_i-h_i)；“靠边”须在最小化平均 d_i 或比例 p 满足 d_i<=delta 间显式二选一，禁止未归一化混量纲叠加 HPWL。",
+      "recommendation": "构建 ModelSpec 时明确选择 boundary_affinity_avg 或 boundary_affinity_ratio（给定 p、delta 与单位），并与 HPWL 采用词典序（lexicographic）、约束法（epsilon_constraint）或显式归一化加权组合。",
+      "rationale": "若允许模型自由挑选有利定义或直接将不同量纲指标相加，会导致优化目标漂移且无法由宿主独立重算复核。",
+      "related_rule_ids": ["MS-BOUNDARY_AFFINITY_RATIO", "MS-CORE_BOUNDARY"],
+      "limitations": [
+        "对于与标准单元高频率互联的寄存器型 memory（组会案例），盲目靠边反而拉长线长，须先查连接度证据"
+      ]
+    },
+    "verification": {
+      "status": "reviewed",
+      "host_verified": false,
+      "state_id": null,
+      "evidence_refs": [],
+      "metrics_snapshot": null,
+      "reviewed_at": "2026-12-12",
+      "reviewed_by": "汤彬武"
+    },
+    "tags": ["modeling", "ModelSpec", "boundary_affinity", "HPWL", "multi_objective"],
+    "aliases": ["靠边", "宏靠四周", "边界距离", "形式化建模", "多目标"]
+  },
+  {
+    "schema_version": "pd02-knowledge-entry-v1",
+    "entry_id": "KB-DRC-001",
+    "title": "tinyram 完整后端工作流认证与残留原生 DRC 1041 项的质量边界",
+    "source_type": "success_case",
+    "polarity": "neutral_reference",
+    "authority": "reference_data_only",
+    "source": {
+      "source_ref": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/acceptance.json",
+      "section_or_page": "acceptance.json & metrics.json (2026-11-27)",
+      "content_version": "349eb18fb9ae631197567af33e39880fc32ff41c3b571d444055dae21fc69e59",
+      "citation": "EDAgent tinyram full_backend server run remote-dd07d4706ec85d914e6a4d10"
+    },
+    "applicability": {
+      "pdks": ["nangate45"],
+      "stages": ["routing", "verification", "diagnosis", "optimization"],
+      "backend_versions": ["catalog-nangate-full-v1-ssh-bwrap-quality-v2"],
+      "case_ids": ["tinyram"],
+      "macro_scale": {"min_macros": 2, "max_macros": 2},
+      "evaluation_levels": ["L3_full_backend"]
+    },
+    "preconditions": [
+      "在当前部署上运行 tinyram goal=full_backend 并评估 DRC 与布线质量"
+    ],
+    "content": {
+      "summary": "tinyram（2 个 fakeram45_32x32 宏，名义利用率 59.55%）可完整跑通 17/17 阶段，但基线残留 1041 项原生 DRC（metal_short 986），route_complete=false 且无 SPEF 签核时序。",
+      "recommendation": "将 1041 项 DRC 与 28,199.83 um 布局期 pin-HPWL 作为 tinyram 不可变优化基线；开展 DRC 演化或宏通道调优时，必须同时核对各类别违例（metal_short/overlap/cut_short）且禁止把流程 TARGET_MET 表述为签核通过。",
+      "rationale": "goal_certified=true 仅认证 17 阶段端到端工作流复现；16 项 foundry 规则未支持且无寄生提取。",
+      "parameter_hints": {
+        "baseline_drc_total": 1041,
+        "baseline_metal_short": 986,
+        "baseline_placement_hpwl_um": 28199.8265
+      },
+      "related_rule_ids": ["MS-CHANNEL_WIDTH", "MS-MACRO_HALO"],
+      "limitations": [
+        "仅代表 tinyram 在当前 iEDA 构建与默认配置下的基线，不适用于其他工艺"
+      ]
+    },
+    "verification": {
+      "status": "verified_from_run",
+      "host_verified": true,
+      "state_id": "3bef2b4c287e5596b148e4b2dedb0342d4d831ab148f36b7f5e458cdde2aa5f6",
+      "evidence_refs": [
+        {
+          "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/acceptance.json",
+          "sha256": "349eb18fb9ae631197567af33e39880fc32ff41c3b571d444055dae21fc69e59",
+          "kind": "acceptance"
+        }
+      ],
+      "metrics_snapshot": {
+        "instances": 6004,
+        "hard_macros": 2,
+        "hpwl_microns": 28199.8265,
+        "drc_violations": 1041,
+        "timing": null,
+        "power": null
+      },
+      "reviewed_at": "2026-12-12",
+      "reviewed_by": "汤彬武"
+    },
+    "tags": ["tinyram", "DRC", "baseline", "metal_short", "signoff_boundary"],
+    "aliases": ["DRC违例", "金属短路", "基线", "签核边界"]
+  }
+]

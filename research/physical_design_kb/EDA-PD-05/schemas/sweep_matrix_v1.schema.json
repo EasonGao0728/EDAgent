@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srtp-eda.local/schemas/pd05-sweep-matrix-v1.schema.json",
+  "title": "PD05 Floorplan Parameter Sweep Matrix Schema v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "dev_cases",
+    "holdout_cases_excluded",
+    "safety_gates",
+    "run_count",
+    "runs"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "pd05-sweep-matrix-v1" },
+    "generated_at": { "type": "string", "minLength": 10 },
+    "dev_cases": { "type": "array", "minItems": 3, "items": { "type": "string" }, "uniqueItems": true },
+    "holdout_cases_excluded": { "type": "array", "minItems": 1, "items": { "type": "string" }, "uniqueItems": true },
+    "safety_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_disk_avail_gb", "max_active_ieda_procs", "max_pd01_mb", "cleanup_large_artifacts"],
+      "properties": {
+        "min_disk_avail_gb": { "type": "integer", "minimum": 20 },
+        "max_active_ieda_procs": { "type": "integer", "minimum": 0, "maximum": 0 },
+        "max_pd01_mb": { "type": "integer", "minimum": 1, "maximum": 500 },
+        "cleanup_large_artifacts": { "type": "boolean", "const": true }
+      }
+    },
+    "run_count": { "type": "integer", "minimum": 30 },
+    "runs": {
+      "type": "array",
+      "minItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "run_id",
+          "case_id",
+          "pdk",
+          "sweep_factor",
+          "params",
+          "derived_core_rect_um",
+          "pd04_precheck_status",
+          "pd04_precheck_macro_area_ratio",
+          "pd04_precheck_violated_rules",
+          "target_stages",
+          "budget",
+          "execution_status"
+        ],
+        "properties": {
+          "run_id": { "type": "string", "pattern": "^SWP-[0-9]{3}$" },
+          "case_id": { "type": "string" },
+          "pdk": { "type": "string", "enum": ["nangate45", "sky130"] },
+          "sweep_factor": { "type": "string", "enum": ["baseline", "core_scale", "aspect_ratio", "macro_halo", "channel_width", "target_density", "joint_recommended"] },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["core_scale", "aspect_ratio", "macro_halo_um", "min_channel_um", "target_density"],
+            "properties": {
+              "core_scale": { "type": "number", "exclusiveMinimum": 0 },
+              "aspect_ratio": { "type": "number", "exclusiveMinimum": 0 },
+              "macro_halo_um": { "type": "number", "minimum": 0 },
+              "min_channel_um": { "type": "number", "minimum": 0 },
+              "target_density": { "type": "number", "exclusiveMinimum": 0, "maximum": 1.0 }
+            }
+          },
+          "derived_core_rect_um": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } },
+          "pd04_precheck_status": { "type": "string" },
+          "pd04_precheck_macro_area_ratio": { "type": "number" },
+          "pd04_precheck_violated_rules": { "type": "array", "items": { "type": "string" } },
+          "target_stages": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "budget": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["cpu_threads", "memory_gb", "timeout_s"],
+            "properties": {
+              "cpu_threads": { "type": "integer", "minimum": 1, "maximum": 8 },
+              "memory_gb": { "type": "integer", "minimum": 1, "maximum": 8 },
+              "timeout_s": { "type": "integer", "minimum": 30, "maximum": 5400 }
+            }
+          },
+          "execution_status": { "type": "string", "enum": ["PENDING_DISK_UNLOCK", "COMPLETED", "EARLY_STOPPED", "FAILED"] }
+        }
+      }
+    }
+  }
+}
