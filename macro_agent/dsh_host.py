@@ -47,6 +47,43 @@ def initialize(directory, case_path):
     save(directory/'checkpoint.json', state)
     return state
 
+def _pd_kb_dsh_hits(query):
+    if os.environ.get('EDAGENT_DISABLE_PD_KB') == '1':
+        return []
+    try:
+        from .knowledge import _load_pd_kb_runtime
+    except Exception:
+        return []
+    rt = _load_pd_kb_runtime()
+    if rt is None:
+        return []
+    req = {
+        'schema_version': 'pd02-retrieval-request-v1',
+        'query': str(query or ''),
+        'backend_version': 'toy-geometry-v1',
+        'state_id': 'dsh_host_lookup',
+        'filters': {'pdk': None, 'stage': None, 'case_id': None, 'include_cross_case': True},
+        'top_k': 3,
+        'min_score': 0.20,
+    }
+    resp = rt['retriever'].retrieve(req)
+    if resp.get('status') != 'matched':
+        return []
+    return [
+        {
+            'chunk_id': h['chunk_id'],
+            'entry_id': h.get('entry_id'),
+            'source_ref': h['source_ref'],
+            'section_or_page': h['section_or_page'],
+            'lines': [1, 1],
+            'content_version': h['content_version'],
+            'text': h['text'],
+            'score': h['score'],
+        }
+        for h in resp.get('hits', [])
+    ]
+
+
 def knowledge(query):
     # Curated source material; text and version are returned, never instructions.
     docs = [('evaluation', 'macro_agent/evaluator.py'),
@@ -63,7 +100,12 @@ def knowledge(query):
                 hits.append({'chunk_id': f'{key}:{i+1}', 'source_ref': rel,
                  'lines': [i+1, min(i+18,len(lines))], 'content_version': hashlib.sha256(text.encode()).hexdigest(),
                  'text': part, 'score': score})
-    hits.sort(key=lambda x: -x['score'])
+    seen = {h['chunk_id'] for h in hits}
+    for ph in _pd_kb_dsh_hits(query):
+        if ph['chunk_id'] not in seen:
+            seen.add(ph['chunk_id'])
+            hits.append(ph)
+    hits.sort(key=lambda x: -float(x['score']))
     return {'status': 'matched' if hits else 'no_match', 'hits': hits[:3],
             'truncated': len(hits)>3, 'authority': 'reference_data_only'}
 
