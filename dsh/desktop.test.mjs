@@ -23,12 +23,13 @@ test('desktop preset isolates capabilities; real fixed tools execute without LLM
   fibers.push(scope.ctx.plugin(desktop),ctx.plugin(provider));
   try{
     await new Promise(r=>setTimeout(r,30));
-    assert.deepEqual(scope.ctx.tools.schemas(agent).map(t=>t.name).sort(),[...taskToolNames,'mp_catalog','mp_connectivity','mp_finish','mp_ieda_run','mp_ieda_status','mp_optimize','mp_oss_optimize','mp_query','mp_retrieve','mp_start'].sort());
+    const expected=[...taskToolNames,'mp_catalog','mp_combine','mp_connectivity','mp_finish','mp_ieda_run','mp_ieda_status','mp_optimize','mp_oss_optimize','mp_query','mp_retrieve','mp_start'].sort();
+    assert.deepEqual(scope.ctx.tools.schemas(agent).map(t=>t.name).sort(),expected);
     const resumeTool=scope.ctx.tools.schemas(agent).find(t=>t.name==='mp_task_resume');
     assert.ok(resumeTool,'Checkpoint resume must be exposed in the desktop preset');
     assert.deepEqual(ctx.tools.schemas().map(t=>t.name),['unrelated_shell']);
     const descendant={};const unbind=bindScopeParent(descendant,agent);
-    assert.deepEqual(ctx.tools.schemas(descendant).map(t=>t.name).sort(),[...taskToolNames,'mp_catalog','mp_connectivity','mp_finish','mp_ieda_run','mp_ieda_status','mp_optimize','mp_oss_optimize','mp_query','mp_retrieve','mp_start'].sort());
+    assert.deepEqual(ctx.tools.schemas(descendant).map(t=>t.name).sort(),expected);
     unbind.rebind(undefined);
     ctx.tools.register(defineTool({name:'late_global_tool',description:'late desktop registration',parameters:{},output:{schema:{type:'json'},render:()=>[]},execute:async()=>({})}));
     const denied=await scope.ctx.tools.execute({name:'late_global_tool',arguments:{},callId:'late',agent,signal:new AbortController().signal});

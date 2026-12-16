@@ -4,7 +4,38 @@
 
 同一个布局分别交给邻域移动和宏交换，两种策略共用评估预算。程序从宿主判定合法且严格改善的候选中选出加权 HPWL 最低的一个。两个验收案例分别选中了不同策略。小预算下，提前按网络连接排序有时能更快找到好候选，也有漏选的情况。
 
-## 验收结果
+## V0.1.1 工作台接入
+
+2026 年 12 月 16 日在 V0.1 提交 `59c72fd` 上接入教学工具。保留该版本组合算法及实验数据。在加载本分支源码的工作台中新建空会话，不附加设计文件、不选择服务器案例。模型连接可用时，可以发送下面的请求。
+
+> 请在教学案例 connected_groups 上，用多算法组合工具从同一布局比较邻域移动和宏交换。总预算 40 次，种子 7，采用连接加权排序。请报告每种策略的合法率、加权 HPWL、耗时和最终选择，结束教学任务。
+
+1. 使用 `mp_tools_search` 检索“教学宏布局 多算法组合”，或用 `mp_tools_load` 加载 `toy-combination`。也可从 `teaching-toy` 访问组合工具。
+2. `mp_start` 接受 `connected_groups` 或 `blocked_channel`。用它返回的当前 `state_id` 调用一次 `mp_combine`。以下为参数示例，调用前需替换状态标识。
+
+```json
+{
+  "state_id": "<mp_start 返回值>",
+  "reason": "同一起点对比两类教学布局策略",
+  "algorithms": ["neighbor_v1", "swap_v1"],
+  "total_budget": 40,
+  "seed": 7,
+  "order": "guided"
+}
+```
+
+3. 从 `trials` 和 `winner` 读取结果。实际评估上限取请求值、当前会话剩余额度和单次上限三者的最小值。只扣除实际评估次数，重复提交相同调用编号和参数会复用收据。旧布局标识会返回 `stale_state`。使用返回的新标识执行 `mp_finish`。教学会话保留 `checkpoint.json`，换案例或从初始布局重跑时请新建会话。
+
+可在 Windows、Node.js 24+ 和项目 Python 虚拟环境下离线验证。首次运行前需按仓库锁文件安装 Node 依赖。仓库根目录执行以下命令。
+
+```powershell
+.\.venv-agent\Scripts\python.exe -m unittest tests.test_combiner_host tests.test_dsh_main tests.test_algorithm_combiner
+node --test ic-workbench/test/combiner.test.mjs
+```
+
+本地 28 项 Python 测试和 3 项工作台组合测试通过。工作台测试包括检索、输入隔离、两例工具调用、收据计数和结束状态。模型的动作由离线测试脚本提供，使用真实工作台调度、Python 宿主和评测器，不证明联网模型会自主选对工具。两例的桌面桥接测试需要 `.venv-agent/Scripts/python.exe`，缺少时会显示跳过。该工具仅处理指定教学布局，未接入真实物理设计流程。
+
+## V0.1 验收结果
 
 使用 Python 3.12.10 在 Windows 本地运行。每个案例的总评估上限为 40，种子为 7，采用默认加权排序。两个案例都枚举了两种算子的全部一步动作。目标为教学宏中心加权半周长线长（HPWL），单位为 `abstract_units`，越低越好。
 
