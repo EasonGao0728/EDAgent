@@ -34,6 +34,8 @@ npm.cmd start
 
 [多算法组合 V0.1 开发记录与复现步骤](../research/algorithm_combiner/README.md)介绍如何用同一份布局比较邻域移动和宏交换。在仓库根目录运行 `python examples/run_algorithm_combiner.py` 即可生成两个教学案例的 JSON 报告。该实验不需要账号或远程执行环境。
 
+[V0.2 固定顺序接力实验](../research/algorithm_combiner/RELAY.md)让下一种算法从上一阶段保留的布局继续优化。运行 `python examples/run_algorithm_combiner.py --compare-relay --rounds 2` 可比较两种先后顺序、独立择优和单算法对照。工作台的教学工具 `mp_combine` 通过 `mode=relay` 启用接力。
+
 ## 工具测评（建议性）
 
 评测子 agent 度量生成算法工具的**质量、效率与代价**，输出建议性报告（run 目录下的 `tool-evaluation.json` / `.md`）。它不改变交付与验收：验收权始终在宿主评估器，LLM 判断也会被宿主规则钳制。

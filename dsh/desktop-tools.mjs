@@ -81,10 +81,11 @@ export function apply(ctx){
       return {...await bridge({mode:'snapshot',run},exec.signal),run};
     });}}));
   ctx.tools.register(defineTool({name:'mp_combine',
-    description:'仅教学布局。先 mp_start，传当前 state_id。同一起点独立试跑所选策略，按合法性和加权宏中心 HPWL 择优。默认共享 40 次评估、种子 7、guided 连接加权排序，host 保留原序。',
+    description:'仅教学布局。先 mp_start，传当前 state_id。默认 independent 同起点择优。relay 按 algorithms 列表顺序接力，rounds 为最多轮数（默认 1），仅传递合法且严格改善的布局。所有阶段共享 total_budget。seed 默认 7，order 控制候选排序，guided 为连接加权，host 为原序。',
     parameters:{
       state_id:{type:'string',required:true},reason:{type:'string',required:true},
       algorithms:{type:'array',items:{type:'string',enum:['neighbor_v1','swap_v1']},required:true},
+      mode:{type:'string',enum:['independent','relay']},rounds:{type:'integer'},
       total_budget:{type:'integer',required:true},seed:{type:'integer'},order:{type:'string',enum:['guided','host']}
     },output,
     async execute(args,exec){

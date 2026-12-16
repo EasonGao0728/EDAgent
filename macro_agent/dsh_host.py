@@ -67,13 +67,27 @@ def knowledge(query):
     return {'status': 'matched' if hits else 'no_match', 'hits': hits[:3],
             'truncated': len(hits)>3, 'authority': 'reference_data_only'}
 
+def _neighbor_offsets(step):
+    # Keep the untouched coordinate's type (and thus its digest) on fractional grids.
+    return ((step, 0), (-step, 0), (0, step), (0, -step), (step, step), (-step, -step))
+
+
+def candidate_capacity(tool_id, movable_count):
+    """Proposal counts before legality checks, invariant under translations and swaps."""
+    if tool_id == 'neighbor_v1':
+        return len(_neighbor_offsets(1)) * movable_count
+    if tool_id == 'swap_v1':
+        return movable_count * (movable_count - 1) // 2
+    raise ValueError('unknown fixed tool')
+
+
 def candidates(case, tool_id, cap):
     movable = [m for m in case['macros'] if not m['fixed']]
     count = 0
     if tool_id == 'neighbor_v1':
-        step = case['grid'] * 5
+        offsets = _neighbor_offsets(case['grid'] * 5)
         for m in movable:
-            for dx,dy in [(step,0),(-step,0),(0,step),(0,-step),(step,step),(-step,-step)]:
+            for dx,dy in offsets:
                 if count >= cap: return
                 count += 1
                 yield {'moves': [{'macro_id':m['id'],'x':m['x']+dx,'y':m['y']+dy}]}
@@ -100,14 +114,16 @@ def _run_combiner(state, action):
     cap = min(requested, available, contract['max_internal_trials_per_tool'])
     selected, report = combine(state['case'], action.get('algorithms', ALGORITHMS),
                                total_budget=cap, seed=action.get('seed', 7),
-                               order=action.get('order', 'guided'))
+                               order=action.get('order', 'guided'), mode=action.get('mode', 'independent'),
+                               rounds=action.get('rounds', 1))
     counts['evaluations'] += report['evaluated']
-    if report['winner']:
+    accepted = report['state_id'] != report['parent_state_id']
+    if accepted:
         state['case'] = selected
-    return {**report, 'tool_id': 'mp_combine', 'tool_version': '0.1.1',
+    return {**report, 'tool_id': 'mp_combine', 'tool_version': '0.2',
             'requested_budget': requested, 'remaining_evaluations': available - report['evaluated'],
-            'accepted': bool(report['winner']),
-            'stop_reason': 'evaluation_budget' if cap == 0 else None}
+            'accepted': accepted,
+            'stop_reason': 'evaluation_budget' if cap == 0 else report.get('stop_reason')}
 
 
 def act(state, action, action_id, run=None, route=None):

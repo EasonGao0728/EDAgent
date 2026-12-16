@@ -1,4 +1,4 @@
-"""Single-round, shared-budget selection on a frozen toy placement."""
+"""Independent selection and fixed-order relay on toy macro placements."""
 from __future__ import annotations
 
 from collections import deque
@@ -11,7 +11,7 @@ from time import perf_counter
 
 from .adapters.toy import validate_case
 from .common import digest
-from .dsh_host import candidates
+from .dsh_host import candidate_capacity, candidates
 from .evaluator import evaluate
 from .geometry import metrics
 
@@ -85,15 +85,15 @@ def _proposals(parent, algorithm, budget, seed, priority):
     return pool, generated
 
 
-def _allocate(pools, budget):
+def _allocate(capacities, budget):
     """Round robin, returning the share of exhausted streams to active ones."""
-    shares = dict.fromkeys(pools, 0)
-    active = deque(name for name, pool in pools.items() if pool)
+    shares = dict.fromkeys(capacities, 0)
+    active = deque(name for name, count in capacities.items() if count)
     while active and budget:
         name = active.popleft()
         shares[name] += 1
         budget -= 1
-        if shares[name] < len(pools[name]):
+        if shares[name] < capacities[name]:
             active.append(name)
     return shares
 
@@ -134,11 +134,85 @@ def _trial(parent, targets, batches, baseline):
     return summary, best_case if improved else None
 
 
-def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guided"):
+def _relay(parent, algorithms, targets, before, total_budget, seed, order, rounds, started):
+    """Each stage may commit one strict improvement. Regenerate only on its actual parent."""
+    capacities = {name: candidate_capacity(name, len(targets)) for name in algorithms}
+    current, current_id = parent, digest(parent)
+    score = before["weighted_hpwl"]
+    remaining = total_budget
+    stages = []
+    offsets = {}
+    priority = None
+    stop = "round_limit"
+    for number in range(1, rounds + 1):
+        if not remaining:
+            stop = "evaluation_budget"
+            break
+        if not any(capacities.values()):
+            stop = "no_candidates"
+            break
+        # Reserve later rounds, but let each nonempty strategy try at least one
+        # proposal when possible. Unspent slots stay in the shared budget.
+        left = rounds - number + 1
+        quota = max(sum(n > 0 for n in capacities.values()), (remaining + left - 1) // left)
+        shares = _allocate(capacities, min(quota, remaining))
+        round_parent = current_id
+        for name, share in shares.items():
+            if not share:
+                continue
+            start = perf_counter()
+            # A previous rejected stage on this exact parent already paid for
+            # the prefix. The fixed seed makes the same ordering reproducible.
+            offset = offsets.get(name, 0)
+            limit = min(share, capacities[name] - offset)
+            if not limit:
+                continue
+            if order == "guided" and priority is None:
+                priority = _build_priority(current)
+            pool, generated = _proposals(current, name, offset + limit, seed, priority)
+            trial, candidate = _trial(current, targets, pool[offset:], score)
+            remaining -= trial["evaluated"]
+            parent_id, old = current_id, score
+            if candidate is not None:
+                current, current_id = candidate, trial["best_state_id"]
+                score = trial["after_weighted_hpwl"]
+                offsets.clear()
+                priority = None
+            else:
+                offsets[name] = offset + trial["evaluated"]
+            stages.append({
+                "round": number, "algorithm": name, "parent_state_id": parent_id,
+                "state_id": current_id, "before_weighted_hpwl": old,
+                "allocated_budget": limit, "remaining_budget": remaining,
+                "skipped_prefix": offset, "generated": generated, **trial,
+                "accepted": candidate is not None, "elapsed_seconds": perf_counter() - start,
+            })
+        if not remaining:
+            stop = "evaluation_budget"
+            break
+        if current_id == round_parent:
+            stop = "no_improvement"
+            break
+
+    return current, {
+        "version": "0.2", "mode": "relay", "case_id": parent["case_id"],
+        "algorithms": list(algorithms), "rounds": rounds, "seed": seed, "order": order,
+        "total_budget": total_budget, "evaluated": total_budget - remaining, "unused_budget": remaining,
+        "parent_state_id": digest(parent), "state_id": current_id, "before": before,
+        "after": metrics(current), "improvement_pct": _gain(before["weighted_hpwl"], score),
+        "accepted_path": [s["algorithm"] for s in stages if s["accepted"]],
+        "stages": stages, "stop_reason": stop, "elapsed_seconds": perf_counter() - started,
+    }
+
+
+def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guided",
+            mode="independent", rounds=1):
     """Return (selected layout, JSON report) without changing the input.
 
     Each host evaluation, including an illegal proposal, costs one unit. The
-    requested algorithm order breaks ties for indivisible budget shares.
+    requested algorithm order breaks ties for indivisible budget shares. In
+    relay mode it also fixes the sequence within each pass. One algorithm
+    repeated over several passes serves as a matched single-strategy control.
     """
     started = perf_counter()
     if not isinstance(algorithms, (list, tuple)) or not algorithms:
@@ -149,6 +223,10 @@ def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guid
         raise ValueError("total_budget must be a non-negative integer")
     if type(seed) is not int or order not in ORDERS:
         raise ValueError("expected an integer seed and a supported order")
+    if mode not in ("independent", "relay") or type(rounds) is not int or rounds < 1:
+        raise ValueError("expected independent or relay mode and a positive integer round count")
+    if mode == "independent" and rounds != 1:
+        raise ValueError("multiple rounds require relay mode")
 
     parent = validate_case(case)  # validates and deep-copies once before branching
     before = metrics(parent)
@@ -156,6 +234,8 @@ def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guid
     if not isfinite(baseline):
         raise ValueError("non-finite baseline HPWL")
     targets = [m["id"] for m in parent["macros"] if not m["fixed"]]
+    if mode == "relay":
+        return _relay(parent, algorithms, targets, before, total_budget, seed, order, rounds, started)
     priority = _build_priority(parent) if total_budget and order == "guided" else None
     pools, trials = {}, {}
     for name in algorithms:
@@ -163,7 +243,7 @@ def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guid
         pools[name], generated = _proposals(parent, name, total_budget, seed, priority)
         trials[name] = {"generated": generated, "elapsed_seconds": perf_counter() - start}
 
-    shares = _allocate(pools, total_budget)
+    shares = _allocate({name: len(pool) for name, pool in pools.items()}, total_budget)
     winner, selected, best = None, parent, None
     for name in algorithms:
         start = perf_counter()

@@ -46,11 +46,13 @@ test('combiner requires a loaded card, a toy snapshot and an independent teachin
 // The desktop bridge launches the Windows project interpreter. Only the model
 // decisions are scripted. The context, tool dispatch and evaluator are real.
 const missingRuntime=!existsSync(path.join(root,'.venv-agent/Scripts/python.exe'));
-for(const [caseId,before,after,winner,spent] of [
+for(const [caseId,before,after,winner,spent,relay] of [
   ['connected_groups',2145,2037,'swap_v1',40],
-  ['blocked_channel',1157,1107,'neighbor_v1',30]
+  ['blocked_channel',1157,1107,'neighbor_v1',30],
+  ['connected_groups',2145,1945,null,40,{rounds:1,algorithms:['neighbor_v1','swap_v1']}],
+  ['blocked_channel',1157,928,null,40,{rounds:2,algorithms:['swap_v1','neighbor_v1']}]
 ]){
-  test('workbench loop replays '+caseId+' through the Python evaluator',
+  test('workbench loop replays '+caseId+(relay?' in relay mode':' in independent mode'),
     {skip:missingRuntime?'Windows desktop Python environment required':false},async t=>{
       let step=0, parent, result;
       const adapter={async *stream({tools,messages}){
@@ -70,12 +72,24 @@ for(const [caseId,before,after,winner,spent] of [
           case 3:
             assert.equal(value.metrics.weighted_hpwl,before);
             parent=value.state_id;
-            block=call('mp_combine',{...request,state_id:parent,order:'guided',seed:7});
+            block=call('mp_combine',{...request,state_id:parent,order:'guided',seed:7,
+              ...(relay?{mode:'relay',...relay}:{})});
             break;
           case 4:
             result=value;
             assert.equal(result.parent_state_id,parent);
-            assert.equal(result.winner,winner);
+            if(relay){
+              assert.equal(result.mode,'relay');
+              assert.equal(result.accepted,true);
+              assert.equal(result.remaining_evaluations,160-spent);
+              assert.deepEqual(result.accepted_path,Array(relay.rounds).fill(relay.algorithms).flat());
+              let previous=parent;
+              for(const stage of result.stages){
+                assert.equal(stage.parent_state_id,previous);
+                previous=stage.state_id;
+              }
+              assert.equal(result.state_id,previous);
+            }else assert.equal(result.winner,winner);
             assert.equal(result.evaluated,spent);
             assert.equal(result.after.weighted_hpwl,after);
             assert.equal(result.after.stage,'toy_macro_center_proxy');
@@ -91,7 +105,8 @@ for(const [caseId,before,after,winner,spent] of [
         yield {type:'block-end',block};
       }};
       const {hub,s,run}=await session(t,adapter);
-      s.messages.push({role:'user',content:[{type:'text',text:'在教学案例 '+caseId+' 比较移动和交换，总预算 40 次。'}]});
+      const goal=relay?'按 '+relay.algorithms.join(' → ')+' 接力 '+relay.rounds+' 轮':'比较移动和交换';
+      s.messages.push({role:'user',content:[{type:'text',text:'在教学案例 '+caseId+' '+goal+'，总预算 40 次。'}]});
       await hub.loop(s,new AbortController().signal);
       assert.equal(step,5);
       assert.equal(s.status.phase,'completed');

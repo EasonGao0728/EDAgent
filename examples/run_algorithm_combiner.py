@@ -16,29 +16,50 @@ DEFAULT_CASES = [ROOT / "cases/toy" / f"{name}.json"
 
 def configurations(args):
     names = tuple(args.algorithms)
-    if not args.compare:
-        return [(names, args.order)]
-    groups = [(name,) for name in names] if len(names) > 1 else []
-    return [(group, order) for group in [*groups, names] for order in ("host", "guided")]
+    singles = [(name,) for name in names] if len(names) > 1 else []
+    if args.compare:
+        return [(group, order, "independent", 1)
+                for group in [*singles, names] for order in ("host", "guided")]
+    if args.compare_relay:
+        # One-step baselines, two fixed orders, then matched-depth single controls.
+        return ([(group, args.order, "independent", 1) for group in [*singles, names]]
+                + [(group, args.order, "relay", args.rounds) for group in (names, names[::-1])]
+                + [(group, args.order, "relay", 2 * args.rounds) for group in singles])
+    return [(names, args.order, "relay" if args.relay else "independent", args.rounds)]
 
 
-def summary(report):
-    return {
+def summary(report, include_relay=False):
+    relay = report.get("mode") == "relay"
+    trials = report["stages"] if relay else report["trials"].values()
+    row = {
         "case": report["case_id"], "budget": report["total_budget"], "seed": report["seed"],
         "algorithms": "+".join(report["algorithms"]), "order": report["order"],
-        "evaluated": report["evaluated"], "legal": sum(t["legal"] for t in report["trials"].values()),
+        "evaluated": report["evaluated"], "legal": sum(t["legal"] for t in trials),
         "before": report["before"]["weighted_hpwl"], "after": report["after"]["weighted_hpwl"],
-        "improvement_pct": report["improvement_pct"], "winner": report["winner"] or "baseline",
+        "improvement_pct": report["improvement_pct"],
+        "winner": "" if relay else report["winner"] or "baseline",
         "elapsed_seconds": report["elapsed_seconds"], "parent_state_id": report["parent_state_id"],
         "state_id": report["state_id"],
     }
+    if include_relay:
+        row.update(mode=report.get("mode", "independent"), rounds=report.get("rounds", 1),
+                   accepted_path=">".join(report.get("accepted_path", [])),
+                   stop_reason=report.get("stop_reason", ""))
+    return row
 
 
 def show(report):
     row = summary(report)
     print(f"\n{row['case']} | budget={row['budget']} | {row['order']} | seed={row['seed']}"
           f" | weighted HPWL={row['before']:g}")
-    for name, trial in report["trials"].items():
+    if "stages" in report:
+        stages = [(f"r{t['round']} {t['algorithm']}", t) for t in report["stages"]]
+        choice = " -> ".join(report["accepted_path"]) or "baseline"
+        reason = report["stop_reason"]
+    else:
+        stages = report["trials"].items()
+        choice, reason = row["winner"], report["selection_reason"]
+    for name, trial in stages:
         legal = trial["legal_rate"]
         rate = "n/a" if legal is None else f"{legal:.1%}"
         pct = trial["improvement_pct"]
@@ -46,7 +67,7 @@ def show(report):
         print(f"  {name:12} generated={trial['generated']:4} evaluated={trial['evaluated']:4}"
               f" legal={rate:>6} retained={trial['after_weighted_hpwl']:g}"
               f" gain={gain} time={trial['elapsed_seconds'] * 1000:.3f} ms")
-    print(f"  => {row['winner']} ({report['selection_reason']}) | HPWL={row['after']:g}"
+    print(f"  => {choice} ({reason}) | HPWL={row['after']:g}"
           f" | used={row['evaluated']}/{row['budget']}")
 
 
@@ -60,8 +81,22 @@ def main():
     mode.add_argument("--order", choices=ORDERS, default="guided")
     mode.add_argument("--compare", action="store_true",
                       help="run singles and combination under both orders, also write a CSV")
-    parser.add_argument("--output", type=Path, default=ROOT / "runs/algorithm_combiner/report.json")
+    strategy = parser.add_mutually_exclusive_group()
+    strategy.add_argument("--relay", action="store_true", help="pass each accepted layout to the next tool")
+    strategy.add_argument("--compare-relay", action="store_true",
+                          help="compare both directions, independent selection and single-strategy controls")
+    parser.add_argument("--rounds", type=int, default=1, help="maximum passes over the relay sequence")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.compare and (args.relay or args.compare_relay):
+        parser.error("--compare is for independent selection only, use --compare-relay instead")
+    if args.compare_relay and len(args.algorithms) != 2:
+        parser.error("--compare-relay requires both strategies")
+    if args.rounds != 1 and not (args.relay or args.compare_relay):
+        parser.error("--rounds requires --relay or --compare-relay")
+    if not args.output:
+        filename = "relay.json" if args.relay or args.compare_relay else "report.json"
+        args.output = ROOT / "runs/algorithm_combiner" / filename
     paths = args.case or DEFAULT_CASES
     if args.output.suffix.lower() != ".json" or args.output.resolve() in {p.resolve() for p in paths}:
         parser.error("--output must be a JSON file distinct from all input cases")
@@ -70,8 +105,9 @@ def main():
         for path in paths:
             case = read_json(path)
             for budget in args.budget:
-                for algorithms, order in configurations(args):
-                    _, report = combine(case, algorithms, total_budget=budget, seed=args.seed, order=order)
+                for algorithms, order, mode_name, rounds in configurations(args):
+                    _, report = combine(case, algorithms, total_budget=budget, seed=args.seed, order=order,
+                                        mode=mode_name, rounds=rounds)
                     reports.append(report)
                     show(report)
     except (OSError, ValueError) as exc:
@@ -79,12 +115,12 @@ def main():
 
     write_json(args.output, {"runs": reports})
     print(f"\nJSON: {args.output}")
-    if args.compare:
+    if args.compare or args.compare_relay:
         path = args.output.with_suffix(".csv")
         with path.open("w", encoding="utf-8", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=summary(reports[0]), lineterminator="\n")
+            writer = csv.DictWriter(stream, fieldnames=summary(reports[0], args.compare_relay), lineterminator="\n")
             writer.writeheader()
-            writer.writerows(map(summary, reports))
+            writer.writerows(summary(report, args.compare_relay) for report in reports)
         print(f"CSV: {path}")
 
 
