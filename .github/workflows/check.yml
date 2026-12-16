@@ -19,6 +19,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_placement_preview.py -v
       - run: python -m compileall -q research/bp_multi
       - run: python -m unittest discover -s tests -p test_core.py -v
+      - run: python -m unittest discover -s tests -p test_algorithm_combiner.py -v
       - run: python -m unittest discover -s tests -p test_catalog_qualification.py -v
       - run: python -m unittest discover -s tests -p test_case_admission_budget.py -v
       - run: python -m unittest discover -s tests -p test_planning_budget.py -v
