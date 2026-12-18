@@ -81,11 +81,12 @@ export function apply(ctx){
       return {...await bridge({mode:'snapshot',run},exec.signal),run};
     });}}));
   ctx.tools.register(defineTool({name:'mp_combine',
-    description:'仅教学布局。先 mp_start，传当前 state_id。默认 independent 同起点择优。relay 按 algorithms 顺序接力，rounds 为最多轮数（默认 1）。adaptive 根据连接预估确定试探顺序，再按单位评估收益动态选算法和批量，不传 rounds。所有阶段共享 total_budget，只接受合法改善。seed 默认 7，order 为 guided 连接加权或 host 原序。',
+    description:'仅教学布局。先 mp_start，传当前 state_id。默认 independent 同起点择优。relay 按 algorithms 顺序接力，rounds 为最多轮数（默认 1）。adaptive 根据连接预估确定试探顺序，再按单位评估收益动态选算法和批量，不传 rounds。policy 仅用于 adaptive，默认 adaptive 复现 V0.3，budget_aware 为 V0.3.1，guided 时限制探索预算，host 时沿用 V0.3。所有阶段共享 total_budget，只接受合法改善。seed 默认 7，order 为 guided 连接加权或 host 原序。',
     parameters:{
       state_id:{type:'string',required:true},reason:{type:'string',required:true},
       algorithms:{type:'array',items:{type:'string',enum:['neighbor_v1','swap_v1']},required:true},
       mode:{type:'string',enum:['independent','relay','adaptive']},rounds:{type:'integer'},
+      policy:{type:'string',enum:['adaptive','budget_aware']},
       total_budget:{type:'integer',required:true},seed:{type:'integer'},order:{type:'string',enum:['guided','host']}
     },output,
     async execute(args,exec){

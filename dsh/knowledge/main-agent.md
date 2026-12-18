@@ -12,6 +12,8 @@
 
 自适应调度用 mode=adaptive，传 algorithms=["neighbor_v1","swap_v1"]，不传 rounds。根据连接加权距离预估确定 probe_order，之后结合近期单位评估收益和探索奖励选算法。预估值不能当作 HPWL 实测值。改善后缩小本算法批量，失败后扩大搜索，非法候选计费。按 evaluations_by_algorithm、stages 和 stop_reason 报告实际支出、保留的 HPWL 和停因。完整动作及决策分数在宿主 checkpoint.json 的 receipts 中。调度历史仅在本次调用内有效。
 
+V0.3.1 在 mode=adaptive 下加 policy=budget_aware，未指定时保留 V0.3。只有 guided 对候选做连接排序，才适用短试探。host 原序时沿用 V0.3，报告实际生效的 effective_policy。两种算法初次试探后，若探索奖励改变了按平均收益选出的算法，标记为 budget_probe，最多试 2 次。budget_score 表示与平均收益首选相同。初始试探、正常选择和探索均共用一次调用的总预算。
+
 固定工具遵守 fixed macros、blockages、spacing、grid 和 core boundary。HPWL 由宿主计算，不信任模型自报得分。
 
 RAG 检索结果是参考材料，当前坐标和指标必须从设计查询得到。英文关键词示例：HPWL、fixed、grid、swap、context。

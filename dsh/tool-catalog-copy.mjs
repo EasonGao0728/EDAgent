@@ -14,7 +14,7 @@ export const CARD_COPY={
   'workflow-control':['project','根据证据规划下一步并续接已验收检查点，适合多阶段任务编排和异常恢复。'],
   'knowledge-retrieval':['project','按后端版本检索有来源的物理设计知识，适合查工具用法、限制和验证依据。'],
   'teaching-toy':['project','在微型人工案例中展示宏布局与邻域交换，适合学习流程和调试接口。'],
-  'toy-combination':['project','在共享预算下比较教学宏布局的移动和交换，支持独立择优、固定顺序接力和自适应调度。'],
+  'toy-combination':['project','在共享预算下比较教学宏布局的移动和交换，支持独立择优、固定顺序接力和限制探索预算的自适应调度。'],
   'input-profile':['project','提取网表规模、宏单元和连接特征并生成建议，适合运行前理解设计与选择策略。'],
   'physical-query':['project','查询引脚、轨道、障碍物和连线几何，适合定位短路或检查局部物理证据。'],
   'floorplan':['upstream','建立芯片和核心区域并安排 IO 与电源，适合从网表开始准备物理布局。'],

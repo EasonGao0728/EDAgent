@@ -22,6 +22,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_algorithm_combiner.py -v
       - run: python -m unittest discover -s tests -p test_algorithm_relay.py -v
       - run: python -m unittest discover -s tests -p test_algorithm_adaptive.py -v
+      - run: python -m unittest discover -s tests -p test_budget_scheduler.py -v
       - run: python -m unittest discover -s tests -p test_combiner_host.py -v
       - run: python -m unittest discover -s tests -p test_catalog_qualification.py -v
       - run: python -m unittest discover -s tests -p test_case_admission_budget.py -v

@@ -102,6 +102,7 @@ def candidates(case, tool_id, cap):
 
 def _run_combiner(state, action):
     """Spend the existing toy contract's evaluation budget exactly once."""
+    from .adaptive_scheduler import PUBLIC_POLICIES
     from .algorithm_combiner import ALGORITHMS, combine
 
     contract, counts = state['contract'], state['counts']
@@ -112,15 +113,18 @@ def _run_combiner(state, action):
         raise ValueError('total_budget must be a non-negative integer')
     available = max(0, contract['max_evaluations'] - counts['evaluations'])
     cap = min(requested, available, contract['max_internal_trials_per_tool'])
+    policy = action.get('policy', 'adaptive')
+    if policy not in PUBLIC_POLICIES:
+        raise ValueError('unsupported workbench scheduling policy')
     selected, report = combine(state['case'], action.get('algorithms', ALGORITHMS),
                                total_budget=cap, seed=action.get('seed', 7),
                                order=action.get('order', 'guided'), mode=action.get('mode', 'independent'),
-                               rounds=action.get('rounds', 1))
+                               rounds=action.get('rounds', 1), policy=policy)
     counts['evaluations'] += report['evaluated']
     accepted = report['state_id'] != report['parent_state_id']
     if accepted:
         state['case'] = selected
-    return {**report, 'tool_id': 'mp_combine', 'tool_version': '0.3',
+    return {**report, 'tool_id': 'mp_combine', 'tool_version': '0.3.1',
             'requested_budget': requested, 'remaining_evaluations': available - report['evaluated'],
             'accepted': accepted,
             'stop_reason': 'evaluation_budget' if cap == 0 else report.get('stop_reason')}

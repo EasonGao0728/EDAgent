@@ -52,10 +52,13 @@ for(const [caseId,before,after,winner,spent,options] of [
   ['connected_groups',2145,1945,null,40,{mode:'relay',rounds:1,algorithms:['neighbor_v1','swap_v1']}],
   ['blocked_channel',1157,928,null,40,{mode:'relay',rounds:2,algorithms:['swap_v1','neighbor_v1']}],
   ['connected_groups',2145,1090,null,40,{mode:'adaptive'}],
-  ['blocked_channel',1157,779,null,40,{mode:'adaptive'}]
+  ['blocked_channel',1157,779,null,40,{mode:'adaptive'}],
+  ['connected_groups',2145,950,null,40,{mode:'adaptive',policy:'budget_aware'}],
+  ['blocked_channel',1157,734,null,40,{mode:'adaptive',policy:'budget_aware'}]
 ]){
   const mode=options?.mode??'independent';
-  test('workbench loop replays '+caseId+' in '+mode+' mode',
+  const limited=options?.policy==='budget_aware';
+  test('workbench loop replays '+caseId+' in '+(options?.policy??mode)+' mode',
     {skip:missingRuntime?'Windows desktop Python environment required':false},async t=>{
       let step=0, parent, result;
       const adapter={async *stream({tools,messages}){
@@ -82,14 +85,16 @@ for(const [caseId,before,after,winner,spent,options] of [
             assert.equal(result.parent_state_id,parent);
             if(mode==='adaptive'){
               assert.equal(result.mode,mode);
-              assert.equal(result.tool_version,'0.3');
+              assert.equal(result.tool_version,'0.3.1');
+              assert.equal(result.policy,options?.policy??'adaptive');
               assert.equal(result.remaining_evaluations,160-spent);
               assert.equal(result.stages.reduce((sum,s)=>sum+s.evaluated,0),spent);
               assert.equal(result.stages.at(-1).after_weighted_hpwl,after);
-              assert.deepEqual(result.evaluations_by_algorithm,caseId==='blocked_channel'?
-                {neighbor_v1:22,swap_v1:18}:{neighbor_v1:30,swap_v1:10});
+              const moves=caseId==='blocked_channel'?(limited?28:22):(limited?34:30);
+              assert.deepEqual(result.evaluations_by_algorithm,{neighbor_v1:moves,swap_v1:spent-moves});
               assert.equal(result.stages[0].algorithm,result.probe_order[0]);
-              assert.ok(result.stages.some(s=>s.reason==='discounted_score'));
+              assert.ok(result.stages.some(s=>s.reason===(limited?'budget_score':'discounted_score')));
+              assert.ok(result.stages.every(s=>s.reason!=='budget_probe'||s.evaluated<=2));
               assert.ok(!('scores' in result.stages[2]));
             }else if(mode==='relay'){
               assert.equal(result.mode,'relay');
@@ -119,7 +124,7 @@ for(const [caseId,before,after,winner,spent,options] of [
       }};
       const {hub,s,run}=await session(t,adapter);
       const goal=mode==='relay'?'按 '+options.algorithms.join(' → ')+' 接力 '+options.rounds+' 轮':
-        mode==='adaptive'?'自适应调度移动和交换':'比较移动和交换';
+        limited?'用 V0.3.1 自适应调度并限制探索预算':mode==='adaptive'?'自适应调度移动和交换':'比较移动和交换';
       s.messages.push({role:'user',content:[{type:'text',text:'在教学案例 '+caseId+' '+goal+'，总预算 40 次。'}]});
       await hub.loop(s,new AbortController().signal);
       assert.equal(step,5);

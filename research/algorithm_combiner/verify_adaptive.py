@@ -54,6 +54,11 @@ def preview_scores(case, report):
 def audit(case, report):
     """Reconstruct pre-decision statistics from history and replay retained moves."""
     names, policy = report["probe_order"], report["policy"]
+    if policy in ("budget_aware", "single_clock", "unscaled_bonus", "full_probe", "unconditional"):
+        if policy == "budget_aware" and report["order"] == "host":
+            policy = "adaptive"
+        require(report["effective_policy"] == policy, "incorrect effective policy")
+    budget_aware = policy in ("budget_aware", "single_clock", "unscaled_bonus", "full_probe", "unconditional")
     rng = Random(f"{report['seed']}/schedule")
     movable = sum(not m["fixed"] for m in case["macros"])
     capacity = {PAIR[0]: 6 * movable, PAIR[1]: movable * (movable - 1) // 2}
@@ -91,20 +96,39 @@ def audit(case, report):
             decay = 1 if policy == "no_decay" else .75
             weights = [(a, cost * decay ** i, gain * decay ** i)
                        for i, (a, cost, gain) in enumerate(reversed(history))]
-            total = sum(c for _, c, _ in weights)
+            # The confidence clock counts accepted layout changes since a trial,
+            # while mean reward keeps using all intervening decision steps.
+            evidence = dict.fromkeys(names, 0.0)
+            age = 0
+            for a, spent, gain in reversed(history):
+                evidence[a] += spent * decay ** age
+                if gain > 0 or not budget_aware or policy == "single_clock":
+                    age += 1
+            total = sum(evidence.values())
+            means = {}
             for a in active:
                 cost = sum(c for key, c, _ in weights if key == a)
                 rate = sum(g for key, _, g in weights if key == a) / cost
-                bonus = 0 if policy == "greedy" else .01 * sqrt(log1p(total) / cost)
-                scores[a] = rate + bonus
+                means[a] = rate
+                bonus = 0 if policy == "greedy" else .01 * sqrt(log1p(total) / evidence[a])
                 actual = stage["scores"][a]
+                if budget_aware:
+                    factor = 1 if policy == "unscaled_bonus" else min(8, left) / (4 * widths[a])
+                    require(isclose(actual["evidence"], evidence[a]) and
+                            isclose(actual["bonus_factor"], factor), "incorrect exploration evidence")
+                    bonus *= factor
+                scores[a] = rate + bonus
                 require(isclose(actual["mean"], rate) and isclose(actual["bonus"], bonus)
                         and isclose(actual["score"], scores[a]), "incorrect decision score")
             expected = max(active, key=scores.get)
             reason = {"greedy": "greedy", "no_decay": "score"}.get(policy, "discounted_score")
+            if budget_aware:
+                reason = "budget_probe" if expected != max(active, key=means.get) else "budget_score"
         require(set(stage["scores"]) == set(scores) and stage["reason"] == reason
                 and name == expected, "incorrect selection")
         spent = min(widths[name], capacity[name] - offsets[name], max(1, left - max(0, len(fresh) - 1)))
+        if reason == "budget_probe" and policy != "full_probe":
+            spent = min(spent, 2)
         left -= spent
         require(stage["target_batch"] == widths[name] and stage["skipped_prefix"] == offsets[name]
                 and stage["reused_pool"] == bool(offsets[name]) and stage["remaining_budget"] == left

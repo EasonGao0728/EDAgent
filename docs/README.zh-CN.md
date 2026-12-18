@@ -38,6 +38,8 @@ npm.cmd start
 
 [V0.3 自适应调度与消融实验](../research/algorithm_combiner/ADAPTIVE.md)按近期每次评估带来的改善分配移动和交换预算。运行 `python examples/run_algorithm_combiner.py --adaptive --budget 40`，或在独立教学会话中设置 `mp_combine` 的 `mode=adaptive`。默认仍为同起点独立择优。
 
+[V0.3.1 探索预算与验证记录](../research/algorithm_combiner/SCHEDULER.md)检验在连接排序下缩短探索批量的效果。运行 `python examples/run_algorithm_combiner.py --adaptive --policy budget_aware`，原序下自动沿用 V0.3。
+
 ## 工具测评（建议性）
 
 评测子 agent 度量生成算法工具的**质量、效率与代价**，输出建议性报告（run 目录下的 `tool-evaluation.json` / `.md`）。它不改变交付与验收：验收权始终在宿主评估器，LLM 判断也会被宿主规则钳制。

@@ -7,6 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from macro_agent.adaptive_scheduler import PUBLIC_POLICIES
 from macro_agent.algorithm_combiner import ALGORITHMS, ORDERS, combine
 from macro_agent.common import read_json, write_json
 
@@ -59,6 +60,8 @@ def show(report):
                    else f"r{t['round']} {t['algorithm']}", t) for t in report["stages"]]
         if "evaluations_by_algorithm" in report:
             print("  actual evaluations:", report["evaluations_by_algorithm"])
+            if "effective_policy" in report:
+                print("  effective policy:", report["effective_policy"])
         choice = " -> ".join(report["accepted_path"]) or "baseline"
         reason = report["stop_reason"]
     else:
@@ -88,12 +91,16 @@ def main():
                       help="run singles and combination under both orders, also write a CSV")
     strategy = parser.add_mutually_exclusive_group()
     strategy.add_argument("--adaptive", action="store_true", help="choose strategies online by cost and gain")
+    parser.add_argument("--policy", choices=PUBLIC_POLICIES,
+                        help="with --adaptive, choose adaptive (V0.3) or budget_aware (V0.3.1)")
     strategy.add_argument("--relay", action="store_true", help="pass each accepted layout to the next tool")
     strategy.add_argument("--compare-relay", action="store_true",
                           help="compare both directions, independent selection and single-strategy controls")
     parser.add_argument("--rounds", type=int, default=1, help="maximum passes over the relay sequence")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.policy and not args.adaptive:
+        parser.error("--policy requires --adaptive")
     if args.compare and (args.relay or args.compare_relay or args.adaptive):
         parser.error("--compare is for independent selection only, use --compare-relay instead")
     if args.compare_relay and len(args.algorithms) != 2:
@@ -103,7 +110,7 @@ def main():
     if not args.output:
         filename = "relay.json" if args.relay or args.compare_relay else "report.json"
         if args.adaptive:
-            filename = "adaptive.json"
+            filename = "budget-aware.json" if args.policy == "budget_aware" else "adaptive.json"
         args.output = ROOT / "runs/algorithm_combiner" / filename
     paths = args.case or DEFAULT_CASES
     if args.output.suffix.lower() != ".json" or args.output.resolve() in {p.resolve() for p in paths}:
@@ -115,7 +122,7 @@ def main():
             for budget in args.budget:
                 for algorithms, order, mode_name, rounds in configurations(args):
                     _, report = combine(case, algorithms, total_budget=budget, seed=args.seed, order=order,
-                                        mode=mode_name, rounds=rounds)
+                                        mode=mode_name, rounds=rounds, policy=args.policy or "adaptive")
                     reports.append(report)
                     show(report)
     except (OSError, ValueError) as exc:

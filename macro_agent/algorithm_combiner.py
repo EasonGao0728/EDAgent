@@ -10,7 +10,7 @@ import sys
 from time import perf_counter
 
 from .adapters.toy import validate_case
-from .adaptive_scheduler import INITIAL_BATCH, MAX_MISSES, POLICIES, Scheduler
+from .adaptive_scheduler import BUDGET_POLICIES, INITIAL_BATCH, MAX_MISSES, POLICIES, Scheduler
 from .common import digest
 from .dsh_host import candidate_capacity, candidates
 from .evaluator import evaluate
@@ -225,7 +225,10 @@ def _adaptive(parent, algorithms, targets, before, total_budget, seed, order, po
             preview = pools[name][0][:INITIAL_BATCH]
             estimates[name] = max(-estimate(batch) / len(batch["moves"]) for batch in preview)
         ranking.sort(key=lambda a: (-estimates[a], a))
-    scheduler = Scheduler(ranking, policy, seed)
+    # Short probes rely on a ranked prefix. In arbitrary host order the
+    # first few actions may all belong to the same macro. Keep V0.3 there.
+    effective = "adaptive" if policy == "budget_aware" and order == "host" else policy
+    scheduler = Scheduler(ranking, effective, seed)
     stop = "evaluation_budget"
     while remaining:
         start = perf_counter()
@@ -267,7 +270,9 @@ def _adaptive(parent, algorithms, targets, before, total_budget, seed, order, po
             "elapsed_seconds": perf_counter() - start,
         })
     return current, {
-        "version": "0.3", "mode": "adaptive", "policy": policy, "case_id": parent["case_id"],
+        "version": "0.3.1" if policy in BUDGET_POLICIES else "0.3",
+        "mode": "adaptive", "policy": policy, "case_id": parent["case_id"],
+        **({"effective_policy": effective} if policy in BUDGET_POLICIES else {}),
         "initial": initial, "probe_order": ranking, "preview_estimates": estimates,
         "algorithms": list(algorithms), "seed": seed, "order": order,
         "total_budget": total_budget, "evaluated": total_budget - remaining, "unused_budget": remaining,
@@ -287,8 +292,9 @@ def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guid
     requested algorithm order breaks ties for indivisible budget shares. In
     relay mode it also fixes the sequence within each pass. One algorithm
     repeated over several passes serves as a matched single-strategy control.
-    Adaptive mode orders initial probes by a geometry estimate. The policy
-    and initial overrides are for offline controls and ablations.
+    Adaptive mode orders initial probes by a geometry estimate. Select
+    policy="budget_aware" to limit speculative batches in guided order. Other non-default
+    policies and the initial override are for offline controls and ablations.
     """
     started = perf_counter()
     if not isinstance(algorithms, (list, tuple)) or not algorithms:
