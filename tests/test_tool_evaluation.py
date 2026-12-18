@@ -2,6 +2,7 @@ import hashlib
 import os
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -49,6 +50,27 @@ class SyntheticArtifactTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_atomic_report_retries_are_bounded_and_windows_specific(self):
+        source = Mock()
+        busy = PermissionError("in use")
+        busy.winerror = 5
+        target = self.run / "tool-evaluation.json"
+        with patch.object(te.time, "sleep") as sleep:
+            source.replace.side_effect = [busy, None]
+            te._replace_report(source, target)
+            sleep.assert_called_once()
+            self.assertEqual(source.replace.call_count, 2)
+            source.reset_mock()
+            source.replace.side_effect = busy
+            with self.assertRaises(PermissionError):
+                te._replace_report(source, target)
+            self.assertEqual(source.replace.call_count, 5)
+            source.reset_mock()
+            source.replace.side_effect = PermissionError("not a Windows sharing error")
+            with self.assertRaises(PermissionError):
+                te._replace_report(source, target)
+            source.replace.assert_called_once_with(target)
 
     def test_simultaneous_report_refreshes_keep_complete_files(self):
         with ThreadPoolExecutor(max_workers=4) as pool:
