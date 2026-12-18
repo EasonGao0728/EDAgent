@@ -40,6 +40,8 @@ npm.cmd start
 
 [V0.3.1 探索预算与验证记录](../research/algorithm_combiner/SCHEDULER.md)检验在连接排序下缩短探索批量的效果。运行 `python examples/run_algorithm_combiner.py --adaptive --policy budget_aware`，原序下自动沿用 V0.3。
 
+[V0.4 连接分区与邻区联合优化](../research/algorithm_combiner/REGIONS.md)提供跨区网络冲突案例。运行 `python examples/run_algorithm_combiner.py --regional --case cases/toy/coupled_rows.json --region-size 2`，或在工作台用 `mode=regional`。每个动作按整图合法性与线长验收。
+
 ## 工具测评（建议性）
 
 评测子 agent 度量生成算法工具的**质量、效率与代价**，输出建议性报告（run 目录下的 `tool-evaluation.json` / `.md`）。它不改变交付与验收：验收权始终在宿主评估器，LLM 判断也会被宿主规则钳制。

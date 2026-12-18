@@ -119,12 +119,13 @@ def _run_combiner(state, action):
     selected, report = combine(state['case'], action.get('algorithms', ALGORITHMS),
                                total_budget=cap, seed=action.get('seed', 7),
                                order=action.get('order', 'guided'), mode=action.get('mode', 'independent'),
-                               rounds=action.get('rounds', 1), policy=policy)
+                               rounds=action.get('rounds', 1), policy=policy,
+                               region_size=action.get('region_size'))
     counts['evaluations'] += report['evaluated']
     accepted = report['state_id'] != report['parent_state_id']
     if accepted:
         state['case'] = selected
-    return {**report, 'tool_id': 'mp_combine', 'tool_version': '0.3.1',
+    return {**report, 'tool_id': 'mp_combine', 'tool_version': '0.4',
             'requested_budget': requested, 'remaining_evaluations': available - report['evaluated'],
             'accepted': accepted,
             'stop_reason': 'evaluation_budget' if cap == 0 else report.get('stop_reason')}

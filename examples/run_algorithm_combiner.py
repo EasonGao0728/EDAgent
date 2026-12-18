@@ -17,6 +17,8 @@ DEFAULT_CASES = [ROOT / "cases/toy" / f"{name}.json"
 
 def configurations(args):
     names = tuple(args.algorithms)
+    if args.regional:
+        return [(names, args.order, "regional", 1)]
     if args.adaptive:
         return [(names, args.order, "adaptive", 1)]
     singles = [(name,) for name in names] if len(names) > 1 else []
@@ -34,6 +36,8 @@ def configurations(args):
 def summary(report, include_relay=False):
     staged = "stages" in report
     trials = report["stages"] if staged else report["trials"].values()
+    if report.get("mode") == "regional":
+        trials = (attempt for stage in trials for attempt in stage["attempts"])
     row = {
         "case": report["case_id"], "budget": report["total_budget"], "seed": report["seed"],
         "algorithms": "+".join(report["algorithms"]), "order": report["order"],
@@ -52,6 +56,15 @@ def summary(report, include_relay=False):
 
 
 def show(report):
+    if report.get("mode") == "regional":
+        print(f"\n{report['case_id']} | regions={report['regions']} | coupled pairs={len(report['couplings'])}")
+        for stage in report["stages"]:
+            print(f"  r{stage['round']} {stage['phase']} {'+'.join(stage['regions'])} {stage['winner'] or 'retain'}"
+                  f" | HPWL={stage['after_weighted_hpwl']:g} | remaining={stage['remaining_budget']}")
+        print(f"  => {report['before']['weighted_hpwl']:g} -> {report['after']['weighted_hpwl']:g}"
+              f" | joint accepted={report['joint_accepted']} | local-only rejected={report['local_only_rejected']}"
+              f" | used={report['evaluated']}/{report['total_budget']} | {report['stop_reason']}")
+        return
     row = summary(report)
     print(f"\n{row['case']} | budget={row['budget']} | {row['order']} | seed={row['seed']}"
           f" | weighted HPWL={row['before']:g}")
@@ -90,6 +103,8 @@ def main():
     mode.add_argument("--compare", action="store_true",
                       help="run singles and combination under both orders, also write a CSV")
     strategy = parser.add_mutually_exclusive_group()
+    strategy.add_argument("--regional", action="store_true", help="coordinate connected groups of movable macros")
+    parser.add_argument("--region-size", type=int, help="maximum movable macros per group in regional mode")
     strategy.add_argument("--adaptive", action="store_true", help="choose strategies online by cost and gain")
     parser.add_argument("--policy", choices=PUBLIC_POLICIES,
                         help="with --adaptive, choose adaptive (V0.3) or budget_aware (V0.3.1)")
@@ -99,9 +114,11 @@ def main():
     parser.add_argument("--rounds", type=int, default=1, help="maximum passes over the relay sequence")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.region_size is not None and not args.regional:
+        parser.error("--region-size requires --regional")
     if args.policy and not args.adaptive:
         parser.error("--policy requires --adaptive")
-    if args.compare and (args.relay or args.compare_relay or args.adaptive):
+    if args.compare and (args.relay or args.compare_relay or args.adaptive or args.regional):
         parser.error("--compare is for independent selection only, use --compare-relay instead")
     if args.compare_relay and len(args.algorithms) != 2:
         parser.error("--compare-relay requires both strategies")
@@ -111,6 +128,8 @@ def main():
         filename = "relay.json" if args.relay or args.compare_relay else "report.json"
         if args.adaptive:
             filename = "budget-aware.json" if args.policy == "budget_aware" else "adaptive.json"
+        if args.regional:
+            filename = "regional.json"
         args.output = ROOT / "runs/algorithm_combiner" / filename
     paths = args.case or DEFAULT_CASES
     if args.output.suffix.lower() != ".json" or args.output.resolve() in {p.resolve() for p in paths}:
@@ -122,7 +141,8 @@ def main():
             for budget in args.budget:
                 for algorithms, order, mode_name, rounds in configurations(args):
                     _, report = combine(case, algorithms, total_budget=budget, seed=args.seed, order=order,
-                                        mode=mode_name, rounds=rounds, policy=args.policy or "adaptive")
+                                        mode=mode_name, rounds=rounds, policy=args.policy or "adaptive",
+                                        region_size=args.region_size)
                     reports.append(report)
                     show(report)
     except (OSError, ValueError) as exc:

@@ -14,6 +14,8 @@
 
 V0.3.1 在 mode=adaptive 下加 policy=budget_aware，未指定时保留 V0.3。只有 guided 对候选做连接排序，才适用短试探。host 原序时沿用 V0.3，报告实际生效的 effective_policy。两种算法初次试探后，若探索奖励改变了按平均收益选出的算法，标记为 budget_probe，最多试 2 次。budget_score 表示与平均收益首选相同。初始试探、正常选择和探索均共用一次调用的总预算。
 
+按连接分区或多区域协同时传 mode=regional，可选 region_size 指定每区可移动宏数上限，不传 policy 或 rounds。coupled_rows 为跨区联动教学案例。regions 表示按连线关系得到的宏集合。global_used 为初始全图交换支出，最多占预算的三分之一。阶段 global、local、joint 分别表示全图交换、区内快试和跨区联合动作。couplings 为跨区连接。joint_accepted 记录联合接受次数，local_only_rejected 记录区内改善但整图未改善的拒绝次数。完整记录保存在宿主检查点。只报告整图复核过的指标，不能推断真实拥塞和时序。
+
 固定工具遵守 fixed macros、blockages、spacing、grid 和 core boundary。HPWL 由宿主计算，不信任模型自报得分。
 
 RAG 检索结果是参考材料，当前坐标和指标必须从设计查询得到。英文关键词示例：HPWL、fixed、grid、swap、context。

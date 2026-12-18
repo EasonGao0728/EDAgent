@@ -71,21 +71,23 @@ export function apply(ctx){
         return {...compact,run,full_evaluation_ref:evaluation_records?path.join(run,'checkpoint.json'):null};
       });}}));
   }
+  const teachingCases=['connected_groups','blocked_channel','coupled_rows'];
   ctx.tools.register(defineTool({name:'mp_start',description:'加载教学宏布局案例，返回当前状态与真实基线指标。',
-    parameters:{case_id:{type:'string',enum:['connected_groups','blocked_channel'],required:true}},output,
+    parameters:{case_id:{type:'string',enum:teachingCases,required:true}},output,
     async execute(args,exec){const run=runFor(exec);return serial(run,async()=>{
-      if(!['connected_groups','blocked_channel'].includes(args.case_id))throw Error('unknown case');
+      if(!teachingCases.includes(args.case_id))throw Error('unknown case');
       const existing=await fs.readFile(path.join(run,'checkpoint.json'),'utf8').then(JSON.parse).catch(e=>{if(e.code==='ENOENT')return null;throw e;});
       if(existing&&existing.case.case_id!==args.case_id)throw Error('会话已有不同案例，请新建会话');
       if(!existing)await bridge({mode:'init',run,case:path.join(root,'cases/toy',args.case_id+'.json')},exec.signal);
       return {...await bridge({mode:'snapshot',run},exec.signal),run};
     });}}));
   ctx.tools.register(defineTool({name:'mp_combine',
-    description:'仅教学布局。先 mp_start，传当前 state_id。默认 independent 同起点择优。relay 按 algorithms 顺序接力，rounds 为最多轮数（默认 1）。adaptive 根据连接预估确定试探顺序，再按单位评估收益动态选算法和批量，不传 rounds。policy 仅用于 adaptive，默认 adaptive 复现 V0.3，budget_aware 为 V0.3.1，guided 时限制探索预算，host 时沿用 V0.3。所有阶段共享 total_budget，只接受合法改善。seed 默认 7，order 为 guided 连接加权或 host 原序。',
+    description:'仅教学布局。先 mp_start，传当前 state_id。默认 independent 同起点择优。regional 先用至多三分之一预算做全图交换，再按连接分区并联合尝试耦合邻区，region_size 是每区最多可移动宏数（可省略，1 到 100），以整图 HPWL 决定接受。relay 按 algorithms 顺序接力，rounds 为最多轮数（默认 1）。adaptive 根据连接预估确定试探顺序，再按单位评估收益动态选算法和批量，不传 rounds。policy 仅用于 adaptive，默认 adaptive 复现 V0.3，budget_aware 为 V0.3.1，guided 时限制探索预算，host 时沿用 V0.3。所有阶段共享 total_budget，只接受合法改善。seed 默认 7，order 为 guided 连接加权或 host 原序。',
     parameters:{
       state_id:{type:'string',required:true},reason:{type:'string',required:true},
       algorithms:{type:'array',items:{type:'string',enum:['neighbor_v1','swap_v1']},required:true},
-      mode:{type:'string',enum:['independent','relay','adaptive']},rounds:{type:'integer'},
+      mode:{type:'string',enum:['independent','relay','adaptive','regional']},rounds:{type:'integer'},
+      region_size:{type:'integer'},
       policy:{type:'string',enum:['adaptive','budget_aware']},
       total_budget:{type:'integer',required:true},seed:{type:'integer'},order:{type:'string',enum:['guided','host']}
     },output,
@@ -95,6 +97,12 @@ export function apply(ctx){
         if(!(await visibleToolNames(taskRun(exec.agent))).has('mp_combine'))throw Error('先加载 toy-combination 工具卡');
         if(!existsSync(path.join(run,'checkpoint.json')))throw Error('先用 mp_start 加载教学案例');
         const result=await bridge({mode:'act',run,action_id:exec.callId,action:{...args,tool:'run_combiner'}},exec.signal);
+        if(result.mode==='regional'){
+          const couplings=result.couplings.map(({regions,strength})=>({regions,strength}));
+          const stages=result.stages.map(({round,phase,regions,winner,evaluated,after_weighted_hpwl,remaining_budget})=>
+            ({round,phase,regions,winner,evaluated,after_weighted_hpwl,remaining_budget}));
+          return {...result,couplings,stages,run};
+        }
         // Keep full scores, moves and state digests in the host receipt. Avoid
         // sending repeated geometry and hashes for every small batch to the model.
         if(result.mode==='adaptive'){

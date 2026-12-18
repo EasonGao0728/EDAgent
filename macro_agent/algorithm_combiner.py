@@ -1,4 +1,4 @@
-"""Independent selection, fixed-order relay and adaptive toy macro placement."""
+"""Independent, relay, adaptive and regional toy macro placement."""
 from __future__ import annotations
 
 from collections import deque
@@ -15,6 +15,7 @@ from .common import digest
 from .dsh_host import candidate_capacity, candidates
 from .evaluator import evaluate
 from .geometry import metrics
+from .regional import run_regions
 
 ALGORITHMS = ("neighbor_v1", "swap_v1")
 ORDERS = ("guided", "host")
@@ -285,7 +286,8 @@ def _adaptive(parent, algorithms, targets, before, total_budget, seed, order, po
 
 
 def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guided",
-            mode="independent", rounds=1, policy="adaptive", initial="preview"):
+            mode="independent", rounds=1, policy="adaptive", initial="preview",
+            region_size=None, coordinate=True, global_swaps=True):
     """Return (selected layout, JSON report) without changing the input.
 
     Each host evaluation, including an illegal proposal, costs one unit. The
@@ -295,6 +297,9 @@ def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guid
     Adaptive mode orders initial probes by a geometry estimate. Select
     policy="budget_aware" to limit speculative batches in guided order. Other non-default
     policies and the initial override are for offline controls and ablations.
+    Regional mode groups movable macros by connectivity. The offline
+    coordinate=False control skips joint boundary trials. global_swaps=False
+    removes the bounded whole-layout swap pass.
     """
     started = perf_counter()
     if not isinstance(algorithms, (list, tuple)) or not algorithms:
@@ -305,8 +310,13 @@ def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guid
         raise ValueError("total_budget must be a non-negative integer")
     if type(seed) is not int or order not in ORDERS:
         raise ValueError("expected an integer seed and a supported order")
-    if mode not in ("independent", "relay", "adaptive") or type(rounds) is not int or rounds < 1:
+    if mode not in ("independent", "relay", "adaptive", "regional") or type(rounds) is not int or rounds < 1:
         raise ValueError("expected a supported mode and a positive integer round count")
+    if region_size is not None and (type(region_size) is not int or not 1 <= region_size <= 100):
+        raise ValueError("region_size must be an integer from 1 to 100")
+    if (type(coordinate) is not bool or type(global_swaps) is not bool or
+            (mode != "regional" and (region_size is not None or not coordinate or not global_swaps))):
+        raise ValueError("invalid regional options")
     if mode != "relay" and rounds != 1:
         raise ValueError("multiple rounds require relay mode")
     if policy not in POLICIES or (mode != "adaptive" and policy != "adaptive"):
@@ -320,6 +330,9 @@ def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guid
     if not isfinite(baseline):
         raise ValueError("non-finite baseline HPWL")
     targets = [m["id"] for m in parent["macros"] if not m["fixed"]]
+    if mode == "regional":
+        return run_regions(parent, algorithms, total_budget, seed, order, region_size, coordinate,
+                           global_swaps, _build_priority, started)
     if mode == "adaptive":
         return _adaptive(parent, algorithms, targets, before, total_budget, seed, order, policy, initial, started)
     if mode == "relay":
