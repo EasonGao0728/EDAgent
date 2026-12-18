@@ -21,6 +21,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_core.py -v
       - run: python -m unittest discover -s tests -p test_algorithm_combiner.py -v
       - run: python -m unittest discover -s tests -p test_algorithm_relay.py -v
+      - run: python -m unittest discover -s tests -p test_algorithm_adaptive.py -v
       - run: python -m unittest discover -s tests -p test_combiner_host.py -v
       - run: python -m unittest discover -s tests -p test_catalog_qualification.py -v
       - run: python -m unittest discover -s tests -p test_case_admission_budget.py -v
@@ -54,3 +55,5 @@ jobs:
       - name: Start the Windows workbench and verify its session interface
         shell: powershell
         run: ./tests/test-windows-workbench.ps1
+      - name: Exercise the teaching tool through the Windows Python bridge
+        run: node --test ic-workbench/test/combiner.test.mjs

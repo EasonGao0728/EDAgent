@@ -120,7 +120,7 @@ def _run_combiner(state, action):
     accepted = report['state_id'] != report['parent_state_id']
     if accepted:
         state['case'] = selected
-    return {**report, 'tool_id': 'mp_combine', 'tool_version': '0.2',
+    return {**report, 'tool_id': 'mp_combine', 'tool_version': '0.3',
             'requested_budget': requested, 'remaining_evaluations': available - report['evaluated'],
             'accepted': accepted,
             'stop_reason': 'evaluation_budget' if cap == 0 else report.get('stop_reason')}

@@ -16,6 +16,8 @@ DEFAULT_CASES = [ROOT / "cases/toy" / f"{name}.json"
 
 def configurations(args):
     names = tuple(args.algorithms)
+    if args.adaptive:
+        return [(names, args.order, "adaptive", 1)]
     singles = [(name,) for name in names] if len(names) > 1 else []
     if args.compare:
         return [(group, order, "independent", 1)
@@ -29,15 +31,15 @@ def configurations(args):
 
 
 def summary(report, include_relay=False):
-    relay = report.get("mode") == "relay"
-    trials = report["stages"] if relay else report["trials"].values()
+    staged = "stages" in report
+    trials = report["stages"] if staged else report["trials"].values()
     row = {
         "case": report["case_id"], "budget": report["total_budget"], "seed": report["seed"],
         "algorithms": "+".join(report["algorithms"]), "order": report["order"],
         "evaluated": report["evaluated"], "legal": sum(t["legal"] for t in trials),
         "before": report["before"]["weighted_hpwl"], "after": report["after"]["weighted_hpwl"],
         "improvement_pct": report["improvement_pct"],
-        "winner": "" if relay else report["winner"] or "baseline",
+        "winner": "" if staged else report["winner"] or "baseline",
         "elapsed_seconds": report["elapsed_seconds"], "parent_state_id": report["parent_state_id"],
         "state_id": report["state_id"],
     }
@@ -53,7 +55,10 @@ def show(report):
     print(f"\n{row['case']} | budget={row['budget']} | {row['order']} | seed={row['seed']}"
           f" | weighted HPWL={row['before']:g}")
     if "stages" in report:
-        stages = [(f"r{t['round']} {t['algorithm']}", t) for t in report["stages"]]
+        stages = [(f"#{t['step']} {t['algorithm']} {t['reason']}" if "step" in t
+                   else f"r{t['round']} {t['algorithm']}", t) for t in report["stages"]]
+        if "evaluations_by_algorithm" in report:
+            print("  actual evaluations:", report["evaluations_by_algorithm"])
         choice = " -> ".join(report["accepted_path"]) or "baseline"
         reason = report["stop_reason"]
     else:
@@ -82,13 +87,14 @@ def main():
     mode.add_argument("--compare", action="store_true",
                       help="run singles and combination under both orders, also write a CSV")
     strategy = parser.add_mutually_exclusive_group()
+    strategy.add_argument("--adaptive", action="store_true", help="choose strategies online by cost and gain")
     strategy.add_argument("--relay", action="store_true", help="pass each accepted layout to the next tool")
     strategy.add_argument("--compare-relay", action="store_true",
                           help="compare both directions, independent selection and single-strategy controls")
     parser.add_argument("--rounds", type=int, default=1, help="maximum passes over the relay sequence")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if args.compare and (args.relay or args.compare_relay):
+    if args.compare and (args.relay or args.compare_relay or args.adaptive):
         parser.error("--compare is for independent selection only, use --compare-relay instead")
     if args.compare_relay and len(args.algorithms) != 2:
         parser.error("--compare-relay requires both strategies")
@@ -96,6 +102,8 @@ def main():
         parser.error("--rounds requires --relay or --compare-relay")
     if not args.output:
         filename = "relay.json" if args.relay or args.compare_relay else "report.json"
+        if args.adaptive:
+            filename = "adaptive.json"
         args.output = ROOT / "runs/algorithm_combiner" / filename
     paths = args.case or DEFAULT_CASES
     if args.output.suffix.lower() != ".json" or args.output.resolve() in {p.resolve() for p in paths}:

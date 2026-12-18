@@ -1,4 +1,4 @@
-"""Independent selection and fixed-order relay on toy macro placements."""
+"""Independent selection, fixed-order relay and adaptive toy macro placement."""
 from __future__ import annotations
 
 from collections import deque
@@ -10,6 +10,7 @@ import sys
 from time import perf_counter
 
 from .adapters.toy import validate_case
+from .adaptive_scheduler import INITIAL_BATCH, MAX_MISSES, POLICIES, Scheduler
 from .common import digest
 from .dsh_host import candidate_capacity, candidates
 from .evaluator import evaluate
@@ -205,14 +206,89 @@ def _relay(parent, algorithms, targets, before, total_budget, seed, order, round
     }
 
 
+def _adaptive(parent, algorithms, targets, before, total_budget, seed, order, policy, initial, started):
+    capacities = {a: candidate_capacity(a, len(targets)) for a in algorithms}
+    current, current_id = parent, digest(parent)
+    score = before["weighted_hpwl"]
+    remaining, stages = total_budget, []
+    offsets, pools, priority = {}, {}, None
+    ranking = list(algorithms)
+    estimates = {}
+    if remaining and initial == "preview" and sum(n > 0 for n in capacities.values()) > 1:
+        # Compare each stream's best projected saving per moved macro. Do
+        # not give a two-macro swap double credit merely for moving two ends.
+        estimate = _build_priority(parent)
+        priority = estimate if order == "guided" else None
+        bound = min(remaining, INITIAL_BATCH * (2 ** MAX_MISSES - 1))
+        for name in ranking:
+            pools[name] = _proposals(parent, name, bound, seed, priority)
+            preview = pools[name][0][:INITIAL_BATCH]
+            estimates[name] = max(-estimate(batch) / len(batch["moves"]) for batch in preview)
+        ranking.sort(key=lambda a: (-estimates[a], a))
+    scheduler = Scheduler(ranking, policy, seed)
+    stop = "evaluation_budget"
+    while remaining:
+        start = perf_counter()
+        available = {a: n - offsets.get(a, 0) for a, n in capacities.items()}
+        decision = scheduler.choose(available, remaining)
+        if decision is None:
+            stop = "no_improvement" if any(available.values()) else "no_candidates"
+            break
+        name, limit = decision["algorithm"], decision["allocated_budget"]
+        offset = offsets.get(name, 0)
+        if name not in pools:
+            if order == "guided" and priority is None:
+                priority = _build_priority(current)
+            # One ranking covers all possible retries on this parent. A miss
+            # can at most double the next batch. Never pay twice for a prefix.
+            bound = decision["target_batch"] * (2 ** MAX_MISSES - 1)
+            pools[name] = _proposals(current, name, min(remaining, bound), seed, priority)
+        pool, generated = pools[name]
+        trial, candidate = _trial(current, targets, pool[offset:offset + limit], score)
+        spent = trial["evaluated"]
+        if spent != limit:
+            raise RuntimeError("candidate stream shorter than scheduled batch")
+        remaining -= spent
+        parent_id, old = current_id, score
+        if candidate is not None:
+            current, current_id = candidate, trial["best_state_id"]
+            score = trial["after_weighted_hpwl"]
+            offsets, pools, priority = {}, {}, None
+        else:
+            offsets[name] = offset + spent
+        gain = (old - score) / old if old else 0.0
+        scheduler.observe(name, spent, gain, candidate is not None)
+        stages.append({
+            "step": len(stages) + 1, **decision, "parent_state_id": parent_id,
+            "state_id": current_id, "before_weighted_hpwl": old,
+            "remaining_budget": remaining, "skipped_prefix": offset,
+            "generated": generated, "reused_pool": bool(offset), **trial,
+            "accepted": candidate is not None, "reward_per_evaluation": gain / spent,
+            "elapsed_seconds": perf_counter() - start,
+        })
+    return current, {
+        "version": "0.3", "mode": "adaptive", "policy": policy, "case_id": parent["case_id"],
+        "initial": initial, "probe_order": ranking, "preview_estimates": estimates,
+        "algorithms": list(algorithms), "seed": seed, "order": order,
+        "total_budget": total_budget, "evaluated": total_budget - remaining, "unused_budget": remaining,
+        "evaluations_by_algorithm": scheduler.used, "parent_state_id": digest(parent),
+        "state_id": current_id, "before": before, "after": metrics(current),
+        "improvement_pct": _gain(before["weighted_hpwl"], score),
+        "accepted_path": [s["algorithm"] for s in stages if s["accepted"]],
+        "stages": stages, "stop_reason": stop, "elapsed_seconds": perf_counter() - started,
+    }
+
+
 def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guided",
-            mode="independent", rounds=1):
+            mode="independent", rounds=1, policy="adaptive", initial="preview"):
     """Return (selected layout, JSON report) without changing the input.
 
     Each host evaluation, including an illegal proposal, costs one unit. The
     requested algorithm order breaks ties for indivisible budget shares. In
     relay mode it also fixes the sequence within each pass. One algorithm
     repeated over several passes serves as a matched single-strategy control.
+    Adaptive mode orders initial probes by a geometry estimate. The policy
+    and initial overrides are for offline controls and ablations.
     """
     started = perf_counter()
     if not isinstance(algorithms, (list, tuple)) or not algorithms:
@@ -223,10 +299,14 @@ def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guid
         raise ValueError("total_budget must be a non-negative integer")
     if type(seed) is not int or order not in ORDERS:
         raise ValueError("expected an integer seed and a supported order")
-    if mode not in ("independent", "relay") or type(rounds) is not int or rounds < 1:
-        raise ValueError("expected independent or relay mode and a positive integer round count")
-    if mode == "independent" and rounds != 1:
+    if mode not in ("independent", "relay", "adaptive") or type(rounds) is not int or rounds < 1:
+        raise ValueError("expected a supported mode and a positive integer round count")
+    if mode != "relay" and rounds != 1:
         raise ValueError("multiple rounds require relay mode")
+    if policy not in POLICIES or (mode != "adaptive" and policy != "adaptive"):
+        raise ValueError("invalid adaptive policy for this mode")
+    if initial not in ("preview", "listed") or (mode != "adaptive" and initial != "preview"):
+        raise ValueError("invalid initial probe order for this mode")
 
     parent = validate_case(case)  # validates and deep-copies once before branching
     before = metrics(parent)
@@ -234,6 +314,8 @@ def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guid
     if not isfinite(baseline):
         raise ValueError("non-finite baseline HPWL")
     targets = [m["id"] for m in parent["macros"] if not m["fixed"]]
+    if mode == "adaptive":
+        return _adaptive(parent, algorithms, targets, before, total_budget, seed, order, policy, initial, started)
     if mode == "relay":
         return _relay(parent, algorithms, targets, before, total_budget, seed, order, rounds, started)
     priority = _build_priority(parent) if total_budget and order == "guided" else None

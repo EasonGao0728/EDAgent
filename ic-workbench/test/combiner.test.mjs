@@ -46,13 +46,16 @@ test('combiner requires a loaded card, a toy snapshot and an independent teachin
 // The desktop bridge launches the Windows project interpreter. Only the model
 // decisions are scripted. The context, tool dispatch and evaluator are real.
 const missingRuntime=!existsSync(path.join(root,'.venv-agent/Scripts/python.exe'));
-for(const [caseId,before,after,winner,spent,relay] of [
+for(const [caseId,before,after,winner,spent,options] of [
   ['connected_groups',2145,2037,'swap_v1',40],
   ['blocked_channel',1157,1107,'neighbor_v1',30],
-  ['connected_groups',2145,1945,null,40,{rounds:1,algorithms:['neighbor_v1','swap_v1']}],
-  ['blocked_channel',1157,928,null,40,{rounds:2,algorithms:['swap_v1','neighbor_v1']}]
+  ['connected_groups',2145,1945,null,40,{mode:'relay',rounds:1,algorithms:['neighbor_v1','swap_v1']}],
+  ['blocked_channel',1157,928,null,40,{mode:'relay',rounds:2,algorithms:['swap_v1','neighbor_v1']}],
+  ['connected_groups',2145,1090,null,40,{mode:'adaptive'}],
+  ['blocked_channel',1157,779,null,40,{mode:'adaptive'}]
 ]){
-  test('workbench loop replays '+caseId+(relay?' in relay mode':' in independent mode'),
+  const mode=options?.mode??'independent';
+  test('workbench loop replays '+caseId+' in '+mode+' mode',
     {skip:missingRuntime?'Windows desktop Python environment required':false},async t=>{
       let step=0, parent, result;
       const adapter={async *stream({tools,messages}){
@@ -72,17 +75,27 @@ for(const [caseId,before,after,winner,spent,relay] of [
           case 3:
             assert.equal(value.metrics.weighted_hpwl,before);
             parent=value.state_id;
-            block=call('mp_combine',{...request,state_id:parent,order:'guided',seed:7,
-              ...(relay?{mode:'relay',...relay}:{})});
+            block=call('mp_combine',{...request,state_id:parent,order:'guided',seed:7,...options});
             break;
           case 4:
             result=value;
             assert.equal(result.parent_state_id,parent);
-            if(relay){
+            if(mode==='adaptive'){
+              assert.equal(result.mode,mode);
+              assert.equal(result.tool_version,'0.3');
+              assert.equal(result.remaining_evaluations,160-spent);
+              assert.equal(result.stages.reduce((sum,s)=>sum+s.evaluated,0),spent);
+              assert.equal(result.stages.at(-1).after_weighted_hpwl,after);
+              assert.deepEqual(result.evaluations_by_algorithm,caseId==='blocked_channel'?
+                {neighbor_v1:22,swap_v1:18}:{neighbor_v1:30,swap_v1:10});
+              assert.equal(result.stages[0].algorithm,result.probe_order[0]);
+              assert.ok(result.stages.some(s=>s.reason==='discounted_score'));
+              assert.ok(!('scores' in result.stages[2]));
+            }else if(mode==='relay'){
               assert.equal(result.mode,'relay');
               assert.equal(result.accepted,true);
               assert.equal(result.remaining_evaluations,160-spent);
-              assert.deepEqual(result.accepted_path,Array(relay.rounds).fill(relay.algorithms).flat());
+              assert.deepEqual(result.accepted_path,Array(options.rounds).fill(options.algorithms).flat());
               let previous=parent;
               for(const stage of result.stages){
                 assert.equal(stage.parent_state_id,previous);
@@ -105,7 +118,8 @@ for(const [caseId,before,after,winner,spent,relay] of [
         yield {type:'block-end',block};
       }};
       const {hub,s,run}=await session(t,adapter);
-      const goal=relay?'按 '+relay.algorithms.join(' → ')+' 接力 '+relay.rounds+' 轮':'比较移动和交换';
+      const goal=mode==='relay'?'按 '+options.algorithms.join(' → ')+' 接力 '+options.rounds+' 轮':
+        mode==='adaptive'?'自适应调度移动和交换':'比较移动和交换';
       s.messages.push({role:'user',content:[{type:'text',text:'在教学案例 '+caseId+' '+goal+'，总预算 40 次。'}]});
       await hub.loop(s,new AbortController().signal);
       assert.equal(step,5);
@@ -113,6 +127,12 @@ for(const [caseId,before,after,winner,spent,relay] of [
       const saved=JSON.parse(await fs.readFile(path.join(run,'checkpoint.json'),'utf8'));
       assert.equal(saved.counts.evaluations,spent);
       assert.equal(saved.receipts.mp_combine.result.state_id,result.state_id);
+      if(mode==='adaptive'){
+        const full=saved.receipts.mp_combine.result.stages;
+        assert.equal(full.length,result.stages.length);
+        assert.ok(full[2].scores[full[2].algorithm].bonus>0);
+        assert.equal(full.at(-1).state_id,result.state_id);
+      }
       assert.equal(saved.status,'stopped_with_best');
     });
 }

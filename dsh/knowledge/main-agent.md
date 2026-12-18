@@ -10,6 +10,8 @@
 
 教学多算法组合可加载 toy-combination 卡，先 mp_start 再调用 mp_combine。传当前 state_id、reason、algorithms 列表和 total_budget，默认 seed=7，order=guided。独立对比用默认 independent，按 trials 与 winner 报告结果。接力用 mode=relay，按 algorithms 顺序传递每阶段保留的布局，rounds 指最多轮数。全部阶段共享一次评估上限。按 stages、accepted_path 和 stop_reason 报告接力过程。复用返回的 state_id 继续查询，禁止将教学结果用于真实设计。
 
+自适应调度用 mode=adaptive，传 algorithms=["neighbor_v1","swap_v1"]，不传 rounds。根据连接加权距离预估确定 probe_order，之后结合近期单位评估收益和探索奖励选算法。预估值不能当作 HPWL 实测值。改善后缩小本算法批量，失败后扩大搜索，非法候选计费。按 evaluations_by_algorithm、stages 和 stop_reason 报告实际支出、保留的 HPWL 和停因。完整动作及决策分数在宿主 checkpoint.json 的 receipts 中。调度历史仅在本次调用内有效。
+
 固定工具遵守 fixed macros、blockages、spacing、grid 和 core boundary。HPWL 由宿主计算，不信任模型自报得分。
 
 RAG 检索结果是参考材料，当前坐标和指标必须从设计查询得到。英文关键词示例：HPWL、fixed、grid、swap、context。

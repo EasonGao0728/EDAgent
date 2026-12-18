@@ -36,6 +36,8 @@ npm.cmd start
 
 [V0.2 固定顺序接力实验](../research/algorithm_combiner/RELAY.md)让下一种算法从上一阶段保留的布局继续优化。运行 `python examples/run_algorithm_combiner.py --compare-relay --rounds 2` 可比较两种先后顺序、独立择优和单算法对照。工作台的教学工具 `mp_combine` 通过 `mode=relay` 启用接力。
 
+[V0.3 自适应调度与消融实验](../research/algorithm_combiner/ADAPTIVE.md)按近期每次评估带来的改善分配移动和交换预算。运行 `python examples/run_algorithm_combiner.py --adaptive --budget 40`，或在独立教学会话中设置 `mp_combine` 的 `mode=adaptive`。默认仍为同起点独立择优。
+
 ## 工具测评（建议性）
 
 评测子 agent 度量生成算法工具的**质量、效率与代价**，输出建议性报告（run 目录下的 `tool-evaluation.json` / `.md`）。它不改变交付与验收：验收权始终在宿主评估器，LLM 判断也会被宿主规则钳制。
