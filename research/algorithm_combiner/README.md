@@ -1,6 +1,6 @@
 # 多算法组合 V0.1 开发记录
 
-后续版本见 [V0.2 固定顺序接力](RELAY.md)、[V0.3 自适应调度](ADAPTIVE.md)、[V0.3.1 探索预算与复验](SCHEDULER.md) 和 [V0.4 连接分区与邻区联合优化](REGIONS.md)。下文保留独立择优模式的原始记录。
+后续版本见 [V0.2 固定顺序接力](RELAY.md)、[V0.3 自适应调度](ADAPTIVE.md)、[V0.3.1 探索预算与复验](SCHEDULER.md)、[V0.4 连接分区与邻区联合优化](REGIONS.md) 和 [V0.4.1 区域收益调度](REGIONAL_GAIN.md)。下文保留独立择优模式的原始记录。
 
 2026 年 12 月 16 日 · 基于 `cdb4322` · 本地分支 `feature/multi-algorithm-combination-v0.1`
 

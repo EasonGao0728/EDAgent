@@ -56,11 +56,14 @@ for(const [caseId,before,after,winner,spent,options] of [
   ['connected_groups',2145,950,null,40,{mode:'adaptive',policy:'budget_aware'}],
   ['blocked_channel',1157,734,null,40,{mode:'adaptive',policy:'budget_aware'}],
   ['coupled_rows',3456,3036,null,40,{mode:'regional',region_size:2}],
+  ['coupled_rows',3456,2316,null,40,{mode:'regional',region_size:2,region_policy:'gain'}],
+  ['blocked_channel',1157,465,null,32,{mode:'regional',region_policy:'gain'}],
   ['blocked_channel',1157,639,null,40,{mode:'regional'}]
 ]){
   const mode=options?.mode??'independent';
   const limited=options?.policy==='budget_aware';
-  test('workbench loop replays '+caseId+' in '+(options?.policy??mode)+' mode',
+  const gain=options?.region_policy==='gain';
+  test('workbench loop replays '+caseId+' in '+(options?.region_policy??options?.policy??mode)+' mode',
     {skip:missingRuntime?'Windows desktop Python environment required':false},async t=>{
       let step=0, parent, result;
       const adapter={async *stream({tools,messages}){
@@ -87,17 +90,25 @@ for(const [caseId,before,after,winner,spent,options] of [
             assert.equal(result.parent_state_id,parent);
             if(mode==='regional'){
               assert.equal(result.mode,mode);
-              assert.equal(result.version,'0.4');
+              assert.equal(result.version,gain?'0.4.1':'0.4');
               assert.equal(Object.keys(result.regions).length,2);
               assert.equal(result.couplings.length,1);
               assert.equal(result.remaining_evaluations,160-spent);
               assert.equal(result.stages.reduce((sum,s)=>sum+s.evaluated,0),spent);
-              assert.ok(result.joint_accepted>0);
+              if(!gain||caseId==='coupled_rows')assert.ok(result.joint_accepted>0);
               assert.ok(!('attempts' in result.stages[0]));
-              if(caseId==='coupled_rows')assert.ok(result.local_only_rejected>0);
+              if(gain){
+                assert.equal(result.region_policy,'gain');
+                assert.equal(result.joint_rule,'local_first');
+                assert.equal(result.joint_evaluated,caseId==='coupled_rows'?7:3);
+                assert.equal(result.joint_accepted,caseId==='coupled_rows'?7:0);
+                assert.equal(result.stages.length,spent);
+                assert.equal(result.stop_reason,spent<40?'no_projected_gain':'evaluation_budget');
+                assert.ok(result.generated>spent);
+              }else if(caseId==='coupled_rows')assert.ok(result.local_only_rejected>0);
             }else if(mode==='adaptive'){
               assert.equal(result.mode,mode);
-              assert.equal(result.tool_version,'0.4');
+              assert.equal(result.tool_version,'0.4.1');
               assert.equal(result.policy,options?.policy??'adaptive');
               assert.equal(result.remaining_evaluations,160-spent);
               assert.equal(result.stages.reduce((sum,s)=>sum+s.evaluated,0),spent);
@@ -136,7 +147,7 @@ for(const [caseId,before,after,winner,spent,options] of [
       }};
       const {hub,s,run}=await session(t,adapter);
       const goal=mode==='relay'?'按 '+options.algorithms.join(' → ')+' 接力 '+options.rounds+' 轮':
-        mode==='regional'?'按连接分区并协调耦合邻区':limited?'用 V0.3.1 自适应调度并限制探索预算':
+        gain?'按预计收益协调耦合邻区':mode==='regional'?'按连接分区并协调耦合邻区':limited?'用 V0.3.1 自适应调度并限制探索预算':
         mode==='adaptive'?'自适应调度移动和交换':'比较移动和交换';
       s.messages.push({role:'user',content:[{type:'text',text:'在教学案例 '+caseId+' '+goal+'，总预算 40 次。'}]});
       await hub.loop(s,new AbortController().signal);
@@ -150,6 +161,7 @@ for(const [caseId,before,after,winner,spent,options] of [
         assert.ok(full.stages[0].attempts.length);
         assert.ok(full.couplings[0].endpoints.length);
         assert.equal(full.stages.at(-1).state_id,result.state_id);
+        if(gain)assert.ok(full.stages.every(s=>s.projected_gain>0));
       }
       if(mode==='adaptive'){
         const full=saved.receipts.mp_combine.result.stages;

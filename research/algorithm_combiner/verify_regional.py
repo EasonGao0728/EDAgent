@@ -2,7 +2,7 @@
 import csv
 import gzip
 from itertools import combinations
-from math import isclose
+from math import isclose, isfinite
 from pathlib import Path
 from statistics import mean, median
 import sys
@@ -62,10 +62,39 @@ def check_action(current, trial, targets, endpoints):
     require(all(set(m) == {"macro_id", "x", "y"} for m in moves), "unexpected move fields")
 
 
+def projected_gain(case, moves):
+    """Independent before/after clique distances without the scheduler's cache or correction."""
+    points = {m["id"]: (m["x"] + m["width"] / 2, m["y"] + m["height"] / 2) for m in case["macros"]}
+    points.update({p["id"]: (p["x"], p["y"]) for p in case["ports"]})
+    after = points.copy()
+    macros = {m["id"]: m for m in case["macros"]}
+    for move in moves:
+        key = move["macro_id"]
+        after[key] = move["x"] + macros[key]["width"] / 2, move["y"] + macros[key]["height"] / 2
+    gain = 0.0
+    for net in case["nets"]:
+        delta = sum(abs(points[a][axis] - points[b][axis]) - abs(after[a][axis] - after[b][axis])
+                    for a, b in combinations(net["nodes"], 2) for axis in (0, 1))
+        gain += delta * net["weight"] / (len(net["nodes"]) - 1)
+    return gain
+
+
+def check_projection(current, stage):
+    require(len(stage["attempts"]) == 1, "gain requires one trial")
+    saving = projected_gain(current, stage["attempts"][0]["moves"])
+    gain = stage["projected_gain"]
+    require(gain > 1e-9 and isclose(gain, saving, abs_tol=1e-9), "incorrect projected gain")
+    if stage["regions"]:
+        heads = [stage["best_local_gain"], stage["best_joint_gain"]]
+        require(all(h is None or (isfinite(h) and h > 1e-9) for h in heads), "invalid gain forecast")
+        require(heads[len(stage["regions"]) - 1] == gain == max(h or 0 for h in heads), "wrong queue winner")
+
+
 def audit_regions(case, report):
     owner, links = check_partition(case, report)
     current, left = case, report["total_budget"]
-    require(report["version"] == "0.4" and report["before"] == metrics(current)
+    ranked = report.get("region_policy") in ("gain", "eager_gain")
+    require(report["version"] == ("0.4.1" if ranked else "0.4") and report["before"] == metrics(current)
             and report["parent_state_id"] == digest(current), "bad initial layout")
     used = dict.fromkeys(report["algorithms"], 0)
     path, paid, visited = [], set(), set()
@@ -73,6 +102,21 @@ def audit_regions(case, report):
     limit = (left // 3 if report["global_swaps"] and len(report["regions"]) > 1
              and "swap_v1" in report["algorithms"] else 0)
     global_used = failed_swaps = 0
+    if ranked:
+        require(report["order"] == "guided", "invalid gain order")
+        n = len(owner)
+        pairs = sum(map(len, links.values())) if report["coordinate"] else 0
+        local_count = 6 * n if "neighbor_v1" in used else 0
+        joint_count = 6 * pairs if "neighbor_v1" in used else 0
+        if "swap_v1" in used:
+            joint_count += pairs
+            local_count += sum(len(g) * (len(g) - 1) // 2 for g in report["regions"].values())
+        global_count = n * (n - 1) // 2
+        # A heap is rebuilt on entry to a phase and after each accepted edit
+        # if that phase still has budget. Misses reuse the previous heap.
+        generated = global_count if limit else 0
+        local_parents, joint_parents = set(), set()
+        rule = report["joint_rule"]
     for stage in report["stages"]:
         scope = tuple(stage["regions"])
         require(stage["phase"] == {0: "global", 1: "local", 2: "joint"}.get(len(scope)), "wrong phase")
@@ -87,6 +131,15 @@ def audit_regions(case, report):
             global_used += 1
         previous_round = stage["round"]
         visited.add((previous_round, scope))
+        if ranked:
+            check_projection(current, stage)
+            if scope:
+                local_parents.add(stage["parent_state_id"])
+                if rule == "compete" or len(scope) == 2:
+                    joint_parents.add(stage["parent_state_id"])
+                if rule == "local_first":
+                    require(stage["best_joint_gain" if len(scope) == 1 else "best_local_gain"] is None,
+                            "unexpected competing offer")
         targets = {k for k, group in owner.items() if not scope or group in scope}
         internal = [net for net in current["nets"] if targets.intersection(net["nodes"])
                     and not ((set(net["nodes"]) & owner.keys()) - targets)] if scope else current["nets"]
@@ -101,7 +154,7 @@ def audit_regions(case, report):
         for trial in attempts:
             check_action(current, trial, targets, links.get(scope))
             batch = {"moves": trial["moves"]}
-            key = digest(batch)
+            key = digest(sorted(trial["moves"], key=lambda m: m["macro_id"])) if ranked else digest(batch)
             require(key not in paid, "repeated charge on unchanged layout")
             paid.add(key)
             used[trial["algorithm"]] += 1
@@ -124,6 +177,9 @@ def audit_regions(case, report):
             paid.clear()
             path.append(winner)
             joint += len(scope) == 2
+            if ranked and left:
+                if not scope and global_used < limit:
+                    generated += global_count
         if not scope:
             failed_swaps = 0 if winner else failed_swaps + 1
         current = selected
@@ -135,9 +191,21 @@ def audit_regions(case, report):
             and report["joint_accepted"] == joint and report["local_only_rejected"] == rejected,
             "incorrect final result")
     require(report["global_limit"] == limit and report["global_used"] == global_used, "global budget")
+    if ranked:
+        available = report["total_budget"] - global_used
+        expected = "local_first" if report["region_policy"] == "gain" and available > n else "compete"
+        require(rule == (expected if available else None), "incorrect joint rule")
+        if left:
+            local_parents.add(report["state_id"])
+            joint_parents.add(report["state_id"])
+        generated += local_count * len(local_parents) + joint_count * len(joint_parents)
+        require(report["generated"] == generated and
+                report["joint_evaluated"] == sum(s["phase"] == "joint" for s in report["stages"]),
+                "incorrect proposal counts")
+    early = ("no_projected_gain",) if ranked else ("no_candidates", "no_improvement")
     require(report["evaluations_by_algorithm"] == used and report["evaluated"] == sum(used.values())
             and report["unused_budget"] == left and report["stop_reason"] in
-            (("evaluation_budget",) if left == 0 else ("no_candidates", "no_improvement")), "incorrect totals")
+            (("evaluation_budget",) if left == 0 else early), "incorrect totals")
 
 
 def verify():

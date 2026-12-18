@@ -287,7 +287,7 @@ def _adaptive(parent, algorithms, targets, before, total_budget, seed, order, po
 
 def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guided",
             mode="independent", rounds=1, policy="adaptive", initial="preview",
-            region_size=None, coordinate=True, global_swaps=True):
+            region_size=None, coordinate=True, global_swaps=True, region_policy="interleaved"):
     """Return (selected layout, JSON report) without changing the input.
 
     Each host evaluation, including an illegal proposal, costs one unit. The
@@ -299,7 +299,9 @@ def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guid
     policies and the initial override are for offline controls and ablations.
     Regional mode groups movable macros by connectivity. The offline
     coordinate=False control skips joint boundary trials. global_swaps=False
-    removes the bounded whole-layout swap pass.
+    removes the bounded whole-layout swap pass. With guided order,
+    region_policy="gain" reserves local progress before joint trials when the
+    remaining budget exceeds the movable count. "eager_gain" is an offline control.
     """
     started = perf_counter()
     if not isinstance(algorithms, (list, tuple)) or not algorithms:
@@ -317,6 +319,10 @@ def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guid
     if (type(coordinate) is not bool or type(global_swaps) is not bool or
             (mode != "regional" and (region_size is not None or not coordinate or not global_swaps))):
         raise ValueError("invalid regional options")
+    if region_policy not in ("interleaved", "gain", "eager_gain"):
+        raise ValueError("unsupported regional policy")
+    if region_policy != "interleaved" and (mode != "regional" or order != "guided"):
+        raise ValueError("gain requires regional mode and guided order")
     if mode != "relay" and rounds != 1:
         raise ValueError("multiple rounds require relay mode")
     if policy not in POLICIES or (mode != "adaptive" and policy != "adaptive"):
@@ -332,7 +338,7 @@ def combine(case, algorithms=ALGORITHMS, *, total_budget=40, seed=7, order="guid
     targets = [m["id"] for m in parent["macros"] if not m["fixed"]]
     if mode == "regional":
         return run_regions(parent, algorithms, total_budget, seed, order, region_size, coordinate,
-                           global_swaps, _build_priority, started)
+                           global_swaps, _build_priority, started, region_policy)
     if mode == "adaptive":
         return _adaptive(parent, algorithms, targets, before, total_budget, seed, order, policy, initial, started)
     if mode == "relay":

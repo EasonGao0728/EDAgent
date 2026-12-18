@@ -1,5 +1,6 @@
 """Serial, connectivity-based macro regions. Only the whole-layout evaluator commits moves."""
 from collections import defaultdict
+from functools import partial
 from itertools import combinations, zip_longest
 from math import ceil, isfinite, sqrt
 from random import Random
@@ -10,6 +11,7 @@ from .common import digest
 from .dsh_host import candidates
 from .evaluator import evaluate
 from .geometry import hpwl, legality, metrics
+from .regional_gain import GainQueue
 
 
 def partition(case, size):
@@ -94,8 +96,27 @@ def _pick(stream, paid, priority, seed):
     return best
 
 
+def _streams(case, regions, links, algorithms, phase):
+    by_id = {m["id"]: m for m in case["macros"]}
+    scopes = ([()], ((r,) for r in regions), links)[phase]
+    for scope in scopes:
+        members = [k for r in (scope or regions) for k in regions[r]]
+        for name in (algorithms if scope else ("swap_v1",)):
+            yield scope, name, _stream(case, by_id, members, links.get(scope), name)
+
+
+def _interleaved_choices(case, algorithms, scope, members, endpoints, paid, priority, seed):
+    by_id = {m["id"]: m for m in case["macros"]}
+    for name in (algorithms if scope else ("swap_v1",)):
+        stream = _stream(case, by_id, members, endpoints, name)
+        batch = _pick(stream, paid, priority, f"{seed}/{name}/{'-'.join(scope)}")
+        if batch is not None:
+            paid.add(digest(batch))
+            yield name, batch
+
+
 def run_regions(parent, algorithms, total_budget, seed, order, region_size, coordinate,
-                global_swaps, priority_factory, started):
+                global_swaps, priority_factory, started, region_policy):
     size = region_size or max(2, ceil(sqrt(sum(not m["fixed"] for m in parent["macros"]))))
     regions, couplings = partition(parent, size)
     owner = {key: region for region, members in regions.items() for key in members}
@@ -112,10 +133,28 @@ def run_regions(parent, algorithms, total_budget, seed, order, region_size, coor
     global_limit = total_budget // 3 if global_swaps and len(regions) > 1 and "swap_v1" in algorithms else 0
     global_left = global_limit
     global_used = 0
+    queue = GainQueue(parent, seed) if region_policy != "interleaved" else None
+    joint_rule = None
     priority = None
     stop = "evaluation_budget"
     while left:
-        if global_left:
+        if queue:
+            if not global_left and joint_rule is None:
+                # Decide once. Rechecking after every attempt would steal the
+                # last few evaluations from a productive local-only run.
+                joint_rule = "local_first" if region_policy == "gain" and left > len(owner) else "compete"
+            streams = partial(_streams, current, regions, links, algorithms)
+            offer = queue.choose(current, bool(global_left), streams, joint_rule == "local_first")
+            if offer is None:
+                if global_left:
+                    global_left = stale = 0
+                    continue
+                stop = "no_projected_gain"
+                break
+            scope, algorithm, proposal, info = offer
+            passes += int(bool(scope))
+            plan = [(scope, None)]
+        elif global_left:
             plan = [((), score)]
         else:
             passes += 1
@@ -123,21 +162,20 @@ def run_regions(parent, algorithms, total_budget, seed, order, region_size, coor
         start_id, initial_left = state_id, left
         for scope, demand in plan:
             members = [k for r in (scope or regions) for k in regions[r]]
-            by_id = {m["id"]: m for m in current["macros"]}
             # Internal costs are diagnostics only. Nets crossing the scope are
             # never removed from the priority estimate or host evaluation.
             internal = [net for net, owners in nets if owners and all(r in scope for r in owners)]
             local = hpwl({**current, "nets": internal}) if scope else score
-            if priority is None and order == "guided":
-                priority = priority_factory(current)
+            if queue:
+                choices = [(algorithm, proposal)]
+            else:
+                if priority is None and order == "guided":
+                    priority = priority_factory(current)
+                choices = _interleaved_choices(current, algorithms, scope, members, links.get(scope),
+                                               paid, priority, seed)
             attempts = []
             winner = selected = best = None
-            for name in (algorithms if scope else ("swap_v1",)):
-                stream = _stream(current, by_id, members, links.get(scope), name)
-                batch = _pick(stream, paid, priority, f"{seed}/{name}/{'-'.join(scope)}")
-                if batch is None:
-                    continue
-                paid.add(digest(batch))
+            for name, batch in choices:
                 candidate, receipt = evaluate(current, batch, members)
                 left -= 1
                 used[name] += 1
@@ -154,6 +192,8 @@ def run_regions(parent, algorithms, total_budget, seed, order, region_size, coor
                         best, winner, selected = key, name, candidate
                 else:
                     trial["error"] = receipt["error"]
+                    if queue:
+                        queue.rejected_geometry(current, batch)
                 attempts.append(trial)
                 if not left:
                     break
@@ -164,11 +204,13 @@ def run_regions(parent, algorithms, total_budget, seed, order, region_size, coor
                 current, state_id, score = selected, best[2], best[0]
                 paid.clear()
                 priority = None
+                if queue:
+                    queue.accepted(proposal)
             phase = ("global", "local", "joint")[len(scope)]
-            stages.append(dict(round=passes, phase=phase, regions=list(scope), demand=demand, parent_state_id=parent_id,
+            stages.append(dict(round=passes, phase=phase, regions=list(scope), parent_state_id=parent_id,
                                state_id=state_id, before_weighted_hpwl=previous, after_weighted_hpwl=score,
                                internal_before=local, attempts=attempts, winner=winner, evaluated=len(attempts),
-                               remaining_budget=left))
+                               remaining_budget=left, **(info if queue else {"demand": demand})))
             if not left:
                 break
         if global_left:
@@ -181,6 +223,8 @@ def run_regions(parent, algorithms, total_budget, seed, order, region_size, coor
             continue
         if not left:
             break
+        if queue:
+            continue
         if initial_left == left:
             stop = "no_candidates"
             break
@@ -193,7 +237,9 @@ def run_regions(parent, algorithms, total_budget, seed, order, region_size, coor
     if legality(current) or after["weighted_hpwl"] != score or digest(current) != state_id:
         raise RuntimeError("final whole-layout check failed")
     return current, dict(
-        version="0.4", mode="regional", case_id=parent["case_id"], algorithms=list(algorithms),
+        version="0.4.1" if queue else "0.4", mode="regional", case_id=parent["case_id"], algorithms=list(algorithms),
+        **(dict(region_policy=region_policy, joint_rule=joint_rule, generated=queue.generated,
+                joint_evaluated=sum(s["phase"] == "joint" for s in stages)) if queue else {}),
         seed=seed, order=order, region_size=size, coordinate=coordinate, regions=regions, couplings=couplings,
         global_swaps=global_swaps, global_limit=global_limit, global_used=global_used,
         total_budget=total_budget, evaluated=total_budget - left, unused_budget=left,

@@ -58,6 +58,8 @@ def summary(report, include_relay=False):
 def show(report):
     if report.get("mode") == "regional":
         print(f"\n{report['case_id']} | regions={report['regions']} | coupled pairs={len(report['couplings'])}")
+        if report.get("region_policy") == "gain":
+            print(f"  gain | generated={report['generated']} | joint evaluated={report['joint_evaluated']}")
         for stage in report["stages"]:
             print(f"  r{stage['round']} {stage['phase']} {'+'.join(stage['regions'])} {stage['winner'] or 'retain'}"
                   f" | HPWL={stage['after_weighted_hpwl']:g} | remaining={stage['remaining_budget']}")
@@ -105,6 +107,8 @@ def main():
     strategy = parser.add_mutually_exclusive_group()
     strategy.add_argument("--regional", action="store_true", help="coordinate connected groups of movable macros")
     parser.add_argument("--region-size", type=int, help="maximum movable macros per group in regional mode")
+    parser.add_argument("--region-policy", choices=("interleaved", "gain"),
+                        help="regional scheduling, gain requires guided order (V0.4.1)")
     strategy.add_argument("--adaptive", action="store_true", help="choose strategies online by cost and gain")
     parser.add_argument("--policy", choices=PUBLIC_POLICIES,
                         help="with --adaptive, choose adaptive (V0.3) or budget_aware (V0.3.1)")
@@ -114,8 +118,8 @@ def main():
     parser.add_argument("--rounds", type=int, default=1, help="maximum passes over the relay sequence")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if args.region_size is not None and not args.regional:
-        parser.error("--region-size requires --regional")
+    if (args.region_size is not None or args.region_policy) and not args.regional:
+        parser.error("--region-size and --region-policy require --regional")
     if args.policy and not args.adaptive:
         parser.error("--policy requires --adaptive")
     if args.compare and (args.relay or args.compare_relay or args.adaptive or args.regional):
@@ -129,7 +133,7 @@ def main():
         if args.adaptive:
             filename = "budget-aware.json" if args.policy == "budget_aware" else "adaptive.json"
         if args.regional:
-            filename = "regional.json"
+            filename = "regional-gain.json" if args.region_policy == "gain" else "regional.json"
         args.output = ROOT / "runs/algorithm_combiner" / filename
     paths = args.case or DEFAULT_CASES
     if args.output.suffix.lower() != ".json" or args.output.resolve() in {p.resolve() for p in paths}:
@@ -142,7 +146,7 @@ def main():
                 for algorithms, order, mode_name, rounds in configurations(args):
                     _, report = combine(case, algorithms, total_budget=budget, seed=args.seed, order=order,
                                         mode=mode_name, rounds=rounds, policy=args.policy or "adaptive",
-                                        region_size=args.region_size)
+                                        region_size=args.region_size, region_policy=args.region_policy or "interleaved")
                     reports.append(report)
                     show(report)
     except (OSError, ValueError) as exc:

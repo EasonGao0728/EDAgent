@@ -116,16 +116,19 @@ def _run_combiner(state, action):
     policy = action.get('policy', 'adaptive')
     if policy not in PUBLIC_POLICIES:
         raise ValueError('unsupported workbench scheduling policy')
+    region_policy = action.get('region_policy', 'interleaved')
+    if region_policy not in ('interleaved', 'gain'):
+        raise ValueError('unsupported workbench regional policy')
     selected, report = combine(state['case'], action.get('algorithms', ALGORITHMS),
                                total_budget=cap, seed=action.get('seed', 7),
                                order=action.get('order', 'guided'), mode=action.get('mode', 'independent'),
                                rounds=action.get('rounds', 1), policy=policy,
-                               region_size=action.get('region_size'))
+                               region_size=action.get('region_size'), region_policy=region_policy)
     counts['evaluations'] += report['evaluated']
     accepted = report['state_id'] != report['parent_state_id']
     if accepted:
         state['case'] = selected
-    return {**report, 'tool_id': 'mp_combine', 'tool_version': '0.4',
+    return {**report, 'tool_id': 'mp_combine', 'tool_version': '0.4.1',
             'requested_budget': requested, 'remaining_evaluations': available - report['evaluated'],
             'accepted': accepted,
             'stop_reason': 'evaluation_budget' if cap == 0 else report.get('stop_reason')}
