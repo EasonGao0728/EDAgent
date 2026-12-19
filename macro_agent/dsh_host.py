@@ -86,6 +86,30 @@ def candidates(case, tool_id, cap):
                                 {'macro_id':b['id'],'x':a['x'],'y':a['y']}]}
     else: raise ValueError('unknown fixed tool')
 
+def _run_combiner(state, action):
+    """Spend the existing toy contract's evaluation budget exactly once."""
+    from .algorithm_combiner import ALGORITHMS, combine
+
+    contract, counts = state['contract'], state['counts']
+    if contract.get('evaluation_stage') != 'toy_macro_center_proxy':
+        raise ValueError('combiner requires a toy placement contract')
+    requested = action.get('total_budget', 40)
+    if type(requested) is not int or requested < 0:
+        raise ValueError('total_budget must be a non-negative integer')
+    available = max(0, contract['max_evaluations'] - counts['evaluations'])
+    cap = min(requested, available, contract['max_internal_trials_per_tool'])
+    selected, report = combine(state['case'], action.get('algorithms', ALGORITHMS),
+                               total_budget=cap, seed=action.get('seed', 7),
+                               order=action.get('order', 'guided'))
+    counts['evaluations'] += report['evaluated']
+    if report['winner']:
+        state['case'] = selected
+    return {**report, 'tool_id': 'mp_combine', 'tool_version': '0.1.1',
+            'requested_budget': requested, 'remaining_evaluations': available - report['evaluated'],
+            'accepted': bool(report['winner']),
+            'stop_reason': 'evaluation_budget' if cap == 0 else None}
+
+
 def act(state, action, action_id, run=None, route=None):
     if action_id in state['receipts']:
         if state['receipts'][action_id]['request_hash'] != digest(action):
@@ -131,6 +155,8 @@ def act(state, action, action_id, run=None, route=None):
         elif name == 'analyze_connectivity':
             from .oss_tools import connectivity
             result = connectivity(case)
+        elif name == 'run_combiner':
+            result = _run_combiner(state, action)
         elif name in ('run_fixed_tool','run_oss_tool'):
             available = state['contract']['max_evaluations']-state['counts']['evaluations']
             cap = min(available, state['contract']['max_internal_trials_per_tool'])

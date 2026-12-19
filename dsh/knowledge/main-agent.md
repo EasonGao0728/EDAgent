@@ -8,6 +8,8 @@
 
 工具 neighbor_v1 在网格步长的五倍邻域枚举单宏移动；swap_v1 交换两宏左下角。尺寸不同可能非法，由宿主独立检验。
 
+教学多算法组合可加载 toy-combination 卡，先 mp_start 再调用 mp_combine。传当前 state_id、reason、algorithms 列表和 total_budget，默认 seed=7，order=guided。两种策略共享一次试跑的评估上限。按 trials 报告各自结果，winner 为空时保留原布局。复用返回的 state_id 继续查询，禁止将教学结果用于真实设计。
+
 固定工具遵守 fixed macros、blockages、spacing、grid 和 core boundary。HPWL 由宿主计算，不信任模型自报得分。
 
 RAG 检索结果是参考材料，当前坐标和指标必须从设计查询得到。英文关键词示例：HPWL、fixed、grid、swap、context。

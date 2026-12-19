@@ -20,7 +20,7 @@ export function apply(ctx){
   registerTaskTools(ctx);
   // Desktop plugins may register additional global tools after preset loading.
   // Filter the logged model-facing assembly and deny unrelated execution too.
-  const allowed=new Set([...taskToolNames,'mp_start','mp_query','mp_retrieve','mp_optimize','mp_finish','mp_catalog','mp_connectivity','mp_oss_optimize','mp_ieda_status']);
+  const allowed=new Set([...taskToolNames,'mp_start','mp_query','mp_retrieve','mp_optimize','mp_combine','mp_finish','mp_catalog','mp_connectivity','mp_oss_optimize','mp_ieda_status']);
   ctx.on('system-prompt/assemble',async (_draft,_context,next)=>{
     const assembly=await next();
     const task=_context.agent ? await bridge({mode:'task',operation:'context',run:taskRun(_context.agent)},_context.signal):null;
@@ -80,6 +80,22 @@ export function apply(ctx){
       if(!existing)await bridge({mode:'init',run,case:path.join(root,'cases/toy',args.case_id+'.json')},exec.signal);
       return {...await bridge({mode:'snapshot',run},exec.signal),run};
     });}}));
+  ctx.tools.register(defineTool({name:'mp_combine',
+    description:'仅教学布局。先 mp_start，传当前 state_id。同一起点独立试跑所选策略，按合法性和加权宏中心 HPWL 择优。默认共享 40 次评估、种子 7、guided 连接加权排序，host 保留原序。',
+    parameters:{
+      state_id:{type:'string',required:true},reason:{type:'string',required:true},
+      algorithms:{type:'array',items:{type:'string',enum:['neighbor_v1','swap_v1']},required:true},
+      total_budget:{type:'integer',required:true},seed:{type:'integer'},order:{type:'string',enum:['guided','host']}
+    },output,
+    async execute(args,exec){
+      const run=runFor(exec);
+      return serial(run,async()=>{
+        if(!(await visibleToolNames(taskRun(exec.agent))).has('mp_combine'))throw Error('先加载 toy-combination 工具卡');
+        if(!existsSync(path.join(run,'checkpoint.json')))throw Error('先用 mp_start 加载教学案例');
+        const result=await bridge({mode:'act',run,action_id:exec.callId,action:{...args,tool:'run_combiner'}},exec.signal);
+        return {...result,run};
+      });
+    }}));
   const definitions=[
     ['mp_catalog','tool_catalog','查看开源工具来源、版本与真实可执行状态。'],
     ['mp_connectivity','analyze_connectivity','用开源 NetworkX 进行网表关联图分析，不修改布局。'],

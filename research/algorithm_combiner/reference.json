@@ -1,0 +1,176 @@
+{
+  "runs": [
+    {
+      "version": "0.1",
+      "case_id": "connected_groups",
+      "parent_state_id": "2d78257c54382880cb2bee7bdd2e3c93961679008b866450217c6b928106ba55",
+      "algorithms": [
+        "neighbor_v1",
+        "swap_v1"
+      ],
+      "seed": 7,
+      "order": "guided",
+      "total_budget": 40,
+      "evaluated": 40,
+      "unused_budget": 0,
+      "trials": {
+        "neighbor_v1": {
+          "generated": 30,
+          "elapsed_seconds": 0.003560399985872209,
+          "evaluated": 30,
+          "legal": 30,
+          "improving": 10,
+          "legal_rate": 1.0,
+          "errors": {},
+          "best_legal_weighted_hpwl": 2053.0,
+          "after_weighted_hpwl": 2053.0,
+          "improvement_pct": 4.2890442890442895,
+          "best_moves": [
+            {
+              "macro_id": "a",
+              "x": 13,
+              "y": 15
+            }
+          ],
+          "best_state_id": "6eca61d8753cabe24561beeffbc2ce1fb5facf2a054dac5d350d65b681b41cd3"
+        },
+        "swap_v1": {
+          "generated": 10,
+          "elapsed_seconds": 0.0012217999901622534,
+          "evaluated": 10,
+          "legal": 10,
+          "improving": 3,
+          "legal_rate": 1.0,
+          "errors": {},
+          "best_legal_weighted_hpwl": 2037.0,
+          "after_weighted_hpwl": 2037.0,
+          "improvement_pct": 5.034965034965035,
+          "best_moves": [
+            {
+              "macro_id": "d",
+              "x": 30,
+              "y": 75
+            },
+            {
+              "macro_id": "e",
+              "x": 80,
+              "y": 80
+            }
+          ],
+          "best_state_id": "b485d7684b04977feca6466560b1de9b8f2b473838fbd3bccdacd58685ce3990"
+        }
+      },
+      "winner": "swap_v1",
+      "selection_reason": "lowest_improving_legal_hpwl",
+      "state_id": "b485d7684b04977feca6466560b1de9b8f2b473838fbd3bccdacd58685ce3990",
+      "before": {
+        "stage": "toy_macro_center_proxy",
+        "unit": "abstract_units",
+        "weighted_hpwl": 2145.0,
+        "power": null,
+        "wns": null,
+        "tns": null,
+        "routing_overflow": null,
+        "unavailable_reason": "Toy adapter has no standard-cell, routing or timing flow"
+      },
+      "after": {
+        "stage": "toy_macro_center_proxy",
+        "unit": "abstract_units",
+        "weighted_hpwl": 2037.0,
+        "power": null,
+        "wns": null,
+        "tns": null,
+        "routing_overflow": null,
+        "unavailable_reason": "Toy adapter has no standard-cell, routing or timing flow"
+      },
+      "improvement_pct": 5.034965034965035,
+      "elapsed_seconds": 0.00506570003926754
+    },
+    {
+      "version": "0.1",
+      "case_id": "blocked_channel",
+      "parent_state_id": "7f9988ba13966d482f7e2cbe0a7591944800becdbae03524b70a3570af1e5202",
+      "algorithms": [
+        "neighbor_v1",
+        "swap_v1"
+      ],
+      "seed": 7,
+      "order": "guided",
+      "total_budget": 40,
+      "evaluated": 30,
+      "unused_budget": 10,
+      "trials": {
+        "neighbor_v1": {
+          "generated": 24,
+          "elapsed_seconds": 0.0023240000009536743,
+          "evaluated": 24,
+          "legal": 24,
+          "improving": 9,
+          "legal_rate": 1.0,
+          "errors": {},
+          "best_legal_weighted_hpwl": 1107.0,
+          "after_weighted_hpwl": 1107.0,
+          "improvement_pct": 4.32152117545376,
+          "best_moves": [
+            {
+              "macro_id": "large",
+              "x": 65,
+              "y": 50
+            }
+          ],
+          "best_state_id": "1abc5b8c3b27587c8a98c311e33927aad572026047ac613de727dd495a8c7ca2"
+        },
+        "swap_v1": {
+          "generated": 6,
+          "elapsed_seconds": 0.0006148000247776508,
+          "evaluated": 6,
+          "legal": 6,
+          "improving": 3,
+          "legal_rate": 1.0,
+          "errors": {},
+          "best_legal_weighted_hpwl": 1108.0,
+          "after_weighted_hpwl": 1108.0,
+          "improvement_pct": 4.235090751944685,
+          "best_moves": [
+            {
+              "macro_id": "large",
+              "x": 25,
+              "y": 60
+            },
+            {
+              "macro_id": "small_2",
+              "x": 70,
+              "y": 50
+            }
+          ],
+          "best_state_id": "4e294270affec485a481755be3658483b760023d6287a7c38353201a05d9da6e"
+        }
+      },
+      "winner": "neighbor_v1",
+      "selection_reason": "lowest_improving_legal_hpwl",
+      "state_id": "1abc5b8c3b27587c8a98c311e33927aad572026047ac613de727dd495a8c7ca2",
+      "before": {
+        "stage": "toy_macro_center_proxy",
+        "unit": "abstract_units",
+        "weighted_hpwl": 1157.0,
+        "power": null,
+        "wns": null,
+        "tns": null,
+        "routing_overflow": null,
+        "unavailable_reason": "Toy adapter has no standard-cell, routing or timing flow"
+      },
+      "after": {
+        "stage": "toy_macro_center_proxy",
+        "unit": "abstract_units",
+        "weighted_hpwl": 1107.0,
+        "power": null,
+        "wns": null,
+        "tns": null,
+        "routing_overflow": null,
+        "unavailable_reason": "Toy adapter has no standard-cell, routing or timing flow"
+      },
+      "improvement_pct": 4.32152117545376,
+      "elapsed_seconds": 0.003090500016696751
+    }
+  ]
+}

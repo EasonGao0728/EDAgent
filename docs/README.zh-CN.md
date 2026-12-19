@@ -30,6 +30,10 @@ npm.cmd start
 
 「自定义输入案例」会列出映射网表、工艺及单元 LEF、匹配的 Liberty、SDC 和案例元数据要求。完整后端目前按登记输入包验证。
 
+## 本地教学实验
+
+[多算法组合 V0.1 开发记录与复现步骤](../research/algorithm_combiner/README.md)介绍如何用同一份布局比较邻域移动和宏交换。在仓库根目录运行 `python examples/run_algorithm_combiner.py` 即可生成两个教学案例的 JSON 报告。该实验不需要账号或远程执行环境。
+
 ## 工具测评（建议性）
 
 评测子 agent 度量生成算法工具的**质量、效率与代价**，输出建议性报告（run 目录下的 `tool-evaluation.json` / `.md`）。它不改变交付与验收：验收权始终在宿主评估器，LLM 判断也会被宿主规则钳制。
