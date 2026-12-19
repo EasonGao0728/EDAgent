@@ -181,7 +181,30 @@ def fingerprints(files):
     return {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()}
 
 
-def preview(folder, output, budget=13, tools=TOOLS):
+def rank_preview(design, cells, contract, movable, rule, budget):
+    """Use unweighted macro centers for ordering only. Pin coordinates determine acceptance."""
+    from macro_agent.placement_rules import ranked
+
+    x, y, right, top = [dbu(v, design["units"]) for v in contract["core_area_microns"]]
+    macros = []
+    for key, component in design["components"].items():
+        width, height = cells[component["master"]]["size"]
+        px, py = component["placement"][1:3]
+        macros.append(dict(id=key, x=px, y=py, width=width, height=height, fixed=key not in movable))
+    nets = []
+    for nodes in design["nets"].values():
+        keys = sorted({name for name, _ in nodes})
+        if len(keys) >= 2:
+            nets.append(dict(nodes=keys, weight=1))
+    view = dict(core=dict(x=x, y=y, width=right-x, height=top-y), ports=[], macros=macros, nets=nets,
+                min_spacing=contract["spacing_dbu"], grid=contract["grid_dbu"],
+                blockages=[dict(x=a, y=b, width=c-a, height=d-b)
+                            for a, b, c, d in contract["reserved_boxes_dbu"]])
+    actions, count = ranked(view, movable, rule, seed=7, budget=budget)
+    return [("swap_v1" if row["swap"] else "neighbor_v1", batch) for row, batch in actions], count
+
+
+def preview(folder, output, budget=13, tools=TOOLS, *, rule=None):
     require(type(budget) is int and 0 <= budget <= 80, "budget must be 0..80")
     require(tools and all(t in TOOLS for t in tools) and len(set(tools)) == len(tools), "invalid strategy")
     files = {name: folder / name for name in ("contract.json", "cells.lef", "floorplan.def", "baseline.def")}
@@ -197,6 +220,9 @@ def preview(folder, output, budget=13, tools=TOOLS):
     streams = [candidates(snapshot, tool, budget) for tool in tools]
     trials = ((name, batch) for group in zip_longest(*streams)
               for name, batch in zip(tools, group) if batch is not None)
+    if rule is not None:
+        require(tuple(tools) == TOOLS, "rule preview requires both tools")
+        trials, generated = rank_preview(baseline, cells, contract, movable, rule, budget)
     best, selected, winner = before, None, None
     attempts = []
     for name, batch in islice(trials, budget):
@@ -217,6 +243,10 @@ def preview(folder, output, budget=13, tools=TOOLS):
                   inputs=hashes,
                   before_dbu=before, after_dbu=best, attempts=attempts, budget=budget, evaluated=len(attempts),
                   winner=winner, readback=False, native_execution=False)
+    if rule is not None:
+        from macro_agent.common import digest
+        report.update(rule=rule, rule_hash=digest(rule), generated=generated, seed=7,
+                      ranking_proxy="component_centers", acceptance_metric="rectangular_pin_hpwl_dbu")
     require(fingerprints(files) == hashes, "input changed during evaluation")
     output.mkdir(parents=True, exist_ok=False)
     if selected:

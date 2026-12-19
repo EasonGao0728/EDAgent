@@ -1,0 +1,82 @@
+{
+  "schema": "placement_rule_v1",
+  "generator": "offline_enumeration",
+  "seed": 7,
+  "initial": {
+    "when": "always",
+    "use": "mean",
+    "otherwise": "mean"
+  },
+  "proposed": {
+    "when": "fixed_risk",
+    "use": "defer",
+    "otherwise": "pair"
+  },
+  "selected": {
+    "when": "fixed_risk",
+    "use": "defer",
+    "otherwise": "pair"
+  },
+  "selected_hash": "0bd02a8b1da98a979195aa1d840aa19047c7cfa07238982422eee29f6378663a",
+  "source_hash": "163180012fcb6673fec8461e4f21ec0e8c7f37fab62ec332098845b0f12fc13b",
+  "search": {
+    "feedback": {
+      "comparisons": 584,
+      "inversions": 166,
+      "features": {
+        "tight": {
+          "better_only": 6,
+          "worse_only": 7
+        },
+        "fixed_risk": {
+          "better_only": 0,
+          "worse_only": 0
+        },
+        "fanout": {
+          "better_only": 2,
+          "worse_only": 10
+        },
+        "swap": {
+          "better_only": 1,
+          "worse_only": 30
+        },
+        "opposed": {
+          "better_only": 0,
+          "worse_only": 22
+        },
+        "shared": {
+          "better_only": 9,
+          "worse_only": 61
+        },
+        "overshoot": {
+          "better_only": 5,
+          "worse_only": 88
+        }
+      },
+      "illegal": 0,
+      "evaluated": 168,
+      "unsafe": {
+        "tight": 1,
+        "fixed_risk": 1,
+        "fanout": 1,
+        "swap": 0,
+        "opposed": 0,
+        "shared": 0,
+        "overshoot": 0
+      },
+      "probe_evaluated": 336,
+      "failure_count": 1
+    },
+    "searched": 175,
+    "remaining": 46,
+    "uncovered": 0
+  },
+  "generation_evaluations": 972,
+  "cross_design_certified": false,
+  "version": "0.1",
+  "validation": {
+    "accepted": true,
+    "delta": 0.003959498101793806,
+    "comparisons": 54
+  }
+}
