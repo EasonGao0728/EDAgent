@@ -31,8 +31,9 @@ def _neighbors(case):
 class Projection:
     """Cache each single-pin displacement once per parent, even across region pairs."""
 
-    def __init__(self, case, graph):
+    def __init__(self, case, graph, *, accumulate=sum):
         self.graph = graph
+        self.accumulate = accumulate
         self.half = {m["id"]: (m["width"] / 2, m["height"] / 2) for m in case["macros"]}
         self.points = {m["id"]: self.center(m["id"], m["x"], m["y"]) for m in case["macros"]}
         self.points.update({p["id"]: (p["x"], p["y"]) for p in case["ports"]})
@@ -46,8 +47,9 @@ class Projection:
         if move not in self.cache:
             key = move[0]
             old, new = self.points[key], self.center(*move)
-            self.cache[move] = sum(weight * (_distance(old, self.points[b]) - _distance(new, self.points[b]))
-                                   for b, weight in self.graph[key].items())
+            self.cache[move] = self.accumulate(
+                weight * (_distance(old, self.points[b]) - _distance(new, self.points[b]))
+                for b, weight in self.graph[key].items())
         return self.cache[move]
 
     def gain(self, moves):

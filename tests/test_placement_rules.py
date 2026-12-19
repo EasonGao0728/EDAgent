@@ -42,6 +42,7 @@ class RuleTests(unittest.TestCase):
 
     def test_frozen_operator_reproduces_rule_and_rejects_changed_source(self):
         self.assertEqual(load_rule(FROZEN), self.rule)
+        self.assertEqual(read_json(FROZEN)["search"], self.program["search"])
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "tampered.json"
             write_json(path, dict(read_json(FROZEN), source_hash="changed"))

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import inspect
-from math import isfinite
+from math import fsum, isfinite
 from random import Random
 
 from .algorithm_combiner import _build_priority
@@ -39,7 +39,8 @@ def features(case, targets, rng):
     """Compute estimates on the frozen parent. Retain every proposal for host accounting."""
     lookup = {m["id"]: m for m in case["macros"]}
     graph = _neighbors(case)
-    projection = Projection(case, graph)
+    # Python 3.12 changed float sum(). Keep near-ties identical during training and replay.
+    projection = Projection(case, graph, accumulate=fsum)
     centroid = _build_priority(case)
     many = {k for net in case["nets"] if len(net["nodes"]) > 3 for k in net["nodes"]}
     scope = {"grid": case["grid"], "macros": [lookup[k] for k in sorted(targets)]}
@@ -107,7 +108,7 @@ def compile_operator(rule):
     rule = validate_rule(rule)
     helpers = (_neighbor_offsets, candidates, rect_overlap, _distance, _destinations, _neighbors,
                Projection, _build_priority, features, rank)
-    code = "from collections import defaultdict\nfrom math import isfinite\n\n"
+    code = "from collections import defaultdict\nfrom math import fsum, isfinite\n\n"
     code += "\n".join(inspect.getsource(obj) for obj in helpers)
     code += f"""
 def propose_moves(context, budget, rng):
