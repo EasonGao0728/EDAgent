@@ -1,5 +1,7 @@
 # 方向三 V0.1 · 布局候选评分规则的融合与反馈改写
 
+后续版本见 [V0.2 从局部试摆提炼评分规则](LOCAL.md)。`run_rule.py` 现默认使用 V0.2。下列命令显式指定 V0.1，以复现本页记录。
+
 2026 年 12 月 19 日，基于多算法组合与 DEF 预研的 `96ea56f`。本次新增的是决定**先评估哪个动作**的规则。原有移动和交换算子负责产生候选，原有宿主保留最终决定权。
 
 **结论**　在 24 个留出教学布局上，反馈改写使平均线长降幅从简单融合的 16.0950% 提高到 16.2116%。单独的点对距离规则同样达到 16.2116%。改写减少了 3 次非法尝试，均来自同一布局、同一预算下的不同种子。尚未证实改写对线长有普遍优势。
@@ -11,8 +13,8 @@
 在仓库根目录用 Python 3.11+ 运行。每条命令指定新的输出目录，已有目录不会被替换。无需在线账号。
 
 ```console
-python research/placement_rules/run_rule.py --case cases/toy/blocked_channel.json --budget 8 --out runs/rule-demo/toy
-python research/placement_rules/run_rule.py --def-folder research/algorithm_combiner/def_preview --budget 1 --out runs/rule-demo/def
+python research/placement_rules/run_rule.py --rule research/placement_rules/rule-v0.1.json --case cases/toy/blocked_channel.json --budget 8 --out runs/rule-demo/toy
+python research/placement_rules/run_rule.py --rule research/placement_rules/rule-v0.1.json --def-folder research/algorithm_combiner/def_preview --budget 1 --out runs/rule-demo/def
 ```
 
 第一条读取[冻结规则](rule-v0.1.json)，重新编译并核对摘要，输出报告和改善后的教学布局。第二条复用 [V0.5 简化 DEF 回读](../algorithm_combiner/DEF_PREVIEW.md)，排序使用组件中心，接受依据是矩形引脚中心的未加权 HPWL。两种线长的单位和测量范围不同。

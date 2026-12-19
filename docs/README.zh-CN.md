@@ -42,6 +42,8 @@ npm.cmd start
 
 [V0.4 连接分区与邻区联合优化](../research/algorithm_combiner/REGIONS.md)提供跨区网络冲突案例。运行 `python examples/run_algorithm_combiner.py --regional --case cases/toy/coupled_rows.json --region-size 2`，或在工作台用 `mode=regional`。每个动作按整图合法性与线长验收。
 
+[方向三 V0.2 局部试摆与规则提炼](../research/placement_rules/LOCAL.md)在相同预算下比较冻结规则、随机搜索和三轮反馈改写。运行 `python research/placement_rules/run_rule.py --case cases/toy/blocked_channel.json --budget 8 --out runs/rule-demo-v02` 可离线试用。输出目录须为新路径。
+
 ## 工具测评（建议性）
 
 评测子 agent 度量生成算法工具的**质量、效率与代价**，输出建议性报告（run 目录下的 `tool-evaluation.json` / `.md`）。它不改变交付与验收：验收权始终在宿主评估器，LLM 判断也会被宿主规则钳制。

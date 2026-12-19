@@ -9,27 +9,27 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from macro_agent.adapters.toy import load_case
-from macro_agent.common import digest, read_json, write_json
-from macro_agent.placement_rules import compile_operator, validate_rule
+from macro_agent.common import read_json, write_json
+from macro_agent.placement_rules import compile_operator
+from macro_agent.rule_agent import selected_rule
 from macro_agent.rule_evolution import trial
 from research.algorithm_combiner.def_candidate import preview
 
 FROZEN = Path(__file__).with_name("rule-v0.1.json")
+LOCAL = Path(__file__).with_name("rule-v0.2.json")
 
 
 def load_rule(path):
     program = read_json(path)
-    rule = validate_rule(program["selected"])
-    if (program["schema"] != "placement_rule_v1" or program["version"] != "0.1"
-            or program["selected_hash"] != digest(rule) or program["source_hash"] != compile_operator(rule)[1]
-            or rule != (program["proposed"] if program["validation"]["accepted"] else program["initial"])):
+    rule = selected_rule(program)
+    if "version" not in program or program.get("source_hash") != compile_operator(rule)[1]:
         raise ValueError("incompatible rule or operator revision")
     return rule
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rule", type=Path, default=FROZEN)
+    parser.add_argument("--rule", type=Path, default=LOCAL, help="frozen V0.1 or V0.2 recipe (default V0.2)")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--budget", type=int, default=8, choices=range(9))
     group = parser.add_mutually_exclusive_group(required=True)

@@ -27,6 +27,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_regional_gain.py -v
       - run: python -m unittest discover -s tests -p test_def_candidate.py -v
       - run: python -m unittest discover -s tests -p test_placement_rules.py -v
+      - run: python -m unittest discover -s tests -p test_rule_distillation.py -v
       - run: python -m unittest discover -s tests -p test_combiner_host.py -v
       - run: python -m unittest discover -s tests -p test_catalog_qualification.py -v
       - run: python -m unittest discover -s tests -p test_case_admission_budget.py -v

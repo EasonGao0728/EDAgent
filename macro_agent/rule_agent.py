@@ -1,10 +1,11 @@
 """Placement-specific rule proposals and the handoff to the existing Algorithm Agent."""
 from copy import deepcopy
+from math import isfinite
 from pathlib import Path
 
 from . import algorithm_agent as agent
 from .common import digest, read_json, write_json
-from .placement_rules import RULE_SCHEMA, compile_operator, validate_rule
+from .placement_rules import RULE_SCHEMA, compile_operator, validate_rule, validate_scoring
 
 SYSTEM = """Return one scoring rule for frozen macro candidate actions. Output only the requested JSON.
 Use when=always with identical branches for a constant, or different branches for a conditional.
@@ -65,6 +66,35 @@ class ModelProposer:
         write_json(self.path, dict(system=SYSTEM, schema=RULE_SCHEMA, calls=self.calls))
 
 
+def selected_rule(program):
+    """Check the recipe before either direct use or staging. No source is read from it."""
+    initial = validate_rule(program["initial"])
+    proposal = validate_scoring(program["proposed"])
+    validation = program["validation"]
+    accepted = validation["accepted"]
+    if program["schema"] == "placement_rule_v2":
+        if "rows" in validation:
+            failures = [sum(r["failures"][i] for r in validation["rows"]) for i in (0, 1)]
+        else:
+            failures = validation["illegal"]
+        delta = validation["delta"]
+        if (program["version"] != "0.2" or "move" not in proposal
+                or program["cross_design_certified"] is not False
+                or type(delta) not in (int, float) or not isfinite(delta)
+                or type(failures) is not list or len(failures) != 2
+                or any(type(n) is not int or n < 0 for n in failures)
+                or accepted != (delta > 1e-12 and failures[1] <= failures[0])):
+            raise ValueError("invalid local rule package")
+    elif (program["schema"] != "placement_rule_v1" or program.get("version", "0.1") != "0.1"
+          or "move" in proposal):
+        raise ValueError("unsupported rule version")
+    rule = validate_scoring(program["selected"])
+    if (type(accepted) is not bool or rule != (proposal if accepted else initial)
+            or program["selected_hash"] != digest(rule)):
+        raise ValueError("invalid rule selection")
+    return rule
+
+
 def stage_rule(run, request_id, program):
     """Compile a data-only program for a fresh ToolRequest. Validation remains host-owned."""
     directory = agent.job_path(run, request_id)
@@ -75,10 +105,7 @@ def stage_rule(run, request_id, program):
         raise ValueError("request or snapshot mismatch")
     if job["status"] != "requested" or job["code_attempts"] or job["model_calls"]:
         raise ValueError("fresh request required")
-    rule = validate_rule(program["selected"])
-    if (program["schema"] != "placement_rule_v1" or program["selected_hash"] != digest(rule)
-            or rule != (program["proposed"] if program["validation"]["accepted"] else program["initial"])):
-        raise ValueError("invalid rule selection")
+    rule = selected_rule(program)
     operator, sha = compile_operator(rule)
     if "source_hash" in program and program["source_hash"] != sha:
         raise ValueError("operator source mismatch")

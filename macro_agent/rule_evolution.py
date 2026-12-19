@@ -10,7 +10,7 @@ from .adapters.toy import validate_case
 from .common import digest
 from .evaluator import evaluate
 from .geometry import hpwl
-from .placement_rules import FIELDS, PREDICATES, constant, rank, ranked, validate_rule
+from .placement_rules import FIELDS, PREDICATES, constant, rank, ranked, validate_rule, validate_scoring
 
 
 def trial(case, rule, budget=8, seed=7, targets=None):
@@ -38,7 +38,7 @@ def trial(case, rule, budget=8, seed=7, targets=None):
             outcome["error"] = receipt["error"]
         records.append(outcome)
     return selected, dict(case=parent["case_id"], parent=digest(parent), targets=scope,
-                          rule=validate_rule(rule), rule_hash=digest(rule), budget=budget, seed=seed,
+                          rule=validate_scoring(rule), rule_hash=digest(rule), budget=budget, seed=seed,
                           generated=generated, evaluated=len(records), records=records, state_id=digest(selected),
                           before=before, after=best, gain=(before - best) / before if before else 0.0,
                           elapsed_seconds=perf_counter() - start)

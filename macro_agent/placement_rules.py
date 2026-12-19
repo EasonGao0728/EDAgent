@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import inspect
+from collections import defaultdict
 from math import fsum, isfinite
 from random import Random
 
@@ -33,6 +34,18 @@ def validate_rule(rule):
 
 def constant(score):
     return validate_rule(dict(when="always", use=score, otherwise=score))
+
+
+ACTION_CLASSES = ("move", "swap", "shared")
+
+
+def validate_scoring(rule):
+    """The original model protocol stays restricted to validate_rule's enums."""
+    if type(rule) is not dict or set(rule) != set(ACTION_CLASSES):
+        return validate_rule(rule)
+    if any(type(value) is not int or not 0 <= value <= 4 for value in rule.values()):
+        raise ValueError("expected integer interval weights in 0..4")
+    return {key: rule[key] for key in ACTION_CLASSES}
 
 
 def features(case, targets, rng):
@@ -85,8 +98,69 @@ def rank(rule, row):
     return name == "defer", -value, row["tie"]
 
 
+def _peer_intervals(case):
+    """Index frozen peer ranges once. A joint exchange is not two independent pulls."""
+    points = {m["id"]: (m["x"] + m["width"] / 2, m["y"] + m["height"] / 2)
+              for m in case["macros"]}
+    points.update({p["id"]: (p["x"], p["y"]) for p in case["ports"]})
+    ranges = defaultdict(list)
+    for net in case["nets"]:
+        nodes = frozenset(net["nodes"])
+        for key in net["nodes"]:
+            xs, ys = zip(*(points[k] for k in nodes if k != key))
+            ranges[key].append((nodes, net["weight"], min(xs), max(xs), min(ys), max(ys)))
+
+    def estimate(keys, boxes):
+        moved = {k for k, _, _ in keys}
+        terms = []
+        for key, x, y in keys:
+            a, b = points[key]
+            u, v = x + boxes[key]["width"] / 2, y + boxes[key]["height"] / 2
+            for nodes, weight, left, right, bottom, top in ranges[key]:
+                if len(moved) == 2 and moved <= nodes:
+                    # Approximate a shared net as unchanged. Unequal macro sizes
+                    # can make this wrong, so the host still measures every trial.
+                    continue
+                old = max(left - a, a - right, 0) + max(bottom - b, b - top, 0)
+                new = max(left - u, u - right, 0) + max(bottom - v, v - top, 0)
+                terms.append(weight * (old - new))
+        return fsum(terms)
+    return estimate
+
+
+def local_features(case, targets, rng):
+    estimate = _peer_intervals(case)
+    boxes = {m["id"]: m for m in case["macros"]}
+    core, gap = case["core"], case["min_spacing"]
+    for row, batch in features(case, targets, rng):
+        keys = _destinations(batch)
+        moved = {k for k, _, _ in keys}
+        placed = []
+        conflict = row["fixed_risk"]
+        for key, x, y in keys:
+            box = dict(boxes[key], x=x, y=y)
+            # Both old locations are vacated before either destination is checked.
+            if (x < core["x"] or y < core["y"] or x + box["width"] > core["x"] + core["width"]
+                    or y + box["height"] > core["y"] + core["height"]
+                    or any(k not in moved and rect_overlap(box, other, gap) for k, other in boxes.items())
+                    or any(rect_overlap(box, other, gap) for other in placed)):
+                conflict = True
+            placed.append(box)
+        action = "shared" if row["shared"] else "swap" if row["swap"] else "move"
+        interval = estimate(keys, boxes)
+        if not isfinite(interval):
+            raise ValueError("nonfinite interval estimate")
+        yield dict(row, action=action, interval=interval, conflict=conflict), batch
+
+
+def local_rank(rule, row):
+    fraction = rule[row["action"]] / 4
+    value = (1 - fraction) * row["pair"] + fraction * row["interval"]
+    return row["conflict"], -value, row["tie"]
+
+
 def ranked(case, targets, rule, seed, budget):
-    rule = validate_rule(rule)
+    rule = validate_scoring(rule)
     if type(budget) is not int or not 0 <= budget <= 8 or type(seed) is not int:
         raise ValueError("expected integer seed and budget in 0..8")
     movable = {m["id"] for m in case["macros"] if not m["fixed"]}
@@ -94,8 +168,9 @@ def ranked(case, targets, rule, seed, budget):
         raise ValueError("invalid target scope")
     if not budget:
         return [], 0
-    rows = list(features(case, targets, Random(seed)))
-    rows.sort(key=lambda item: rank(rule, item[0]))
+    extract, score = (local_features, local_rank) if "move" in rule else (features, rank)
+    rows = list(extract(case, targets, Random(seed)))
+    rows.sort(key=lambda item: score(rule, item[0]))
     return rows[:budget], len(rows)
 
 
@@ -105,9 +180,14 @@ def compile_operator(rule):
     Never execute this text in the host. Algorithm Agent runs the operator only in
     its existing AppContainer. The model can supply three enum values, no source.
     """
-    rule = validate_rule(rule)
+    rule = validate_scoring(rule)
     helpers = (_neighbor_offsets, candidates, rect_overlap, _distance, _destinations, _neighbors,
-               Projection, _build_priority, features, rank)
+               Projection, _build_priority, features)
+    extract, score = features, rank
+    if "move" in rule:
+        helpers += (_peer_intervals, local_features)
+        extract, score = local_features, local_rank
+    helpers += (score,)
     code = "from collections import defaultdict\nfrom math import fsum, isfinite\n\n"
     code += "\n".join(inspect.getsource(obj) for obj in helpers)
     code += f"""
@@ -115,8 +195,8 @@ def propose_moves(context, budget, rng):
     rule = {rule!r}
     case = context.summary()
     case.update(macros=context.macros(), nets=context.nets(), ports=context.ports())
-    rows = list(features(case, budget['target_macro_ids'], rng))
-    rows.sort(key=lambda item: rank(rule, item[0]))
+    rows = list({extract.__name__}(case, budget['target_macro_ids'], rng))
+    rows.sort(key=lambda item: {score.__name__}(rule, item[0]))
     return [batch for _, batch in rows[:budget['max_candidates']]]
 """
     result = {"source": code, "description": "Frozen placement scoring rule " + digest(rule)}

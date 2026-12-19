@@ -2,6 +2,7 @@
 import argparse
 import csv
 import gzip
+from io import StringIO
 from itertools import product
 import json
 from pathlib import Path
@@ -72,9 +73,12 @@ def matrix():
 
 
 def experiment(out, program):
-    methods = configurations(program)
+    run_matrix(out, configurations(program), matrix())
+
+
+def run_matrix(out, methods, groups):
     with gzip.open(out / "reports.jsonl.gz", "wt", encoding="utf-8", compresslevel=2) as stream:
-        for case, cap, seed in matrix():
+        for case, cap, seed in groups:
             for label, rule in methods.items():
                 _, r = trial(case, rule, cap, seed)
                 stream.write(json.dumps([label, r], separators=(",", ":"), allow_nan=False) + "\n")
@@ -139,7 +143,10 @@ def verify(out):
         require(program[field] == expected[field], "incorrect feedback or selection")
     require(program["generation_evaluations"] == sum(r["evaluated"] for r in
             expected["training"] + expected["controls"] + expected["validation"]["rows"]), "bad development cost")
-    methods = configurations(program)
+    verify_matrix(out, configurations(program), matrix(), program)
+
+
+def verify_matrix(out, methods, groups, program, *, check_summary=False):
     with TemporaryDirectory(dir=out) as tmp:
         for name, rule in {**methods, "original": None}.items():
             folder = out / ("def-" + name)
@@ -151,7 +158,7 @@ def verify(out):
                         "DEF readback mismatch")
     rows = []
     with gzip.open(out / "reports.jsonl.gz", "rt", encoding="utf-8") as stream:
-        for case, cap, seed in matrix():
+        for case, cap, seed in groups:
             row = dict(case=case["case_id"], budget=cap, seed=seed, initial_hpwl=hpwl(case))
             for label, rule in methods.items():
                 key, r = loads(stream.readline())
@@ -163,18 +170,25 @@ def verify(out):
                 row[label + "_ms"] = 1000 * r["elapsed_seconds"]
             rows.append(row)
         require(not stream.read().strip(), "unexpected trials")
-    with (out / "summary.csv").open("w", encoding="utf-8", newline="") as stream:
+    with StringIO(newline="") as stream:
         fields = [k for k in rows[0] if not k.endswith("_ms")]
         writer = csv.DictWriter(stream, fields, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+        summary = stream.getvalue()
+    path = out / "summary.csv"
+    if check_summary:
+        require(path.read_text(encoding="utf-8") == summary, "summary mismatch")
+    else:
+        path.write_text(summary, encoding="utf-8", newline="\n")
     print("Selected", program["selected"], "validation", program["validation"]["accepted"])
     print("Generation evaluations", program["generation_evaluations"], "seconds", round(program["generation_seconds"], 3))
     print("Verified", len(rows), "groups", sum(r[k + "_used"] for r in rows for k in methods), "host trials")
     print("Mean gain % by cap and overall, median ms, illegal, selected W/T/L")
+    budgets = sorted({row["budget"] for row in rows})
     for k in methods:
         gain = [mean(100 * (1 - r[k] / r["initial_hpwl"]) for r in rows if b in (None, r["budget"]))
-                for b in (*BUDGETS, None)]
+                for b in (*budgets, None)]
         diff = [r[k] - r["selected"] for r in rows]
         print(k, *[round(x, 4) for x in gain], round(median(r[k + "_ms"] for r in rows), 3),
               sum(r[k + "_illegal"] for r in rows), sum(v > 0 for v in diff), diff.count(0), sum(v < 0 for v in diff))
