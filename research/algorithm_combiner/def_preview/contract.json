@@ -1,0 +1,9 @@
+{
+  "design": "two_blocks",
+  "units": 1000,
+  "core_area_microns": [3, 3, 97, 57],
+  "macro_placement": {"macros": ["mem_left", "mem_right"]},
+  "grid_dbu": 1000,
+  "spacing_dbu": 1000,
+  "reserved_boxes_dbu": [[30000, 32000, 65000, 46000]]
+}

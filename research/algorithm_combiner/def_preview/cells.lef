@@ -1,0 +1,36 @@
+VERSION 5.8 ;
+UNITS
+  DATABASE MICRONS 1000 ;
+END UNITS
+MACRO memory
+  CLASS BLOCK ;
+  ORIGIN 0 0 ;
+  SIZE 12 BY 10 ;
+  PIN D
+    DIRECTION INOUT ;
+    PORT
+      LAYER M1 ;
+      RECT 1 2 2 3 ;
+    END
+  END D
+  PIN Q
+    DIRECTION INOUT ;
+    PORT
+      LAYER M1 ;
+      RECT 10 7 11 8 ;
+    END
+  END Q
+END memory
+MACRO anchor
+  CLASS CORE ;
+  ORIGIN 0 0 ;
+  SIZE 4 BY 4 ;
+  PIN A
+    DIRECTION INOUT ;
+    PORT
+      LAYER M1 ;
+      RECT 1 1 2 2 ;
+    END
+  END A
+END anchor
+END LIBRARY

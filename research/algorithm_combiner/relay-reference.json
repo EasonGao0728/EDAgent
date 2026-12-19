@@ -1,0 +1,356 @@
+{
+  "runs": [
+    {
+      "version": "0.2",
+      "mode": "relay",
+      "case_id": "connected_groups",
+      "algorithms": [
+        "swap_v1",
+        "neighbor_v1"
+      ],
+      "rounds": 2,
+      "seed": 7,
+      "order": "guided",
+      "total_budget": 40,
+      "evaluated": 40,
+      "unused_budget": 0,
+      "parent_state_id": "2d78257c54382880cb2bee7bdd2e3c93961679008b866450217c6b928106ba55",
+      "state_id": "0104e003dca737c2f3e732ac637bfe8f318cd11c255ed0ebd3b330f3af699b65",
+      "before": {
+        "stage": "toy_macro_center_proxy",
+        "unit": "abstract_units",
+        "weighted_hpwl": 2145.0,
+        "power": null,
+        "wns": null,
+        "tns": null,
+        "routing_overflow": null,
+        "unavailable_reason": "Toy adapter has no standard-cell, routing or timing flow"
+      },
+      "after": {
+        "stage": "toy_macro_center_proxy",
+        "unit": "abstract_units",
+        "weighted_hpwl": 1870.0,
+        "power": null,
+        "wns": null,
+        "tns": null,
+        "routing_overflow": null,
+        "unavailable_reason": "Toy adapter has no standard-cell, routing or timing flow"
+      },
+      "improvement_pct": 12.82051282051282,
+      "accepted_path": [
+        "swap_v1",
+        "neighbor_v1",
+        "swap_v1",
+        "neighbor_v1"
+      ],
+      "stages": [
+        {
+          "round": 1,
+          "algorithm": "swap_v1",
+          "parent_state_id": "2d78257c54382880cb2bee7bdd2e3c93961679008b866450217c6b928106ba55",
+          "state_id": "b485d7684b04977feca6466560b1de9b8f2b473838fbd3bccdacd58685ce3990",
+          "before_weighted_hpwl": 2145.0,
+          "allocated_budget": 10,
+          "remaining_budget": 30,
+          "skipped_prefix": 0,
+          "generated": 10,
+          "evaluated": 10,
+          "legal": 10,
+          "improving": 3,
+          "legal_rate": 1.0,
+          "errors": {},
+          "best_legal_weighted_hpwl": 2037.0,
+          "after_weighted_hpwl": 2037.0,
+          "improvement_pct": 5.034965034965035,
+          "best_moves": [
+            {
+              "macro_id": "d",
+              "x": 30,
+              "y": 75
+            },
+            {
+              "macro_id": "e",
+              "x": 80,
+              "y": 80
+            }
+          ],
+          "best_state_id": "b485d7684b04977feca6466560b1de9b8f2b473838fbd3bccdacd58685ce3990",
+          "accepted": true,
+          "elapsed_seconds": 0.0013002000050619245
+        },
+        {
+          "round": 1,
+          "algorithm": "neighbor_v1",
+          "parent_state_id": "b485d7684b04977feca6466560b1de9b8f2b473838fbd3bccdacd58685ce3990",
+          "state_id": "b3ec867aa2b152117ca4efa13d613495e9816dccc798bda28480a5d970fb729b",
+          "before_weighted_hpwl": 2037.0,
+          "allocated_budget": 10,
+          "remaining_budget": 20,
+          "skipped_prefix": 0,
+          "generated": 30,
+          "evaluated": 10,
+          "legal": 10,
+          "improving": 8,
+          "legal_rate": 1.0,
+          "errors": {},
+          "best_legal_weighted_hpwl": 1945.0,
+          "after_weighted_hpwl": 1945.0,
+          "improvement_pct": 4.516445753559156,
+          "best_moves": [
+            {
+              "macro_id": "a",
+              "x": 13,
+              "y": 15
+            }
+          ],
+          "best_state_id": "b3ec867aa2b152117ca4efa13d613495e9816dccc798bda28480a5d970fb729b",
+          "accepted": true,
+          "elapsed_seconds": 0.0012003000010736287
+        },
+        {
+          "round": 2,
+          "algorithm": "swap_v1",
+          "parent_state_id": "b3ec867aa2b152117ca4efa13d613495e9816dccc798bda28480a5d970fb729b",
+          "state_id": "01a5bec1089dd242cfe6e772fcbb679bf89d7c251ea6dde387f8d6c9c2e627da",
+          "before_weighted_hpwl": 1945.0,
+          "allocated_budget": 10,
+          "remaining_budget": 10,
+          "skipped_prefix": 0,
+          "generated": 10,
+          "evaluated": 10,
+          "legal": 10,
+          "improving": 1,
+          "legal_rate": 1.0,
+          "errors": {},
+          "best_legal_weighted_hpwl": 1935.0,
+          "after_weighted_hpwl": 1935.0,
+          "improvement_pct": 0.5141388174807198,
+          "best_moves": [
+            {
+              "macro_id": "c",
+              "x": 30,
+              "y": 75
+            },
+            {
+              "macro_id": "d",
+              "x": 10,
+              "y": 80
+            }
+          ],
+          "best_state_id": "01a5bec1089dd242cfe6e772fcbb679bf89d7c251ea6dde387f8d6c9c2e627da",
+          "accepted": true,
+          "elapsed_seconds": 0.0011987999896518886
+        },
+        {
+          "round": 2,
+          "algorithm": "neighbor_v1",
+          "parent_state_id": "01a5bec1089dd242cfe6e772fcbb679bf89d7c251ea6dde387f8d6c9c2e627da",
+          "state_id": "0104e003dca737c2f3e732ac637bfe8f318cd11c255ed0ebd3b330f3af699b65",
+          "before_weighted_hpwl": 1935.0,
+          "allocated_budget": 10,
+          "remaining_budget": 0,
+          "skipped_prefix": 0,
+          "generated": 30,
+          "evaluated": 10,
+          "legal": 10,
+          "improving": 8,
+          "legal_rate": 1.0,
+          "errors": {},
+          "best_legal_weighted_hpwl": 1870.0,
+          "after_weighted_hpwl": 1870.0,
+          "improvement_pct": 3.359173126614987,
+          "best_moves": [
+            {
+              "macro_id": "a",
+              "x": 18,
+              "y": 15
+            }
+          ],
+          "best_state_id": "0104e003dca737c2f3e732ac637bfe8f318cd11c255ed0ebd3b330f3af699b65",
+          "accepted": true,
+          "elapsed_seconds": 0.0012746999855153263
+        }
+      ],
+      "stop_reason": "evaluation_budget",
+      "elapsed_seconds": 0.005265399988275021
+    },
+    {
+      "version": "0.2",
+      "mode": "relay",
+      "case_id": "blocked_channel",
+      "algorithms": [
+        "swap_v1",
+        "neighbor_v1"
+      ],
+      "rounds": 2,
+      "seed": 7,
+      "order": "guided",
+      "total_budget": 40,
+      "evaluated": 40,
+      "unused_budget": 0,
+      "parent_state_id": "7f9988ba13966d482f7e2cbe0a7591944800becdbae03524b70a3570af1e5202",
+      "state_id": "ee9ed464754f71ed093145c4d3af102d0bc0900f5f29325b0b2e3dd74cfc2e1f",
+      "before": {
+        "stage": "toy_macro_center_proxy",
+        "unit": "abstract_units",
+        "weighted_hpwl": 1157.0,
+        "power": null,
+        "wns": null,
+        "tns": null,
+        "routing_overflow": null,
+        "unavailable_reason": "Toy adapter has no standard-cell, routing or timing flow"
+      },
+      "after": {
+        "stage": "toy_macro_center_proxy",
+        "unit": "abstract_units",
+        "weighted_hpwl": 928.0,
+        "power": null,
+        "wns": null,
+        "tns": null,
+        "routing_overflow": null,
+        "unavailable_reason": "Toy adapter has no standard-cell, routing or timing flow"
+      },
+      "improvement_pct": 19.79256698357822,
+      "accepted_path": [
+        "swap_v1",
+        "neighbor_v1",
+        "swap_v1",
+        "neighbor_v1"
+      ],
+      "stages": [
+        {
+          "round": 1,
+          "algorithm": "swap_v1",
+          "parent_state_id": "7f9988ba13966d482f7e2cbe0a7591944800becdbae03524b70a3570af1e5202",
+          "state_id": "4e294270affec485a481755be3658483b760023d6287a7c38353201a05d9da6e",
+          "before_weighted_hpwl": 1157.0,
+          "allocated_budget": 6,
+          "remaining_budget": 34,
+          "skipped_prefix": 0,
+          "generated": 6,
+          "evaluated": 6,
+          "legal": 6,
+          "improving": 3,
+          "legal_rate": 1.0,
+          "errors": {},
+          "best_legal_weighted_hpwl": 1108.0,
+          "after_weighted_hpwl": 1108.0,
+          "improvement_pct": 4.235090751944685,
+          "best_moves": [
+            {
+              "macro_id": "large",
+              "x": 25,
+              "y": 60
+            },
+            {
+              "macro_id": "small_2",
+              "x": 70,
+              "y": 50
+            }
+          ],
+          "best_state_id": "4e294270affec485a481755be3658483b760023d6287a7c38353201a05d9da6e",
+          "accepted": true,
+          "elapsed_seconds": 0.0007037999457679689
+        },
+        {
+          "round": 1,
+          "algorithm": "neighbor_v1",
+          "parent_state_id": "4e294270affec485a481755be3658483b760023d6287a7c38353201a05d9da6e",
+          "state_id": "a7cf98fbdb9640b1e99da339201ff51ae362d9cc9964a0ee3e9aabfd3c873510",
+          "before_weighted_hpwl": 1108.0,
+          "allocated_budget": 14,
+          "remaining_budget": 20,
+          "skipped_prefix": 0,
+          "generated": 24,
+          "evaluated": 14,
+          "legal": 13,
+          "improving": 8,
+          "legal_rate": 0.9285714285714286,
+          "errors": {
+            "outside core: large": 1
+          },
+          "best_legal_weighted_hpwl": 1058.0,
+          "after_weighted_hpwl": 1058.0,
+          "improvement_pct": 4.512635379061372,
+          "best_moves": [
+            {
+              "macro_id": "large",
+              "x": 30,
+              "y": 60
+            }
+          ],
+          "best_state_id": "a7cf98fbdb9640b1e99da339201ff51ae362d9cc9964a0ee3e9aabfd3c873510",
+          "accepted": true,
+          "elapsed_seconds": 0.0013881000340916216
+        },
+        {
+          "round": 2,
+          "algorithm": "swap_v1",
+          "parent_state_id": "a7cf98fbdb9640b1e99da339201ff51ae362d9cc9964a0ee3e9aabfd3c873510",
+          "state_id": "e64466c36b4a33949196ba9584959af37d86183715bd197ef27f569d1ca7faa7",
+          "before_weighted_hpwl": 1058.0,
+          "allocated_budget": 6,
+          "remaining_budget": 14,
+          "skipped_prefix": 0,
+          "generated": 6,
+          "evaluated": 6,
+          "legal": 6,
+          "improving": 1,
+          "legal_rate": 1.0,
+          "errors": {},
+          "best_legal_weighted_hpwl": 978.0,
+          "after_weighted_hpwl": 978.0,
+          "improvement_pct": 7.561436672967864,
+          "best_moves": [
+            {
+              "macro_id": "small_1",
+              "x": 70,
+              "y": 50
+            },
+            {
+              "macro_id": "small_2",
+              "x": 70,
+              "y": 8
+            }
+          ],
+          "best_state_id": "e64466c36b4a33949196ba9584959af37d86183715bd197ef27f569d1ca7faa7",
+          "accepted": true,
+          "elapsed_seconds": 0.0006212000153027475
+        },
+        {
+          "round": 2,
+          "algorithm": "neighbor_v1",
+          "parent_state_id": "e64466c36b4a33949196ba9584959af37d86183715bd197ef27f569d1ca7faa7",
+          "state_id": "ee9ed464754f71ed093145c4d3af102d0bc0900f5f29325b0b2e3dd74cfc2e1f",
+          "before_weighted_hpwl": 978.0,
+          "allocated_budget": 14,
+          "remaining_budget": 0,
+          "skipped_prefix": 0,
+          "generated": 24,
+          "evaluated": 14,
+          "legal": 13,
+          "improving": 5,
+          "legal_rate": 0.9285714285714286,
+          "errors": {
+            "outside core: large": 1
+          },
+          "best_legal_weighted_hpwl": 928.0,
+          "after_weighted_hpwl": 928.0,
+          "improvement_pct": 5.112474437627812,
+          "best_moves": [
+            {
+              "macro_id": "large",
+              "x": 35,
+              "y": 60
+            }
+          ],
+          "best_state_id": "ee9ed464754f71ed093145c4d3af102d0bc0900f5f29325b0b2e3dd74cfc2e1f",
+          "accepted": true,
+          "elapsed_seconds": 0.001332899963017553
+        }
+      ],
+      "stop_reason": "evaluation_budget",
+      "elapsed_seconds": 0.004214800021145493
+    }
+  ]
+}

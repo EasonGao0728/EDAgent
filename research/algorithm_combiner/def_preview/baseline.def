@@ -1,0 +1,16 @@
+VERSION 5.8 ;
+DESIGN two_blocks ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 100000 60000 ) ;
+COMPONENTS 4 ;
+- mem_left memory + PLACED ( 15000 20000 ) N ;
+- mem_right memory + PLACED ( 70000 20000 ) N ;
+- west anchor + FIXED ( 5000 18000 ) N ;
+- east anchor + FIXED ( 89000 28000 ) N ;
+END COMPONENTS
+NETS 3 ;
+- near_east ( mem_left Q ) ( east A ) ;
+- near_west ( mem_right D ) ( west A ) ;
+- bridge ( mem_left D ) ( mem_right Q ) ;
+END NETS
+END DESIGN

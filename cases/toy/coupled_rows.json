@@ -1,0 +1,24 @@
+{
+  "adapter": "toy",
+  "case_id": "coupled_rows",
+  "description": "Two tightly spaced pairs with an inter-region net. Horizontal pulls conflict until both endpoints move together.",
+  "units": "abstract_units",
+  "core": {"x": 0, "y": 0, "width": 120, "height": 100},
+  "grid": 1,
+  "min_spacing": 2,
+  "macros": [
+    {"id": "a", "x": 20, "y": 20, "width": 8, "height": 8},
+    {"id": "b", "x": 20, "y": 30, "width": 8, "height": 8},
+    {"id": "c", "x": 20, "y": 68, "width": 8, "height": 8},
+    {"id": "d", "x": 20, "y": 78, "width": 8, "height": 8}
+  ],
+  "ports": [{"id": "east_a", "x": 100, "y": 24}, {"id": "east_c", "x": 100, "y": 72}],
+  "blockages": [],
+  "nets": [
+    {"id": "upper", "nodes": ["a", "b"], "weight": 12},
+    {"id": "lower", "nodes": ["c", "d"], "weight": 12},
+    {"id": "bridge", "nodes": ["a", "c"], "weight": 10},
+    {"id": "pull_a", "nodes": ["a", "east_a"], "weight": 18},
+    {"id": "pull_c", "nodes": ["c", "east_c"], "weight": 18}
+  ]
+}

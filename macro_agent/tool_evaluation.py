@@ -25,6 +25,18 @@ LIMITATIONS = ("Snapshot proxy metrics only: macro-center HPWL on the request sn
                "Advisory report; acceptance stays with the host evaluator.")
 
 
+def _replace_report(source, target):
+    """Keep the atomic rename when a concurrent Windows refresh holds the target."""
+    for attempt in range(5):
+        try:
+            source.replace(target)
+            return
+        except PermissionError as exc:
+            if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 4:
+                raise
+            time.sleep(0.005 * 2**attempt)
+
+
 def _numbered(directory, pattern):
     files = []
     for path in directory.glob(pattern):
@@ -300,7 +312,7 @@ def evaluate_run(run):
         ):
             file = Path(tmp) / name
             file.write_text(content, encoding="utf-8")
-            file.replace(run / name)
+            _replace_report(file, run / name)
     return report
 
 
