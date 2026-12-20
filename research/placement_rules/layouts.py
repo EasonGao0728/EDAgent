@@ -56,3 +56,15 @@ def local_development():
 def local_holdout():
     return [packed("local_test", n, f, i)
             for n, f, i in product((8, 14, 20), ("fan", "cycle", "tree", "mixed"), (1, 2))]
+
+
+def shared_development():
+    training, _ = development()
+    validation = [packed("shared_validate", n, f, i)
+                  for n, f, i in product((9, 15, 21), ("fan", "mixed"), (1, 2, 3))]
+    return training, validation
+
+
+def shared_holdout():
+    return [packed("shared_test", n, f, i)
+            for n, f, i in product((8, 14, 20), ("fan", "cycle", "tree", "mixed"), (1, 2, 3, 4))]

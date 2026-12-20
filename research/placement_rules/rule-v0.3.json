@@ -1,0 +1,238 @@
+{
+  "schema": "placement_rule_v3",
+  "version": "0.3",
+  "seed": 7,
+  "initial": {
+    "move": 4,
+    "swap": 4,
+    "shared": 3
+  },
+  "proposed": {
+    "two_pin": 4,
+    "multi_pin": 4
+  },
+  "generator": "prefix_votes",
+  "model_calls": 0,
+  "scores": [
+    {
+      "rule": {
+        "two_pin": 0,
+        "multi_pin": 0
+      },
+      "regret": 8.88000888000888e-05,
+      "error": 0.0011951685295174153
+    },
+    {
+      "rule": {
+        "two_pin": 0,
+        "multi_pin": 1
+      },
+      "regret": 8.88000888000888e-05,
+      "error": 0.0009783029315173102
+    },
+    {
+      "rule": {
+        "two_pin": 0,
+        "multi_pin": 2
+      },
+      "regret": 8.88000888000888e-05,
+      "error": 0.0007614373335172052
+    },
+    {
+      "rule": {
+        "two_pin": 0,
+        "multi_pin": 3
+      },
+      "regret": 8.88000888000888e-05,
+      "error": 0.0005445717355171001
+    },
+    {
+      "rule": {
+        "two_pin": 0,
+        "multi_pin": 4
+      },
+      "regret": 8.88000888000888e-05,
+      "error": 0.00032770613751699506
+    },
+    {
+      "rule": {
+        "two_pin": 1,
+        "multi_pin": 0
+      },
+      "regret": 0.0,
+      "error": 0.0011144889032066296
+    },
+    {
+      "rule": {
+        "two_pin": 1,
+        "multi_pin": 1
+      },
+      "regret": 0.0,
+      "error": 0.0008976233052065246
+    },
+    {
+      "rule": {
+        "two_pin": 1,
+        "multi_pin": 2
+      },
+      "regret": 0.0,
+      "error": 0.0006807577072064194
+    },
+    {
+      "rule": {
+        "two_pin": 1,
+        "multi_pin": 3
+      },
+      "regret": 0.0,
+      "error": 0.00046389210920631444
+    },
+    {
+      "rule": {
+        "two_pin": 1,
+        "multi_pin": 4
+      },
+      "regret": 0.0,
+      "error": 0.0002470265112062093
+    },
+    {
+      "rule": {
+        "two_pin": 2,
+        "multi_pin": 0
+      },
+      "regret": 0.0,
+      "error": 0.0010338092768958438
+    },
+    {
+      "rule": {
+        "two_pin": 2,
+        "multi_pin": 1
+      },
+      "regret": 0.0,
+      "error": 0.0008169436788957389
+    },
+    {
+      "rule": {
+        "two_pin": 2,
+        "multi_pin": 2
+      },
+      "regret": 0.0,
+      "error": 0.0006000780808956337
+    },
+    {
+      "rule": {
+        "two_pin": 2,
+        "multi_pin": 3
+      },
+      "regret": 0.0,
+      "error": 0.0003832124828955287
+    },
+    {
+      "rule": {
+        "two_pin": 2,
+        "multi_pin": 4
+      },
+      "regret": 0.0,
+      "error": 0.00016634688489542362
+    },
+    {
+      "rule": {
+        "two_pin": 3,
+        "multi_pin": 0
+      },
+      "regret": 0.0,
+      "error": 0.0009531296505850582
+    },
+    {
+      "rule": {
+        "two_pin": 3,
+        "multi_pin": 1
+      },
+      "regret": 0.0,
+      "error": 0.0007362640525849531
+    },
+    {
+      "rule": {
+        "two_pin": 3,
+        "multi_pin": 2
+      },
+      "regret": 0.0,
+      "error": 0.000519398454584848
+    },
+    {
+      "rule": {
+        "two_pin": 3,
+        "multi_pin": 3
+      },
+      "regret": 0.0,
+      "error": 0.00030253285658474297
+    },
+    {
+      "rule": {
+        "two_pin": 3,
+        "multi_pin": 4
+      },
+      "regret": 0.0,
+      "error": 8.566725858463787e-05
+    },
+    {
+      "rule": {
+        "two_pin": 4,
+        "multi_pin": 0
+      },
+      "regret": 0.0,
+      "error": 0.0008724500242742725
+    },
+    {
+      "rule": {
+        "two_pin": 4,
+        "multi_pin": 1
+      },
+      "regret": 0.0,
+      "error": 0.0006555844262741674
+    },
+    {
+      "rule": {
+        "two_pin": 4,
+        "multi_pin": 2
+      },
+      "regret": 0.0,
+      "error": 0.0004387188282740623
+    },
+    {
+      "rule": {
+        "two_pin": 4,
+        "multi_pin": 3
+      },
+      "regret": 0.0,
+      "error": 0.00022185323027395723
+    },
+    {
+      "rule": {
+        "two_pin": 4,
+        "multi_pin": 4
+      },
+      "regret": 0.0,
+      "error": 4.987632273852131e-06
+    }
+  ],
+  "validation": {
+    "accepted": true,
+    "delta": 0.0002501486362120359,
+    "interval_delta": 5.4545058517324836e-05,
+    "illegal": [
+      0,
+      0,
+      0
+    ],
+    "comparisons": 72,
+    "evaluated": 432
+  },
+  "selected": {
+    "two_pin": 4,
+    "multi_pin": 4
+  },
+  "selected_hash": "97c102be39a7cef565eecae7375b707e63242ab49ad671517fe45dfd80e71757",
+  "generation_evaluations": 600,
+  "cross_design_certified": false,
+  "source_hash": "1966f5c646176132049bda6a883ed48cc28716cccadcc40cdd650998d86a83a7"
+}

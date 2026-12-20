@@ -11,6 +11,7 @@ from .common import digest
 from .dsh_host import _neighbor_offsets, candidates
 from .geometry import rect_overlap
 from .regional_gain import Projection, _destinations, _distance, _neighbors
+from .shared_nets import _outside, _peer_bounds, shared_features, shared_rank
 from .synthesis import check_code
 
 PREDICATES = ("always", "tight", "fixed_risk", "fanout", "swap", "opposed", "shared", "overshoot")
@@ -37,15 +38,16 @@ def constant(score):
 
 
 ACTION_CLASSES = ("move", "swap", "shared")
+SHARED_FIELDS = ("two_pin", "multi_pin")
 
 
 def validate_scoring(rule):
     """The original model protocol stays restricted to validate_rule's enums."""
-    if type(rule) is not dict or set(rule) != set(ACTION_CLASSES):
+    if type(rule) is not dict or set(rule) not in (set(ACTION_CLASSES), set(SHARED_FIELDS)):
         return validate_rule(rule)
     if any(type(value) is not int or not 0 <= value <= 4 for value in rule.values()):
         raise ValueError("expected integer interval weights in 0..4")
-    return {key: rule[key] for key in ACTION_CLASSES}
+    return {key: rule[key] for key in (ACTION_CLASSES if "move" in rule else SHARED_FIELDS)}
 
 
 def features(case, targets, rng):
@@ -159,6 +161,12 @@ def local_rank(rule, row):
     return row["conflict"], -value, row["tie"]
 
 
+def _kernels(rule):
+    if "two_pin" in rule:
+        return shared_features, shared_rank
+    return (local_features, local_rank) if "move" in rule else (features, rank)
+
+
 def ranked(case, targets, rule, seed, budget):
     rule = validate_scoring(rule)
     if type(budget) is not int or not 0 <= budget <= 8 or type(seed) is not int:
@@ -168,7 +176,7 @@ def ranked(case, targets, rule, seed, budget):
         raise ValueError("invalid target scope")
     if not budget:
         return [], 0
-    extract, score = (local_features, local_rank) if "move" in rule else (features, rank)
+    extract, score = _kernels(rule)
     rows = list(extract(case, targets, Random(seed)))
     rows.sort(key=lambda item: score(rule, item[0]))
     return rows[:budget], len(rows)
@@ -181,12 +189,14 @@ def compile_operator(rule):
     its existing AppContainer. The model can supply three enum values, no source.
     """
     rule = validate_scoring(rule)
-    helpers = (_neighbor_offsets, candidates, rect_overlap, _distance, _destinations, _neighbors,
-               Projection, _build_priority, features)
-    extract, score = features, rank
-    if "move" in rule:
-        helpers += (_peer_intervals, local_features)
-        extract, score = local_features, local_rank
+    extract, score = _kernels(rule)
+    helpers = (_neighbor_offsets, candidates, rect_overlap, _distance)
+    if extract is shared_features:
+        helpers += (_peer_bounds, _outside, shared_features)
+    else:
+        helpers += (_destinations, _neighbors, Projection, _build_priority, features)
+        if extract is local_features:
+            helpers += (_peer_intervals, local_features)
     helpers += (score,)
     code = "from collections import defaultdict\nfrom math import fsum, isfinite\n\n"
     code += "\n".join(inspect.getsource(obj) for obj in helpers)

@@ -17,6 +17,7 @@ from research.algorithm_combiner.def_candidate import preview
 
 FROZEN = Path(__file__).with_name("rule-v0.1.json")
 LOCAL = Path(__file__).with_name("rule-v0.2.json")
+SHARED = Path(__file__).with_name("rule-v0.3.json")
 
 
 def load_rule(path):
@@ -29,7 +30,7 @@ def load_rule(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rule", type=Path, default=LOCAL, help="frozen V0.1 or V0.2 recipe (default V0.2)")
+    parser.add_argument("--rule", type=Path, default=SHARED, help="frozen V0.1 to V0.3 recipe (default V0.3)")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--budget", type=int, default=8, choices=range(9))
     group = parser.add_mutually_exclusive_group(required=True)

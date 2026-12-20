@@ -6,6 +6,7 @@ from pathlib import Path
 from . import algorithm_agent as agent
 from .common import digest, read_json, write_json
 from .placement_rules import RULE_SCHEMA, compile_operator, validate_rule, validate_scoring
+from .rule_calibration import gate_passes
 
 SYSTEM = """Return one scoring rule for frozen macro candidate actions. Output only the requested JSON.
 Use when=always with identical branches for a constant, or different branches for a conditional.
@@ -68,25 +69,33 @@ class ModelProposer:
 
 def selected_rule(program):
     """Check the recipe before either direct use or staging. No source is read from it."""
-    initial = validate_rule(program["initial"])
+    shared = program["schema"] == "placement_rule_v3"
+    initial = validate_scoring(program["initial"]) if shared else validate_rule(program["initial"])
     proposal = validate_scoring(program["proposed"])
     validation = program["validation"]
     accepted = validation["accepted"]
-    if program["schema"] == "placement_rule_v2":
-        if "rows" in validation:
+    if shared or program["schema"] == "placement_rule_v2":
+        if not shared and "rows" in validation:
             failures = [sum(r["failures"][i] for r in validation["rows"]) for i in (0, 1)]
         else:
             failures = validation["illegal"]
         delta = validation["delta"]
-        if (program["version"] != "0.2" or "move" not in proposal
-                or program["cross_design_certified"] is not False
+        if (program["cross_design_certified"] is not False
                 or type(delta) not in (int, float) or not isfinite(delta)
-                or type(failures) is not list or len(failures) != 2
-                or any(type(n) is not int or n < 0 for n in failures)
-                or accepted != (delta > 1e-12 and failures[1] <= failures[0])):
+                or type(failures) is not list or len(failures) != (3 if shared else 2)
+                or any(type(n) is not int or n < 0 for n in failures)):
+            raise ValueError("invalid validation data")
+        if shared:
+            extra = validation["interval_delta"]
+            if (program["version"] != "0.3" or "move" not in initial or "two_pin" not in proposal
+                    or type(extra) not in (int, float) or not isfinite(extra)
+                    or accepted != gate_passes(delta, extra, failures)):
+                raise ValueError("invalid shared-net rule package")
+        elif (program["version"] != "0.2" or "move" not in proposal
+              or accepted != (delta > 1e-12 and failures[1] <= failures[0])):
             raise ValueError("invalid local rule package")
     elif (program["schema"] != "placement_rule_v1" or program.get("version", "0.1") != "0.1"
-          or "move" in proposal):
+          or "when" not in proposal):
         raise ValueError("unsupported rule version")
     rule = validate_scoring(program["selected"])
     if (type(accepted) is not bool or rule != (proposal if accepted else initial)

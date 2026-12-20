@@ -1,5 +1,7 @@
 # 方向三 V0.2 · 从局部试摆提炼布局评分规则
 
+后续版本见 [V0.3 共享网络修正与试摆复用](SHARED.md)。以下命令固定使用 V0.2。
+
 2026 年 12 月 19 日，基于 [V0.1](README.md) 的 `cf41ca0`。本版只改变移动和交换的尝试顺序。宿主仍按冻结快照、合法性与实测收益决定是否保留候选。
 
 **结论**　在 24 个新留出教学布局上，V0.2 将加权宏中心 HPWL 的平均降幅从 V0.1 的 13.8275% 提高到 13.9668%，非法尝试从 9 次降至 0 次。固定区间规则和等预算随机搜索均达到 13.9676%。实验支持新增区间特征和冲突检查的价值，尚未证明三轮反馈优于这两种对照。V0.2 单次运行中位耗时增加约 1.46 毫秒。
@@ -9,11 +11,11 @@
 在仓库根目录使用 Python 3.11 及以上版本。每次生成请指定新的输出目录。无需账号或在线推理。
 
 ```console
-python research/placement_rules/run_rule.py --case cases/toy/blocked_channel.json --budget 8 --out runs/local-demo/toy
-python research/placement_rules/run_rule.py --def-folder research/algorithm_combiner/def_preview --budget 1 --out runs/local-demo/def
+python research/placement_rules/run_rule.py --rule research/placement_rules/rule-v0.2.json --case cases/toy/blocked_channel.json --budget 8 --out runs/local-demo/toy
+python research/placement_rules/run_rule.py --rule research/placement_rules/rule-v0.2.json --def-folder research/algorithm_combiner/def_preview --budget 1 --out runs/local-demo/def
 ```
 
-[入口](run_rule.py)默认加载[冻结规则](rule-v0.2.json)，验证选择结果、规则摘要及重新编译的源码摘要。加 `--rule research/placement_rules/rule-v0.1.json` 可使用旧版。输出包括逐次尝试的 `report.json`，只有合法且严格改善时才另存候选。预算可设为 0 至 8，非法动作同样计费。
+[入口](run_rule.py)加载指定的[冻结规则](rule-v0.2.json)，验证选择结果、规则摘要及重新编译的源码摘要。加 `--rule research/placement_rules/rule-v0.1.json` 可使用旧版。输出包括逐次尝试的 `report.json`，只有合法且严格改善时才另存候选。预算可设为 0 至 8，非法动作同样计费。
 
 ## 学到了什么
 

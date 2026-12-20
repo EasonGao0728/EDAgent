@@ -19,6 +19,14 @@ def trial(case, rule, budget=8, seed=7, targets=None):
     parent = validate_case(case)
     scope = sorted(m["id"] for m in parent["macros"] if not m["fixed"]) if targets is None else list(targets)
     actions, generated = ranked(parent, scope, rule, seed, budget)
+    return _measure(parent, scope, actions, generated, budget, seed, start,
+                    rule=validate_scoring(rule), rule_hash=digest(rule))
+
+
+def _measure(parent, scope, actions, generated, budget, seed, start, **method):
+    """Charge one host evaluation per action, including unsuccessful trials."""
+    if len(actions) > budget:
+        raise ValueError("trial exceeds budget")
     before = best = hpwl(parent)
     if not isfinite(before):
         raise ValueError("non-finite initial score")
@@ -38,7 +46,7 @@ def trial(case, rule, budget=8, seed=7, targets=None):
             outcome["error"] = receipt["error"]
         records.append(outcome)
     return selected, dict(case=parent["case_id"], parent=digest(parent), targets=scope,
-                          rule=validate_scoring(rule), rule_hash=digest(rule), budget=budget, seed=seed,
+                          **method, budget=budget, seed=seed,
                           generated=generated, evaluated=len(records), records=records, state_id=digest(selected),
                           before=before, after=best, gain=(before - best) / before if before else 0.0,
                           elapsed_seconds=perf_counter() - start)

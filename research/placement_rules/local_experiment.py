@@ -24,9 +24,12 @@ DEMOS = ("connected_groups", "blocked_channel")
 
 def freeze(program):
     validation = program["validation"]
-    rows = validation["rows"]
-    gate = dict(accepted=validation["accepted"], delta=validation["delta"], comparisons=len(rows),
-                illegal=[sum(row["failures"][i] for row in rows) for i in (0, 1)])
+    if program["schema"] == "placement_rule_v3":
+        gate = {k: v for k, v in validation.items() if k != "rows"}
+    else:
+        rows = validation["rows"]
+        gate = dict(accepted=validation["accepted"], delta=validation["delta"], comparisons=len(rows),
+                    illegal=[sum(row["failures"][i] for row in rows) for i in (0, 1)])
     return {**{k: v for k, v in program.items() if k not in ("training", "generation_seconds")},
             "validation": gate}
 
@@ -60,14 +63,14 @@ def matrix():
     return product(unseen, BUDGETS, SEEDS)
 
 
-def generate(out):
-    feedback, control = develop()
+def generate(out, build=None, configurations=methods):
+    feedback, control = (build or develop)()
     write_json(out / "program.json", feedback)
     write_json(out / "control.json", control)
     write_json(out / "rule.json", freeze(feedback))
     source, _ = compile_operator(feedback["selected"])
     (out / "operator.py").write_text(source["source"], encoding="utf-8", newline="\n")
-    return methods(feedback, control)
+    return configurations(feedback, control)
 
 
 def reproducible(program):
@@ -79,10 +82,10 @@ def reproducible(program):
     return digest(dict(program, generation_seconds=0, training=data))
 
 
-def verify_development(out):
+def verify_development(out, build=None, configurations=methods):
     feedback = read_json(out / "program.json")
     control = read_json(out / "control.json")
-    for saved, expected in zip((feedback, control), develop(), strict=True):
+    for saved, expected in zip((feedback, control), (build or develop)(), strict=True):
         require(reproducible(saved) == reproducible(expected), "incorrect trials, selection or development cost")
     require(digest(read_json(out / "rule.json")) == digest(freeze(feedback)), "frozen rule mismatch")
     rule = load_rule(out / "rule.json")
@@ -90,7 +93,7 @@ def verify_development(out):
     require(source["source"] == (out / "operator.py").read_text(encoding="utf-8"), "operator mismatch")
     print("Random control", control["selected"], "evaluations", control["generation_evaluations"],
           "seconds", round(control["generation_seconds"], 3))
-    return feedback, methods(feedback, control)
+    return feedback, configurations(feedback, control)
 
 
 def verify_delivery(out, program, name):
@@ -125,8 +128,8 @@ def verify_delivery(out, program, name):
     print("Verified delivery and retest", name, len(records), "candidates each")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def run_study(description, build, configurations, groups):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--out", type=Path, required=True)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--verify-only", action="store_true")
@@ -137,16 +140,20 @@ def main():
         parser.error("sandbox requires a fresh directory below project runs")
     if not args.verify_only:
         out.mkdir(parents=True, exist_ok=False)
-        strategies = generate(out)
-        run_matrix(out, strategies, matrix())
-    program, strategies = verify_development(out)
-    verify_matrix(out, strategies, matrix(), program, check_summary=args.verify_only)
+        strategies = generate(out, build, configurations)
+        run_matrix(out, strategies, groups())
+    program, strategies = verify_development(out, build, configurations)
+    verify_matrix(out, strategies, groups(), program, check_summary=args.verify_only)
     if args.sandbox:
         for name in DEMOS:
             require(sandbox_demo(out, read_json(out / "rule.json"), name), "sandbox validation failed")
     if any((out / name).exists() for name in DEMOS):
         for name in DEMOS:
             verify_delivery(out, program, name)
+
+
+def main():
+    run_study(__doc__, develop, methods, matrix)
 
 
 if __name__ == "__main__":

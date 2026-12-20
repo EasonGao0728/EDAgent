@@ -42,7 +42,7 @@ npm.cmd start
 
 [V0.4 连接分区与邻区联合优化](../research/algorithm_combiner/REGIONS.md)提供跨区网络冲突案例。运行 `python examples/run_algorithm_combiner.py --regional --case cases/toy/coupled_rows.json --region-size 2`，或在工作台用 `mode=regional`。每个动作按整图合法性与线长验收。
 
-[方向三 V0.2 局部试摆与规则提炼](../research/placement_rules/LOCAL.md)在相同预算下比较冻结规则、随机搜索和三轮反馈改写。运行 `python research/placement_rules/run_rule.py --case cases/toy/blocked_channel.json --budget 8 --out runs/rule-demo-v02` 可离线试用。输出目录须为新路径。
+[方向三 V0.3 共享网络修正](../research/placement_rules/SHARED.md)在 [V0.2 局部试摆与规则提炼](../research/placement_rules/LOCAL.md) 的基础上改进了交换排序，并让不同规则复用试摆结果。运行 `python research/placement_rules/run_rule.py --case cases/toy/blocked_channel.json --budget 8 --out runs/rule-demo-v03` 可离线试用。输出目录须为新路径。
 
 ## 工具测评（建议性）
 
