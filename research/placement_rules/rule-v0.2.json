@@ -1,0 +1,229 @@
+{
+  "schema": "placement_rule_v2",
+  "version": "0.2",
+  "seed": 7,
+  "initial": {
+    "when": "fixed_risk",
+    "use": "defer",
+    "otherwise": "pair"
+  },
+  "proposed": {
+    "move": 4,
+    "swap": 4,
+    "shared": 3
+  },
+  "generator": "local_feedback",
+  "model_calls": 0,
+  "rounds": [
+    {
+      "axis": "shared",
+      "feedback": {
+        "unique": 168,
+        "comparisons": 578,
+        "mistakes": 43,
+        "implicated": {
+          "move": 7,
+          "swap": 18,
+          "shared": 30
+        }
+      },
+      "evaluated": 672,
+      "unique": 176,
+      "comparisons": 647,
+      "scores": [
+        {
+          "rule": {
+            "move": 0,
+            "swap": 0,
+            "shared": 0
+          },
+          "mistakes": 71
+        },
+        {
+          "rule": {
+            "move": 0,
+            "swap": 0,
+            "shared": 1
+          },
+          "mistakes": 66
+        },
+        {
+          "rule": {
+            "move": 0,
+            "swap": 0,
+            "shared": 2
+          },
+          "mistakes": 63
+        },
+        {
+          "rule": {
+            "move": 0,
+            "swap": 0,
+            "shared": 3
+          },
+          "mistakes": 53
+        },
+        {
+          "rule": {
+            "move": 0,
+            "swap": 0,
+            "shared": 4
+          },
+          "mistakes": 54
+        }
+      ],
+      "selected": {
+        "move": 0,
+        "swap": 0,
+        "shared": 3
+      },
+      "changed": true
+    },
+    {
+      "axis": "swap",
+      "feedback": {
+        "unique": 176,
+        "comparisons": 647,
+        "mistakes": 53,
+        "implicated": {
+          "move": 18,
+          "swap": 22,
+          "shared": 39
+        }
+      },
+      "evaluated": 672,
+      "unique": 184,
+      "comparisons": 717,
+      "scores": [
+        {
+          "rule": {
+            "move": 0,
+            "swap": 0,
+            "shared": 3
+          },
+          "mistakes": 74
+        },
+        {
+          "rule": {
+            "move": 0,
+            "swap": 1,
+            "shared": 3
+          },
+          "mistakes": 64
+        },
+        {
+          "rule": {
+            "move": 0,
+            "swap": 2,
+            "shared": 3
+          },
+          "mistakes": 52
+        },
+        {
+          "rule": {
+            "move": 0,
+            "swap": 3,
+            "shared": 3
+          },
+          "mistakes": 44
+        },
+        {
+          "rule": {
+            "move": 0,
+            "swap": 4,
+            "shared": 3
+          },
+          "mistakes": 36
+        }
+      ],
+      "selected": {
+        "move": 0,
+        "swap": 4,
+        "shared": 3
+      },
+      "changed": true
+    },
+    {
+      "axis": "move",
+      "feedback": {
+        "unique": 184,
+        "comparisons": 717,
+        "mistakes": 36,
+        "implicated": {
+          "move": 19,
+          "swap": 5,
+          "shared": 28
+        }
+      },
+      "evaluated": 672,
+      "unique": 187,
+      "comparisons": 742,
+      "scores": [
+        {
+          "rule": {
+            "move": 0,
+            "swap": 4,
+            "shared": 3
+          },
+          "mistakes": 42
+        },
+        {
+          "rule": {
+            "move": 1,
+            "swap": 4,
+            "shared": 3
+          },
+          "mistakes": 38
+        },
+        {
+          "rule": {
+            "move": 2,
+            "swap": 4,
+            "shared": 3
+          },
+          "mistakes": 34
+        },
+        {
+          "rule": {
+            "move": 3,
+            "swap": 4,
+            "shared": 3
+          },
+          "mistakes": 30
+        },
+        {
+          "rule": {
+            "move": 4,
+            "swap": 4,
+            "shared": 3
+          },
+          "mistakes": 25
+        }
+      ],
+      "selected": {
+        "move": 4,
+        "swap": 4,
+        "shared": 3
+      },
+      "changed": true
+    }
+  ],
+  "validation": {
+    "accepted": true,
+    "delta": 0.0005764066307194906,
+    "comparisons": 54,
+    "illegal": [
+      1,
+      0
+    ]
+  },
+  "selected": {
+    "move": 4,
+    "swap": 4,
+    "shared": 3
+  },
+  "selected_hash": "a79cf6b096f2379b3811009462a56b42cf1b13a56df222ec4755f291554501da",
+  "generation_evaluations": 2652,
+  "cross_design_certified": false,
+  "source_hash": "88df61fcddc3713e3b73fc982f122a40b9554bf4e7ab7b45110f6681f6ad5e62"
+}

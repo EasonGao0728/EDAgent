@@ -1,0 +1,93 @@
+{
+  "version": "0.4",
+  "driver_hash": "95e11ec49f9f2503defdc0941589fcf68ecaa1ab4647d13bc9e70f59d8135d28",
+  "budgets": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "seeds": [
+    7,
+    19,
+    41
+  ],
+  "methods": {
+    "frozen": {
+      "rule": {
+        "two_pin": 4,
+        "multi_pin": 4
+      },
+      "source_hash": "1966f5c646176132049bda6a883ed48cc28716cccadcc40cdd650998d86a83a7",
+      "width": null,
+      "mode": "frozen"
+    },
+    "v02": {
+      "rule": {
+        "move": 4,
+        "swap": 4,
+        "shared": 3
+      },
+      "source_hash": "88df61fcddc3713e3b73fc982f122a40b9554bf4e7ab7b45110f6681f6ad5e62",
+      "width": 1,
+      "mode": "iterative"
+    },
+    "interval": {
+      "rule": {
+        "move": 4,
+        "swap": 4,
+        "shared": 4
+      },
+      "source_hash": "7535f8991b9fe96506c8fa650935cc7ce7522f373053680ef43bc7c4262c7fab",
+      "width": 1,
+      "mode": "iterative"
+    },
+    "batch2": {
+      "rule": {
+        "two_pin": 4,
+        "multi_pin": 4
+      },
+      "source_hash": "1966f5c646176132049bda6a883ed48cc28716cccadcc40cdd650998d86a83a7",
+      "width": 2,
+      "mode": "iterative"
+    },
+    "selected": {
+      "rule": {
+        "two_pin": 4,
+        "multi_pin": 4
+      },
+      "source_hash": "1966f5c646176132049bda6a883ed48cc28716cccadcc40cdd650998d86a83a7",
+      "width": 1,
+      "mode": "iterative"
+    }
+  },
+  "parents": {
+    "rule_iterative_test_fan_8_1": "c814a28244384ee63475044da9747464d0396ee8bad5979c68c7f99be898c7b5",
+    "rule_iterative_test_fan_8_2": "381b7c1e0bb90e3ec1971665e32cd91a22f46749c6d3f9818c9db972eb1aee3a",
+    "rule_iterative_test_cycle_8_1": "36afc684f3530a36d7e3a1d82d8258f38b670973382ae83d9c1b8fb6db963bbb",
+    "rule_iterative_test_cycle_8_2": "725686b31dead33ee8044f7ac27aa01844858e3f07e63d777af666332080d06b",
+    "rule_iterative_test_tree_8_1": "9f999c7da047d16f44fbfc569a2655b17f35add8ef6bb591c21f383314673938",
+    "rule_iterative_test_tree_8_2": "c5b3275c3364b2857703e966033989f259e4c7632bbfca628ef8e3333af02cc6",
+    "rule_iterative_test_mixed_8_1": "9074f76251a6261de1112cc1acc8e7cc1109a2991395d48c380a0a9e888e71be",
+    "rule_iterative_test_mixed_8_2": "c9a63f4b3e798de50dc1ad5148d70301cd3ce9e5ce933f3fa21fb0551324c47f",
+    "rule_iterative_test_fan_14_1": "3840f3f81453de95027f9d5603f5e2e7da3f05102d1bb0b82a99708d95a38a95",
+    "rule_iterative_test_fan_14_2": "3d6a223f43b1b0585ad746e2f459179d57b263a74bf2d6510da0bf080aa45a51",
+    "rule_iterative_test_cycle_14_1": "93ff8cf55d1c5968098f45a48f1d57712ee84a14fe2f8b9fc4f95f191e69f0eb",
+    "rule_iterative_test_cycle_14_2": "e0a6a49b13d1d1d2327a908b2d845ed912468e450b258ce4ae28836d4b055e42",
+    "rule_iterative_test_tree_14_1": "9a5634024369a2c91e812e662cd512270483b2a6f9b497784e2b10c591ed6e0d",
+    "rule_iterative_test_tree_14_2": "33e632510f69ae00bb98e13acb51e12bb0bccb9f965f3aada481c1c278485d67",
+    "rule_iterative_test_mixed_14_1": "b6627baa0b7c1b2885981c925fcf9ebea5d1a2f7987596849526ec4d9acd9bd4",
+    "rule_iterative_test_mixed_14_2": "0146a12a6abcc4ad1a2cebdf98bc3cbdbd3ff239e7f525b24a199cef85ac8a82",
+    "rule_iterative_test_fan_20_1": "6a90fddfec23b24faff9cf980c5d2152c92866fc2dba1b1077b7e555f7912247",
+    "rule_iterative_test_fan_20_2": "d8a9d9cfde30678896b06a12e8d3edec47854dc3d8f208e1805889eb3e151271",
+    "rule_iterative_test_cycle_20_1": "92d7c29f8866eff993af34bb1e9d56bbcc9d3d25835bc4789fdef4aa02708582",
+    "rule_iterative_test_cycle_20_2": "8508d0339010686f0eb5117dcb2001efac1ceb16f4728763dabcb42b1a8b991a",
+    "rule_iterative_test_tree_20_1": "f09aadd780ff851bde79384c9341759a6c76fcc0a4e5c4e0e4b8ee03426c7d2e",
+    "rule_iterative_test_tree_20_2": "45f6681634e20e13d2fd6728b8be4b82e6ce47d6af40e640258084db6bffca86",
+    "rule_iterative_test_mixed_20_1": "5e4524cb7e846c0b41c017fdc7501db7e8848b34a86d2575339c24a88cdeddad",
+    "rule_iterative_test_mixed_20_2": "92928d23d9bad09b4ec14eb2aaec89b59bfd2101e7568a1838e227dcfbd72758"
+  },
+  "model_calls": 0,
+  "native_execution": false,
+  "cross_design_certified": false
+}

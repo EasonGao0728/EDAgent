@@ -30,6 +30,22 @@ npm.cmd start
 
 「自定义输入案例」会列出映射网表、工艺及单元 LEF、匹配的 Liberty、SDC 和案例元数据要求。完整后端目前按登记输入包验证。
 
+## 本地教学实验
+
+[多算法组合 V0.1 开发记录与复现步骤](../research/algorithm_combiner/README.md)介绍如何用同一份布局比较邻域移动和宏交换。在仓库根目录运行 `python examples/run_algorithm_combiner.py` 即可生成两个教学案例的 JSON 报告。该实验不需要账号或远程执行环境。
+
+[V0.2 固定顺序接力实验](../research/algorithm_combiner/RELAY.md)让下一种算法从上一阶段保留的布局继续优化。运行 `python examples/run_algorithm_combiner.py --compare-relay --rounds 2` 可比较两种先后顺序、独立择优和单算法对照。工作台的教学工具 `mp_combine` 通过 `mode=relay` 启用接力。
+
+[V0.3 自适应调度与消融实验](../research/algorithm_combiner/ADAPTIVE.md)按近期每次评估带来的改善分配移动和交换预算。运行 `python examples/run_algorithm_combiner.py --adaptive --budget 40`，或在独立教学会话中设置 `mp_combine` 的 `mode=adaptive`。默认仍为同起点独立择优。
+
+[V0.3.1 探索预算与验证记录](../research/algorithm_combiner/SCHEDULER.md)检验在连接排序下缩短探索批量的效果。运行 `python examples/run_algorithm_combiner.py --adaptive --policy budget_aware`，原序下自动沿用 V0.3。
+
+[V0.4 连接分区与邻区联合优化](../research/algorithm_combiner/REGIONS.md)提供跨区网络冲突案例。运行 `python examples/run_algorithm_combiner.py --regional --case cases/toy/coupled_rows.json --region-size 2`，或在工作台用 `mode=regional`。每个动作按整图合法性与线长验收。
+
+[方向三 V0.3 共享网络修正](../research/placement_rules/SHARED.md)在 [V0.2 局部试摆与规则提炼](../research/placement_rules/LOCAL.md) 的基础上改进了交换排序，并让不同规则复用试摆结果。运行 `python research/placement_rules/run_rule.py --case cases/toy/blocked_channel.json --budget 8 --out runs/rule-demo-v03` 可离线试用。输出目录须为新路径。
+
+[方向三 V0.4 多步试摆](../research/placement_rules/ITERATIVE.md)将同一条冻结规则用于连续改善。运行 `python research/placement_rules/run_rule.py --mode iterative --case cases/toy/blocked_channel.json --budget 8 --out runs/rule-demo-v04`，查看 8 次总预算内的逐步决策。省略 `--mode iterative` 保留原来的单快照模式。
+
 ## 工具测评（建议性）
 
 评测子 agent 度量生成算法工具的**质量、效率与代价**，输出建议性报告（run 目录下的 `tool-evaluation.json` / `.md`）。它不改变交付与验收：验收权始终在宿主评估器，LLM 判断也会被宿主规则钳制。

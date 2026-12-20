@@ -46,6 +46,16 @@ class QuotaTests(unittest.TestCase):
             self.assertEqual(dict(os.environ),parent)
 
     def test_live_route_fallback_still_checks_account_and_never_uses_cache(self):
+        # Exercise both route orders independently of the developer's local policy.
+        for preferred in (None, 'configured', 'direct'):
+            with self.subTest(preferred=preferred):
+                if preferred is None:
+                    self.policy.pop('preferredRoute', None)
+                else:
+                    self.policy['preferredRoute'] = preferred
+                self.check_route_fallback(preferred or 'configured')
+
+    def check_route_fallback(self, preferred):
         with tempfile.TemporaryDirectory(dir=ROOT/'.cache') as d, \
              patch('macro_agent.quota.time.sleep'), \
              patch('macro_agent.quota.read_limits',side_effect=[ValueError('QUOTA_UNAVAILABLE: transport'),response()]) as read:
@@ -53,7 +63,6 @@ class QuotaTests(unittest.TestCase):
             q=ensure_quota(path)
             self.assertEqual(q['remainingPercent'],39)
             calls=[c.kwargs['direct'] for c in read.call_args_list]
-            preferred=json.loads((ROOT/'dsh/quota-policy.json').read_text())['preferredRoute']
             self.assertEqual(calls,[preferred=='direct',preferred!='direct'])
             self.assertEqual(q['transportRoute'],'configured' if preferred=='direct' else 'direct')
             wrong=response();wrong['accountId']='another-account'

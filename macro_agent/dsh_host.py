@@ -67,13 +67,27 @@ def knowledge(query):
     return {'status': 'matched' if hits else 'no_match', 'hits': hits[:3],
             'truncated': len(hits)>3, 'authority': 'reference_data_only'}
 
+def _neighbor_offsets(step):
+    # Keep the untouched coordinate's type (and thus its digest) on fractional grids.
+    return ((step, 0), (-step, 0), (0, step), (0, -step), (step, step), (-step, -step))
+
+
+def candidate_capacity(tool_id, movable_count):
+    """Proposal counts before legality checks, invariant under translations and swaps."""
+    if tool_id == 'neighbor_v1':
+        return len(_neighbor_offsets(1)) * movable_count
+    if tool_id == 'swap_v1':
+        return movable_count * (movable_count - 1) // 2
+    raise ValueError('unknown fixed tool')
+
+
 def candidates(case, tool_id, cap):
     movable = [m for m in case['macros'] if not m['fixed']]
     count = 0
     if tool_id == 'neighbor_v1':
-        step = case['grid'] * 5
+        offsets = _neighbor_offsets(case['grid'] * 5)
         for m in movable:
-            for dx,dy in [(step,0),(-step,0),(0,step),(0,-step),(step,step),(-step,-step)]:
+            for dx,dy in offsets:
                 if count >= cap: return
                 count += 1
                 yield {'moves': [{'macro_id':m['id'],'x':m['x']+dx,'y':m['y']+dy}]}
@@ -85,6 +99,40 @@ def candidates(case, tool_id, cap):
                 yield {'moves':[{'macro_id':a['id'],'x':b['x'],'y':b['y']},
                                 {'macro_id':b['id'],'x':a['x'],'y':a['y']}]}
     else: raise ValueError('unknown fixed tool')
+
+def _run_combiner(state, action):
+    """Spend the existing toy contract's evaluation budget exactly once."""
+    from .adaptive_scheduler import PUBLIC_POLICIES
+    from .algorithm_combiner import ALGORITHMS, combine
+
+    contract, counts = state['contract'], state['counts']
+    if contract.get('evaluation_stage') != 'toy_macro_center_proxy':
+        raise ValueError('combiner requires a toy placement contract')
+    requested = action.get('total_budget', 40)
+    if type(requested) is not int or requested < 0:
+        raise ValueError('total_budget must be a non-negative integer')
+    available = max(0, contract['max_evaluations'] - counts['evaluations'])
+    cap = min(requested, available, contract['max_internal_trials_per_tool'])
+    policy = action.get('policy', 'adaptive')
+    if policy not in PUBLIC_POLICIES:
+        raise ValueError('unsupported workbench scheduling policy')
+    region_policy = action.get('region_policy', 'interleaved')
+    if region_policy not in ('interleaved', 'gain'):
+        raise ValueError('unsupported workbench regional policy')
+    selected, report = combine(state['case'], action.get('algorithms', ALGORITHMS),
+                               total_budget=cap, seed=action.get('seed', 7),
+                               order=action.get('order', 'guided'), mode=action.get('mode', 'independent'),
+                               rounds=action.get('rounds', 1), policy=policy,
+                               region_size=action.get('region_size'), region_policy=region_policy)
+    counts['evaluations'] += report['evaluated']
+    accepted = report['state_id'] != report['parent_state_id']
+    if accepted:
+        state['case'] = selected
+    return {**report, 'tool_id': 'mp_combine', 'tool_version': '0.4.1',
+            'requested_budget': requested, 'remaining_evaluations': available - report['evaluated'],
+            'accepted': accepted,
+            'stop_reason': 'evaluation_budget' if cap == 0 else report.get('stop_reason')}
+
 
 def act(state, action, action_id, run=None, route=None):
     if action_id in state['receipts']:
@@ -131,6 +179,8 @@ def act(state, action, action_id, run=None, route=None):
         elif name == 'analyze_connectivity':
             from .oss_tools import connectivity
             result = connectivity(case)
+        elif name == 'run_combiner':
+            result = _run_combiner(state, action)
         elif name in ('run_fixed_tool','run_oss_tool'):
             available = state['contract']['max_evaluations']-state['counts']['evaluations']
             cap = min(available, state['contract']['max_internal_trials_per_tool'])

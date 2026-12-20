@@ -20,6 +20,8 @@ export const DEFAULT_EFFORT='high';
 export const sessionRoot=path.join(root,'runs','silicon-sessions');
 const terminal=new Set(['completed','failed','cancelled','lost']);
 const textBlock=text=>({type:'text',text});
+const hasDesignInput=s=>Boolean(s.task||s.inputPackage||s.qualification||
+  s.messages.some(m=>m.role==='user'&&m.content.some(b=>b.type==='file')));
 const definitions=new Map(),hooks=new Map(),guards=[];
 let systemPrompt='',subscription;
 // Bind the existing DSH capability plugin to a small web session adapter.
@@ -135,6 +137,7 @@ export class AgentHub{
     await this.status(s,'completed','输入核验完成',p.id+' · 3 个服务器文件通过内容校验');
   }
   async execute(s,call,signal){
+    if(call.name==='mp_combine'&&hasDesignInput(s))throw Error('多算法组合仅限独立教学会话');
     const tool=definitions.get(call.name);if(!tool)throw Error('未登记的工具：'+call.name);
     let args=JSON.parse(call.arguments);const violations=validateJsonSchemaValue(tool.parameters,args);
     if(violations.length||Object.keys(args).some(k=>!Object.hasOwn(tool.parameters.properties,k)))throw Error('工具参数校验失败');
@@ -285,6 +288,7 @@ export class AgentHub{
         if(task?.state_id!==brief.state_id||task.main_decision?.decision_state_id!==brief.choices.decision_state_id)brief=null;
       }
       const visible=await visibleToolNames(taskRun(this.agent(s)));
+      if(hasDesignInput(s))visible.delete('mp_combine');
       const needsPlan=task?.main_decision?.decision_required===true;
       if(needsPlan)for(const name of ['mp_task_inspect','mp_task_choices','mp_task_plan'])visible.add(name);
       if(task?.main_decision?.current_plan?.status==='planned')visible.add('mp_task_execute_plan');
