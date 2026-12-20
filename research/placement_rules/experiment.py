@@ -170,6 +170,12 @@ def verify_matrix(out, methods, groups, program, *, check_summary=False):
                 row[label + "_ms"] = 1000 * r["elapsed_seconds"]
             rows.append(row)
         require(not stream.read().strip(), "unexpected trials")
+    print("Selected", program["selected"], "validation", program["validation"]["accepted"])
+    print("Generation evaluations", program["generation_evaluations"], "seconds", round(program["generation_seconds"], 3))
+    summarize(out, methods, rows, check_summary)
+
+
+def summarize(out, methods, rows, check_summary):
     with StringIO(newline="") as stream:
         fields = [k for k in rows[0] if not k.endswith("_ms")]
         writer = csv.DictWriter(stream, fields, extrasaction="ignore", lineterminator="\n")
@@ -181,13 +187,12 @@ def verify_matrix(out, methods, groups, program, *, check_summary=False):
         require(path.read_text(encoding="utf-8") == summary, "summary mismatch")
     else:
         path.write_text(summary, encoding="utf-8", newline="\n")
-    print("Selected", program["selected"], "validation", program["validation"]["accepted"])
-    print("Generation evaluations", program["generation_evaluations"], "seconds", round(program["generation_seconds"], 3))
     print("Verified", len(rows), "groups", sum(r[k + "_used"] for r in rows for k in methods), "host trials")
     print("Mean gain % by cap and overall, median ms, illegal, selected W/T/L")
     budgets = sorted({row["budget"] for row in rows})
     for k in methods:
-        gain = [mean(100 * (1 - r[k] / r["initial_hpwl"]) for r in rows if b in (None, r["budget"]))
+        gain = [mean(100 * (1 - r[k] / r["initial_hpwl"]) if r["initial_hpwl"] else 0
+                     for r in rows if b in (None, r["budget"]))
                 for b in (*budgets, None)]
         diff = [r[k] - r["selected"] for r in rows]
         print(k, *[round(x, 4) for x in gain], round(median(r[k + "_ms"] for r in rows), 3),

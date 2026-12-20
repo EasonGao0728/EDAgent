@@ -68,3 +68,8 @@ def shared_development():
 def shared_holdout():
     return [packed("shared_test", n, f, i)
             for n, f, i in product((8, 14, 20), ("fan", "cycle", "tree", "mixed"), (1, 2, 3, 4))]
+
+
+def iterative_holdout():
+    return [packed("iterative_test", n, f, i)
+            for n, f, i in product((8, 14, 20), ("fan", "cycle", "tree", "mixed"), (1, 2))]

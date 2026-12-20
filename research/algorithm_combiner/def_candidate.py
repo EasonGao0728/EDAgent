@@ -181,10 +181,8 @@ def fingerprints(files):
     return {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()}
 
 
-def rank_preview(design, cells, contract, movable, rule, budget):
+def ranking_view(design, cells, contract, movable):
     """Use unweighted macro centers for ordering only. Pin coordinates determine acceptance."""
-    from macro_agent.placement_rules import ranked
-
     x, y, right, top = [dbu(v, design["units"]) for v in contract["core_area_microns"]]
     macros = []
     for key, component in design["components"].items():
@@ -200,11 +198,17 @@ def rank_preview(design, cells, contract, movable, rule, budget):
                 min_spacing=contract["spacing_dbu"], grid=contract["grid_dbu"],
                 blockages=[dict(x=a, y=b, width=c-a, height=d-b)
                             for a, b, c, d in contract["reserved_boxes_dbu"]])
-    actions, count = ranked(view, movable, rule, seed=7, budget=budget)
+    return view
+
+
+def rank_preview(design, cells, contract, movable, rule, budget):
+    from macro_agent.placement_rules import ranked
+
+    actions, count = ranked(ranking_view(design, cells, contract, movable), movable, rule, seed=7, budget=budget)
     return [("swap_v1" if row["swap"] else "neighbor_v1", batch) for row, batch in actions], count
 
 
-def preview(folder, output, budget=13, tools=TOOLS, *, rule=None):
+def preview(folder, output, budget=13, tools=TOOLS, *, rule=None, iterative=False):
     require(type(budget) is int and 0 <= budget <= 80, "budget must be 0..80")
     require(tools and all(t in TOOLS for t in tools) and len(set(tools)) == len(tools), "invalid strategy")
     files = {name: folder / name for name in ("contract.json", "cells.lef", "floorplan.def", "baseline.def")}
@@ -213,10 +217,34 @@ def preview(folder, output, budget=13, tools=TOOLS, *, rule=None):
     source = files["baseline.def"].read_bytes()
     movable = sorted(contract["macro_placement"]["macros"])
     require(movable, "no movable macro")
+    before = pin_hpwl(baseline, cells)
+    if iterative:
+        from macro_agent.rule_refinement import walk
+
+        require(rule is not None and tuple(tools) == TOOLS, "iterative preview requires a rule and both tools")
+
+        def measure(parent, batch):
+            candidate = apply_batch(parent, batch, movable)
+            try:
+                check_host(floorplan, candidate, cells, contract)
+            except ValueError as exc:
+                return None, None, str(exc)
+            return candidate, pin_hpwl(candidate, cells), None
+
+        best, trace = walk(baseline, before, rule, budget, 7, movable, width=1,
+                           view=lambda p: ranking_view(p, cells, contract, movable), measure=measure)
+        report = dict(stage="offline_def_iterative_preview", design=baseline["design"],
+                      dbu_per_micron=baseline["units"], inputs=hashes, before_dbu=before,
+                      after_dbu=trace["after"], evaluated=trace["evaluated"], budget=budget,
+                      rule_hash=trace["rule_hash"], ranking_proxy="component_centers",
+                      acceptance_metric="rectangular_pin_hpwl_dbu", trace=trace,
+                      readback=False, native_execution=False)
+        return _publish(output, files, source, floorplan, baseline, cells, contract,
+                        best if trace["accepted"] else None, report)
+
     placements = baseline["components"]
     snapshot = dict(grid=contract["grid_dbu"], macros=[
         dict(id=k, x=placements[k]["placement"][1], y=placements[k]["placement"][2], fixed=False) for k in movable])
-    before = pin_hpwl(baseline, cells)
     streams = [candidates(snapshot, tool, budget) for tool in tools]
     trials = ((name, batch) for group in zip_longest(*streams)
               for name, batch in zip(tools, group) if batch is not None)
@@ -247,6 +275,12 @@ def preview(folder, output, budget=13, tools=TOOLS, *, rule=None):
         from macro_agent.common import digest
         report.update(rule=rule, rule_hash=digest(rule), generated=generated, seed=7,
                       ranking_proxy="component_centers", acceptance_metric="rectangular_pin_hpwl_dbu")
+    return _publish(output, files, source, floorplan, baseline, cells, contract, selected, report)
+
+
+def _publish(output, files, source, floorplan, baseline, cells, contract, selected, report):
+    """Read back the complete retained design before publishing even a multi-step path."""
+    hashes, best, before = report["inputs"], report["after_dbu"], report["before_dbu"]
     require(fingerprints(files) == hashes, "input changed during evaluation")
     output.mkdir(parents=True, exist_ok=False)
     if selected:

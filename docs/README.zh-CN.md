@@ -44,6 +44,8 @@ npm.cmd start
 
 [方向三 V0.3 共享网络修正](../research/placement_rules/SHARED.md)在 [V0.2 局部试摆与规则提炼](../research/placement_rules/LOCAL.md) 的基础上改进了交换排序，并让不同规则复用试摆结果。运行 `python research/placement_rules/run_rule.py --case cases/toy/blocked_channel.json --budget 8 --out runs/rule-demo-v03` 可离线试用。输出目录须为新路径。
 
+[方向三 V0.4 多步试摆](../research/placement_rules/ITERATIVE.md)将同一条冻结规则用于连续改善。运行 `python research/placement_rules/run_rule.py --mode iterative --case cases/toy/blocked_channel.json --budget 8 --out runs/rule-demo-v04`，查看 8 次总预算内的逐步决策。省略 `--mode iterative` 保留原来的单快照模式。
+
 ## 工具测评（建议性）
 
 评测子 agent 度量生成算法工具的**质量、效率与代价**，输出建议性报告（run 目录下的 `tool-evaluation.json` / `.md`）。它不改变交付与验收：验收权始终在宿主评估器，LLM 判断也会被宿主规则钳制。
