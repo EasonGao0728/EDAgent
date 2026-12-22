@@ -34,6 +34,8 @@ from asset_packager import consolidate_verified_kb_assets, verify_upstream_modul
 from batch_ingest import run_batch_ingest  # noqa: E402
 from sweep_matrix import build_sweep_matrix  # noqa: E402
 from sweep_runner import (  # noqa: E402
+    EXIT_CODE_GATE_BLOCKED,
+    EXIT_CODE_PARTIAL_PAUSED,
     check_remote_safety_gates,
     dispatch_preflight_ssh,
     run_sweep_pipeline,
@@ -41,16 +43,50 @@ from sweep_runner import (  # noqa: E402
 )
 
 TZ_CN = timezone(timedelta(hours=8))
+WAIT_STATUS_FILE = WORKSPACE_ROOT / "scripts/unlock_wait_status.json"
 
 
-def _run_step(cmd: list[str], cwd: Path, title: str) -> None:
+def _run_step(cmd: list[str], cwd: Path, title: str, *, allow_codes: set[int] | None = None) -> int:
     env = dict(os.environ)
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env["PYTHONUTF8"] = "1"
-    print(f"\n>>> [{title}] {' '.join(cmd)}")
+    print(f"\n>>> [{title}] {' '.join(cmd)}", flush=True)
     proc = subprocess.run(cmd, cwd=str(cwd), env=env)
-    if proc.returncode != 0:
+    allowed = {0} | (allow_codes or set())
+    if proc.returncode not in allowed:
         raise SystemExit(f"Step failed (rc={proc.returncode}): {title}")
+    return proc.returncode
+
+
+def _e4_l2_already_completed() -> bool:
+    """Return True if all 3 retained-DEF E4-L2 roundtrip receipts already show PASS."""
+    rt_dir = WORKSPACE_ROOT / "EDA-PD-01/data/roundtrip"
+    for cid in ("tinyram", "swerv_nangate45", "bp_fe"):
+        p = rt_dir / f"{cid}.roundtrip.json"
+        if not p.is_file():
+            return False
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if (data.get("l2_native_roundtrip") or {}).get("status") != "PASS":
+            return False
+    return True
+
+
+def _pd05_live_progress() -> tuple[int, int]:
+    """Return (completed_runs, total_planned_runs) from EDA-PD-05 live checkpoint if present."""
+    p = WORKSPACE_ROOT / "EDA-PD-05/reports/sweep_results_live.json"
+    if not p.is_file():
+        return 0, 36
+    data = json.loads(p.read_text(encoding="utf-8"))
+    return int(data.get("completed_runs", 0)), int(data.get("total_planned_runs", 36))
+
+
+def _write_wait_status(payload: dict[str, Any]) -> None:
+    try:
+        tmp = WAIT_STATUS_FILE.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp.replace(WAIT_STATUS_FILE)
+    except OSError:
+        pass
 
 
 def run_check_only(host: str) -> dict[str, Any]:
@@ -122,6 +158,52 @@ def run_preflight_verify(host: str) -> dict[str, Any]:
     return out
 
 
+def run_live_execute(host: str, *, skip_e4: bool = False, allow_partial_pause: bool = False) -> str:
+    """Execute full live unlock pipeline with polite pause-and-resume support."""
+    gates = check_remote_safety_gates(host=host)
+    print("Remote safety gates:", json.dumps(gates, ensure_ascii=False), flush=True)
+    if not gates.get("allowed"):
+        print("REFUSED LIVE EXECUTION:", gates.get("blocked_reasons"), flush=True)
+        if allow_partial_pause:
+            return "PAUSED"
+        raise SystemExit(EXIT_CODE_GATE_BLOCKED)
+
+    py = sys.executable
+    if not skip_e4:
+        if _e4_l2_already_completed():
+            print("\n>>> [1/5 EDA-PD-01 E4-L2] Already PASS for all 3 retained DEFs; skipping.", flush=True)
+        else:
+            _run_step([py, "-B", "scripts/run_e4.py", "--run-l2"], WORKSPACE_ROOT / "EDA-PD-01", "1/5 EDA-PD-01 E4-L2 Native DEF Roundtrip")
+            if not _e4_l2_already_completed():
+                print("E4-L2 did not complete (likely preempted by server gate); pausing for resume.", flush=True)
+                if allow_partial_pause:
+                    return "PAUSED"
+                raise SystemExit(EXIT_CODE_PARTIAL_PAUSED)
+
+    rc_pd05 = _run_step(
+        [py, "-B", "src/sweep_runner.py", "--execute", "--resume", "--host", host],
+        WORKSPACE_ROOT / "EDA-PD-05",
+        "2/5 EDA-PD-05 36-Run Server Sweep & Live Early-Stop Calibration",
+        allow_codes={EXIT_CODE_GATE_BLOCKED, EXIT_CODE_PARTIAL_PAUSED},
+    )
+    if rc_pd05 in {EXIT_CODE_GATE_BLOCKED, EXIT_CODE_PARTIAL_PAUSED}:
+        done, total = _pd05_live_progress()
+        print(f"EDA-PD-05 paused politely at {done}/{total} runs; yielding server until next idle window.", flush=True)
+        if allow_partial_pause:
+            return "PAUSED"
+        raise SystemExit(rc_pd05)
+
+    _run_step(
+        [py, "-B", "src/batch_ingest.py", "--input", str(WORKSPACE_ROOT / "EDA-PD-05/reports/sweep_results_live.json")],
+        WORKSPACE_ROOT / "EDA-PD-06",
+        "3/5 EDA-PD-06 8-Gate Batch KB Promotion (>= 120 entries)",
+    )
+    _run_step([py, "-B", "scripts/run_all.py"], WORKSPACE_ROOT / "EDA-PD-07", "4/5 EDA-PD-07 Refresh Holdout Freeze Hash & Audit")
+    _run_step([py, "-B", "scripts/run_all.py"], WORKSPACE_ROOT / "EDA-PD-08", "5/5 EDA-PD-08 Refresh Midterm Asset Bundle")
+    print("\nALL LIVE UNLOCK PIPELINE STEPS COMPLETED.", flush=True)
+    return "COMPLETED"
+
+
 def run_wait_and_execute(
     host: str,
     *,
@@ -129,24 +211,68 @@ def run_wait_and_execute(
     poll_interval_s: int = 120,
     max_wait_minutes: int = 360,
 ) -> None:
-    """Poll remote safety gates read-only until clear, then launch full live unlock pipeline."""
+    """Poll remote safety gates read-only until clear, and politely pause/resume across teammate windows."""
     deadline = time.monotonic() + max_wait_minutes * 60
     attempt = 0
+    resume_cycles = 0
     while True:
         attempt += 1
         gates = check_remote_safety_gates(host=host)
+        done, total = _pd05_live_progress()
         ts = datetime.now(TZ_CN).isoformat(timespec="seconds")
         print(
             f"[{ts}] wait poll #{attempt}: allowed={gates.get('allowed')} | "
             f"disk={gates.get('disk_avail_gb')}G | pd01={gates.get('pd01_mb')}MB | "
-            f"active_procs={gates.get('active_ieda_procs')} | blocked={gates.get('blocked_reasons')}",
+            f"active_procs={gates.get('active_ieda_procs')} | e4_done={_e4_l2_already_completed()} | "
+            f"pd05={done}/{total} | blocked={gates.get('blocked_reasons')}",
             flush=True,
         )
+        _write_wait_status({
+            "updated_at": ts,
+            "state": "EXECUTING" if gates.get("allowed") else "WAITING_FOR_IDLE_GATE",
+            "poll_attempt": attempt,
+            "resume_cycles": resume_cycles,
+            "e4_l2_completed": _e4_l2_already_completed(),
+            "pd05_completed_runs": done,
+            "pd05_total_runs": total,
+            "server_gates": gates,
+        })
         if gates.get("allowed"):
-            print("Safety gates cleared! Starting live unlock pipeline...", flush=True)
-            run_live_execute(host, skip_e4=skip_e4)
-            return
+            resume_cycles += 1
+            print(f"Safety gates cleared (cycle #{resume_cycles})! Starting/resuming live unlock pipeline...", flush=True)
+            outcome = run_live_execute(host, skip_e4=skip_e4, allow_partial_pause=True)
+            done2, total2 = _pd05_live_progress()
+            ts2 = datetime.now(TZ_CN).isoformat(timespec="seconds")
+            if outcome == "COMPLETED":
+                _write_wait_status({
+                    "updated_at": ts2,
+                    "state": "COMPLETED",
+                    "poll_attempt": attempt,
+                    "resume_cycles": resume_cycles,
+                    "e4_l2_completed": _e4_l2_already_completed(),
+                    "pd05_completed_runs": done2,
+                    "pd05_total_runs": total2,
+                })
+                return
+            _write_wait_status({
+                "updated_at": ts2,
+                "state": "PAUSED_YIELDED_TO_TEAMMATE",
+                "poll_attempt": attempt,
+                "resume_cycles": resume_cycles,
+                "e4_l2_completed": _e4_l2_already_completed(),
+                "pd05_completed_runs": done2,
+                "pd05_total_runs": total2,
+            })
         if time.monotonic() >= deadline:
+            _write_wait_status({
+                "updated_at": datetime.now(TZ_CN).isoformat(timespec="seconds"),
+                "state": "TIMED_OUT",
+                "poll_attempt": attempt,
+                "resume_cycles": resume_cycles,
+                "e4_l2_completed": _e4_l2_already_completed(),
+                "pd05_completed_runs": _pd05_live_progress()[0],
+                "pd05_total_runs": _pd05_live_progress()[1],
+            })
             raise SystemExit(f"Timed out after {max_wait_minutes} min waiting for server safety gates to clear.")
         time.sleep(max(15, poll_interval_s))
 
@@ -207,31 +333,6 @@ def run_simulated_e2e() -> dict[str, Any]:
     if not out["all_simulated_gates_passed"]:
         raise SystemExit("Simulated E2E unlock verification FAILED.")
     return out
-
-
-def run_live_execute(host: str, *, skip_e4: bool = False) -> None:
-    gates = check_remote_safety_gates(host=host)
-    print("Remote safety gates:", json.dumps(gates, ensure_ascii=False))
-    if not gates.get("allowed"):
-        print("REFUSED LIVE EXECUTION:", gates.get("blocked_reasons"))
-        raise SystemExit(2)
-
-    py = sys.executable
-    if not skip_e4:
-        _run_step([py, "-B", "scripts/run_e4.py", "--run-l2"], WORKSPACE_ROOT / "EDA-PD-01", "1/5 EDA-PD-01 E4-L2 Native DEF Roundtrip")
-    _run_step(
-        [py, "-B", "src/sweep_runner.py", "--execute", "--resume", "--host", host],
-        WORKSPACE_ROOT / "EDA-PD-05",
-        "2/5 EDA-PD-05 36-Run Server Sweep & Live Early-Stop Calibration",
-    )
-    _run_step(
-        [py, "-B", "src/batch_ingest.py", "--input", str(WORKSPACE_ROOT / "EDA-PD-05/reports/sweep_results_live.json")],
-        WORKSPACE_ROOT / "EDA-PD-06",
-        "3/5 EDA-PD-06 8-Gate Batch KB Promotion (>= 120 entries)",
-    )
-    _run_step([py, "-B", "scripts/run_all.py"], WORKSPACE_ROOT / "EDA-PD-07", "4/5 EDA-PD-07 Refresh Holdout Freeze Hash & Audit")
-    _run_step([py, "-B", "scripts/run_all.py"], WORKSPACE_ROOT / "EDA-PD-08", "5/5 EDA-PD-08 Refresh Midterm Asset Bundle")
-    print("\nALL LIVE UNLOCK PIPELINE STEPS COMPLETED.")
 
 
 def main() -> None:

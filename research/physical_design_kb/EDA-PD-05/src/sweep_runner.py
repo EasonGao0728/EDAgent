@@ -28,6 +28,8 @@ TZ_CN = timezone(timedelta(hours=8))
 WORKER_SCRIPT = ROOT / "src" / "sweep_remote_worker.py"
 DEFAULT_LIVE_RESULTS = ROOT / "reports" / "sweep_results_live.json"
 DEFAULT_LIVE_CALIBRATION = ROOT / "reports" / "early_stop_calibration_live.json"
+EXIT_CODE_GATE_BLOCKED = 2
+EXIT_CODE_PARTIAL_PAUSED = 3
 
 
 def check_remote_safety_gates(
@@ -402,7 +404,7 @@ def main() -> None:
         print("Remote safety gates:", json.dumps(gates, ensure_ascii=False))
         if args.execute and not gates["allowed"]:
             print("REFUSED TO EXECUTE: server safety gate blocked ->", gates["blocked_reasons"])
-            raise SystemExit(2)
+            raise SystemExit(EXIT_CODE_GATE_BLOCKED)
         if args.execute:
             res = run_sweep_pipeline(
                 matrix,
@@ -415,10 +417,18 @@ def main() -> None:
                 limit=args.limit,
                 is_live=True,
             )
+            completed = res["results"]["completed_runs"]
+            blocked = res["results"]["blocked_reasons"]
             print(
-                f"Live sweep finished: completed={res['results']['completed_runs']}/{matrix['run_count']} | "
-                f"blocked={res['results']['blocked_reasons']}"
+                f"Live sweep finished: completed={completed}/{matrix['run_count']} | "
+                f"blocked={blocked}"
             )
+            if blocked or (args.case is None and args.limit is None and completed < matrix["run_count"]):
+                print(
+                    f"PAUSED_FOR_RESUME: checkpoint saved at {DEFAULT_LIVE_RESULTS} "
+                    f"({completed}/{matrix['run_count']}); re-run with --execute --resume when gates clear."
+                )
+                raise SystemExit(EXIT_CODE_PARTIAL_PAUSED)
     else:
         print("Dry-run complete (0 server writes). Re-run with --check-gates, --simulate-pipeline <dir>, or --execute.")
 

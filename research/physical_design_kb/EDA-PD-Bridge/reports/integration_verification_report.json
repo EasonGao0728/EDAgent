@@ -1,6 +1,6 @@
 {
   "schema_version": "eda-pd-bridge-verification-v1",
-  "verified_at": "2026-12-23T02:44:01+08:00",
+  "verified_at": "2026-12-23T02:48:39+08:00",
   "python_executable": "python.exe",
   "python_tests_passed": true,
   "node_tests_passed": true,
@@ -15,7 +15,7 @@
     "pd08_upstream_all_passed": true
   },
   "python_summary_tail": [
-    "Ran 7 tests in 0.183s",
+    "Ran 7 tests in 0.154s",
     "",
     "OK"
   ],
@@ -27,6 +27,6 @@
     "ℹ cancelled 0",
     "ℹ skipped 0",
     "ℹ todo 0",
-    "ℹ duration_ms 1187.4463"
+    "ℹ duration_ms 1069.0798"
   ]
 }

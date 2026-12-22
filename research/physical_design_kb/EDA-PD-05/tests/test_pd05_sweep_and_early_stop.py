@@ -223,6 +223,40 @@ class TestPD05SweepAndEarlyStop(unittest.TestCase):
             self.assertEqual(res_full["calibration"]["sample_count"], 36)
             self.assertEqual(res_full["calibration"]["metrics"]["false_stop_rate"], 0.0)
 
+            # 3. Mid-sweep teammate preemption pauses cleanly after N runs and resumes to 36/36
+            call_counter = {"n": 0}
+
+            def _preempt_after_5():
+                call_counter["n"] += 1
+                if call_counter["n"] <= 5:
+                    return {"allowed": True, "blocked_reasons": []}
+                return {"allowed": False, "blocked_reasons": ["ACTIVE_LXQ_INTERN_IEDA_PROCS (count=4)"]}
+
+            paused = run_sweep_pipeline(
+                matrix,
+                results_path=td_path / "preempt.json",
+                calibration_path=td_path / "preempt_cal.json",
+                executor=simulate_single_run_local,
+                gate_checker=_preempt_after_5,
+                resume=True,
+                is_live=False,
+            )
+            self.assertEqual(paused["results"]["completed_runs"], 5)
+            self.assertIn("ACTIVE_LXQ_INTERN_IEDA_PROCS", paused["results"]["blocked_reasons"][0])
+
+            resumed = run_sweep_pipeline(
+                matrix,
+                results_path=td_path / "preempt.json",
+                calibration_path=td_path / "preempt_cal.json",
+                executor=simulate_single_run_local,
+                gate_checker=lambda: {"allowed": True, "blocked_reasons": []},
+                resume=True,
+                is_live=False,
+            )
+            self.assertEqual(resumed["results"]["completed_runs"], 36)
+            self.assertEqual(resumed["results"]["newly_executed"], 31)
+            self.assertEqual(resumed["results"]["blocked_reasons"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
