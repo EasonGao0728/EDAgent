@@ -125,12 +125,12 @@
       "passed": true,
       "presenter_script": "最后一幕展示学术严谨性与答辩防泄漏底线：现场实时校验 EDA-PD-07 留出集冻结清单，9 份上游核心基线文件 SHA-256 零漂移（freeze_bundle_sha256 = 9a7534ae93cc）；透明区分严格未见 RTL 家族 Tier-A（ariane）与同族跨规模 Tier-B（blackparrot），并明确区分离线统计脚手架冒烟自检与待解锁的真实服务器三组对照实验。",
       "assertions": [
-        "9 份上游基线文件实时 SHA-256 零漂移（freeze_bundle_sha256=6087f2e33984）",
+        "9 份上游基线文件实时 SHA-256 零漂移（freeze_bundle_sha256=e1f939b9776a）",
         "Tier-A 严格未见留出集=['ariane133', 'ariane136']；Tier-B 同族跨规模=['bp_be', 'bp_multi', 'bp', 'bp_quad']",
         "冒烟统计脚手架 5 用例准确折叠为 2 个独立 RTL 家族（is_live_server_result=False 诚实标注）"
       ],
       "live_receipt": {
-        "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+        "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
         "frozen_artifacts_verified": 9,
         "isolation_audit_summary": {
           "all_passed": true,

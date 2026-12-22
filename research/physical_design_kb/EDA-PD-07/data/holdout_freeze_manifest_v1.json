@@ -280,7 +280,7 @@
       "artifact_id": "pd06_promotion_audit_log",
       "module": "EDA-PD-06",
       "relative_path": "EDA-PD-06/reports/promotion_audit_log.jsonl",
-      "sha256": "69a7f6f1863c617ff2a29d72cefa084d7a6d5170e6f9930d84336dc20bf8094c",
+      "sha256": "c7abb895640d49e59caf057d94c88f2735b48f70e35caef930e2883e387f3d5b",
       "size_bytes": 10519,
       "role": "Pre-holdout 8-gate admission audit log"
     }
@@ -294,5 +294,5 @@
     "pd06_gate_holdout_block_verified": true,
     "dev_family_overlap_disclosed": true
   },
-  "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f"
+  "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9"
 }

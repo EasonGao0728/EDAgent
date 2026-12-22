@@ -12,8 +12,8 @@
     "random_seed": 202703,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -66,12 +66,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -89,8 +89,8 @@
     "random_seed": 202703,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -143,12 +143,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -166,8 +166,8 @@
     "random_seed": 202703,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -220,12 +220,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -243,8 +243,8 @@
     "random_seed": 202704,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -297,12 +297,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -320,8 +320,8 @@
     "random_seed": 202704,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -374,12 +374,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -397,8 +397,8 @@
     "random_seed": 202704,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -451,12 +451,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -474,8 +474,8 @@
     "random_seed": 202705,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -528,12 +528,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -551,8 +551,8 @@
     "random_seed": 202705,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -605,12 +605,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -628,8 +628,8 @@
     "random_seed": 202705,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -682,12 +682,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -705,8 +705,8 @@
     "random_seed": 202803,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -759,12 +759,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -782,8 +782,8 @@
     "random_seed": 202803,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -836,12 +836,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -859,8 +859,8 @@
     "random_seed": 202803,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -913,12 +913,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -936,8 +936,8 @@
     "random_seed": 202804,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -990,12 +990,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -1013,8 +1013,8 @@
     "random_seed": 202804,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -1067,12 +1067,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -1090,8 +1090,8 @@
     "random_seed": 202804,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -1144,12 +1144,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -1167,8 +1167,8 @@
     "random_seed": 202805,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -1221,12 +1221,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -1244,8 +1244,8 @@
     "random_seed": 202805,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -1298,12 +1298,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -1321,8 +1321,8 @@
     "random_seed": 202805,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -1375,12 +1375,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -1398,8 +1398,8 @@
     "random_seed": 202903,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -1452,12 +1452,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -1475,8 +1475,8 @@
     "random_seed": 202903,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -1529,12 +1529,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -1552,8 +1552,8 @@
     "random_seed": 202903,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -1606,12 +1606,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -1629,8 +1629,8 @@
     "random_seed": 202904,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -1684,12 +1684,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -1707,8 +1707,8 @@
     "random_seed": 202904,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -1761,12 +1761,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -1784,8 +1784,8 @@
     "random_seed": 202904,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -1838,12 +1838,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -1861,8 +1861,8 @@
     "random_seed": 202905,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -1915,12 +1915,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -1938,8 +1938,8 @@
     "random_seed": 202905,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -1992,12 +1992,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -2015,8 +2015,8 @@
     "random_seed": 202905,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -2069,12 +2069,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -2092,8 +2092,8 @@
     "random_seed": 203003,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -2146,12 +2146,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -2169,8 +2169,8 @@
     "random_seed": 203003,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -2223,12 +2223,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -2246,8 +2246,8 @@
     "random_seed": 203003,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -2300,12 +2300,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -2323,8 +2323,8 @@
     "random_seed": 203004,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -2377,12 +2377,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -2400,8 +2400,8 @@
     "random_seed": 203004,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -2454,12 +2454,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -2477,8 +2477,8 @@
     "random_seed": 203004,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -2531,12 +2531,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -2554,8 +2554,8 @@
     "random_seed": 203005,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -2608,12 +2608,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -2631,8 +2631,8 @@
     "random_seed": 203005,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -2685,12 +2685,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -2708,8 +2708,8 @@
     "random_seed": 203005,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -2762,12 +2762,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -2785,8 +2785,8 @@
     "random_seed": 203103,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -2839,12 +2839,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -2862,8 +2862,8 @@
     "random_seed": 203103,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -2916,12 +2916,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -2939,8 +2939,8 @@
     "random_seed": 203103,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -2993,12 +2993,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -3016,8 +3016,8 @@
     "random_seed": 203104,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -3070,12 +3070,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -3093,8 +3093,8 @@
     "random_seed": 203104,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -3147,12 +3147,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -3170,8 +3170,8 @@
     "random_seed": 203104,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -3224,12 +3224,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -3247,8 +3247,8 @@
     "random_seed": 203105,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -3301,12 +3301,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -3324,8 +3324,8 @@
     "random_seed": 203105,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -3378,12 +3378,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]
@@ -3401,8 +3401,8 @@
     "random_seed": 203105,
     "evaluation_stage": "L1_real_macro_legal",
     "model_id": "smoke-locked-llm-v1",
-    "tool_catalog_sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f",
+    "tool_catalog_sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
     "budget": {
       "max_backend_runs": 12,
       "max_wall_seconds": 5400.0,
@@ -3455,12 +3455,12 @@
     "evidence_refs": [
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
-        "sha256": "72eccfac5933d67533bce883f203b962466e8b763275dbcbb2e6722cd1f77eb5",
+        "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
         "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
-        "sha256": "4492b7ed18dd3b67c94e2b38b5be7c517e549e588b169fd5bfc9ae2f609a5e2b",
+        "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
     ]

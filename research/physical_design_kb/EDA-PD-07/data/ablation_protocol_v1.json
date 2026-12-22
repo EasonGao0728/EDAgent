@@ -4,7 +4,7 @@
   "created_at": "2026-12-13T01:35:00+08:00",
   "freeze_manifest_ref": {
     "relative_path": "data/holdout_freeze_manifest_v1.json",
-    "freeze_bundle_sha256": "6087f2e339843ce13a20e040e14e7ab9ac0f3f5f0216d40234b10183e71c626f"
+    "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9"
   },
   "controlled_invariants": {
     "min_repeats_per_arm": 3,

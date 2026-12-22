@@ -265,6 +265,121 @@ class TestPD06DualReflexion(unittest.TestCase):
             self.assertEqual(rep_ho["rejected_count"], 1)
             self.assertIn("holdout_case_promotion_blocked", rep_ho["decisions"][0]["rejection_codes"])
 
+    def test_07_live_three_stage_receipts_and_non_physical_error_guard(self) -> None:
+        from batch_ingest import run_batch_ingest
+
+        fake_sha_a = "a" * 64
+        fake_sha_b = "b" * 64
+        fake_sha_c = "c" * 64
+        live_payload = {
+            "schema_version": "pd05-sweep-results-v1",
+            "is_live_server_result": True,
+            "simulation_marker": None,
+            "total_planned_runs": 5,
+            "completed_runs": 5,
+            "receipts": [
+                {
+                    "schema_version": "pd05-sweep-run-receipt-v1",
+                    "run_id": "SWP-LIVE-01",
+                    "case_id": "tinyram",
+                    "pdk": "nangate45",
+                    "sweep_factor": "core_scale",
+                    "params": {"core_scale": 1.15, "aspect_ratio": 1.0, "macro_halo_um": 4.0, "min_channel_um": 8.0, "target_density": 0.6},
+                    "pd04_precheck_status": "PASS",
+                    "pd04_precheck_macro_area_ratio": 0.133664,
+                    "pd04_precheck_violated_rules": [],
+                    "is_live_server_result": True,
+                    "evaluation_stage": "L2_std_placement_proxy",
+                    "status": "PASS",
+                    "mp_failed": False,
+                    "macro_geometry_audit": {"passed": True, "errors": [], "actual_min_channel_um": 12.4, "actual_min_halo_um": 4.2, "halo_intrusion_count": 0},
+                    "ipl_legality_violations": 0,
+                    "hpwl_um": 274.5,
+                    "drc_violations": None,
+                    "wns_ns": None,
+                    "tns_ns": None,
+                    "wall_seconds": 18.2,
+                    "def_sha256": fake_sha_a,
+                    "log_path": "/home/lxq_intern/pd01/sweep/SWP-LIVE-01/run.log",
+                    "log_sha256": fake_sha_a,
+                },
+                {
+                    "schema_version": "pd05-sweep-run-receipt-v1",
+                    "run_id": "SWP-LIVE-02",
+                    "case_id": "swerv_nangate45",
+                    "pdk": "nangate45",
+                    "sweep_factor": "core_scale",
+                    "params": {"core_scale": 1.15, "aspect_ratio": 1.0, "macro_halo_um": 4.0, "min_channel_um": 8.0, "target_density": 0.55},
+                    "pd04_precheck_status": "PASS",
+                    "pd04_precheck_macro_area_ratio": 0.358,
+                    "pd04_precheck_violated_rules": [],
+                    "is_live_server_result": True,
+                    "evaluation_stage": "L1_real_macro_legal",
+                    "status": "FAIL",
+                    "failed_stage": "macro_placement_legality",
+                    "mp_failed": True,
+                    "macro_geometry_audit": {"passed": False, "errors": ["macro_overlap:gen_11599_:gen_5613_"]},
+                    "ipl_legality_violations": None,
+                    "hpwl_um": None,
+                    "drc_violations": None,
+                    "wns_ns": None,
+                    "tns_ns": None,
+                    "wall_seconds": 45.1,
+                    "def_sha256": fake_sha_b,
+                    "log_path": "/home/lxq_intern/pd01/sweep/SWP-LIVE-02/run.log",
+                    "log_sha256": fake_sha_b,
+                },
+                {
+                    "schema_version": "pd05-sweep-run-receipt-v1",
+                    "run_id": "SWP-LIVE-03",
+                    "case_id": "swerv_nangate45",
+                    "pdk": "nangate45",
+                    "sweep_factor": "target_density",
+                    "params": {"core_scale": 1.30, "aspect_ratio": 1.0, "macro_halo_um": 4.0, "min_channel_um": 8.0, "target_density": 0.40},
+                    "pd04_precheck_status": "PASS",
+                    "pd04_precheck_macro_area_ratio": 0.281,
+                    "pd04_precheck_violated_rules": [],
+                    "is_live_server_result": True,
+                    "evaluation_stage": "L1_real_macro_legal",
+                    "status": "TIMEOUT",
+                    "failed_stage": "placement",
+                    "mp_failed": False,
+                    "macro_geometry_audit": {"passed": True, "errors": []},
+                    "ipl_legality_violations": None,
+                    "hpwl_um": None,
+                    "drc_violations": None,
+                    "wns_ns": None,
+                    "tns_ns": None,
+                    "wall_seconds": 1800.0,
+                    "def_sha256": fake_sha_c,
+                    "log_path": "/home/lxq_intern/pd01/sweep/SWP-LIVE-03/run.log",
+                    "log_sha256": fake_sha_c,
+                },
+                {"run_id": "SWP-SSH-ERR", "case_id": "tinyram", "status": "SSH_EXEC_ERROR"},
+                {"run_id": "SWP-GATE-BLK", "case_id": "tinyram", "status": "BLOCKED_BY_SAFETY_GATE"},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            inp = td_path / "live_receipts.json"
+            inp.write_text(json.dumps(live_payload, indent=2), encoding="utf-8")
+            ov = td_path / "live_ov.json"
+            rep = run_batch_ingest(
+                inp,
+                overlay_path=ov,
+                audit_log_path=td_path / "live_audit.jsonl",
+                report_path=td_path / "live_rep.json",
+                allow_simulated=False,
+            )
+            self.assertEqual(rep["admitted_count"], 3)
+            self.assertEqual(rep["rejected_count"], 2)
+            non_phys = [d for d in rep["decisions"] if d["outcome"] == "REJECTED_NON_PHYSICAL_ERROR"]
+            self.assertEqual(len(non_phys), 2)
+            entries = json.loads(ov.read_text(encoding="utf-8"))["entries"]
+            self.assertEqual(entries[0]["verification"]["metrics_snapshot"]["actual_min_channel_um"], 12.4)
+            self.assertEqual(entries[0]["verification"]["metrics_snapshot"]["actual_min_halo_um"], 4.2)
+            self.assertIn("MS-NON_OVERLAP", entries[1]["content"]["related_rule_ids"])
+
 
 if __name__ == "__main__":
     unittest.main()

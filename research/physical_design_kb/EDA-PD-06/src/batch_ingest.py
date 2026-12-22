@@ -41,6 +41,8 @@ DEFAULT_LIVE_OVERLAY = ROOT / "reports/live_overlay_kb.json"
 DEFAULT_LIVE_AUDIT = ROOT / "reports/live_promotion_audit_log.jsonl"
 DEFAULT_LIVE_REPORT = ROOT / "reports/live_batch_ingest_report.json"
 
+NON_PHYSICAL_STATUSES = {"SSH_EXEC_ERROR", "BLOCKED_BY_SAFETY_GATE", "INPUT_MANIFEST_MISSING"}
+
 CASE_BACKENDS = {
     "tinyram": [
         "catalog-nangate-full-v1",
@@ -108,6 +110,7 @@ def receipt_to_candidate_and_rework(
     backends = CASE_BACKENDS.get(case_id, ["catalog-nangate-full-v1"])
 
     hpwl_um = receipt.get("hpwl_um")
+    geom_audit = receipt.get("macro_geometry_audit") or {}
     metrics_snapshot: dict[str, Any] = {
         "core_scale": core_scale,
         "aspect_ratio": ar,
@@ -121,6 +124,12 @@ def receipt_to_candidate_and_rework(
         "wns_ns": receipt.get("wns_ns"),
         "tns_ns": receipt.get("tns_ns"),
     }
+    if geom_audit.get("actual_min_channel_um") is not None:
+        metrics_snapshot["actual_min_channel_um"] = geom_audit["actual_min_channel_um"]
+    if geom_audit.get("actual_min_halo_um") is not None:
+        metrics_snapshot["actual_min_halo_um"] = geom_audit["actual_min_halo_um"]
+    if geom_audit.get("halo_intrusion_count") is not None:
+        metrics_snapshot["halo_intrusion_count"] = geom_audit["halo_intrusion_count"]
 
     if passed:
         title = f"{case_id} ({pdk}) {run_id} {factor} 扫描实测正样本（scale={core_scale:.2f}x, AR={ar:.2f}, halo={halo:.1f}um）"
@@ -140,10 +149,27 @@ def receipt_to_candidate_and_rework(
         related_rules = ["MS-CORE_BOUNDARY", "MS-MACRO_AREA_RATIO_CAP", "MS-ASPECT_RATIO_TARGET"]
         rework_record = None
     else:
-        rel_rules = violated_rules or ["MS-MACRO_AREA_RATIO_CAP"]
+        geom_errors = [str(x) for x in (geom_audit.get("errors") or [])]
+        inferred_rules: list[str] = list(violated_rules)
+        for gerr in geom_errors:
+            if gerr.startswith("macro_outside_core") and "MS-CORE_BOUNDARY" not in inferred_rules:
+                inferred_rules.append("MS-CORE_BOUNDARY")
+            elif gerr.startswith("macro_overlap") and "MS-NON_OVERLAP" not in inferred_rules:
+                inferred_rules.append("MS-NON_OVERLAP")
+        rel_rules = inferred_rules or ["MS-MACRO_AREA_RATIO_CAP"]
+        failed_stage = str(receipt.get("failed_stage") or "")
+        rework_stage = "placement" if failed_stage == "placement" else "floorplan"
+        status_str = str(receipt.get("status") or "FAIL")
+        if status_str == "ABORT_SPEC_CONFLICT":
+            fail_cat = "spec_constraint_conflict"
+        elif status_str == "TIMEOUT" or (failed_stage in {"floorplan", "macro_placement", "placement"} and not geom_errors):
+            fail_cat = "stage_timeout_or_runtime_error"
+        else:
+            fail_cat = "hard_constraint_violation"
+
         title = f"{case_id} ({pdk}) {run_id} {factor} 扫描冲突/失败负样本（{','.join(rel_rules)}）"
         summary = (
-            f"EDA-PD-05 {run_id}（{case_id}/{pdk}，因子 {factor}）触发 {receipt.get('status')}："
+            f"EDA-PD-05 {run_id}（{case_id}/{pdk}，因子 {factor}）触发 {status_str}："
             f"core_scale={core_scale:.2f}x、AR={ar:.2f}、宏占比={ratio:.4f}，违例规则 {','.join(rel_rules)}，禁止静默放松硬约束。"
         )[:235]
         recommendation = (
@@ -151,8 +177,8 @@ def receipt_to_candidate_and_rework(
             f"（如高宏占比 > 0.45 或站点未对齐），改为显式扩核或对齐工艺站点后返工。"
         )
         rationale = (
-            f"扫描运行 {run_id} 在 {eval_stage} 被 EDA-PD-04/ES-01 判定不可行（status={receipt.get('status')}，"
-            f"ratio={ratio:.4f}），经返工协议固化为负样本经验。"
+            f"扫描运行 {run_id} 在 {eval_stage} 被 EDA-PD-04/ES-01 或原生阶段判定不可行（status={status_str}，"
+            f"failed_stage={failed_stage or 'precheck'}，ratio={ratio:.4f}），经返工协议固化为负样本经验。"
         )
         related_rules = rel_rules
         task_stub = {
@@ -166,15 +192,15 @@ def receipt_to_candidate_and_rework(
         }
         rework_record = build_failure_rework_record(
             task_stub,
-            stage="floorplan",
+            stage=rework_stage,
             evidence_refs=[{"path": ev_path, "sha256": ev_sha, "kind": "stage_receipt"}],
-            root_cause_summary=f"{run_id} ({case_id}) triggered {receipt.get('status')} on {rel_rules} with macro_area_ratio={ratio:.4f}.",
+            root_cause_summary=f"{run_id} ({case_id}) triggered {status_str} at {failed_stage or 'precheck'} on {rel_rules} with macro_area_ratio={ratio:.4f}.",
             rework_actions=[
                 "Keep all hard constraints intact (preserve_hard_constraints=true).",
                 "Snap core_rect to PDK site grid and expand core_scale so macro_area_ratio <= 0.45.",
             ],
             violated_rule_ids=rel_rules,
-            failure_category="spec_constraint_conflict" if receipt.get("status") == "ABORT_SPEC_CONFLICT" else "hard_constraint_violation",
+            failure_category=fail_cat,
         )
 
     candidate: dict[str, Any] = {
@@ -275,6 +301,17 @@ def run_batch_ingest(
     decisions_summary: list[dict[str, Any]] = []
 
     for idx, rec in enumerate(receipts, 1):
+        status_str = str(rec.get("status") or "")
+        if status_str in NON_PHYSICAL_STATUSES:
+            rejected += 1
+            decisions_summary.append({
+                "run_id": rec.get("run_id"),
+                "entry_id": None,
+                "case_id": rec.get("case_id"),
+                "outcome": "REJECTED_NON_PHYSICAL_ERROR",
+                "rejection_codes": [f"non_physical_status:{status_str}"],
+            })
+            continue
         cand, rework, host_metrics = receipt_to_candidate_and_rework(rec, seq_idx=idx, reviewed_date=reviewed_date)
         dec = store.attempt_promotion(
             cand,
