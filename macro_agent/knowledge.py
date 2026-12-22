@@ -17,9 +17,9 @@ from . import main_task as task
 from .common import digest
 
 
-@functools.lru_cache(maxsize=1)
-def _load_pd_kb_runtime():
-    """Lazily load and cache the 86-entry PD03Retriever + explicit reviewed backend versions."""
+@functools.lru_cache(maxsize=4)
+def _load_pd_kb_runtime(kb_mode: str = 'consolidated'):
+    """Lazily load and cache PD03Retriever ('consolidated' or 'pd03_baseline') + reviewed backend versions."""
     bridge_root = task.ROOT / 'research' / 'physical_design_kb' / 'EDA-PD-Bridge'
     if not (bridge_root / 'python' / 'kb_bridge.py').is_file():
         return None
@@ -31,7 +31,7 @@ def _load_pd_kb_runtime():
             sys.path.append(s)
         from python import kb_bridge  # noqa: WPS433
 
-        retriever, meta = kb_bridge.build_retriever(kb_mode='consolidated')
+        retriever, meta = kb_bridge.build_retriever(kb_mode=kb_mode)
         reviewed_versions = set()
         for entry in retriever.raw_entries:
             for bv in entry.get('applicability', {}).get('backend_versions', []):
@@ -41,20 +41,36 @@ def _load_pd_kb_runtime():
             'kb_bridge': kb_bridge,
             'retriever': retriever,
             'meta': meta,
+            'kb_mode': kb_mode,
             'reviewed_versions': frozenset(reviewed_versions),
         }
     finally:
         sys.dont_write_bytecode = prev_dont_write
 
 
-def _retrieve_from_pd_kb(state, raw_query, version, backend_version, legacy_reviewed_versions, legacy_excluded):
-    """Query the 86-entry verified expert KB under strict fail-closed version & integrity guards."""
+def resolve_ablation_arm() -> tuple[str, str | None]:
+    """Resolve active EDA-PD-07 ablation arm and corresponding kb_mode from environment variables."""
     if os.environ.get('EDAGENT_DISABLE_PD_KB') == '1':
+        return 'G0_no_kb', None
+    arm = str(os.environ.get('EDAGENT_ABLATION_ARM') or '').strip()
+    if arm == 'G0_no_kb':
+        return 'G0_no_kb', None
+    if arm == 'G1_static_kb':
+        return 'G1_static_kb', 'pd03_baseline'
+    if arm == 'G2_static_kb_plus_dual_reflexion':
+        return 'G2_static_kb_plus_dual_reflexion', 'consolidated'
+    return 'default_consolidated', 'consolidated'
+
+
+def _retrieve_from_pd_kb(state, raw_query, version, backend_version, legacy_reviewed_versions, legacy_excluded):
+    """Query the verified expert KB under strict fail-closed version, integrity, and ablation-arm guards."""
+    arm, kb_mode = resolve_ablation_arm()
+    if kb_mode is None:
         return None
     # Fail closed if the built-in registry detected tampered/unreviewed file hashes.
     if any(x.get('reason') == 'unreviewed_content_hash' for x in legacy_excluded):
         return None
-    rt = _load_pd_kb_runtime()
+    rt = _load_pd_kb_runtime(kb_mode)
     if rt is None:
         return None
 
@@ -68,6 +84,8 @@ def _retrieve_from_pd_kb(state, raw_query, version, backend_version, legacy_revi
                 'reason': 'document_backend_incompatible',
             }],
             'admitted_entries': rt['meta']['admitted_count'],
+            'ablation_arm': arm,
+            'kb_mode': kb_mode,
         }
 
     contract = state.get('contract', {})
@@ -93,6 +111,7 @@ def _retrieve_from_pd_kb(state, raw_query, version, backend_version, legacy_revi
     norm_hits = []
     for h in resp.get('hits', []):
         src = by_id.get(h.get('entry_id', ''))
+        ver = (src or {}).get('verification', {})
         norm_hits.append({
             'chunk_id': h['chunk_id'],
             'entry_id': h.get('entry_id'),
@@ -100,7 +119,7 @@ def _retrieve_from_pd_kb(state, raw_query, version, backend_version, legacy_revi
             'section_or_page': h['section_or_page'],
             'content_version': h['content_version'],
             'applicable_backend_versions': h.get('applicable_backend_versions', []),
-            'reviewed_at': (src or {}).get('verification', {}).get('verified_at'),
+            'reviewed_at': ver.get('reviewed_at') or ver.get('verified_at'),
             'backend_version': backend_version,
             'text': h['text'],
             'score': h['score'],
@@ -111,6 +130,8 @@ def _retrieve_from_pd_kb(state, raw_query, version, backend_version, legacy_revi
         'hits': norm_hits,
         'excluded': resp.get('excluded', []),
         'admitted_entries': rt['meta']['admitted_count'],
+        'ablation_arm': arm,
+        'kb_mode': kb_mode,
     }
 
 
@@ -190,6 +211,7 @@ def retrieve(folder, state, query, version):
     else:
         status = 'no_match'
 
+    arm_name, _ = resolve_ablation_arm()
     result = {
         'status': status,
         'hits': hits[:3],
@@ -201,6 +223,7 @@ def retrieve(folder, state, query, version):
         'state_id': task.state_id(state),
         'pd_kb_active': pd_kb_active,
         'pd_kb_entries': pd_kb_entries,
+        'ablation_arm': arm_name,
     }
     directory = Path(folder) / 'retrieval'
     directory.mkdir(exist_ok=True)

@@ -5,7 +5,7 @@
   "module_scope": "EDA-PD-01 ~ EDA-PD-08 中期答辩成果总包",
   "upstream_integrity_audit": {
     "all_checksum_manifests_passed": true,
-    "total_verified_files": 128,
+    "total_verified_files": 129,
     "failed_files": [],
     "modules": [
       {
@@ -53,7 +53,7 @@
       {
         "module_id": "EDA-PD-07",
         "status": "LOCAL_READY_PENDING_SERVER",
-        "checksum_entries": 21,
+        "checksum_entries": 22,
         "verified_ok": true,
         "notes": "留出集两层冻结清单（9a7534ae93cc）、消融协议与统计脚手架完成（9/9 单测）；实测待解锁"
       }

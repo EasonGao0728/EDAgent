@@ -48,13 +48,14 @@ def initialize(directory, case_path):
     return state
 
 def _pd_kb_dsh_hits(query):
-    if os.environ.get('EDAGENT_DISABLE_PD_KB') == '1':
-        return []
     try:
-        from .knowledge import _load_pd_kb_runtime
+        from .knowledge import _load_pd_kb_runtime, resolve_ablation_arm
     except Exception:
         return []
-    rt = _load_pd_kb_runtime()
+    _, kb_mode = resolve_ablation_arm()
+    if kb_mode is None:
+        return []
+    rt = _load_pd_kb_runtime(kb_mode)
     if rt is None:
         return []
     req = {

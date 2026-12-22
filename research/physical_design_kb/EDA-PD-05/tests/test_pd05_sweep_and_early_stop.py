@@ -76,22 +76,78 @@ class TestPD05SweepAndEarlyStop(unittest.TestCase):
         self.assertEqual(cal["metrics"]["false_stops"], 1)
         self.assertAlmostEqual(cal["metrics"]["false_stop_rate"], 0.5, places=6)
 
-    def test_03_remote_worker_tcl_generation_and_ipl_parser(self):
-        from sweep_remote_worker import build_sweep_tcl, parse_ipl_summary_report
+    def test_03_remote_worker_tcl_generation_wrapper_and_ipl_parser(self):
+        import tempfile
+        from sweep_remote_worker import adapt_sweep_configs, build_sweep_tcl, parse_ipl_summary_report
+        from sweep_runner import build_remote_wrapper
 
         matrix = build_sweep_matrix()
-        run0 = matrix["runs"][0]
-        tcl = build_sweep_tcl(
+        run0 = matrix["runs"][0]  # tinyram (nangate45)
+        run_sky = next(r for r in matrix["runs"] if r["case_id"] == "sky130_sram_pair")
+
+        tcls_ng = build_sweep_tcl(
             run0,
-            lef_mounts=["/in/cell_0.lef"],
-            lib_mounts=["/in/lib_0.lib"],
+            lef_mounts=["/reference/data/input3.lef"],
+            lib_mounts=["/reference/data/input5.lib"],
             die_rect_um=[0.0, 0.0, 98.23, 106.4],
             core_rect_um=run0["derived_core_rect_um"],
             top_module="tinyram",
         )
-        self.assertIn("placer_run_mp", tcl)
-        self.assertIn("placer_run_pl", tcl)
-        self.assertIn("PD05_SWEEP_RUN_OK", tcl)
+        self.assertIn("init_floorplan", tcls_ng["floorplan"])
+        self.assertIn("-core_site FreePDK45_38x28_10R_NP_162NW_34O", tcls_ng["floorplan"])
+        self.assertIn("gern_track -layer metal1", tcls_ng["floorplan"])
+        self.assertIn("init_pl -config /work/config/pl_default_config.json", tcls_ng["macro_placement"])
+        self.assertIn("placer_run_mp", tcls_ng["macro_placement"])
+        self.assertIn("run_placer -config /work/config/pl_default_config.json", tcls_ng["placement"])
+        self.assertNotIn("placer_init", tcls_ng["macro_placement"])
+        self.assertNotIn("placer_run_pl", tcls_ng["placement"])
+
+        tcls_sky = build_sweep_tcl(
+            run_sky,
+            lef_mounts=["/reference/pdk/lef/sky130_fd_sc_hs_merged.lef"],
+            lib_mounts=["/reference/pdk/lib/sky130_fd_sc_hs__tt_025C_1v80.lib"],
+            die_rect_um=[0.0, 0.0, 1500.0, 1500.0],
+            core_rect_um=run_sky["derived_core_rect_um"],
+            top_module="gcd",
+            core_site="unit",
+            io_rule={"layer": "met5", "width_dbu": 2000, "height_dbu": 2000},
+        )
+        self.assertIn("-core_site unit -io_site unit -corner_site unit", tcls_sky["floorplan"])
+        self.assertIn("gern_track -layer met5", tcls_sky["floorplan"])
+
+        # Verify SSH remote wrapper compiles cleanly with `from __future__ import annotations` inside worker!
+        wrapper = build_remote_wrapper(
+            ["--run-json"],
+            env_payload_key="PD05_RUN_JSON",
+            payload_json=json.dumps(run0, ensure_ascii=False),
+        )
+        compile(wrapper, "<remote_wrapper_test>", "exec")
+
+        # Verify adapt_sweep_configs patches target_density & strips legacy PL.MP
+        with tempfile.TemporaryDirectory() as td:
+            src_cfg = Path(td) / "src_cfg"
+            dst_cfg = Path(td) / "dst_cfg"
+            src_cfg.mkdir()
+            (src_cfg / "pl_default_config.json").write_text(
+                json.dumps({"PL": {"MP": {"halo_x": 0}, "num_threads": 2, "GP": {"Density": {"target_density": 0.6}}}}),
+                encoding="utf-8",
+            )
+            (src_cfg / "flow_config.json").write_text(
+                '{"ConfigPath":{"idb_path":"${CONFIG_DIR}/db_default_config.json"}}',
+                encoding="utf-8",
+            )
+            applied = adapt_sweep_configs(
+                src_cfg,
+                dst_cfg,
+                run_spec={"params": {"target_density": 0.45}, "budget": {"cpu_threads": 4}},
+                manifest={"placement_profile": {"bin_cnt_x": 64, "bin_cnt_y": 64}},
+            )
+            self.assertEqual(applied["target_density"], 0.45)
+            self.assertEqual(applied["num_threads"], 4)
+            patched = json.loads((dst_cfg / "pl_default_config.json").read_text(encoding="utf-8"))
+            self.assertNotIn("MP", patched["PL"])
+            self.assertEqual(patched["PL"]["GP"]["Density"]["bin_cnt_x"], 64)
+            self.assertIn("/work/config/db_default_config.json", (dst_cfg / "flow_config.json").read_text(encoding="utf-8"))
 
         sample_report = (
             "| Instances Count | 3053 |\n"
@@ -124,6 +180,21 @@ class TestPD05SweepAndEarlyStop(unittest.TestCase):
             )
             self.assertEqual(blocked["results"]["completed_runs"], 0)
             self.assertIn("ACTIVE_LXQ_INTERN_IEDA_PROCS", blocked["results"]["blocked_reasons"][0])
+
+            # 1b. Remote-worker safety gate refusal also stops cleanly without polluting completed_runs
+            remote_blocked = run_sweep_pipeline(
+                matrix,
+                results_path=td_path / "remote_blocked.json",
+                calibration_path=td_path / "remote_blocked_cal.json",
+                executor=lambda r: {
+                    "run_id": r["run_id"],
+                    "status": "BLOCKED_BY_SAFETY_GATE",
+                    "preflight_gates": {"blocked_reasons": ["ACTIVE_LXQ_INTERN_IEDA_PROCS (count=4)"]},
+                },
+                is_live=False,
+            )
+            self.assertEqual(remote_blocked["results"]["completed_runs"], 0)
+            self.assertIn("ACTIVE_LXQ_INTERN_IEDA_PROCS", remote_blocked["results"]["blocked_reasons"][0])
 
             # 2. Partial execution (10 runs) -> resume remaining 26 -> exact 36/36 idempotency
             res_p1 = run_sweep_pipeline(

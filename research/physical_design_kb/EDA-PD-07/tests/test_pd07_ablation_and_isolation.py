@@ -276,6 +276,52 @@ class TestPD07AblationAndIsolation(unittest.TestCase):
         self.assertEqual(bad_report["milestone_assessment"]["total_hard_constraint_relaxations"], 1)
         self.assertEqual(bad_report["milestone_assessment"]["conclusion"], "CRITERIA_NOT_MET")
 
+    def test_ablation_runner_plan_e2e_and_production_guards(self) -> None:
+        import tempfile
+        from ablation_runner import (
+            DEFAULT_LIVE_SUMMARY,
+            build_ablation_execution_plan,
+            ingest_ablation_run_manifest,
+            run_simulated_ablation_e2e,
+        )
+
+        # 1. Full 6-case x 3-arm x 3-repeat paired-seed plan = 54 episodes
+        plan = build_ablation_execution_plan(self.manifest, self.protocol)
+        self.assertEqual(plan["episode_count"], 54)
+        self.assertEqual(plan["holdout_aliases_armed"], 36)
+        # Paired seed must match across G0/G1/G2 for same (case_id, repeat_idx)
+        by_cr: dict[tuple[str, int], set[int]] = {}
+        for ep in plan["episodes"]:
+            by_cr.setdefault((ep["case_id"], ep["repeat_idx"]), set()).add(ep["random_seed"])
+            self.assertEqual(ep["env"]["EDAGENT_PD_HOLDOUT_BLOCK"], "1")
+        self.assertTrue(all(len(s) == 1 for s in by_cr.values()))
+
+        # 2. Refuses dev cases (tinyram, bp_fe)
+        with self.assertRaises(IsolationViolationError):
+            build_ablation_execution_plan(self.manifest, self.protocol, cases=["tinyram"])
+        with self.assertRaises(IsolationViolationError):
+            build_ablation_execution_plan(self.manifest, self.protocol, cases=["bp_fe"])
+
+        # 3. Refuses writing simulated provenance into production live summary
+        with self.assertRaises(ValueError):
+            ingest_ablation_run_manifest(
+                {"data_provenance": "SIMULATED_DRY_RUN_SMOKE_ONLY", "runs": []},
+                output_records_path=ROOT / "data/tmp_sim.json",
+                output_summary_path=DEFAULT_LIVE_SUMMARY,
+                allow_simulated=False,
+            )
+
+        # 4. Full local E2E dry-run through ShortTermMemory + HostPromotionGate + edagent_adapter + metrics_aggregator
+        with tempfile.TemporaryDirectory() as td:
+            res = run_simulated_ablation_e2e(Path(td), cases=["ariane133", "ariane136", "bp_be", "bp_multi"], repeats=3)
+            self.assertEqual(res["episodes_planned"], 36)
+            self.assertEqual(res["records_ingested"], 36)
+            self.assertEqual(res["holdout_blocks_verified"], 12)  # 4 cases x 3 repeats on G2 arm
+            self.assertTrue(res["comparability_passed"])
+            self.assertEqual(res["holdout_leakage_count"], 0)
+            self.assertGreaterEqual(res["g2_vs_g0_runs_reduction_pct"], 50.0)
+            self.assertEqual(res["conclusion"], "SMOKE_PIPELINE_VERIFIED_PENDING_LIVE_SERVER_RUNS")
+
 
 if __name__ == "__main__":
     unittest.main()

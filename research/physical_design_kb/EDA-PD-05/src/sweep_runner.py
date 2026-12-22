@@ -3,6 +3,7 @@
 Modes:
   py -3 src/sweep_runner.py                                  # Dry-run summary (0 server writes)
   py -3 src/sweep_runner.py --check-gates                    # Read-only SSH safety gate check
+  py -3 src/sweep_runner.py --preflight-verify               # Read-only SSH audit of all 36 runs' remote inputs/Tcl (0 writes)
   py -3 src/sweep_runner.py --execute [--resume] [--case X]  # Live bwrap sweep + live early-stop calibration
   py -3 src/sweep_runner.py --simulate-pipeline <out_dir>    # Pure-local simulated 36-run E2E test (0 server writes)
 """
@@ -66,15 +67,56 @@ def check_remote_safety_gates(
     }
 
 
+def build_remote_wrapper(
+    argv_args: list[str],
+    *,
+    env_payload_key: str,
+    payload_json: str,
+    worker_src: str | None = None,
+) -> str:
+    """Wrap sweep_remote_worker.py via exec(compile(...)) so `from __future__` never triggers SyntaxError."""
+    src = (worker_src if worker_src is not None else WORKER_SCRIPT.read_text(encoding="utf-8")).replace("\r\n", "\n")
+    return (
+        "import os, sys\n"
+        f"os.environ[{env_payload_key!r}] = {payload_json!r}\n"
+        f"sys.argv = ['sweep_remote_worker.py', *{argv_args!r}, os.environ[{env_payload_key!r}]]\n"
+        f"_WORKER_SRC = {src!r}\n"
+        "exec(compile(_WORKER_SRC, 'sweep_remote_worker.py', 'exec'), "
+        "{'__name__': '__main__', '__file__': 'sweep_remote_worker.py'})\n"
+    )
+
+
+def dispatch_preflight_ssh(runs: list[dict[str, Any]], *, host: str = "office") -> dict[str, Any]:
+    """Stream sweep_remote_worker.py --preflight-json over SSH (0 writes to server)."""
+    payload = json.dumps(runs, ensure_ascii=False, separators=(",", ":"))
+    wrapper = build_remote_wrapper(
+        ["--preflight-json"],
+        env_payload_key="PD05_PREFLIGHT_JSON",
+        payload_json=payload,
+    )
+    proc = subprocess.run(
+        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", host, "python3 -"],
+        input=wrapper,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=30,
+    )
+    if proc.returncode != 0:
+        return {
+            "all_preflight_checks_passed": False,
+            "error": (proc.stderr or proc.stdout or "")[-800:],
+        }
+    return json.loads(proc.stdout.strip().splitlines()[-1])
+
+
 def dispatch_single_run_ssh(run_spec: dict[str, Any], *, host: str = "office") -> dict[str, Any]:
     """Stream sweep_remote_worker.py over SSH stdin and execute one bwrap-isolated run."""
-    worker_src = WORKER_SCRIPT.read_text(encoding="utf-8").replace("\r\n", "\n")
     run_payload = json.dumps(run_spec, ensure_ascii=False, separators=(",", ":"))
-    # Pass run_spec via environment variable on remote side to avoid PowerShell quoting issues
-    remote_wrapper = (
-        f"import os, sys; os.environ['PD05_RUN_JSON'] = {run_payload!r}; "
-        "sys.argv = ['sweep_remote_worker.py', '--run-json', os.environ['PD05_RUN_JSON']]\n"
-        + worker_src
+    remote_wrapper = build_remote_wrapper(
+        ["--run-json"],
+        env_payload_key="PD05_RUN_JSON",
+        payload_json=run_payload,
     )
     timeout_s = int(run_spec.get("budget", {}).get("timeout_s", 1200)) + 120
     proc = subprocess.run(
@@ -248,6 +290,12 @@ def run_sweep_pipeline(
             }
         else:
             receipt = executor(run_spec)
+            if receipt.get("status") == "BLOCKED_BY_SAFETY_GATE":
+                blocked_reason = list(
+                    (receipt.get("preflight_gates") or {}).get("blocked_reasons")
+                    or ["REMOTE_SAFETY_GATE_BLOCKED"]
+                )
+                break
             receipt.setdefault("pd04_precheck_status", run_spec["pd04_precheck_status"])
             receipt.setdefault("pd04_precheck_macro_area_ratio", run_spec["pd04_precheck_macro_area_ratio"])
             receipt.setdefault("pd04_precheck_violated_rules", run_spec.get("pd04_precheck_violated_rules", []))
@@ -308,6 +356,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="EDA-PD-05 safety-gated parameter sweep runner")
     ap.add_argument("--execute", action="store_true", help="Execute live bwrap server sweeps (blocked if gates fail)")
     ap.add_argument("--check-gates", action="store_true", help="Run read-only SSH safety gate check")
+    ap.add_argument("--preflight-verify", action="store_true", help="Run zero-write SSH audit verifying all 36 runs' remote manifests/configs/hmetis/Tcl")
     ap.add_argument("--resume", action="store_true", default=True, help="Resume from existing sweep_results_live.json")
     ap.add_argument("--case", type=str, default=None, help="Filter to a single dev case_id")
     ap.add_argument("--limit", type=int, default=None, help="Maximum number of runs to execute")
@@ -339,6 +388,13 @@ def main() -> None:
             f"Simulated sweep pipeline complete: {res['results']['completed_runs']}/{matrix['run_count']} runs | "
             f"FSR={m['false_stop_rate']} | recall={m['true_stop_recall']} | out={out_dir}"
         )
+        return
+
+    if args.preflight_verify:
+        preflight = dispatch_preflight_ssh(matrix["runs"], host=args.host)
+        print(json.dumps(preflight, ensure_ascii=False, indent=2))
+        if not preflight.get("all_preflight_checks_passed"):
+            raise SystemExit(1)
         return
 
     if args.check_gates or args.execute:

@@ -30,6 +30,7 @@ CHECKSUM_TARGETS = [
     "src/ablation_protocol.py",
     "src/edagent_adapter.py",
     "src/metrics_aggregator.py",
+    "src/ablation_runner.py",
     "scripts/run_all.py",
     "tests/test_pd07_ablation_and_isolation.py",
     "reports/isolation_audit_report_v1.json",

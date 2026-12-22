@@ -1,9 +1,11 @@
 """Unified server-unlock orchestration pipeline for EDA-PD-01 -> PD-05 -> PD-06 -> PD-07 -> PD-08.
 
 Modes:
-  py -3 -B scripts/unlock_pipeline.py --check-only     # Read-only server gate + local readiness check (0 writes)
-  py -3 -B scripts/unlock_pipeline.py --simulate-e2e   # Full pure-local simulated E2E dry-run verifying 86 -> 122/120
-  py -3 -B scripts/unlock_pipeline.py --execute        # Live server execution (strictly blocked unless disk >= 20GB & procs == 0)
+  py -3 -B scripts/unlock_pipeline.py --check-only       # Read-only server gate + local readiness check (0 writes)
+  py -3 -B scripts/unlock_pipeline.py --preflight-verify # Zero-write SSH audit of E4-L2 + all 36 PD-05 inputs/configs/Tcl/iEDA SHA
+  py -3 -B scripts/unlock_pipeline.py --simulate-e2e     # Full pure-local simulated E2E dry-run verifying 86 -> 122/120
+  py -3 -B scripts/unlock_pipeline.py --execute          # Live server execution (strictly blocked unless disk >= 20GB & procs == 0)
+  py -3 -B scripts/unlock_pipeline.py --wait-and-execute # Poll safety gates until clear, then run --execute automatically
 """
 from __future__ import annotations
 
@@ -13,6 +15,8 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -31,9 +35,12 @@ from batch_ingest import run_batch_ingest  # noqa: E402
 from sweep_matrix import build_sweep_matrix  # noqa: E402
 from sweep_runner import (  # noqa: E402
     check_remote_safety_gates,
+    dispatch_preflight_ssh,
     run_sweep_pipeline,
     simulate_single_run_local,
 )
+
+TZ_CN = timezone(timedelta(hours=8))
 
 
 def _run_step(cmd: list[str], cwd: Path, title: str) -> None:
@@ -62,6 +69,86 @@ def run_check_only(host: str) -> dict[str, Any]:
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return summary
+
+
+def run_preflight_verify(host: str) -> dict[str, Any]:
+    """Pure read-only SSH preflight check for BOTH EDA-PD-01 E4-L2 and all 36 EDA-PD-05 runs (0 writes)."""
+    env = dict(os.environ)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env["PYTHONUTF8"] = "1"
+
+    e4_proc = subprocess.run(
+        [sys.executable, "-B", "scripts/run_e4.py", "--preflight-only"],
+        cwd=str(WORKSPACE_ROOT / "EDA-PD-01"),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env=env,
+        timeout=45,
+    )
+    e4_preflight = (
+        json.loads(e4_proc.stdout)
+        if e4_proc.returncode == 0 and e4_proc.stdout.strip()
+        else {"all_preflight_checks_passed": False, "error": (e4_proc.stderr or e4_proc.stdout)[-600:]}
+    )
+
+    matrix = json.loads((WORKSPACE_ROOT / "EDA-PD-05/data/sweep_matrix_v1.json").read_text(encoding="utf-8"))
+    pd05_preflight = dispatch_preflight_ssh(matrix["runs"], host=host)
+    audit = verify_upstream_modules(WORKSPACE_ROOT)
+
+    out = {
+        "mode": "preflight_verify",
+        "zero_server_writes": True,
+        "checked_at": datetime.now(TZ_CN).isoformat(timespec="seconds"),
+        "upstream_all_passed": audit["all_checksum_manifests_passed"],
+        "upstream_verified_files": audit["total_verified_files"],
+        "e4_l2_preflight": e4_preflight,
+        "pd05_36run_preflight": pd05_preflight,
+        "all_preflight_checks_passed": bool(
+            audit["all_checksum_manifests_passed"]
+            and e4_preflight.get("all_preflight_checks_passed")
+            and pd05_preflight.get("all_preflight_checks_passed")
+        ),
+        "ready_for_live_unlock_now": bool(
+            audit["all_checksum_manifests_passed"]
+            and e4_preflight.get("all_preflight_checks_passed")
+            and pd05_preflight.get("all_preflight_checks_passed")
+            and (pd05_preflight.get("safety_gates") or {}).get("allowed")
+        ),
+    }
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    if not out["all_preflight_checks_passed"]:
+        raise SystemExit("Preflight verification FAILED.")
+    return out
+
+
+def run_wait_and_execute(
+    host: str,
+    *,
+    skip_e4: bool = False,
+    poll_interval_s: int = 120,
+    max_wait_minutes: int = 360,
+) -> None:
+    """Poll remote safety gates read-only until clear, then launch full live unlock pipeline."""
+    deadline = time.monotonic() + max_wait_minutes * 60
+    attempt = 0
+    while True:
+        attempt += 1
+        gates = check_remote_safety_gates(host=host)
+        ts = datetime.now(TZ_CN).isoformat(timespec="seconds")
+        print(
+            f"[{ts}] wait poll #{attempt}: allowed={gates.get('allowed')} | "
+            f"disk={gates.get('disk_avail_gb')}G | pd01={gates.get('pd01_mb')}MB | "
+            f"active_procs={gates.get('active_ieda_procs')} | blocked={gates.get('blocked_reasons')}",
+            flush=True,
+        )
+        if gates.get("allowed"):
+            print("Safety gates cleared! Starting live unlock pipeline...", flush=True)
+            run_live_execute(host, skip_e4=skip_e4)
+            return
+        if time.monotonic() >= deadline:
+            raise SystemExit(f"Timed out after {max_wait_minutes} min waiting for server safety gates to clear.")
+        time.sleep(max(15, poll_interval_s))
 
 
 def run_simulated_e2e() -> dict[str, Any]:
@@ -150,14 +237,27 @@ def run_live_execute(host: str, *, skip_e4: bool = False) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description="SRTP-EDA Unified Unlock Pipeline (PD-01 -> PD-05 -> PD-06 -> PD-07 -> PD-08)")
     ap.add_argument("--check-only", action="store_true", help="Read-only server gate & local readiness check")
+    ap.add_argument("--preflight-verify", action="store_true", help="Zero-write SSH audit of E4-L2 + all 36 PD-05 inputs/configs/Tcl/iEDA")
     ap.add_argument("--simulate-e2e", action="store_true", help="Pure-local simulated 36-run E2E check (86 -> 122/120)")
     ap.add_argument("--execute", action="store_true", help="Execute full live server unlock sequence")
+    ap.add_argument("--wait-and-execute", action="store_true", help="Poll server gates until clear, then execute live pipeline")
+    ap.add_argument("--poll-interval", type=int, default=120, help="Seconds between gate polls for --wait-and-execute")
+    ap.add_argument("--max-wait-minutes", type=int, default=360, help="Maximum minutes to wait for --wait-and-execute")
     ap.add_argument("--skip-e4", action="store_true", help="Skip EDA-PD-01 E4-L2 during --execute")
     ap.add_argument("--host", type=str, default="office")
     args = ap.parse_args()
 
     if args.simulate_e2e:
         run_simulated_e2e()
+    elif args.preflight_verify:
+        run_preflight_verify(args.host)
+    elif args.wait_and_execute:
+        run_wait_and_execute(
+            args.host,
+            skip_e4=args.skip_e4,
+            poll_interval_s=args.poll_interval,
+            max_wait_minutes=args.max_wait_minutes,
+        )
     elif args.execute:
         run_live_execute(args.host, skip_e4=args.skip_e4)
     else:

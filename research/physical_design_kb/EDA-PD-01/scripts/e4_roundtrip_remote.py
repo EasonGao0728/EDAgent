@@ -162,6 +162,13 @@ def run_l2_sandbox(case_id: str, def_a: Path, tech_lef: Path, cell_lefs: list, l
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True, exist_ok=True)
+    (work / "config").mkdir(parents=True, exist_ok=True)
+    (work / "result").mkdir(parents=True, exist_ok=True)
+    for src, dst_name in ((flow_cfg, "flow_config.json"), (db_cfg, "db_default_config.json")):
+        txt = src.read_text(encoding="utf-8")
+        txt = txt.replace("${RESULT_DIR}", "/work/result").replace("${CONFIG_DIR}", "/work/config").replace("$CONFIG_DIR", "/work/config")
+        (work / "config" / dst_name).write_text(txt, encoding="utf-8")
+
     out_b = work / "B.def"
     tcl = work / "roundtrip.tcl"
     log_p = work / "roundtrip.log"
@@ -180,8 +187,6 @@ def run_l2_sandbox(case_id: str, def_a: Path, tech_lef: Path, cell_lefs: list, l
         "--ro-bind", str(def_a), "/in/A.def",
         "--ro-bind", str(tech_lef), "/in/tech.lef",
         "--ro-bind", str(sdc), "/in/design.sdc",
-        "--ro-bind", str(flow_cfg), "/in/flow_config.json",
-        "--ro-bind", str(db_cfg), "/in/db_default_config.json",
     ]
     lef_mounts = []
     for i, lp in enumerate(cell_lefs):
@@ -196,8 +201,8 @@ def run_l2_sandbox(case_id: str, def_a: Path, tech_lef: Path, cell_lefs: list, l
 
     tcl_text = (
         "if {[catch {\n"
-        "flow_init -config /in/flow_config.json\n"
-        "db_init -config /in/db_default_config.json\n"
+        "flow_init -config /work/config/flow_config.json\n"
+        "db_init -config /work/config/db_default_config.json\n"
         "tech_lef_init -path /in/tech.lef\n"
         f"lef_init -path [list {' '.join(lef_mounts)}]\n"
         f"db_init -lib_path [list {' '.join(lib_mounts)}]\n"
@@ -222,6 +227,8 @@ def run_l2_sandbox(case_id: str, def_a: Path, tech_lef: Path, cell_lefs: list, l
         "--setenv", "TCL_LIBRARY", "/opt/runtime/tcl8.6",
         "--setenv", "OMP_NUM_THREADS", "4",
         "--setenv", "LC_ALL", "C",
+        "--setenv", "RESULT_DIR", "/work/result",
+        "--setenv", "CONFIG_DIR", "/work/config",
         "/opt/runtime/ld-linux-x86-64.so.2",
         "--library-path", "/opt/runtime/lib",
         "/opt/runtime/iEDA", "-script", "/work/roundtrip.tcl",
@@ -349,6 +356,7 @@ def check_l3(case_id: str):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-l2", action="store_true", help="Attempt sandboxed native iEDA L2 roundtrip (requires disk>=20G and 0 active iEDA procs)")
+    ap.add_argument("--preflight-only", action="store_true", help="Read-only verification of all L2 input paths and pinned iEDA binary (0 writes)")
     args = ap.parse_args()
 
     gates = preflight_gates()
@@ -415,6 +423,40 @@ def main():
             SR / "cases/sky130_sram_pair/config/db_default_config.json",
         ),
     ]
+
+    if args.preflight_only:
+        ieda_bin = RT / "iEDA"
+        ieda_sha = sha256_file(ieda_bin) if ieda_bin.is_file() else None
+        checked = {}
+        for cid, def_a, tlef, clefs, libs, sdc, fcfg, dcfg in case_specs:
+            paths = [("tech_lef", tlef), ("sdc", sdc), ("flow_cfg", fcfg), ("db_cfg", dcfg)]
+            if def_a is not None:
+                paths.insert(0, ("def_a", def_a))
+            paths += [(f"cell_lef[{i}]", p) for i, p in enumerate(clefs)]
+            paths += [(f"lib[{i}]", p) for i, p in enumerate(libs)]
+            missing = [f"{role}:{p}" for role, p in paths if not p.is_file()]
+            checked[cid] = {
+                "has_retained_def": def_a is not None,
+                "files_checked": len(paths),
+                "missing": missing,
+                "ok": len(missing) == 0,
+            }
+        out = {
+            "schema_version": "pd01-e4-preflight-v1",
+            "zero_server_writes": True,
+            "ieda_exists": ieda_bin.is_file(),
+            "ieda_sha256": ieda_sha,
+            "bwrap_path": shutil.which("bwrap"),
+            "cases": checked,
+            "preflight_gates": gates,
+            "all_preflight_checks_passed": bool(
+                ieda_bin.is_file()
+                and shutil.which("bwrap")
+                and all(v["ok"] for v in checked.values())
+            ),
+        }
+        print(json.dumps(out, ensure_ascii=False))
+        return
 
     results = []
     for cid, def_a, tlef, clefs, libs, sdc, fcfg, dcfg in case_specs:

@@ -18,10 +18,16 @@ REP_PATH = ROOT / "reports" / "def_roundtrip_report.md"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-l2", action="store_true")
+    ap.add_argument("--preflight-only", action="store_true", help="Read-only remote path & runtime check (0 local or server writes)")
     args = ap.parse_args()
 
     remote_script = (ROOT / "scripts" / "e4_roundtrip_remote.py").read_text(encoding="utf-8").replace("\r\n", "\n")
-    remote_cmd = "python3 - --run-l2" if args.run_l2 else "python3 -"
+    if args.preflight_only:
+        remote_cmd = "python3 - --preflight-only"
+    elif args.run_l2:
+        remote_cmd = "python3 - --run-l2"
+    else:
+        remote_cmd = "python3 -"
     proc = subprocess.run(
         ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=25", "office", remote_cmd],
         input=remote_script,
@@ -34,6 +40,11 @@ def main():
         sys.exit(proc.returncode)
 
     data = json.loads(proc.stdout)
+    if args.preflight_only:
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+        if not data.get("all_preflight_checks_passed"):
+            sys.exit(1)
+        return
     gates = data["preflight_gates"]
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     REP_PATH.parent.mkdir(parents=True, exist_ok=True)

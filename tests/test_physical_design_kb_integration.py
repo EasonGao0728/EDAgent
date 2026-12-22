@@ -126,6 +126,32 @@ class TestPhysicalDesignKBIntegration(unittest.TestCase):
         self.assertFalse(r['pd_kb_active'])
         self.assertEqual(r['pd_kb_entries'], 0)
         self.assertEqual(r['status'], 'no_match')
+        self.assertEqual(r['ablation_arm'], 'G0_no_kb')
+
+    def test_ablation_arm_switches_g0_g1_g2_and_preserves_reviewed_at(self) -> None:
+        st = self._state('tinyram', 'catalog-nangate-full-v1-ssh-bwrap-quality-v2')
+        q = 'bp_fe 宏面积占比 47.24% 导致 placer_run_mp 失败 扩核 1.6x'
+
+        with patch.dict(os.environ, {'EDAGENT_ABLATION_ARM': 'G0_no_kb', 'EDAGENT_DISABLE_PD_KB': '0'}):
+            r0 = knowledge.retrieve(self.folder, st, q, 'catalog-nangate-full-v1-ssh-bwrap-quality-v2')
+        self.assertFalse(r0['pd_kb_active'])
+        self.assertEqual(r0['pd_kb_entries'], 0)
+        self.assertEqual(r0['ablation_arm'], 'G0_no_kb')
+
+        with patch.dict(os.environ, {'EDAGENT_ABLATION_ARM': 'G1_static_kb', 'EDAGENT_DISABLE_PD_KB': '0'}):
+            r1 = knowledge.retrieve(self.folder, st, q, 'catalog-nangate-full-v1-ssh-bwrap-quality-v2')
+        self.assertTrue(r1['pd_kb_active'])
+        self.assertEqual(r1['pd_kb_entries'], 48)
+        self.assertEqual(r1['ablation_arm'], 'G1_static_kb')
+        self.assertEqual(r1['status'], 'matched')
+        self.assertIsNotNone(r1['hits'][0].get('reviewed_at'))
+
+        with patch.dict(os.environ, {'EDAGENT_ABLATION_ARM': 'G2_static_kb_plus_dual_reflexion', 'EDAGENT_DISABLE_PD_KB': '0'}):
+            r2 = knowledge.retrieve(self.folder, st, q, 'catalog-nangate-full-v1-ssh-bwrap-quality-v2')
+        self.assertTrue(r2['pd_kb_active'])
+        self.assertGreaterEqual(r2['pd_kb_entries'], 86)
+        self.assertEqual(r2['ablation_arm'], 'G2_static_kb_plus_dual_reflexion')
+        self.assertIsNotNone(r2['hits'][0].get('reviewed_at'))
 
 
 if __name__ == '__main__':

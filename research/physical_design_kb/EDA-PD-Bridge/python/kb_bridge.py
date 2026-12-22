@@ -200,7 +200,8 @@ def retrieve(
     for hit in resp.get("hits", []):
         src_entry = by_id.get(hit.get("entry_id", ""))
         if src_entry:
-            hit.setdefault("reviewed_at", src_entry.get("verification", {}).get("verified_at"))
+            ver = src_entry.get("verification", {})
+            hit.setdefault("reviewed_at", ver.get("reviewed_at") or ver.get("verified_at"))
         hit.setdefault("backend_version", contract_bv)
 
     resp["kb_bridge_meta"] = {
