@@ -1,6 +1,6 @@
 {
   "schema_version": "pd08-workbench-demo-transcript-v1",
-  "executed_at": "2026-12-13T02:00:00+08:00",
+  "executed_at": "2026-12-23T22:50:00+08:00",
   "all_scenes_passed": true,
   "scene_count": 4,
   "scenes": [
@@ -123,7 +123,7 @@
       "scene_id": "Scene-04",
       "title": "留出集防泄漏冻结锁与消融架构",
       "passed": true,
-      "presenter_script": "最后一幕展示学术严谨性与答辩防泄漏底线：现场实时校验 EDA-PD-07 留出集冻结清单，9 份上游核心基线文件 SHA-256 零漂移（freeze_bundle_sha256 = 9a7534ae93cc）；透明区分严格未见 RTL 家族 Tier-A（ariane）与同族跨规模 Tier-B（blackparrot），并明确区分离线统计脚手架冒烟自检与待解锁的真实服务器三组对照实验。",
+      "presenter_script": "最后一幕展示学术严谨性与答辩防泄漏底线：现场实时校验 EDA-PD-07 留出集冻结清单，9 份上游核心基线文件 SHA-256 零漂移（freeze_bundle_sha256 = e1f939b9776a），并扩展审计真机扫描与知识库均零泄漏；透明区分严格未见 RTL 家族 Tier-A（ariane）与同族跨规模 Tier-B（blackparrot），并明确区分离线统计脚手架冒烟自检与协同团队待跑的真实三组对照实验。",
       "assertions": [
         "9 份上游基线文件实时 SHA-256 零漂移（freeze_bundle_sha256=e1f939b9776a）",
         "Tier-A 严格未见留出集=['ariane133', 'ariane136']；Tier-B 同族跨规模=['bp_be', 'bp_multi', 'bp', 'bp_quad']",

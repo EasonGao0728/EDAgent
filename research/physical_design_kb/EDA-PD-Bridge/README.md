@@ -6,7 +6,7 @@
 
 | `EDAgent` 目标模块 | 桥接入口 | 核心能力 |
 | :--- | :--- | :--- |
-| `macro_agent/knowledge.py` & `dsh_host.py` | [python/kb_bridge.py](python/kb_bridge.py) | 86 条已核验知识库（48 基线 + 2 Reflexion + 36 M4 静扩）1:1 兼容 `retrieve(folder, state, query, version)` 与 `knowledge(query)`，强制 Fail-Closed 版本拦截与 `no_match` 拒答 |
+| `macro_agent/knowledge.py` & `dsh_host.py` | [python/kb_bridge.py](python/kb_bridge.py) | **`122` 条**已核验知识库（48 基线 + 36 M4 静扩 + 2 Demo + 36 真机扫描沉淀）1:1 兼容 `retrieve(folder, state, query, version)` 与 `knowledge(query)`，强制 Fail-Closed 版本拦截与 `no_match` 拒答 |
 | `macro_agent/algorithm_agent.py` & `geometry.py` | [python/modelspec_bridge.py](python/modelspec_bridge.py) | `tool_request_v1` ↔ `pd02-modelspec-v1` ↔ `EDA-PD-04` 独立检查器 ↔ `algorithm_agent.check_spec()` 全链路校验；处理 `L0` 玩具用例 `abstract_units <-> grid_unit` 单位映射，严格拒绝 `L1`–`L3` 降级与 `unsupported_metric` |
 | `dsh/context-manager.mjs` | [node/context_manager_bridge.mjs](node/context_manager_bridge.mjs) | 只读直调 `EDAgent/dsh/context-manager.mjs` 的 `compactMessages()` 与 `taskContext()`，验证压缩后 `chunk_id / source_ref / section_or_page / excerpt(<=240)` 与 `reflections[].evidence` 零丢失 |
 | `dsh/decision-context.mjs` | [node/decision_context_bridge.mjs](node/decision_context_bridge.mjs) | 1:1 复刻任务作用域隔离与反思防伪协议，隔离存储目录防止污染 `EDAgent/.cache`，直调真实 `goalStatus()` 并打通 `mp_task_retrieve` + `EDA-PD-06` 8 重准入门禁（全 36 个 `EDA-PD-07` 留出集别名防泄漏） |

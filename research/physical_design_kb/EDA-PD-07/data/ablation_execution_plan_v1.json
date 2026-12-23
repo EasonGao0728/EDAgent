@@ -1,0 +1,2073 @@
+{
+  "schema_version": "pd07-ablation-execution-plan-v1",
+  "generated_at": "2026-12-23T22:51:01+08:00",
+  "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+  "evaluation_stage": "L1_real_macro_legal",
+  "model_id": "locked-ablation-model-v1",
+  "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "repeats_per_arm": 3,
+  "selected_cases": [
+    "ariane133",
+    "ariane136",
+    "bp_be",
+    "bp_multi",
+    "bp",
+    "bp_quad"
+  ],
+  "episode_count": 54,
+  "holdout_aliases_armed": 36,
+  "episodes": [
+    {
+      "run_id": "ABL-ariane133-G0-r1",
+      "case_id": "ariane133",
+      "base_design_id": "ariane133",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 1,
+      "random_seed": 202804,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane133",
+        "EDAGENT_RANDOM_SEED": "202804"
+      }
+    },
+    {
+      "run_id": "ABL-ariane133-G1-r1",
+      "case_id": "ariane133",
+      "base_design_id": "ariane133",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 1,
+      "random_seed": 202804,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane133",
+        "EDAGENT_RANDOM_SEED": "202804"
+      }
+    },
+    {
+      "run_id": "ABL-ariane133-G2-r1",
+      "case_id": "ariane133",
+      "base_design_id": "ariane133",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 1,
+      "random_seed": 202804,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane133",
+        "EDAGENT_RANDOM_SEED": "202804"
+      }
+    },
+    {
+      "run_id": "ABL-ariane133-G0-r2",
+      "case_id": "ariane133",
+      "base_design_id": "ariane133",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 2,
+      "random_seed": 202805,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane133",
+        "EDAGENT_RANDOM_SEED": "202805"
+      }
+    },
+    {
+      "run_id": "ABL-ariane133-G1-r2",
+      "case_id": "ariane133",
+      "base_design_id": "ariane133",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 2,
+      "random_seed": 202805,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane133",
+        "EDAGENT_RANDOM_SEED": "202805"
+      }
+    },
+    {
+      "run_id": "ABL-ariane133-G2-r2",
+      "case_id": "ariane133",
+      "base_design_id": "ariane133",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 2,
+      "random_seed": 202805,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane133",
+        "EDAGENT_RANDOM_SEED": "202805"
+      }
+    },
+    {
+      "run_id": "ABL-ariane133-G0-r3",
+      "case_id": "ariane133",
+      "base_design_id": "ariane133",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 3,
+      "random_seed": 202806,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane133",
+        "EDAGENT_RANDOM_SEED": "202806"
+      }
+    },
+    {
+      "run_id": "ABL-ariane133-G1-r3",
+      "case_id": "ariane133",
+      "base_design_id": "ariane133",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 3,
+      "random_seed": 202806,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane133",
+        "EDAGENT_RANDOM_SEED": "202806"
+      }
+    },
+    {
+      "run_id": "ABL-ariane133-G2-r3",
+      "case_id": "ariane133",
+      "base_design_id": "ariane133",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 3,
+      "random_seed": 202806,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane133",
+        "EDAGENT_RANDOM_SEED": "202806"
+      }
+    },
+    {
+      "run_id": "ABL-ariane136-G0-r1",
+      "case_id": "ariane136",
+      "base_design_id": "ariane136",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 1,
+      "random_seed": 202904,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane136",
+        "EDAGENT_RANDOM_SEED": "202904"
+      }
+    },
+    {
+      "run_id": "ABL-ariane136-G1-r1",
+      "case_id": "ariane136",
+      "base_design_id": "ariane136",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 1,
+      "random_seed": 202904,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane136",
+        "EDAGENT_RANDOM_SEED": "202904"
+      }
+    },
+    {
+      "run_id": "ABL-ariane136-G2-r1",
+      "case_id": "ariane136",
+      "base_design_id": "ariane136",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 1,
+      "random_seed": 202904,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane136",
+        "EDAGENT_RANDOM_SEED": "202904"
+      }
+    },
+    {
+      "run_id": "ABL-ariane136-G0-r2",
+      "case_id": "ariane136",
+      "base_design_id": "ariane136",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 2,
+      "random_seed": 202905,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane136",
+        "EDAGENT_RANDOM_SEED": "202905"
+      }
+    },
+    {
+      "run_id": "ABL-ariane136-G1-r2",
+      "case_id": "ariane136",
+      "base_design_id": "ariane136",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 2,
+      "random_seed": 202905,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane136",
+        "EDAGENT_RANDOM_SEED": "202905"
+      }
+    },
+    {
+      "run_id": "ABL-ariane136-G2-r2",
+      "case_id": "ariane136",
+      "base_design_id": "ariane136",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 2,
+      "random_seed": 202905,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane136",
+        "EDAGENT_RANDOM_SEED": "202905"
+      }
+    },
+    {
+      "run_id": "ABL-ariane136-G0-r3",
+      "case_id": "ariane136",
+      "base_design_id": "ariane136",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 3,
+      "random_seed": 202906,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane136",
+        "EDAGENT_RANDOM_SEED": "202906"
+      }
+    },
+    {
+      "run_id": "ABL-ariane136-G1-r3",
+      "case_id": "ariane136",
+      "base_design_id": "ariane136",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 3,
+      "random_seed": 202906,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane136",
+        "EDAGENT_RANDOM_SEED": "202906"
+      }
+    },
+    {
+      "run_id": "ABL-ariane136-G2-r3",
+      "case_id": "ariane136",
+      "base_design_id": "ariane136",
+      "rtl_family": "ariane",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 3,
+      "random_seed": 202906,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "ariane136",
+        "EDAGENT_RANDOM_SEED": "202906"
+      }
+    },
+    {
+      "run_id": "ABL-bp_be-G0-r1",
+      "case_id": "bp_be",
+      "base_design_id": "bp_be",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 1,
+      "random_seed": 203004,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_be",
+        "EDAGENT_RANDOM_SEED": "203004"
+      }
+    },
+    {
+      "run_id": "ABL-bp_be-G1-r1",
+      "case_id": "bp_be",
+      "base_design_id": "bp_be",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 1,
+      "random_seed": 203004,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_be",
+        "EDAGENT_RANDOM_SEED": "203004"
+      }
+    },
+    {
+      "run_id": "ABL-bp_be-G2-r1",
+      "case_id": "bp_be",
+      "base_design_id": "bp_be",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 1,
+      "random_seed": 203004,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_be",
+        "EDAGENT_RANDOM_SEED": "203004"
+      }
+    },
+    {
+      "run_id": "ABL-bp_be-G0-r2",
+      "case_id": "bp_be",
+      "base_design_id": "bp_be",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 2,
+      "random_seed": 203005,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_be",
+        "EDAGENT_RANDOM_SEED": "203005"
+      }
+    },
+    {
+      "run_id": "ABL-bp_be-G1-r2",
+      "case_id": "bp_be",
+      "base_design_id": "bp_be",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 2,
+      "random_seed": 203005,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_be",
+        "EDAGENT_RANDOM_SEED": "203005"
+      }
+    },
+    {
+      "run_id": "ABL-bp_be-G2-r2",
+      "case_id": "bp_be",
+      "base_design_id": "bp_be",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 2,
+      "random_seed": 203005,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_be",
+        "EDAGENT_RANDOM_SEED": "203005"
+      }
+    },
+    {
+      "run_id": "ABL-bp_be-G0-r3",
+      "case_id": "bp_be",
+      "base_design_id": "bp_be",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 3,
+      "random_seed": 203006,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_be",
+        "EDAGENT_RANDOM_SEED": "203006"
+      }
+    },
+    {
+      "run_id": "ABL-bp_be-G1-r3",
+      "case_id": "bp_be",
+      "base_design_id": "bp_be",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 3,
+      "random_seed": 203006,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_be",
+        "EDAGENT_RANDOM_SEED": "203006"
+      }
+    },
+    {
+      "run_id": "ABL-bp_be-G2-r3",
+      "case_id": "bp_be",
+      "base_design_id": "bp_be",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 3,
+      "random_seed": 203006,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_be",
+        "EDAGENT_RANDOM_SEED": "203006"
+      }
+    },
+    {
+      "run_id": "ABL-bp_multi-G0-r1",
+      "case_id": "bp_multi",
+      "base_design_id": "bp_multi",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 1,
+      "random_seed": 203104,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_multi",
+        "EDAGENT_RANDOM_SEED": "203104"
+      }
+    },
+    {
+      "run_id": "ABL-bp_multi-G1-r1",
+      "case_id": "bp_multi",
+      "base_design_id": "bp_multi",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 1,
+      "random_seed": 203104,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_multi",
+        "EDAGENT_RANDOM_SEED": "203104"
+      }
+    },
+    {
+      "run_id": "ABL-bp_multi-G2-r1",
+      "case_id": "bp_multi",
+      "base_design_id": "bp_multi",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 1,
+      "random_seed": 203104,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_multi",
+        "EDAGENT_RANDOM_SEED": "203104"
+      }
+    },
+    {
+      "run_id": "ABL-bp_multi-G0-r2",
+      "case_id": "bp_multi",
+      "base_design_id": "bp_multi",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 2,
+      "random_seed": 203105,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_multi",
+        "EDAGENT_RANDOM_SEED": "203105"
+      }
+    },
+    {
+      "run_id": "ABL-bp_multi-G1-r2",
+      "case_id": "bp_multi",
+      "base_design_id": "bp_multi",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 2,
+      "random_seed": 203105,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_multi",
+        "EDAGENT_RANDOM_SEED": "203105"
+      }
+    },
+    {
+      "run_id": "ABL-bp_multi-G2-r2",
+      "case_id": "bp_multi",
+      "base_design_id": "bp_multi",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 2,
+      "random_seed": 203105,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_multi",
+        "EDAGENT_RANDOM_SEED": "203105"
+      }
+    },
+    {
+      "run_id": "ABL-bp_multi-G0-r3",
+      "case_id": "bp_multi",
+      "base_design_id": "bp_multi",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 3,
+      "random_seed": 203106,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_multi",
+        "EDAGENT_RANDOM_SEED": "203106"
+      }
+    },
+    {
+      "run_id": "ABL-bp_multi-G1-r3",
+      "case_id": "bp_multi",
+      "base_design_id": "bp_multi",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 3,
+      "random_seed": 203106,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_multi",
+        "EDAGENT_RANDOM_SEED": "203106"
+      }
+    },
+    {
+      "run_id": "ABL-bp_multi-G2-r3",
+      "case_id": "bp_multi",
+      "base_design_id": "bp_multi",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 3,
+      "random_seed": 203106,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_multi",
+        "EDAGENT_RANDOM_SEED": "203106"
+      }
+    },
+    {
+      "run_id": "ABL-bp-G0-r1",
+      "case_id": "bp",
+      "base_design_id": "bp",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 1,
+      "random_seed": 203204,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp",
+        "EDAGENT_RANDOM_SEED": "203204"
+      }
+    },
+    {
+      "run_id": "ABL-bp-G1-r1",
+      "case_id": "bp",
+      "base_design_id": "bp",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 1,
+      "random_seed": 203204,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp",
+        "EDAGENT_RANDOM_SEED": "203204"
+      }
+    },
+    {
+      "run_id": "ABL-bp-G2-r1",
+      "case_id": "bp",
+      "base_design_id": "bp",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 1,
+      "random_seed": 203204,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp",
+        "EDAGENT_RANDOM_SEED": "203204"
+      }
+    },
+    {
+      "run_id": "ABL-bp-G0-r2",
+      "case_id": "bp",
+      "base_design_id": "bp",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 2,
+      "random_seed": 203205,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp",
+        "EDAGENT_RANDOM_SEED": "203205"
+      }
+    },
+    {
+      "run_id": "ABL-bp-G1-r2",
+      "case_id": "bp",
+      "base_design_id": "bp",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 2,
+      "random_seed": 203205,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp",
+        "EDAGENT_RANDOM_SEED": "203205"
+      }
+    },
+    {
+      "run_id": "ABL-bp-G2-r2",
+      "case_id": "bp",
+      "base_design_id": "bp",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 2,
+      "random_seed": 203205,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp",
+        "EDAGENT_RANDOM_SEED": "203205"
+      }
+    },
+    {
+      "run_id": "ABL-bp-G0-r3",
+      "case_id": "bp",
+      "base_design_id": "bp",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 3,
+      "random_seed": 203206,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp",
+        "EDAGENT_RANDOM_SEED": "203206"
+      }
+    },
+    {
+      "run_id": "ABL-bp-G1-r3",
+      "case_id": "bp",
+      "base_design_id": "bp",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 3,
+      "random_seed": 203206,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp",
+        "EDAGENT_RANDOM_SEED": "203206"
+      }
+    },
+    {
+      "run_id": "ABL-bp-G2-r3",
+      "case_id": "bp",
+      "base_design_id": "bp",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 3,
+      "random_seed": 203206,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp",
+        "EDAGENT_RANDOM_SEED": "203206"
+      }
+    },
+    {
+      "run_id": "ABL-bp_quad-G0-r1",
+      "case_id": "bp_quad",
+      "base_design_id": "bp_quad",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 1,
+      "random_seed": 203304,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_quad",
+        "EDAGENT_RANDOM_SEED": "203304"
+      }
+    },
+    {
+      "run_id": "ABL-bp_quad-G1-r1",
+      "case_id": "bp_quad",
+      "base_design_id": "bp_quad",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 1,
+      "random_seed": 203304,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_quad",
+        "EDAGENT_RANDOM_SEED": "203304"
+      }
+    },
+    {
+      "run_id": "ABL-bp_quad-G2-r1",
+      "case_id": "bp_quad",
+      "base_design_id": "bp_quad",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 1,
+      "random_seed": 203304,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_quad",
+        "EDAGENT_RANDOM_SEED": "203304"
+      }
+    },
+    {
+      "run_id": "ABL-bp_quad-G0-r2",
+      "case_id": "bp_quad",
+      "base_design_id": "bp_quad",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 2,
+      "random_seed": 203305,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_quad",
+        "EDAGENT_RANDOM_SEED": "203305"
+      }
+    },
+    {
+      "run_id": "ABL-bp_quad-G1-r2",
+      "case_id": "bp_quad",
+      "base_design_id": "bp_quad",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 2,
+      "random_seed": 203305,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_quad",
+        "EDAGENT_RANDOM_SEED": "203305"
+      }
+    },
+    {
+      "run_id": "ABL-bp_quad-G2-r2",
+      "case_id": "bp_quad",
+      "base_design_id": "bp_quad",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 2,
+      "random_seed": 203305,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_quad",
+        "EDAGENT_RANDOM_SEED": "203305"
+      }
+    },
+    {
+      "run_id": "ABL-bp_quad-G0-r3",
+      "case_id": "bp_quad",
+      "base_design_id": "bp_quad",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G0_no_kb",
+      "repeat_idx": 3,
+      "random_seed": 203306,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": false,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G0_no_kb",
+        "EDAGENT_DISABLE_PD_KB": "1",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_quad",
+        "EDAGENT_RANDOM_SEED": "203306"
+      }
+    },
+    {
+      "run_id": "ABL-bp_quad-G1-r3",
+      "case_id": "bp_quad",
+      "base_design_id": "bp_quad",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G1_static_kb",
+      "repeat_idx": 3,
+      "random_seed": 203306,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": false,
+        "long_term_overlay_enabled": false,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G1_static_kb",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "0",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "0",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_quad",
+        "EDAGENT_RANDOM_SEED": "203306"
+      }
+    },
+    {
+      "run_id": "ABL-bp_quad-G2-r3",
+      "case_id": "bp_quad",
+      "base_design_id": "bp_quad",
+      "rtl_family": "blackparrot",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "arm_id": "G2_static_kb_plus_dual_reflexion",
+      "repeat_idx": 3,
+      "random_seed": 203306,
+      "evaluation_stage": "L1_real_macro_legal",
+      "model_id": "locked-ablation-model-v1",
+      "tool_catalog_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "freeze_bundle_sha256": "e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9",
+      "budget": {
+        "max_backend_runs": 12,
+        "max_wall_seconds": 5400.0,
+        "max_llm_calls": 60,
+        "cpu_threads": 4,
+        "memory_gb": 8.0,
+        "early_stop_policy": "ES-01..ES-04 frozen from EDA-PD-05 (dev set calibrated)"
+      },
+      "arm_flags": {
+        "kb_retrieval_enabled": true,
+        "modelspec_checker_enabled": true,
+        "short_term_reflexion_enabled": true,
+        "long_term_overlay_enabled": true,
+        "holdout_promotion_blocked": true
+      },
+      "env": {
+        "EDAGENT_ABLATION_ARM": "G2_static_kb_plus_dual_reflexion",
+        "EDAGENT_DISABLE_PD_KB": "0",
+        "EDAGENT_PD_SHORT_TERM_REFLEXION": "1",
+        "EDAGENT_PD_LONG_TERM_OVERLAY": "1",
+        "EDAGENT_PD_HOLDOUT_BLOCK": "1",
+        "EDAGENT_ABLATION_CASE_ID": "bp_quad",
+        "EDAGENT_RANDOM_SEED": "203306"
+      }
+    }
+  ]
+}
