@@ -31,17 +31,26 @@
     "sweep_run_count": 36,
     "sweep_holdout_leak_count": 0,
     "sweep_leaks": [],
+    "live_sweep_run_count": 36,
+    "live_sweep_holdout_leak_count": 0,
+    "live_sweep_leaks": [],
     "calibration_sample_count": 5,
     "calibration_holdout_leak_count": 0,
     "calibration_leaks": [],
     "calibration_bp_fe_ids": [
       "bp_fe_orig",
       "bp_fe_1p6x_bringup"
-    ]
+    ],
+    "live_calibration_sample_count": 36,
+    "live_calibration_holdout_leak_count": 0,
+    "live_calibration_leaks": []
   },
   "pd06_audit": {
     "overlay_entry_count": 2,
     "overlay_holdout_leak_count": 0,
+    "live_overlay_entry_count": 36,
+    "live_overlay_holdout_leak_count": 0,
+    "live_overlay_holdout_leaks": [],
     "gate_holdout_block_verified": true,
     "gate_probes": [
       {

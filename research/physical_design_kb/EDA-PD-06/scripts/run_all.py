@@ -30,6 +30,9 @@ CHECKSUM_TARGETS = [
     "reports/rework_l1_pass_receipt.json",
     "reports/demo_overlay_kb.json",
     "reports/closed_loop_demo_report.json",
+    "reports/live_overlay_kb.json",
+    "reports/live_batch_ingest_report.json",
+    "reports/live_promotion_audit_log.jsonl",
     "reports/EDA-PD-06_双层Reflexion实现与闭环验收报告.md",
     "reports/EDA-PD-06_验收记录.md",
 ]

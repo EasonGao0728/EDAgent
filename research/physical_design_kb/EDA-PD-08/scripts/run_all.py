@@ -20,6 +20,8 @@ CHECKSUM_TARGETS = [
     "data/kb_expansion_m4_source_registry.json",
     "data/kb_assets_consolidated_v1.json",
     "data/midterm_asset_manifest_v1.json",
+    "docs/EDA-PD-08_专利交底书初稿_证据门控双层Reflexion版图规划系统.md",
+    "docs/EDA-PD-08_专利交底书初稿_证据门控双层Reflexion版图规划系统.docx",
     "docs/EDA-PD-08_中期答辩PPT大纲与演示台词.md",
     "docs/EDA-PD-08_中期答辩演示文稿_物理设计与知识库.pptx",
     "src/__init__.py",
@@ -61,9 +63,9 @@ def write_checksums() -> None:
 def main() -> None:
     py = sys.executable
     run_step([py, "src/kb_m4_expansion.py"], "1/5 Validate & Evaluate M4 Static KB Expansion (+36)")
-    run_step([py, "src/asset_packager.py"], "2/5 Upstream Audit & Midterm Asset Packaging (86/120)")
+    run_step([py, "src/asset_packager.py"], "2/5 Upstream Audit & Midterm Asset Packaging (122/120)")
     run_step([py, "src/workbench_demo.py"], "3/5 Live 4-Scene Workbench Demo & Offline HTML Showcase")
-    run_step([py, "src/export_office_docs.py"], "4/5 Export 12-Slide Defense .pptx (Public Repo Mode)")
+    run_step([py, "src/export_office_docs.py"], "4/5 Export Formal Patent .docx & 12-Slide Defense .pptx")
     run_step([py, "-m", "unittest", "discover", "-s", "tests", "-v"], "5/5 Run Unit Tests")
     write_checksums()
     print("\nALL EDA-PD-08 CHECKS PASSED.")

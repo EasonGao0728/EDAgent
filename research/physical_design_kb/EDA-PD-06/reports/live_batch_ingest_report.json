@@ -1,7 +1,7 @@
 {
   "schema_version": "pd06-batch-ingest-report-v1",
-  "generated_at": "2026-12-23T22:30:47+08:00",
-  "source_sweep_file": "D:\\YT\\SRTP-EDA\\EDA-PD-05\\reports\\sweep_results_live.json",
+  "generated_at": "2026-12-23T22:46:26+08:00",
+  "source_sweep_file": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-05\\reports\\sweep_results_live.json",
   "is_live_server_result": true,
   "simulation_marker": null,
   "holdout_aliases_armed": 36,

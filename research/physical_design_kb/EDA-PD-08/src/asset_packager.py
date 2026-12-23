@@ -223,7 +223,7 @@ def consolidate_verified_kb_assets(
 
     bundle = {
         "schema_version": "pd08-consolidated-kb-assets-v1",
-        "generated_at": "2026-12-13T02:20:00+08:00",
+        "generated_at": "2026-12-23T22:50:00+08:00" if live_overlay_entries else "2026-12-13T02:20:00+08:00",
         "source_snapshots": snapshots,
         "total_verified_active_entries": len(combined),
         "m4_target_entries": 120,
@@ -247,9 +247,11 @@ def consolidate_verified_kb_assets(
         "consolidated_kb_sha256": bundle_sha,
         "expansion_roadmap": [
             {
-                "source_stream": "EDA-PD-05 开发集 36 组真机参数扫描经 EDA-PD-06 8 重门禁沉淀（可直接跨过 >=120 目标：86+36=122）",
+                "source_stream": "EDA-PD-05 开发集 36 组真机参数扫描经 EDA-PD-06 8 重门禁沉淀（已达成 86+36=122 >= 120）"
+                if gap == 0
+                else "EDA-PD-05 开发集 36 组真机参数扫描经 EDA-PD-06 8 重门禁沉淀（可直接跨过 >=120 目标：86+36=122）",
                 "planned_entries": 36,
-                "dependency": "办公室服务器 /home 磁盘恢复 >= 20 GB 且 lxq_intern 空闲",
+                "dependency": "已完成（2026-12-23 真机收官）" if gap == 0 else "办公室服务器 /home 磁盘恢复 >= 20 GB 且 lxq_intern 空闲",
                 "verification_gate": "HostPromotionGate 8 重门禁 + EDA-PD-04 独立重算 + 留出集零泄漏校验",
             },
         ],
@@ -421,7 +423,7 @@ def build_midterm_manifest(workspace_root: Path = WORKSPACE_ROOT) -> tuple[dict[
             },
             {
                 "deliverable_id": "DEL-06",
-                "title": "物理设计与知识库板块中期实验总报告与 86 条检索回归评测",
+                "title": f"物理设计与知识库板块中期实验总报告与 {total_kb} 条检索回归评测",
                 "relative_path": "reports/EDA-PD-08_中期实验总报告_物理设计与知识库.md",
                 "kind": "midterm_technical_report",
                 "status": "COMPLETE_WITH_PENDING_DISCLOSURE",

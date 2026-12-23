@@ -1,6 +1,6 @@
 {
   "schema_version": "pd06-long-term-overlay-v1",
-  "baseline_kb": "D:\\YT\\SRTP-EDA\\EDA-PD-03\\data\\knowledge_base_v1.json",
+  "baseline_kb": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-03\\data\\knowledge_base_v1.json",
   "entry_count": 36,
   "entries": [
     {
@@ -155,7 +155,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 core_scale 时，可参考 SWP-002 参数组合（core_scale=1.15x, AR=1.00, halo=4.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-002 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 490 处侵入（actual_min_halo_um=0.0235um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-002",
@@ -261,7 +262,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 core_scale 时，可参考 SWP-003 参数组合（core_scale=1.30x, AR=1.00, halo=4.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-003 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1049 <= 0.45，HPWL=26493.0695 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 329e5136e166。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 537 处侵入（actual_min_halo_um=0.0235um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-003",
@@ -367,7 +369,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 core_scale 时，可参考 SWP-004 参数组合（core_scale=1.45x, AR=1.00, halo=4.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-004 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.0844 <= 0.45，HPWL=26328.408 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 5ea84c7a8d24。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 529 处侵入（actual_min_halo_um=0.0475um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-004",
@@ -473,7 +476,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 aspect_ratio 时，可参考 SWP-005 参数组合（core_scale=1.15x, AR=0.75, halo=4.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-005 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1349 <= 0.45，HPWL=27153.7675 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 0ae4774cb2fb。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 519 处侵入（actual_min_halo_um=0.0235um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-005",
@@ -579,7 +583,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 aspect_ratio 时，可参考 SWP-006 参数组合（core_scale=1.15x, AR=1.25, halo=4.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-006 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1341 <= 0.45，HPWL=28162.2065 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 9d9f5de0abf1。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 441 处侵入（actual_min_halo_um=0.095um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-006",
@@ -685,7 +690,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 aspect_ratio 时，可参考 SWP-007 参数组合（core_scale=1.15x, AR=1.50, halo=4.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-007 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1344 <= 0.45，HPWL=29274.011 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 95383abb326a。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 383 处侵入（actual_min_halo_um=0.0um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-007",
@@ -791,7 +797,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 macro_halo 时，可参考 SWP-008 参数组合（core_scale=1.15x, AR=1.00, halo=2.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-008 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=2.0um 存在 300 处侵入（actual_min_halo_um=0.0235um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-008",
@@ -897,7 +904,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 macro_halo 时，可参考 SWP-009 参数组合（core_scale=1.15x, AR=1.00, halo=4.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-009 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 490 处侵入（actual_min_halo_um=0.0235um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-009",
@@ -1003,7 +1011,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 macro_halo 时，可参考 SWP-010 参数组合（core_scale=1.15x, AR=1.00, halo=6.0um, channel=12.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-010 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=6.0um 存在 617 处侵入（actual_min_halo_um=0.0235um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-010",
@@ -1109,7 +1118,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 channel_width 时，可参考 SWP-011 参数组合（core_scale=1.15x, AR=1.00, halo=2.0um, channel=4.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-011 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=2.0um 存在 300 处侵入（actual_min_halo_um=0.0235um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-011",
@@ -1215,7 +1225,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 channel_width 时，可参考 SWP-012 参数组合（core_scale=1.15x, AR=1.00, halo=4.0um, channel=10.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-012 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 490 处侵入（actual_min_halo_um=0.0235um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-012",
@@ -1321,7 +1332,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 channel_width 时，可参考 SWP-013 参数组合（core_scale=1.15x, AR=1.00, halo=4.0um, channel=14.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-013 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 490 处侵入（actual_min_halo_um=0.0235um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-013",
@@ -1427,7 +1439,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 target_density 时，可参考 SWP-014 参数组合（core_scale=1.15x, AR=1.00, halo=4.0um, channel=8.0um, density=0.45），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-014 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 490 处侵入（actual_min_halo_um=0.0235um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-014",
@@ -1533,7 +1546,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 target_density 时，可参考 SWP-015 参数组合（core_scale=1.15x, AR=1.00, halo=4.0um, channel=8.0um, density=0.75），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-015 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 490 处侵入（actual_min_halo_um=0.0235um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-015",
@@ -1639,7 +1653,8 @@
         "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 joint_recommended 时，可参考 SWP-016 参数组合（core_scale=1.25x, AR=1.00, halo=4.0um, channel=10.0um, density=0.55），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-016 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1142 <= 0.45，HPWL=26545.134 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 31e3831279cc。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 516 处侵入（actual_min_halo_um=0.0um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-016",
@@ -1742,7 +1757,7 @@
       ],
       "content": {
         "summary": "EDA-PD-05 SWP-017（sky130_sram_pair/sky130，因子 baseline）触发 ABORT_SPEC_CONFLICT：core_scale=1.00x、AR=1.00、宏占比=0.0965，违例规则 MS-ASPECT_RATIO_TARGET,MS-CORE_BOUNDARY，禁止静默放松硬约束。",
-        "recommendation": "在 sky130_sram_pair(sky130) 执行 baseline 扫描前须拦截 MS-ASPECT_RATIO_TARGET,MS-CORE_BOUNDARY 冲突配置（如高宏占比 > 0.45 或站点未对齐），改为显式扩核或对齐工艺站点后返工。",
+        "recommendation": "在 sky130_sram_pair(sky130) 执行 baseline 扫描前须拦截 MS-ASPECT_RATIO_TARGET,MS-CORE_BOUNDARY 冲突配置，改为将 core_rect 精确对齐至 PDK 站点网格后返工，禁止静默放宽硬约束。",
         "rationale": "扫描运行 SWP-017 在 L1_real_macro_legal 被 EDA-PD-04/ES-01 或原生阶段判定不可行（status=ABORT_SPEC_CONFLICT，failed_stage=precheck，ratio=0.0965），经返工协议固化为负样本经验。",
         "limitations": [
           "实测范围限定于 L1_real_macro_legal，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
@@ -1847,7 +1862,8 @@
         "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 core_scale 时，可参考 SWP-018 参数组合（core_scale=0.85x, AR=1.00, halo=10.0um, channel=20.0um, density=0.15），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-018 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=2687.096 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 9e75b3eff128。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=10.0um 存在 10 处侵入（actual_min_halo_um=3.254um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-018",
@@ -1953,7 +1969,8 @@
         "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 core_scale 时，可参考 SWP-019 参数组合（core_scale=0.75x, AR=1.00, halo=10.0um, channel=20.0um, density=0.20），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-019 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1716 <= 0.45，HPWL=2362.328 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 d3c62cc2acc4。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=10.0um 存在 16 处侵入（actual_min_halo_um=1.589um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-019",
@@ -2059,7 +2076,8 @@
         "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 aspect_ratio 时，可参考 SWP-020 参数组合（core_scale=1.00x, AR=0.75, halo=10.0um, channel=20.0um, density=0.12），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-020 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.0966 <= 0.45，HPWL=3162.144 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 2fa78a173609。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=10.0um 存在 10 处侵入（actual_min_halo_um=1.172um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-020",
@@ -2271,7 +2289,8 @@
         "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 macro_halo 时，可参考 SWP-022 参数组合（core_scale=1.00x, AR=1.00, halo=10.0um, channel=20.0um, density=0.12），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-022 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.0966 <= 0.45，HPWL=3130.438 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 2c275830c8b3。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=10.0um 存在 4 处侵入（actual_min_halo_um=2.837um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-022",
@@ -2377,7 +2396,8 @@
         "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 macro_halo 时，可参考 SWP-023 参数组合（core_scale=1.00x, AR=1.00, halo=25.0um, channel=50.0um, density=0.12），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-023 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.0966 <= 0.45，HPWL=3130.438 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 2c275830c8b3。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=25.0um 存在 6 处侵入（actual_min_halo_um=2.837um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-023",
@@ -2483,7 +2503,8 @@
         "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 channel_width 时，可参考 SWP-024 参数组合（core_scale=1.00x, AR=1.00, halo=10.0um, channel=40.0um, density=0.12），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-024 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.0966 <= 0.45，HPWL=3130.438 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 2c275830c8b3。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=10.0um 存在 4 处侵入（actual_min_halo_um=2.837um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-024",
@@ -2589,7 +2610,8 @@
         "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 target_density 时，可参考 SWP-025 参数组合（core_scale=1.00x, AR=1.00, halo=10.0um, channel=20.0um, density=0.25），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-025 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.0966 <= 0.45，HPWL=3130.438 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 2c275830c8b3。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=10.0um 存在 4 处侵入（actual_min_halo_um=2.837um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-025",
@@ -2695,7 +2717,8 @@
         "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 joint_recommended 时，可参考 SWP-026 参数组合（core_scale=0.90x, AR=1.00, halo=15.0um, channel=30.0um, density=0.15），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-026 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1191 <= 0.45，HPWL=2860.91 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 b9e4c561f9e0。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=15.0um 存在 8 处侵入（actual_min_halo_um=1.172um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-026",
@@ -2797,7 +2820,7 @@
       ],
       "content": {
         "summary": "EDA-PD-05 SWP-027（swerv_nangate45/nangate45，因子 baseline）触发 ABORT_SPEC_CONFLICT：core_scale=1.00x、AR=1.00、宏占比=0.4742，违例规则 MS-CORE_BOUNDARY,MS-MACRO_AREA_RATIO_CAP，禁止静默放松硬约束。",
-        "recommendation": "在 swerv_nangate45(nangate45) 执行 baseline 扫描前须拦截 MS-CORE_BOUNDARY,MS-MACRO_AREA_RATIO_CAP 冲突配置（如高宏占比 > 0.45 或站点未对齐），改为显式扩核或对齐工艺站点后返工。",
+        "recommendation": "在 swerv_nangate45(nangate45) 执行 baseline 扫描前须拦截 MS-CORE_BOUNDARY,MS-MACRO_AREA_RATIO_CAP 冲突配置，改为显式扩核使宏占比 <= 0.45；将 core_rect 精确对齐至 PDK 站点网格后返工，禁止静默放宽硬约束。",
         "rationale": "扫描运行 SWP-027 在 L1_real_macro_legal 被 EDA-PD-04/ES-01 或原生阶段判定不可行（status=ABORT_SPEC_CONFLICT，failed_stage=precheck，ratio=0.4742），经返工协议固化为负样本经验。",
         "limitations": [
           "实测范围限定于 L1_real_macro_legal，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
@@ -2901,7 +2924,8 @@
         "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 core_scale 时，可参考 SWP-028 参数组合（core_scale=1.15x, AR=1.00, halo=4.0um, channel=8.0um, density=0.55），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-028 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.3590 <= 0.45，HPWL=115826.1215 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 2a1c9f31a44b。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 788 处侵入（actual_min_halo_um=0.0475um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-028",
@@ -3006,7 +3030,8 @@
         "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 core_scale 时，可参考 SWP-029 参数组合（core_scale=1.30x, AR=1.00, halo=4.0um, channel=8.0um, density=0.50），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-029 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.2808 <= 0.45，HPWL=126960.937 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f9f1dff56b5a。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 669 处侵入（actual_min_halo_um=0.071um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-029",
@@ -3111,7 +3136,8 @@
         "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 core_scale 时，可参考 SWP-030 参数组合（core_scale=1.45x, AR=1.00, halo=4.0um, channel=8.0um, density=0.45），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-030 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.2255 <= 0.45，HPWL=120296.5965 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 9975dcdb958a。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 443 处侵入（actual_min_halo_um=0.071um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-030",
@@ -3174,7 +3200,7 @@
     {
       "schema_version": "pd02-knowledge-entry-v1",
       "entry_id": "KB-SWP-031",
-      "title": "swerv_nangate45 (nangate45) SWP-031 aspect_ratio 扫描冲突/失败负样本（MS-MACRO_AREA_RATIO_CAP）",
+      "title": "swerv_nangate45 (nangate45) SWP-031 aspect_ratio 全局布局未收敛负样本（placement FAIL, AR=0.80）",
       "source_type": "failure_postmortem",
       "polarity": "negative",
       "authority": "reference_data_only",
@@ -3212,11 +3238,12 @@
         "nangate45 工艺设计 swerv_nangate45 进行 aspect_ratio 参数探索（core_scale=1.30x, AR=0.80）"
       ],
       "content": {
-        "summary": "EDA-PD-05 SWP-031（swerv_nangate45/nangate45，因子 aspect_ratio）触发 FAIL：core_scale=1.30x、AR=0.80、宏占比=0.2810，违例规则 MS-MACRO_AREA_RATIO_CAP，禁止静默放松硬约束。",
-        "recommendation": "在 swerv_nangate45(nangate45) 执行 aspect_ratio 扫描前须拦截 MS-MACRO_AREA_RATIO_CAP 冲突配置（如高宏占比 > 0.45 或站点未对齐），改为显式扩核或对齐工艺站点后返工。",
-        "rationale": "扫描运行 SWP-031 在 L1_real_macro_legal 被 EDA-PD-04/ES-01 或原生阶段判定不可行（status=FAIL，failed_stage=placement，ratio=0.2810），经返工协议固化为负样本经验。",
+        "summary": "EDA-PD-05 SWP-031（swerv_nangate45/nangate45，因子 aspect_ratio）通过 PD-04 预检（宏占比=0.2810）及宏布局，宏布局已通过（actual_min_channel_um=10.0225um），但在 placement 阶段失败（status=FAIL, rc=1）。",
+        "recommendation": "在 swerv_nangate45(nangate45) 调优 aspect_ratio 时，若核心区长宽比偏扁/极端（如 AR=0.80、core_scale=1.30x、target_density=0.50）且 iPL 未达目标 overflow，应调整长宽比（参考同 scale 已通过的 AR=1.00/1.25）或目标密度并保留硬约束返工；切勿误归因为宏占比超限（实测宏占比 0.2810 <= 0.45）。",
+        "rationale": "扫描运行 SWP-031 在 L1_real_macro_legal 已通过 EDA-PD-04 预检（violated_rules=[]）与宏布局阶段，宏布局已通过（actual_min_channel_um=10.0225um），但在原生 placement（iPL）阶段以 rc=1 失败（未产出合法化/HPWL），固化为布局收敛风险负样本。",
         "limitations": [
-          "实测范围限定于 L1_real_macro_legal，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L1_real_macro_legal，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "该失败发生在原生 placement（iPL）阶段而非 PD-04 宏占比预检；未触发 MS-MACRO_AREA_RATIO_CAP 违例。"
         ],
         "parameter_hints": {
           "run_id": "SWP-031",
@@ -3228,7 +3255,8 @@
           "target_density": 0.5
         },
         "related_rule_ids": [
-          "MS-MACRO_AREA_RATIO_CAP"
+          "MS-ASPECT_RATIO_TARGET",
+          "MS-CORE_UTILIZATION_RANGE"
         ]
       },
       "verification": {
@@ -3317,7 +3345,8 @@
         "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 aspect_ratio 时，可参考 SWP-032 参数组合（core_scale=1.30x, AR=1.25, halo=4.0um, channel=8.0um, density=0.50），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-032 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.2804 <= 0.45，HPWL=113992.638 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 d5c63607799d。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 506 处侵入（actual_min_halo_um=0.0um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-032",
@@ -3422,7 +3451,8 @@
         "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 macro_halo 时，可参考 SWP-033 参数组合（core_scale=1.30x, AR=1.00, halo=2.0um, channel=8.0um, density=0.50），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-033 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.2808 <= 0.45，HPWL=126903.844 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 beb577420b1c。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=2.0um 存在 393 处侵入（actual_min_halo_um=0.071um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-033",
@@ -3527,7 +3557,8 @@
         "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 macro_halo 时，可参考 SWP-034 参数组合（core_scale=1.30x, AR=1.00, halo=6.0um, channel=12.0um, density=0.50），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-034 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.2808 <= 0.45，HPWL=126960.937 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f9f1dff56b5a。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=6.0um 存在 1067 处侵入（actual_min_halo_um=0.071um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-034",
@@ -3632,7 +3663,8 @@
         "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 target_density 时，可参考 SWP-035 参数组合（core_scale=1.30x, AR=1.00, halo=4.0um, channel=8.0um, density=0.40），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-035 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.2808 <= 0.45，HPWL=126960.937 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f9f1dff56b5a。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 669 处侵入（actual_min_halo_um=0.071um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-035",
@@ -3737,7 +3769,8 @@
         "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 joint_recommended 时，可参考 SWP-036 参数组合（core_scale=1.35x, AR=1.00, halo=4.0um, channel=10.0um, density=0.45），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
         "rationale": "受控扫描 SWP-036 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.2603 <= 0.45，HPWL=122194.7985 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 9e6161bbb8dc。",
         "limitations": [
-          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+          "物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo=4.0um 存在 588 处侵入（actual_min_halo_um=0.071um），进入布线前须关注拥塞风险。"
         ],
         "parameter_hints": {
           "run_id": "SWP-036",

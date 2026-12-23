@@ -22,7 +22,10 @@ CHECKSUM_TARGETS = [
     "scripts/run_all.py",
     "tests/test_pd05_sweep_and_early_stop.py",
     "reports/early_stop_calibration_v1.json",
+    "reports/early_stop_calibration_live.json",
+    "reports/sweep_results_live.json",
     "reports/EDA-PD-05_离线扫描与早停标定脚手架报告.md",
+    "reports/EDA-PD-05_真机扫描与早停再标定报告.md",
 ]
 
 

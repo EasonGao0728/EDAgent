@@ -147,6 +147,16 @@ def receipt_to_candidate_and_rework(
             f"未触发 ES-01~ES-04 早停且已清大文件保留哈希 {ev_sha[:12]}。"
         )
         related_rules = ["MS-CORE_BOUNDARY", "MS-MACRO_AREA_RATIO_CAP", "MS-ASPECT_RATIO_TARGET"]
+        limitations = [
+            f"实测范围限定于 {eval_stage}，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+        ]
+        intrusion_cnt = geom_audit.get("halo_intrusion_count")
+        actual_halo = geom_audit.get("actual_min_halo_um")
+        if halo > 0 and intrusion_cnt is not None and int(intrusion_cnt) > 0:
+            limitations.append(
+                f"物理核查提示：虽宏间通道与合法性通过，但标准单元对请求 halo={halo:.1f}um 存在 {int(intrusion_cnt)} 处侵入"
+                f"（actual_min_halo_um={actual_halo}um），进入布线前须关注拥塞风险。"
+            )
         rework_record = None
     else:
         geom_errors = [str(x) for x in (geom_audit.get("errors") or [])]
@@ -156,7 +166,6 @@ def receipt_to_candidate_and_rework(
                 inferred_rules.append("MS-CORE_BOUNDARY")
             elif gerr.startswith("macro_overlap") and "MS-NON_OVERLAP" not in inferred_rules:
                 inferred_rules.append("MS-NON_OVERLAP")
-        rel_rules = inferred_rules or ["MS-MACRO_AREA_RATIO_CAP"]
         failed_stage = str(receipt.get("failed_stage") or "")
         rework_stage = "placement" if failed_stage == "placement" else "floorplan"
         status_str = str(receipt.get("status") or "FAIL")
@@ -167,19 +176,96 @@ def receipt_to_candidate_and_rework(
         else:
             fail_cat = "hard_constraint_violation"
 
-        title = f"{case_id} ({pdk}) {run_id} {factor} 扫描冲突/失败负样本（{','.join(rel_rules)}）"
-        summary = (
-            f"EDA-PD-05 {run_id}（{case_id}/{pdk}，因子 {factor}）触发 {status_str}："
-            f"core_scale={core_scale:.2f}x、AR={ar:.2f}、宏占比={ratio:.4f}，违例规则 {','.join(rel_rules)}，禁止静默放松硬约束。"
-        )[:235]
-        recommendation = (
-            f"在 {case_id}({pdk}) 执行 {factor} 扫描前须拦截 {','.join(rel_rules)} 冲突配置"
-            f"（如高宏占比 > 0.45 或站点未对齐），改为显式扩核或对齐工艺站点后返工。"
-        )
-        rationale = (
-            f"扫描运行 {run_id} 在 {eval_stage} 被 EDA-PD-04/ES-01 或原生阶段判定不可行（status={status_str}，"
-            f"failed_stage={failed_stage or 'precheck'}，ratio={ratio:.4f}），经返工协议固化为负样本经验。"
-        )
+        limitations = [
+            f"实测范围限定于 {eval_stage}，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
+        ]
+
+        if inferred_rules:
+            rel_rules = inferred_rules
+            rule_join = ",".join(rel_rules)
+            hints: list[str] = []
+            if "MS-MACRO_AREA_RATIO_CAP" in rel_rules:
+                hints.append("显式扩核使宏占比 <= 0.45")
+            if "MS-CORE_BOUNDARY" in rel_rules or "MS-ASPECT_RATIO_TARGET" in rel_rules:
+                hints.append("将 core_rect 精确对齐至 PDK 站点网格")
+            if "MS-NON_OVERLAP" in rel_rules:
+                hints.append("重排宏位置消除重叠")
+            hint_text = "；".join(hints) if hints else "修正违例约束后重新预检"
+            title = f"{case_id} ({pdk}) {run_id} {factor} 扫描冲突/失败负样本（{rule_join}）"
+            summary = (
+                f"EDA-PD-05 {run_id}（{case_id}/{pdk}，因子 {factor}）触发 {status_str}："
+                f"core_scale={core_scale:.2f}x、AR={ar:.2f}、宏占比={ratio:.4f}，违例规则 {rule_join}，禁止静默放松硬约束。"
+            )[:235]
+            recommendation = (
+                f"在 {case_id}({pdk}) 执行 {factor} 扫描前须拦截 {rule_join} 冲突配置，"
+                f"改为{hint_text}后返工，禁止静默放宽硬约束。"
+            )
+            rationale = (
+                f"扫描运行 {run_id} 在 {eval_stage} 被 EDA-PD-04/ES-01 或原生阶段判定不可行（status={status_str}，"
+                f"failed_stage={failed_stage or 'precheck'}，ratio={ratio:.4f}），经返工协议固化为负样本经验。"
+            )
+            root_cause_summary = (
+                f"{run_id} ({case_id}) triggered {status_str} at {failed_stage or 'precheck'} on {rel_rules} "
+                f"with macro_area_ratio={ratio:.4f}."
+            )
+            rework_actions = [
+                "Keep all hard constraints intact (preserve_hard_constraints=true).",
+                "Resolve violated ModelSpec rules explicitly (site-grid alignment and/or core_scale expansion) before re-running.",
+            ]
+        elif failed_stage == "placement":
+            rel_rules = ["MS-ASPECT_RATIO_TARGET", "MS-CORE_UTILIZATION_RANGE"]
+            rule_join = ",".join(rel_rules)
+            act_chan = geom_audit.get("actual_min_channel_um")
+            chan_note = f"，宏布局已通过（actual_min_channel_um={act_chan}um）" if act_chan is not None else ""
+            title = f"{case_id} ({pdk}) {run_id} {factor} 全局布局未收敛负样本（placement FAIL, AR={ar:.2f}）"
+            summary = (
+                f"EDA-PD-05 {run_id}（{case_id}/{pdk}，因子 {factor}）通过 PD-04 预检"
+                f"（宏占比={ratio:.4f}）及宏布局{chan_note}，但在 placement 阶段失败（status={status_str}, rc={receipt.get('returncode')}）。"
+            )[:235]
+            recommendation = (
+                f"在 {case_id}({pdk}) 调优 {factor} 时，若核心区长宽比偏扁/极端（如 AR={ar:.2f}、core_scale={core_scale:.2f}x、"
+                f"target_density={dens:.2f}）且 iPL 未达目标 overflow，应调整长宽比（参考同 scale 已通过的 AR=1.00/1.25）或目标密度并保留硬约束返工；"
+                f"切勿误归因为宏占比超限（实测宏占比 {ratio:.4f} <= 0.45）。"
+            )
+            rationale = (
+                f"扫描运行 {run_id} 在 {eval_stage} 已通过 EDA-PD-04 预检（violated_rules=[]）与宏布局阶段{chan_note}，"
+                f"但在原生 placement（iPL）阶段以 rc={receipt.get('returncode')} 失败（未产出合法化/HPWL），"
+                f"固化为布局收敛风险负样本。"
+            )
+            limitations.append("该失败发生在原生 placement（iPL）阶段而非 PD-04 宏占比预检；未触发 MS-MACRO_AREA_RATIO_CAP 违例。")
+            root_cause_summary = (
+                f"{run_id} ({case_id}) passed PD-04 precheck (macro_area_ratio={ratio:.4f} <= 0.45) and macro_placement, "
+                f"then failed in native placement (iPL) with rc={receipt.get('returncode')} under AR={ar:.2f}, target_density={dens:.2f}."
+            )
+            rework_actions = [
+                "Keep all hard constraints intact (preserve_hard_constraints=true).",
+                f"Adjust core aspect_ratio (away from AR={ar:.2f}) and/or target_density/iPL convergence settings and re-run placement.",
+            ]
+        else:
+            rel_rules = ["MS-CORE_BOUNDARY"]
+            rule_join = ",".join(rel_rules)
+            title = f"{case_id} ({pdk}) {run_id} {factor} 阶段失败负样本（stage={failed_stage or 'unknown'}）"
+            summary = (
+                f"EDA-PD-05 {run_id}（{case_id}/{pdk}，因子 {factor}）在阶段 {failed_stage or 'unknown'} 触发 {status_str}："
+                f"core_scale={core_scale:.2f}x、AR={ar:.2f}、宏占比={ratio:.4f}，禁止静默放松硬约束。"
+            )[:235]
+            recommendation = (
+                f"排查 {case_id}({pdk}) 在 {failed_stage or 'unknown'} 阶段的原生日志（{ev_sha[:12]}）"
+                f"并检查边界/密度/约束参数后显式返工，禁止静默放宽硬约束。"
+            )
+            rationale = (
+                f"扫描运行 {run_id} 在 {eval_stage} 的 {failed_stage or 'unknown'} 阶段失败（status={status_str}，"
+                f"rc={receipt.get('returncode')}，ratio={ratio:.4f}），经返工协议固化为负样本经验。"
+            )
+            root_cause_summary = (
+                f"{run_id} ({case_id}) triggered {status_str} at stage={failed_stage or 'unknown'} "
+                f"(rc={receipt.get('returncode')}, macro_area_ratio={ratio:.4f})."
+            )
+            rework_actions = [
+                "Keep all hard constraints intact (preserve_hard_constraints=true).",
+                f"Inspect stage log ({ev_sha[:12]}) for {failed_stage or 'unknown'} and adjust explicit floorplan/placement parameters before re-running.",
+            ]
+
         related_rules = rel_rules
         task_stub = {
             "run": f"pd05_sweep_{run_id}",
@@ -194,11 +280,8 @@ def receipt_to_candidate_and_rework(
             task_stub,
             stage=rework_stage,
             evidence_refs=[{"path": ev_path, "sha256": ev_sha, "kind": "stage_receipt"}],
-            root_cause_summary=f"{run_id} ({case_id}) triggered {status_str} at {failed_stage or 'precheck'} on {rel_rules} with macro_area_ratio={ratio:.4f}.",
-            rework_actions=[
-                "Keep all hard constraints intact (preserve_hard_constraints=true).",
-                "Snap core_rect to PDK site grid and expand core_scale so macro_area_ratio <= 0.45.",
-            ],
+            root_cause_summary=root_cause_summary,
+            rework_actions=rework_actions,
             violated_rule_ids=rel_rules,
             failure_category=fail_cat,
         )
@@ -231,9 +314,7 @@ def receipt_to_candidate_and_rework(
             "summary": summary,
             "recommendation": recommendation,
             "rationale": rationale,
-            "limitations": [
-                f"实测范围限定于 {eval_stage}，未测下游指标显式保持 null，禁止外推至未测签核 PPA。",
-            ],
+            "limitations": limitations,
             "parameter_hints": {
                 "run_id": run_id,
                 "sweep_factor": factor,

@@ -5,7 +5,7 @@
   "module_scope": "EDA-PD-01 ~ EDA-PD-08 中期答辩成果总包",
   "upstream_integrity_audit": {
     "all_checksum_manifests_passed": true,
-    "total_verified_files": 129,
+    "total_verified_files": 135,
     "failed_files": [],
     "modules": [
       {
@@ -39,14 +39,14 @@
       {
         "module_id": "EDA-PD-05",
         "status": "COMPLETE",
-        "checksum_entries": 14,
+        "checksum_entries": 17,
         "verified_ok": true,
         "notes": "36/36 开发集真机 bwrap 参数扫描与实测早停标定完成（PASS=33 / ABORT=2 / FAIL=1，FSR=0.0）"
       },
       {
         "module_id": "EDA-PD-06",
         "status": "COMPLETE",
-        "checksum_entries": 19,
+        "checksum_entries": 22,
         "verified_ok": true,
         "notes": "双层 Reflexion 与 8 重门禁闭环完成；已通过真机批量入库达 122/120 条（76Q 零退化）"
       },
@@ -76,12 +76,12 @@
       "success_case": 41,
       "failure_postmortem": 11
     },
-    "consolidated_kb_sha256": "08466ecdbe8436702bd92027c9c1b494f68c8836f35d8b4cad63c2a463269dc5",
+    "consolidated_kb_sha256": "e6ff4843cb03f174841ac96e1dfc32fd269081d7b01e9d4f01984a3862b4de59",
     "expansion_roadmap": [
       {
-        "source_stream": "EDA-PD-05 开发集 36 组真机参数扫描经 EDA-PD-06 8 重门禁沉淀（可直接跨过 >=120 目标：86+36=122）",
+        "source_stream": "EDA-PD-05 开发集 36 组真机参数扫描经 EDA-PD-06 8 重门禁沉淀（已达成 86+36=122 >= 120）",
         "planned_entries": 36,
-        "dependency": "办公室服务器 /home 磁盘恢复 >= 20 GB 且 lxq_intern 空闲",
+        "dependency": "已完成（2026-12-23 真机收官）",
         "verification_gate": "HostPromotionGate 8 重门禁 + EDA-PD-04 独立重算 + 留出集零泄漏校验"
       }
     ]
@@ -230,7 +230,7 @@
     },
     {
       "deliverable_id": "DEL-06",
-      "title": "物理设计与知识库板块中期实验总报告与 86 条检索回归评测",
+      "title": "物理设计与知识库板块中期实验总报告与 122 条检索回归评测",
       "relative_path": "reports/EDA-PD-08_中期实验总报告_物理设计与知识库.md",
       "kind": "midterm_technical_report",
       "status": "COMPLETE_WITH_PENDING_DISCLOSURE"

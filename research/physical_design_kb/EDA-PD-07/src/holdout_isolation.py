@@ -356,16 +356,50 @@ def _audit_pd05_artifacts(workspace_root: Path) -> dict[str, Any]:
         if "bp_fe" in cid.lower():
             bp_fe_calib_ids.append(cid)
 
+    live_sweep_path = workspace_root / "EDA-PD-05/reports/sweep_results_live.json"
+    live_sweep_leaks: list[dict[str, Any]] = []
+    live_sweep_count = 0
+    if live_sweep_path.is_file():
+        live_sweep = json.loads(live_sweep_path.read_text(encoding="utf-8"))
+        live_receipts = live_sweep.get("receipts", [])
+        live_sweep_count = len(live_receipts)
+        for rec in live_receipts:
+            cid = str(rec.get("case_id", ""))
+            tax = resolve_case_taxonomy(cid)
+            if tax["split"].startswith("tier_"):
+                live_sweep_leaks.append({"run_id": rec.get("run_id"), "case_id": cid, "split": tax["split"]})
+
+    live_calib_path = workspace_root / "EDA-PD-05/reports/early_stop_calibration_live.json"
+    live_calib_leaks: list[dict[str, Any]] = []
+    live_calib_count = 0
+    if live_calib_path.is_file():
+        live_calib = json.loads(live_calib_path.read_text(encoding="utf-8"))
+        live_decs = live_calib.get("decisions", [])
+        live_calib_count = len(live_decs)
+        for dec in live_decs:
+            cid = str(dec.get("case_id", ""))
+            base_cid = cid.split(":", 1)[0]
+            tax = resolve_case_taxonomy(base_cid)
+            token_hits = _scan_text_for_holdout_tokens(cid)
+            if tax["split"].startswith("tier_") or token_hits:
+                live_calib_leaks.append({"case_id": cid, "split": tax["split"], "text_hits": token_hits})
+
     return {
         "sweep_dev_cases": sweep.get("dev_cases", []),
         "sweep_holdout_excluded": sweep.get("holdout_cases_excluded", []),
         "sweep_run_count": len(sweep.get("runs", [])),
         "sweep_holdout_leak_count": len(sweep_leaks),
         "sweep_leaks": sweep_leaks,
+        "live_sweep_run_count": live_sweep_count,
+        "live_sweep_holdout_leak_count": len(live_sweep_leaks),
+        "live_sweep_leaks": live_sweep_leaks,
         "calibration_sample_count": len(calib.get("decisions", [])),
         "calibration_holdout_leak_count": len(calib_leaks),
         "calibration_leaks": calib_leaks,
         "calibration_bp_fe_ids": bp_fe_calib_ids,
+        "live_calibration_sample_count": live_calib_count,
+        "live_calibration_holdout_leak_count": len(live_calib_leaks),
+        "live_calibration_leaks": live_calib_leaks,
     }
 
 
@@ -395,9 +429,18 @@ def _audit_pd06_gate_enforcement(workspace_root: Path) -> dict[str, Any]:
         and "holdout_case_promotion_blocked" in r["rejection_codes"]
         for r in blocked_results
     )
+    live_overlay_path = workspace_root / "EDA-PD-06/reports/live_overlay_kb.json"
+    live_overlay_audit = {"entry_count": 0, "holdout_leak_count": 0, "holdout_leaks": []}
+    if live_overlay_path.is_file():
+        live_ov = json.loads(live_overlay_path.read_text(encoding="utf-8"))
+        live_overlay_audit = _audit_kb_entries(live_ov.get("entries", []))
+
     return {
         "overlay_entry_count": overlay_audit["entry_count"],
         "overlay_holdout_leak_count": overlay_audit["holdout_leak_count"],
+        "live_overlay_entry_count": live_overlay_audit["entry_count"],
+        "live_overlay_holdout_leak_count": live_overlay_audit["holdout_leak_count"],
+        "live_overlay_holdout_leaks": live_overlay_audit["holdout_leaks"],
         "gate_holdout_block_verified": all_blocked,
         "gate_probes": blocked_results,
     }
@@ -427,8 +470,11 @@ def build_freeze_manifest_and_audit(workspace_root: Path = WORKSPACE_ROOT) -> tu
     all_passed = (
         kb_audit["holdout_leak_count"] == 0
         and pd05_audit["sweep_holdout_leak_count"] == 0
+        and pd05_audit["live_sweep_holdout_leak_count"] == 0
         and pd05_audit["calibration_holdout_leak_count"] == 0
+        and pd05_audit["live_calibration_holdout_leak_count"] == 0
         and pd06_audit["overlay_holdout_leak_count"] == 0
+        and pd06_audit["live_overlay_holdout_leak_count"] == 0
         and pd06_audit["gate_holdout_block_verified"] is True
     )
 
