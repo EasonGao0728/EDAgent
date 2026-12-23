@@ -1306,7 +1306,7 @@
     "source": {
       "source_ref": "D:/YT/SRTP-EDA/EDA-PD-07/docs/EDA-PD-07_留出集三组消融实验协议_v1.md",
       "section_or_page": "Sec. 2 (Two-Tier Holdout Stratification & Variant Deduplication)",
-      "content_version": "dca253614da6f88fdc271e67067316afba867bb3d4cb1cbd1a684d7549d7d283",
+      "content_version": "0300e6b8baafebaff5af184fa7f584896712305d12a69c4e22b7189aa76c57c6",
       "citation": "EDA-PD-07 留出集三组消融实验协议 v1"
     },
     "applicability": {
@@ -1366,7 +1366,7 @@
       "evidence_refs": [
         {
           "path": "D:/YT/SRTP-EDA/_deploy_edagent/research/physical_design_kb/EDA-PD-07/docs/EDA-PD-07_留出集三组消融实验协议_v1.md",
-          "sha256": "dca253614da6f88fdc271e67067316afba867bb3d4cb1cbd1a684d7549d7d283",
+          "sha256": "0300e6b8baafebaff5af184fa7f584896712305d12a69c4e22b7189aa76c57c6",
           "kind": "doc_snapshot"
         }
       ],

@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import zipfile
 from pathlib import Path
+from typing import Any
 from xml.sax import saxutils
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,17 +24,19 @@ def _slide_xml(
     page_num: int,
     total_pages: int,
     badge: str = "",
+    has_image: bool = False,
 ) -> str:
+    font_sz = "1320" if has_image else "1650"
     bullet_paras = []
     for item in bullets:
         bullet_paras.append(
             f"""<a:p>
-              <a:pPr lvl="0" marL="285750" indent="-285750" spcBef="10000" spcAft="6000">
+              <a:pPr lvl="0" marL="240000" indent="-240000" spcBef="8000" spcAft="5000">
                 <a:buFont typeface="Arial"/>
                 <a:buChar char="▪"/>
               </a:pPr>
               <a:r>
-                <a:rPr lang="zh-CN" sz="1650" dirty="0">
+                <a:rPr lang="zh-CN" sz="{font_sz}" dirty="0">
                   <a:solidFill><a:srgbClr val="1E293B"/></a:solidFill>
                   <a:latin typeface="Microsoft YaHei"/>
                   <a:ea typeface="Microsoft YaHei"/>
@@ -43,6 +46,27 @@ def _slide_xml(
             </a:p>"""
         )
     bullets_block = "\n".join(bullet_paras)
+    body_cx = "5250000" if has_image else "11292000"
+    body_x = "420000" if has_image else "450000"
+    pic_xml = ""
+    if has_image:
+        pic_xml = """
+      <p:pic>
+        <p:nvPicPr>
+          <p:cNvPr id="8" name="DefenseFigure"/>
+          <p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr>
+          <p:nvPr/>
+        </p:nvPicPr>
+        <p:blipFill>
+          <a:blip r:embed="rId3"/>
+          <a:stretch><a:fillRect/></a:stretch>
+        </p:blipFill>
+        <p:spPr>
+          <a:xfrm><a:off x="5820000" y="2080000"/><a:ext cx="6050000" cy="3479000"/></a:xfrm>
+          <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+          <a:ln w="9525"><a:solidFill><a:srgbClr val="CBD5E1"/></a:solidFill></a:ln>
+        </p:spPr>
+      </p:pic>"""
     badge_xml = ""
     if badge:
         badge_xml = f"""
@@ -127,17 +151,18 @@ def _slide_xml(
       <p:sp>
         <p:nvSpPr><p:cNvPr id="5" name="BodyCard"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
         <p:spPr>
-          <a:xfrm><a:off x="450000" y="1480000"/><a:ext cx="11292000" cy="4720000"/></a:xfrm>
+          <a:xfrm><a:off x="{body_x}" y="1480000"/><a:ext cx="{body_cx}" cy="4720000"/></a:xfrm>
           <a:prstGeom prst="roundRect"><a:avLst/></a:prstGeom>
           <a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill>
           <a:ln w="12700"><a:solidFill><a:srgbClr val="CBD5E1"/></a:solidFill></a:ln>
         </p:spPr>
         <p:txBody>
-          <a:bodyPr lIns="260000" tIns="220000" rIns="260000" bIns="180000" wrap="square"/>
+          <a:bodyPr lIns="220000" tIns="200000" rIns="220000" bIns="180000" wrap="square"/>
           <a:lstStyle/>
           {bullets_block}
         </p:txBody>
       </p:sp>
+      {pic_xml}
       <p:sp>
         <p:nvSpPr><p:cNvPr id="7" name="Footer"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
         <p:spPr><a:xfrm><a:off x="450000" y="6360000"/><a:ext cx="11292000" cy="340000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
@@ -185,8 +210,14 @@ def _notes_xml(notes_text: str) -> str:
 </p:notes>"""
 
 
-def build_midterm_pptx(out_path: Path, kb_total: int = 86) -> Path:
-    """Build valid 12-slide 16:9 OOXML .pptx with embedded speaker notes."""
+def build_midterm_pptx(
+    out_path: Path,
+    kb_total: int = 122,
+    upstream_files: int = 140,
+    freeze_short: str = "e1f939b9776a",
+) -> Path:
+    """Build valid 12-slide 16:9 OOXML .pptx with 6 embedded PNG figures and speaker notes (stdlib only)."""
+    fig_dir = ROOT / "docs/figures"
     slides_spec: list[dict[str, Any]] = [
         {
             "title": "数字芯片版图规划智能体 · 物理设计与知识库",
@@ -196,7 +227,7 @@ def build_midterm_pptx(out_path: Path, kb_total: int = 86) -> Path:
                 "板块核心定位：连接芯片后端物理专家经验与主布局 Agent / Tool Maker / 受控宿主的桥梁",
                 "四大工程底线准则：01 可追溯、02 可拒答、03 不越界、04 可沉淀",
                 "三大答辩核心创新：证据门控双层 Reflexion、ModelSpec 形式化规则库、实测驱动多阶段早停",
-                f"当前本地工程交付：EDA-PD-01 ~ EDA-PD-08 全线落地，上游 119 份文件 SHA-256 100% 核验通过，现役实证知识库 {kb_total} 条",
+                f"当前工程交付：EDA-PD-01 ~ EDA-PD-08 全线落地，上游 {upstream_files} 份文件 SHA-256 100% 核验通过，现役实证知识库 {kb_total} / 120 条",
             ],
             "notes": "开场 25 秒点明板块定位、四大工程准则与整体进展。",
         },
@@ -216,37 +247,40 @@ def build_midterm_pptx(out_path: Path, kb_total: int = 86) -> Path:
             "title": "总体架构：推理侧与受控宿主验证侧权限分离",
             "subtitle": "EDA-PD-01 ~ EDA-PD-08 八模块端到端工程闭环",
             "badge": "系统架构",
+            "figure": "fig1_architecture.png",
             "bullets": [
-                "输入与契约底座（PD-01 / PD-02）：4 含宏物理基线 2x 复算冻结 + 3 套 Draft 2020-12 契约 Schema（10/10 单测）",
+                "输入与契约底座（PD-01 / PD-02）：4 含宏基线 2x 复算与 E4 三层回读 + 3 套 Draft 2020-12 契约 Schema（10/10 单测）",
                 "检索与规则核心（PD-03 / PD-04）：双语版本门控检索 + 19 条带量纲 ModelSpec 规则与整数 DBU 独立检查器",
-                "效率与演化闭环（PD-05 / PD-06）：36 组扫描矩阵与 4 级早停 + 8 重证据门控双层 Reflexion 沉淀引擎",
-                "隔离评测与交付（PD-07 / PD-08）：按 RTL 家族两层冻结留出集、配对统计脚手架、四幕工作台演示与专利交底书",
+                "效率与演化闭环（PD-05 / PD-06）：36/36 真机扫描与 ES-03b v2 早停 + 8 重证据门控双层 Reflexion",
+                "隔离评测与交付（PD-07 / PD-08）：按 RTL 家族两层冻结留出集、配对统计脚手架与四幕离线工作台演示",
             ],
             "notes": "强调大模型仅具候选提出权，所有几何验收与入库准入均由受控宿主裁决。",
         },
         {
             "title": "物理家底摸排（EDA-PD-01）：4 大含宏基准真实边界",
-            "subtitle": "40/40 阶段矩阵（37 格绑服务器 SHA-256），9 项卡点全部定因（UNKNOWN=0）",
+            "subtitle": "40/40 阶段矩阵（37 格绑服务器 SHA-256），E4-L2 原生回读 3/3 PASS",
             "badge": "PD-01 实测",
+            "figure": "fig2_macro_ratio_baselines.png",
             "bullets": [
-                "tinyram（Nangate45, 2 宏, 宏占比 17.75%）：唯一在线贯通 17 阶段完整后端含宏基线，产出 routed DEF / GDS，原生 DRC 1,041",
-                "sky130_sram_pair（Sky130, 2 宏）：稳定运行至 Placement DEF，越级请求后续阶段按部署边界明确阻断（BLK-01）",
-                "swerv_nangate45（Nangate45, 3 宏, 宏占比 47.42%）：高宏占比诱发 11,363.61 s 详布长尾与 149,846 DRC 恶化（BLK-04/05）",
-                "bp_fe（Nangate45, 11 宏）：原核 47.24% 致 iMP 失败；1.6x 扩核降至 18.43% 通过合法化，详布于 5,400 s 超时（BLK-08）",
+                "tinyram（Nangate45, 2 宏, 17.75%）：唯一在线贯通 17 阶段含宏基线，原生 DRC 1,041",
+                "sky130_sram_pair（Sky130, 2 宏）：稳定至 Placement DEF，越级请求明确阻断（BLK-01）",
+                "swerv_nangate45（3 宏, 47.42%）：触发 11,363.61 s 详布长尾与 149,846 DRC（BLK-04/05）",
+                "bp_fe（11 宏）：原核 47.24% 致 iMP 失败；1.6x 扩核降至 18.43% 过合法化，详布 5,400 s 超时",
             ],
-            "notes": "诚实呈现 4 个基准的真实可运行边界，为后续早停与分层评价打基础。",
+            "notes": "诚实呈现 4 个基准的真实可运行边界及 E4-L2 3/3 PASS（real_diff=0, eq_xfm=0）。",
         },
         {
             "title": "创新点 1（前段）：可追溯、可拒答、版本门控知识库",
-            "subtitle": "EDA-PD-03（48 条基线）+ EDA-PD-08 M4 独立静态扩展（+36 条）+ Reflexion（+2 条）",
+            "subtitle": "EDA-PD-03（48）+ M4 静扩（36）+ Reflexion（2 Demo + 36 真机）",
             "badge": f"现役 {kb_total} 条",
+            "figure": "fig3_kb_retrieval_and_composition.png",
             "bullets": [
-                "7 维元数据过滤 + 双语术语归一化 BM25 + 影子相关度诊断 Fail-Closed 版本拦截 + IDF 覆盖率拒答门控",
-                "76 题评测（vs PD-02 朴素基线）：Recall@3 1.0000（+7.84 pp）、Hit@1 1.0000、越界 no_match 1.0000（15/15）",
-                "核心突破：不兼容后端版本拦截率由 10% 跃升至 100%（+90.0 pp），引用可回溯率 100%（84/84）",
-                f"M4 静态扩展批次（+36 条经典顶会文献与 EDAgent 源码 API）在 {kb_total} 条全库上 76 题老集与 36 题新集均达 R@3=1.0 / H@1=1.0 零退化",
+                "7 维元数据过滤 + 双语术语归一化 BM25 + Fail-Closed 版本拦截 + IDF 覆盖率拒答门控",
+                "76 题评测（vs PD-02 朴素基线）：R@3=1.00（+7.84 pp）、H@1=1.00、no_match=1.00（15/15）",
+                "核心突破：版本拦截率 10% → 100%（+90.0 pp），引用可回溯率 100%（84/84）",
+                f"叠加后 {kb_total} 条全库在 76 题评测仍保持 R@3=1.00 / no_match=1.00 / 版本拦截=100% 零退化",
             ],
-            "notes": "重点突出版本拦截 +90 pp 和 M4 扩充后 86 条零退化回归验证。",
+            "notes": "重点突出版本拦截 +90 pp 和 122/120 条零凑数、零退化。",
         },
         {
             "title": "创新点 2：ModelSpec 形式化规则库与零放松检查器",
@@ -261,28 +295,30 @@ def build_midterm_pptx(out_path: Path, kb_total: int = 86) -> Path:
             "notes": "解释如何把工程师口头经验转化为 Tool Maker 可消费、宿主可重算的形式化契约。",
         },
         {
-            "title": "创新点 3：参数扫描矩阵与四级阶段早停判据",
-            "subtitle": "EDA-PD-05 · 36 组开发集矩阵 + ES-01~ES-04 首版历史实测标定",
-            "badge": "节时 95.61%",
+            "title": "创新点 3：36/36 真机扫描与 ES-03b (v2) 早停判据",
+            "subtitle": "EDA-PD-05 · PASS=33 / ABORT=2 / FAIL=1（352.68 s，~/pd01=66 MB）",
+            "badge": "召回 1.00 / FSR 0",
+            "figure": "fig4_pd05_overflow_and_halo.png",
             "bullets": [
-                "36 组开发集矩阵（tinyram 16 / sky130_sram_pair 10 / swerv 10，隔离留出集），经 PD-04 静检精准捕获原核冲突（PASS=34/CONFLICT=2）",
-                "四级早停：ES-01（floorplan 宏占比>0.45）、ES-02（MP 违例>0）、ES-03（iPL 非法或 HPWL>1.35x）、ES-04（窄缝/合法化失败）",
-                "基于 PD-01 5 组历史实测标定：误停率 0.0、真停召回率 1.0，节省后端耗时 11,401.61 s / 11,925.72 s（95.61%）",
-                "内建硬件护栏调度器（/home >= 20 GB、活跃 iEDA=0、~/pd01 <= 450 MB、即算即清大文件），待磁盘释放一键 --execute",
+                "PD-01 N=5 历史全流程：v1/v2 均 FSR=0.0、召回 1.0、节时 11,401.61 s（95.61%）",
+                "PD-05 N=36 真机扫描：SWP-031 在 iPL 第 380 轮发散（Overflow=0.12952 > 0.10）",
+                "独立候选 ES-03b (v2)：召回 0.6667 → 1.0000，全部 33 组 PASS ≤ 0.0999433（FSR=0.0）",
+                "实测揭示 31/32 组 halo>0 运行存在标准单元侵入（4–1,067 处），诚实记 placement 节时 0.0 s",
             ],
-            "notes": "坦诚说明首版为 5 组历史观测标定，待 36 组真机运行解锁后刷新大样本标定。",
+            "notes": "说明冻结 v1 不变，通过 34 份 run.log 实证敏感性并严格诚实标注 placement 阶段节时边界。",
         },
         {
             "title": "创新点 1（闭环）：证据门控双层 Reflexion 系统",
-            "subtitle": "EDA-PD-06 · 1:1 兼容 EDAgent decision-context.mjs + 8 重宿主准入门禁",
-            "badge": "未复核入库 = 0",
+            "subtitle": "EDA-PD-06 · 1:1 兼容 decision-context.mjs + 8 重宿主准入门禁",
+            "badge": "122/120 入库",
+            "figure": "fig5_reflexion_8gates.png",
             "bullets": [
-                "短期反思层：按任务 scope 哈希严格隔离，恒标 unverified 与 model_hypothesis_not_instruction，跨任务可见数 = 0",
-                "失败返工协议：自动签发结构化返工单并锁定 preserve_hard_constraints=true，驱动合法修复与负样本归档",
-                "8 重 Fail-Closed 门禁：覆盖禁止短期直通、state_id 绑定、留出集防泄漏、实时 SHA-256、独立检查器一致性、反伪造指标、双 Schema、去重",
-                "实测结果：10 类对抗攻击 10/10 拦截（未复核入库 = 0）；沉淀 KB-RFL-001/002 后全新任务检索均 Top-1 命中",
+                "短期层按任务 scope 隔离，恒标 unverified，跨任务可见数 = 0",
+                "10 类对抗攻击 10/10 拦截（未复核入库 = 0）；沉淀 KB-RFL-001/002 后新任务 Top-1 命中",
+                "真机 36/36 批量准入（admitted=36, rejected=0, duplicates=0），达 122/120 条",
+                "质量审计修复 KB-SWP-031 放置收敛误归因并补齐 31 条 halo 侵入提示",
             ],
-            "notes": "强调这是发明专利最核心的技术壁垒。",
+            "notes": "强调这是发明专利最核心的技术壁垒：把 LLM 降权为受物理宿主校验的候选提出者。",
         },
         {
             "title": "现场实演：答辩工作台四幕端到端可复现演示",
@@ -292,43 +328,44 @@ def build_midterm_pptx(out_path: Path, kb_total: int = 86) -> Path:
                 "Scene-01（可追溯检索与双拒答）：KB-LIT-002 Top-1 命中 + legacy 版本 incompatible_version + 3D TSV 越界 no_match",
                 "Scene-02（避开历史失败与早停）：swerv 召回 KB-FAIL-002 + ABORT_SPEC_CONFLICT 零放松 + ES-01 节时 11,363.61 s + 1.25x 扩核 PASS",
                 "Scene-03（双层 Reflexion 闭环）：短期隔离 0 泄漏 + 未复核/ariane133_holdout 攻击拦截 + KB-RFL-002 沉淀后 Task C Top-1 命中",
-                "Scene-04（留出集防泄漏锁校验）：9 份基线文件 SHA-256 零漂移（9a7534ae93cc），诚实区分冒烟验证与待跑真机实测",
+                f"Scene-04（留出集防泄漏锁校验）：9 份基线文件 SHA-256 零漂移（{freeze_short}），诚实区分冒烟验证与待跑 LLM 真机消融",
             ],
             "notes": "此处切屏打开 midterm_workbench_showcase.html 或终端执行 run_all.py 进行 2.5 分钟现场演示。",
         },
         {
             "title": "学术严谨性：RTL 家族留出集隔离与三组消融架构",
-            "subtitle": "EDA-PD-07 · 防止数据泄漏、变体膨胀与跨层级外推",
+            "subtitle": f"EDA-PD-07 · 冻结锁 {freeze_short} 零漂移，扩展审计 0 泄漏",
             "badge": "0 留出泄漏",
+            "figure": "fig6_holdout_and_arms.png",
             "bullets": [
-                "两层留出集透明披露：因 bp_fe 在开发期接触过，严格分离 Tier-A（ariane133/136 完全未见）与 Tier-B（bp_be/multi/bp/quad 同族跨规模）",
-                "变体去重与反回流锁：多工艺/微扰变体自动折叠至 base_design_id 与 rtl_family；36 个留出别名 100% 被 PD-06 Gate 3 拦截",
-                "三组锁定对照（G0 无库 / G1 静态库 / G2 静态库 + 双层 Reflexion）：同模型/同工具/同预算/同层级/配对种子/repeats>=3",
-                "统计与适配完备：右删失惩罚防幸存者偏差、双侧精确符号翻转置换检验、Bootstrap 95% CI、Holm 校正与 EDAgent acceptance_v2 适配器（9/9 单测）",
+                "两层隔离：Tier-A（ariane133/136 严格未见）与 Tier-B（bp_* 同族跨规模，因开发期触达 bp_fe）",
+                "变体去重与反回流：36 个留出别名 100% 被 PD-06 Gate 3 拦截，真机扫描/Overlay 0 泄漏",
+                "三组开关（G0/G1/G2）：同模型/工具/预算/层级/配对种子/repeats>=3，54 集执行计划就绪",
+                "统计完备：右删失惩罚、精确符号翻转置换检验、Bootstrap 95% CI、Holm 校正（10/10 单测）",
             ],
             "notes": "回应评委最关心的泛化可信度、家族泄漏与小样本统计显著性问题。",
         },
         {
-            "title": "诚实边界披露与服务器解锁后冲刺计划",
-            "subtitle": "严格坚守不虚报、不外推、红线优先的科研规范",
+            "title": "诚实边界披露与仅余 2 项跨板块协同收尾",
+            "subtitle": "2026-12-23 真机收官后现状（/home 206 GB，active iEDA=0）",
             "badge": "透明路线图",
             "bullets": [
-                "当前硬件客观阻塞：2026-12-13 实测共享服务器 /home 仅余 12 GB（100% 已用，低于 20 GB 红线），严格遵守 0 写入禁跑守则",
-                "知识库规模缺口：现役实证已达 86 / 120 条（零凑数），仅余 34 条缺口将由解锁后的 PD-05 36 组开发集真机扫描直接补满（86+36=122）",
-                "服务器磁盘恢复 >=20 GB 后四步解锁：PD-01 E4-L2 收官 -> PD-05 36 组真机扫描 -> PD-06 批量入库刷新冻结锁 -> PD-07 真实三组留出集实测",
-                "诚实口径承诺：所有报告均严守 L0-L3 评价边界，PD-07 离线冒烟测试已显式标注 SIMULATED_DRY_RUN_SMOKE_ONLY",
+                f"已达成里程碑：E4-L2 3/3 PASS、PD-05 36/36 + ES-03b v2、PD-06 122/120 条、PD-08 {upstream_files} 份上游校验全通",
+                "PD-07 外部客观前提：office 服务端当前无 LLM API Key 环境变量；$SR/cases/ibench 尚无 ariane133/136 与 bp_* import.def",
+                "仅余 2 项跨板块协同：① 高熙辰评审合入 PR #4 并签认 EDA-PD-02 5 项接口；② 联合配置 LLM 与留出集跑通三组消融",
+                "诚实口径承诺：严守 L0-L3 边界，PD-07 离线冒烟数据显式标注 SIMULATED_DRY_RUN_SMOKE_ONLY",
             ],
-            "notes": "主动坦诚待解锁项与明确可执行时间表，展示扎实的工程掌控力。",
+            "notes": "主动坦诚剩余两项跨板块外部依赖，绝不虚报 LLM 消融结果。",
         },
         {
-            "title": "中期成果清单与知识产权布局",
-            "subtitle": "工程可复现资产 + 国家发明专利交底书初稿 + 跨板块协作就绪",
+            "title": "中期成果清单与跨板块协作总结",
+            "subtitle": "零第三方依赖可复现资产 + 6 图嵌装 12 页答辩 PPTX + EDA-PD-Bridge 双端联调",
             "badge": "欢迎各位评委指正",
             "bullets": [
-                f"工程资产：EDA-PD-01 ~ EDA-PD-08 全线零第三方依赖、一键复现、SHA-256 哈希可追溯；现役实证知识库 {kb_total} 条、19 条 ModelSpec 规则",
-                "专利布局：完成 CNIPA 规范国家发明专利技术交底书初稿（.md & .docx），凝练 3 幅架构/状态机图与 10 项核心权利要求",
-                "跨板块赋能：已就绪对接智能体（高熙辰）上下文与工具检索接口、算法与测评（潘岩/万俊翔）统一 ModelSpec 与消融统计流水线",
-                "谢谢各位评委老师聆听！欢迎就知识库溯源、留出集隔离、早停标定或专利方案提问指正",
+                f"工程资产：EDA-PD-01 ~ EDA-PD-08 与 EDA-PD-Bridge 全线零第三方依赖、一键复现、{upstream_files} 份上游文件 SHA-256 可追溯",
+                f"核心指标：现役实证知识库 {kb_total}/120 条、19 条 ModelSpec 规则、版本拦截 100%、10/10 对抗拦截、0 留出泄漏",
+                "跨板块赋能：Python 7/7 + Node.js ESM 6/6 零侵入桥接，已接入 EDAgent macro_agent 与 dsh 核心模块（PR #4）",
+                "谢谢各位评委老师聆听！欢迎就知识库溯源、留出集隔离、ES-03b 早停判据或双层 Reflexion 提问指正",
             ],
             "notes": "收束全文，进入评委 Q&A 环节（参考 8 题高频问答防御库）。",
         },
@@ -364,6 +401,7 @@ def build_midterm_pptx(out_path: Path, kb_total: int = 86) -> Path:
         '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
         '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
         '<Default Extension="xml" ContentType="application/xml"/>'
+        '<Default Extension="png" ContentType="image/png"/>'
         + "".join(content_types_overrides)
         + "</Types>"
     )
@@ -473,7 +511,19 @@ def build_midterm_pptx(out_path: Path, kb_total: int = 86) -> Path:
         zf.writestr("ppt/slideLayouts/_rels/slideLayout1.xml.rels", slide_layout_rels_xml)
         zf.writestr("ppt/theme/theme1.xml", theme_xml)
 
+        img_idx = 0
         for idx, spec in enumerate(slides_spec, 1):
+            fig_name = spec.get("figure")
+            fig_path = (fig_dir / fig_name) if fig_name else None
+            has_img = bool(fig_path and fig_path.is_file())
+            rel_extra = ""
+            if has_img and fig_path is not None:
+                img_idx += 1
+                media_name = f"image{img_idx}.png"
+                zf.writestr(f"ppt/media/{media_name}", fig_path.read_bytes())
+                rel_extra = (
+                    f'<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/{media_name}"/>'
+                )
             zf.writestr(
                 f"ppt/slides/slide{idx}.xml",
                 _slide_xml(
@@ -483,6 +533,7 @@ def build_midterm_pptx(out_path: Path, kb_total: int = 86) -> Path:
                     idx,
                     n,
                     spec.get("badge", ""),
+                    has_image=has_img,
                 ),
             )
             zf.writestr(
@@ -491,6 +542,7 @@ def build_midterm_pptx(out_path: Path, kb_total: int = 86) -> Path:
                 '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
                 '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>'
                 f'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="../notesSlides/notesSlide{idx}.xml"/>'
+                f'{rel_extra}'
                 "</Relationships>",
             )
             zf.writestr(f"ppt/notesSlides/notesSlide{idx}.xml", _notes_xml(spec["notes"]))
@@ -506,15 +558,21 @@ def build_midterm_pptx(out_path: Path, kb_total: int = 86) -> Path:
 
 def main() -> None:
     manifest_path = ROOT / "data/midterm_asset_manifest_v1.json"
-    kb_total = 86
+    kb_total = 122
+    upstream_files = 140
+    freeze_short = "e1f939b9776a"
     if manifest_path.is_file():
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        kb_total = int(manifest.get("kb_asset_summary", {}).get("total_verified_active_entries", 86))
+        kb_total = int(manifest.get("kb_asset_summary", {}).get("total_verified_active_entries", kb_total))
+        upstream_files = int(manifest.get("upstream_integrity_audit", {}).get("total_verified_files", upstream_files))
+        freeze_short = str(manifest.get("key_verified_metrics", {}).get("pd07_holdout_isolation", {}).get("freeze_bundle_sha256", freeze_short))[:12]
     pptx_out = build_midterm_pptx(
         ROOT / "docs/EDA-PD-08_中期答辩演示文稿_物理设计与知识库.pptx",
         kb_total=kb_total,
+        upstream_files=upstream_files,
+        freeze_short=freeze_short,
     )
-    print(f"Exported defense PPTX (public repo mode; patent draft excluded pre-filing) -> {pptx_out}")
+    print(f"Exported defense PPTX (public repo mode; 6 figures; patent excluded) -> {pptx_out} ({pptx_out.stat().st_size} B)")
 
 
 if __name__ == "__main__":

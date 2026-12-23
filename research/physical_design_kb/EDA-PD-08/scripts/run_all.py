@@ -24,6 +24,12 @@ CHECKSUM_TARGETS = [
     "docs/EDA-PD-08_专利交底书初稿_证据门控双层Reflexion版图规划系统.docx",
     "docs/EDA-PD-08_中期答辩PPT大纲与演示台词.md",
     "docs/EDA-PD-08_中期答辩演示文稿_物理设计与知识库.pptx",
+    "docs/figures/fig1_architecture.png",
+    "docs/figures/fig2_macro_ratio_baselines.png",
+    "docs/figures/fig3_kb_retrieval_and_composition.png",
+    "docs/figures/fig4_pd05_overflow_and_halo.png",
+    "docs/figures/fig5_reflexion_8gates.png",
+    "docs/figures/fig6_holdout_and_arms.png",
     "src/__init__.py",
     "src/kb_m4_expansion.py",
     "src/asset_packager.py",
@@ -65,7 +71,7 @@ def main() -> None:
     run_step([py, "src/kb_m4_expansion.py"], "1/5 Validate & Evaluate M4 Static KB Expansion (+36)")
     run_step([py, "src/asset_packager.py"], "2/5 Upstream Audit & Midterm Asset Packaging (122/120)")
     run_step([py, "src/workbench_demo.py"], "3/5 Live 4-Scene Workbench Demo & Offline HTML Showcase")
-    run_step([py, "src/export_office_docs.py"], "4/5 Export Formal Patent .docx & 12-Slide Defense .pptx")
+    run_step([py, "src/export_office_docs.py"], "4/5 Export 12-Slide Defense .pptx with 6 Embedded Figures (stdlib)")
     run_step([py, "-m", "unittest", "discover", "-s", "tests", "-v"], "5/5 Run Unit Tests")
     write_checksums()
     print("\nALL EDA-PD-08 CHECKS PASSED.")

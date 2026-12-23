@@ -19,13 +19,18 @@ CHECKSUM_TARGETS = [
     "src/early_stop_calibrator.py",
     "src/sweep_remote_worker.py",
     "src/sweep_runner.py",
+    "src/early_stop_v2.py",
     "scripts/run_all.py",
     "tests/test_pd05_sweep_and_early_stop.py",
+    "tests/test_es03b_v2.py",
+    "data/sweep_overflow_live.json",
     "reports/early_stop_calibration_v1.json",
     "reports/early_stop_calibration_live.json",
+    "reports/early_stop_calibration_v2_es03b.json",
     "reports/sweep_results_live.json",
     "reports/EDA-PD-05_离线扫描与早停标定脚手架报告.md",
     "reports/EDA-PD-05_真机扫描与早停再标定报告.md",
+    "reports/EDA-PD-05_ES03b早停判据v2独立验证报告.md",
 ]
 
 
@@ -50,12 +55,13 @@ def write_checksums() -> None:
 
 def main() -> None:
     py = sys.executable
-    run_step([py, "src/sweep_matrix.py"], "1/4 Build & PD-04 Precheck 36-Run Sweep Matrix")
-    run_step([py, "src/early_stop_calibrator.py"], "2/4 Run Historical PD-01 Early-Stop Calibration")
-    run_step([py, "src/sweep_runner.py"], "3/4 Dry-Run Safety-Gated Sweep Runner")
-    run_step([py, "-m", "unittest", "discover", "-s", "tests", "-v"], "4/4 Run Unit Tests")
+    run_step([py, "src/sweep_matrix.py"], "1/5 Build & PD-04 Precheck 36-Run Sweep Matrix")
+    run_step([py, "src/early_stop_calibrator.py"], "2/5 Run Historical PD-01 Early-Stop Calibration")
+    run_step([py, "src/sweep_runner.py"], "3/5 Dry-Run Safety-Gated Sweep Runner")
+    run_step([py, "src/early_stop_v2.py"], "4/5 Validate Candidate Early-Stop ES-03b (v2)")
+    run_step([py, "-m", "unittest", "discover", "-s", "tests", "-v"], "5/5 Run Unit Tests")
     write_checksums()
-    print("\nALL EDA-PD-05 OFFLINE CHECKS PASSED.")
+    print("\nALL EDA-PD-05 CHECKS PASSED.")
 
 
 if __name__ == "__main__":

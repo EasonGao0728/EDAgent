@@ -123,10 +123,13 @@ class TestPD08MidtermBundle(unittest.TestCase):
             names = zf.namelist()
             slide_files = [n for n in names if n.startswith("ppt/slides/slide") and n.endswith(".xml")]
             notes_files = [n for n in names if n.startswith("ppt/notesSlides/notesSlide") and n.endswith(".xml")]
+            media_files = [n for n in names if n.startswith("ppt/media/") and n.endswith(".png")]
             self.assertEqual(len(slide_files), 12)
             self.assertEqual(len(notes_files), 12)
+            self.assertGreaterEqual(len(media_files), 6)
             for nm in names:
-                ET.fromstring(zf.read(nm))
+                if nm.endswith((".xml", ".rels")):
+                    ET.fromstring(zf.read(nm))
 
     def test_midterm_docs_complete(self) -> None:
         deck = (ROOT / "docs/EDA-PD-08_中期答辩PPT大纲与演示台词.md").read_text(encoding="utf-8")

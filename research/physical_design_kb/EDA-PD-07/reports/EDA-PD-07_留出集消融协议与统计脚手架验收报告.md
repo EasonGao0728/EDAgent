@@ -1,21 +1,21 @@
 # EDA-PD-07 留出集隔离冻结、三组消融协议与统一统计脚手架验收报告
 
-> 负责人：汤彬武（4. 物理设计与知识库） ｜ 完成时间：2026-12-13 ｜ 冻结哈希：`9a7534ae93cc` ｜ 模式：纯本地隔离冻结、协议与统计脚手架验收（真实服务器三组消融运行待 `/home >= 20 GB` 解锁）
+> 负责人：汤彬武（4. 物理设计与知识库） ｜ 初版完成：2026-12-13 ｜ 最近审计刷新：2026-12-23 ｜ 当前冻结哈希：`e1f939b9776a`（初版历史记录 `9a7534ae93cc`） ｜ 模式：纯本地隔离冻结、协议、编排器与真机产物扩展审计验收（2026-12-23 `/home` 可用 `206 GB` 且 `PD-05`/`PD-06` 已收官；真实 LLM 三组对照待跨板块配置 API Key 与留出集输入）
 
 ## 一、执行背景与服务器红线核查事实
 
 - 启动 `EDA-PD-07` 前，已于 `2026-12-13` 对办公室服务器（`ssh office`，账号 `lxq_intern`）执行只读检查：
   - `/home` 分区可用空间仅余 **`12G`**（总 `3666G`，已用 `100%`），仍低于 `< 20 GB` 禁跑红线；
   - `lxq_intern` 下仍有他人在跑的活跃 `python3 -> timeout -> bwrap -> ld-linux-x86-64`（已运行 `47:14`）作业。
-- 依据项目红线与任务分支要求，严格执行**服务器 0 写入 / 0 启动 EDA**，纯本地交付 `D:\YT\SRTP-EDA\EDA-PD-07\` 全套留出集隔离冻结清单、三组受控消融实验协议、统一指标统计脚手架、EDAgent 结果适配器及自动化单元测试。
+- 依据项目红线与任务分支要求，严格执行**服务器 0 写入 / 0 启动 EDA**，纯本地交付 `research/physical_design_kb/EDA-PD-07\` 全套留出集隔离冻结清单、三组受控消融实验协议、统一指标统计脚手架、EDAgent 结果适配器及自动化单元测试。
 
 ---
 
 ## 二、真实磁盘基线隔离审计与冻结锁定（Live Verified）
 
-通过 [holdout_isolation.py](../src/holdout_isolation.py) 对 `D:\YT\SRTP-EDA\` 下 `EDA-PD-01` ~ `EDA-PD-06` 真实文件执行逐条扫描与密码学锁定，生成 [holdout_freeze_manifest_v1.json](../data/holdout_freeze_manifest_v1.json) 与 [isolation_audit_report_v1.json](./isolation_audit_report_v1.json)：
+通过 [holdout_isolation.py](../src/holdout_isolation.py) 对 `research/physical_design_kb/` 下 `EDA-PD-01` ~ `EDA-PD-06` 真实文件执行逐条扫描与密码学锁定，生成 [holdout_freeze_manifest_v1.json](../data/holdout_freeze_manifest_v1.json) 与 [isolation_audit_report_v1.json](./isolation_audit_report_v1.json)：
 
-1. **9 份跨模块基线产物哈希锁**：锁定 `PD-01` Profile 汇总（`8207422b867e`）、`PD-03` 知识库（`27a3bb7bb03c`）及源注册/评测集、`PD-04` 规则目录（`d9ee00273c1e`）、`PD-05` 扫描矩阵（`637041469961`）与早停校准（`03d67d29bf8d`）、`PD-06` Overlay 与审计日志，合集指纹 `freeze_bundle_sha256 = 9a7534ae93cc78e74af761ab6ff37804099670ac4f34bf7be7f1e6197de7f5f3`。
+1. **9 份跨模块基线产物哈希锁**：锁定 `PD-01` Profile 汇总（`8207422b867e`）、`PD-03` 知识库（`27a3bb7bb03c`）及源注册/评测集、`PD-04` 规则目录（`d9ee00273c1e`）、`PD-05` 扫描矩阵（`637041469961`）与早停校准（`03d67d29bf8d`）、`PD-06` Overlay 与审计日志；2026-12-13 初版指纹为 `9a7534ae93cc...`，2026-12-23 现行冻结指纹为 **`e1f939b9776afd648742dbe2dd8c0d98522aadb623862267ab722d42322e87d9`**（详见最新 [isolation_audit_report_v1.json](./isolation_audit_report_v1.json)）。
 2. **零泄漏审计结果（100% PASS）**：
    - `EDA-PD-03` 知识库 `48/48` 条目：留出集泄漏 = **`0`**；
    - `EDA-PD-05` 开发集扫描 `36/36` 组 & 早停标定 `5/5` 样本：留出集泄漏 = **`0`**；
@@ -32,7 +32,7 @@
 - **防作弊与可比性门禁（`ComparabilityViolationError`）**：代码级拒绝混合 `evaluation_stage`（如 `L1` 混 `L3`）、不同 `model_id` / `budget` / `tool_catalog_sha256`、`L0/L1` 伪造非空 `drc_violations` / 时序、`prompt+completion != total_tokens`、`random_seed` 错配或 `< 3` 次重复。
 - **RTL 家族去重与配对检验**：[metrics_aggregator.py](../src/metrics_aggregator.py) 同步输出用例级（`case_level`）与家族去重级（`rtl_family_dedup`）双口径统计，包含右删失惩罚统计（防幸存者偏差）、双侧精确符号翻转置换检验、Bootstrap 95% CI、Cohen's $d_z$、Cliff's $\delta$ 与 Holm-Bonferroni 校正。
 - **EDAgent 原生格式适配器**：[edagent_adapter.py](../src/edagent_adapter.py) 直接兼容 `EDAgent` `acceptance_v2`、`metrics.json` 与 `decision-context.mjs` `memory.json`，保留未测阶段 `null` 并区分 `drc.passed`（工具已运行）与 `drc.violation_count`。
-- **单元测试结果**：[test_pd07_ablation_and_isolation.py](../tests/test_pd07_ablation_and_isolation.py) **9/9 测试全部 PASS**（涵盖 live 隔离审计、哈希漂移检测、4 类隔离渗透阻断、7 类可比性违例阻断、RTL 家族去重验证、精确置换检验 & Holm 校正、冒烟分层验证、`EDAgent` 适配器 `L1/L3` 边界及 `L3` DRC 汇总）。
+- **单元测试结果**：[test_pd07_ablation_and_isolation.py](../tests/test_pd07_ablation_and_isolation.py) **10/10 测试全部 PASS**（在初版 9/9 基础上新增 `ablation_runner.py` 编排器与真机产物扩展审计验证；涵盖 live 隔离审计、哈希漂移检测、4 类隔离渗透阻断、7 类可比性违例阻断、RTL 家族去重验证、精确置换检验 & Holm 校正、冒烟分层验证、`EDAgent` 适配器 `L1/L3` 边界及 `L3` DRC 汇总）。
 
 ---
 

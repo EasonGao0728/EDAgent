@@ -1,0 +1,206 @@
+{
+  "schema_version": "pd05-early-stop-calibration-v2-candidate",
+  "generated_at": "2026-12-23T23:45:03+08:00",
+  "v1_baseline_frozen_untouched": true,
+  "candidate_rule_added": {
+    "rule_id": "ES-03b",
+    "trigger_stage": "placement",
+    "predicate": "placement_failed or (final_overflow is not None and final_overflow > 0.10) or nesterov_divergence_detected",
+    "threshold": 0.1,
+    "unit": "overflow_ratio",
+    "rationale": "Empirical PD-05 live calibration (34 executed runs): all 33 passing runs converged with final_overflow in [0.0, 0.0999433] and zero divergence warnings, whereas SWP-031 failed in iPL NesterovPlace at Iter 380 with Overflow=0.12952 > 0.10 and divergence warning."
+  },
+  "rules_v2": [
+    {
+      "rule_id": "ES-01",
+      "trigger_stage": "floorplan",
+      "predicate": "macro_area_ratio > 0.45 and not allow_core_resize",
+      "threshold": 0.45,
+      "unit": "ratio",
+      "rationale": "Empirical PD-01 high-risk threshold: bp_fe orig (0.4724) fails MP immediately and swerv (0.4742) incurs 11,363s routing & 149,846 DRC."
+    },
+    {
+      "rule_id": "ES-02",
+      "trigger_stage": "macro_placement",
+      "predicate": "mp_failed or pd04_macro_hard_violations > 0",
+      "threshold": 0,
+      "unit": "count",
+      "rationale": "Any illegal macro overlap, out-of-core box, or MP rc!=0 cannot be healed by downstream iPL/iRT; stop before stdcell placement."
+    },
+    {
+      "rule_id": "ES-03",
+      "trigger_stage": "placement",
+      "predicate": "ipl_legality_violations > 0 or (baseline_hpwl_um and hpwl_um / baseline_hpwl_um > 1.35)",
+      "threshold": 1.35,
+      "unit": "ratio",
+      "rationale": "Illegal placement or >35% pin-HPWL regression vs frozen baseline signals severe congestion risk before costly CTS/iRT."
+    },
+    {
+      "rule_id": "ES-04",
+      "trigger_stage": "legalization",
+      "predicate": "legalization_failed or (min_macro_channel_um is not None and min_macro_channel_um < 4.0 and estimated_route_s > 3600)",
+      "threshold": 4.0,
+      "unit": "um",
+      "rationale": "Failed post-CTS legalization or sub-4um dead-zone macro channel under multi-hour routing risk triggers early stop before 5400s iRT."
+    },
+    {
+      "rule_id": "ES-03b",
+      "trigger_stage": "placement",
+      "predicate": "placement_failed or (final_overflow is not None and final_overflow > 0.10) or nesterov_divergence_detected",
+      "threshold": 0.1,
+      "unit": "overflow_ratio",
+      "rationale": "Empirical PD-05 live calibration (34 executed runs): all 33 passing runs converged with final_overflow in [0.0, 0.0999433] and zero divergence warnings, whereas SWP-031 failed in iPL NesterovPlace at Iter 380 with Overflow=0.12952 > 0.10 and divergence warning."
+    }
+  ],
+  "observed_overflow_distribution": {
+    "pass_runs_with_overflow": 33,
+    "pass_overflow_min": 0.0,
+    "pass_overflow_max": 0.0999433,
+    "pass_divergence_count": 0,
+    "fail_runs_with_overflow": [
+      {
+        "case_id": "swerv_nangate45:SWP-031",
+        "final_overflow": 0.12952,
+        "divergence": true
+      }
+    ]
+  },
+  "pd01_historical_n5": {
+    "v1_metrics": {
+      "true_stops": 2,
+      "false_stops": 0,
+      "missed_failures": 0,
+      "true_continues": 3,
+      "false_stop_rate": 0.0,
+      "true_stop_recall": 1.0,
+      "total_baseline_seconds": 11929.576,
+      "saved_backend_seconds": 11401.61,
+      "saved_time_ratio": 0.955743
+    },
+    "v2_metrics": {
+      "true_stops": 2,
+      "false_stops": 0,
+      "missed_failures": 0,
+      "true_continues": 3,
+      "false_stop_rate": 0.0,
+      "true_stop_recall": 1.0,
+      "total_baseline_seconds": 11929.576,
+      "saved_backend_seconds": 11401.61,
+      "saved_time_ratio": 0.955743
+    },
+    "parity_exact": true
+  },
+  "pd05_live_n36": {
+    "v1_metrics": {
+      "true_stops": 2,
+      "false_stops": 0,
+      "missed_failures": 1,
+      "true_continues": 33,
+      "false_stop_rate": 0.0,
+      "true_stop_recall": 0.666667,
+      "total_baseline_seconds": 352.676,
+      "saved_backend_seconds": 0.0,
+      "saved_time_ratio": 0.0
+    },
+    "v2_metrics": {
+      "true_stops": 3,
+      "false_stops": 0,
+      "missed_failures": 0,
+      "true_continues": 33,
+      "false_stop_rate": 0.0,
+      "true_stop_recall": 1.0,
+      "total_baseline_seconds": 352.676,
+      "saved_backend_seconds": 0.0,
+      "saved_time_ratio": 0.0
+    },
+    "newly_caught_failures": [
+      "swerv_nangate45:SWP-031"
+    ],
+    "downstream_cost_note": "Because this L1/L2 sweep terminates at placement, measured saved_backend_seconds on SWP-031 is 0.0 s; in a full-backend flow, stopping at placement avoids downstream CTS+legalization+iRT (e.g. tinyram baseline measured 408.5 s post-placement; swerv orig measured 11,374.6 s post-placement).",
+    "v2_non_continue_decisions": [
+      {
+        "case_id": "sky130_sram_pair:SWP-017",
+        "stopped": true,
+        "triggered_rule": "ES-02",
+        "stop_stage": "macro_placement",
+        "actual_outcome": "FAIL_OR_UNROUTABLE",
+        "total_seconds": 0.1,
+        "spent_seconds": 0.1,
+        "saved_seconds": 0.0,
+        "policy_version": "v2_with_es03b"
+      },
+      {
+        "case_id": "swerv_nangate45:SWP-027",
+        "stopped": true,
+        "triggered_rule": "ES-01",
+        "stop_stage": "floorplan",
+        "actual_outcome": "FAIL_OR_UNROUTABLE",
+        "total_seconds": 0.1,
+        "spent_seconds": 0.1,
+        "saved_seconds": 0.0,
+        "policy_version": "v2_with_es03b"
+      },
+      {
+        "case_id": "swerv_nangate45:SWP-031",
+        "stopped": true,
+        "triggered_rule": "ES-03b",
+        "stop_stage": "placement",
+        "actual_outcome": "FAIL_OR_UNROUTABLE",
+        "total_seconds": 9.399,
+        "spent_seconds": 9.399,
+        "saved_seconds": 0.0,
+        "policy_version": "v2_with_es03b"
+      }
+    ]
+  },
+  "overflow_threshold_sensitivity": [
+    {
+      "overflow_threshold": 0.095,
+      "false_stops": 24,
+      "false_stop_rate": 0.727273,
+      "true_stops": 3,
+      "true_stop_recall": 1.0,
+      "note": "tighter than max passing overflow 0.0999433"
+    },
+    {
+      "overflow_threshold": 0.099,
+      "false_stops": 21,
+      "false_stop_rate": 0.636364,
+      "true_stops": 3,
+      "true_stop_recall": 1.0,
+      "note": "tighter than max passing overflow 0.0999433"
+    },
+    {
+      "overflow_threshold": 0.1,
+      "false_stops": 0,
+      "false_stop_rate": 0.0,
+      "true_stops": 3,
+      "true_stop_recall": 1.0,
+      "note": "clean separation above max passing overflow 0.0999433"
+    },
+    {
+      "overflow_threshold": 0.105,
+      "false_stops": 0,
+      "false_stop_rate": 0.0,
+      "true_stops": 3,
+      "true_stop_recall": 1.0,
+      "note": "clean separation above max passing overflow 0.0999433"
+    },
+    {
+      "overflow_threshold": 0.12,
+      "false_stops": 0,
+      "false_stop_rate": 0.0,
+      "true_stops": 3,
+      "true_stop_recall": 1.0,
+      "note": "clean separation above max passing overflow 0.0999433"
+    },
+    {
+      "overflow_threshold": 0.13,
+      "false_stops": 0,
+      "false_stop_rate": 0.0,
+      "true_stops": 3,
+      "true_stop_recall": 1.0,
+      "note": "SWP-031 also caught by placement_failed/divergence flags when thr >= 0.130"
+    }
+  ]
+}

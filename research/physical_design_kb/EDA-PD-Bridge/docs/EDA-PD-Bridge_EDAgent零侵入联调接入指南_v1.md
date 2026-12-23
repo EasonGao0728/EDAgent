@@ -1,7 +1,7 @@
 # EDA-PD-Bridge × EDAgent 零侵入联调接入指南（v1.0）
 
 > 面向：智能体负责人（高熙辰）、布局算法与测评负责人（潘岩 / 万俊翔）  
-> 编写：汤彬武（4. 物理设计与知识库） ｜ 目标：零侵入实测验证 `EDA-PD-02` 全部 5 项跨板块接口约定，一键接入 86 条专家知识库、19 条 ModelSpec 检查器与双层 Reflexion 8 重门禁。
+> 编写：汤彬武（4. 物理设计与知识库） ｜ 目标：零侵入实测验证 `EDA-PD-02` 全部 5 项跨板块接口约定，一键接入 122 条已核验专家知识库、19 条 ModelSpec 检查器与双层 Reflexion 8 重门禁。
 
 ---
 
@@ -23,7 +23,7 @@
 | 序号 | 确认项（对应 `EDA-PD-02` 签认清单） | 桥接实现入口 | 实测验证结果 |
 | :---: | :--- | :--- | :--- |
 | 1 | `dsh/context-manager.mjs` 压缩接口兼容（`chunk_id/source_ref/section_or_page/text <= 240`） | `node/context_manager_bridge.mjs` | 实调 `compactMessages()` 触发真实压缩（`compacted=true`），全部命中字段与 `excerpt <= 240` 100% 保留 |
-| 2 | `Dispatcher` 9 个 stage 枚举 1:1 对齐 `dsh/tool-library.mjs` | `node/tool_library_bridge.mjs` | 实时对比 `tool-library.mjs:catalog().stages` 与 86 条知识库，**9/9 完全一致**，非法 stage 返回 `UNKNOWN_STAGE` |
+| 2 | `Dispatcher` 9 个 stage 枚举 1:1 对齐 `dsh/tool-library.mjs` | `node/tool_library_bridge.mjs` | 实时对比 `tool-library.mjs:catalog().stages` 与 122 条知识库，**9/9 完全一致**，非法 stage 返回 `UNKNOWN_STAGE` |
 | 3 | `Semantic Evolution / Reflexion` 8 重准入门禁 & 短期隔离 | `node/decision_context_bridge.mjs`、`python/reflexion_bridge.py` | 短期反思标 `unverified`、跨任务抛 `UNKNOWN_OR_CROSS_TASK_EVIDENCE`；全 36 个 `PD-07` 留出集别名在 Gate 3 被拦截 |
 | 4 | `Tool Maker` `ModelSpec` 扩展与 `L0` 无损降级 | `python/modelspec_bridge.py` | `connected_groups` 与 `blocked_channel` 合法性 100% 一致、HPWL 误差 `< 1e-9`、`algorithm_agent.check_spec()` 通过；`L1` 拒绝降级、`11` 类冲突 `relaxed=false` |
 | 5 | 算法 / 测评反馈回传 `{case_id, state_id, metrics_snapshot, evidence_refs}` | `python/reflexion_bridge.py:validate_feedback_payload` | 强制 64 位 SHA-256 证据校验；`L0/L1/L2` 填报非空 `drc_violations/wns_ns/tns_ns` 直接抛 `unmeasured_downstream_metric_must_be_null` |

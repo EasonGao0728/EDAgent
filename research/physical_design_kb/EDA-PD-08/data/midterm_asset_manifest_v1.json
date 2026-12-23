@@ -5,7 +5,7 @@
   "module_scope": "EDA-PD-01 ~ EDA-PD-08 中期答辩成果总包",
   "upstream_integrity_audit": {
     "all_checksum_manifests_passed": true,
-    "total_verified_files": 135,
+    "total_verified_files": 140,
     "failed_files": [],
     "modules": [
       {
@@ -39,7 +39,7 @@
       {
         "module_id": "EDA-PD-05",
         "status": "COMPLETE",
-        "checksum_entries": 17,
+        "checksum_entries": 22,
         "verified_ok": true,
         "notes": "36/36 开发集真机 bwrap 参数扫描与实测早停标定完成（PASS=33 / ABORT=2 / FAIL=1，FSR=0.0）"
       },
@@ -76,7 +76,7 @@
       "success_case": 41,
       "failure_postmortem": 11
     },
-    "consolidated_kb_sha256": "e6ff4843cb03f174841ac96e1dfc32fd269081d7b01e9d4f01984a3862b4de59",
+    "consolidated_kb_sha256": "38b7854706eba81e771a32ce31237cc46228ff7faf2cd479c4f570fb3488c1be",
     "expansion_roadmap": [
       {
         "source_stream": "EDA-PD-05 开发集 36 组真机参数扫描经 EDA-PD-06 8 重门禁沉淀（已达成 86+36=122 >= 120）",
