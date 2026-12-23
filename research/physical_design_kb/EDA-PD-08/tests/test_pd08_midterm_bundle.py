@@ -38,12 +38,16 @@ class TestPD08MidtermBundle(unittest.TestCase):
         ks = self.manifest["kb_asset_summary"]
         self.assertEqual(ks["verified_static_count"], 48)
         self.assertEqual(ks["verified_m4_expansion_count"], 36)
-        self.assertEqual(ks["verified_reflexion_overlay_count"], 2)
-        self.assertEqual(ks["total_verified_active_entries"], 86)
-        self.assertEqual(ks["remaining_gap_to_m4_target"], 34)
+        self.assertGreaterEqual(ks["verified_reflexion_overlay_count"], 2)
+        self.assertGreaterEqual(ks["total_verified_active_entries"], 86)
+        self.assertEqual(
+            ks["total_verified_active_entries"],
+            ks["verified_static_count"] + ks["verified_m4_expansion_count"] + ks["verified_reflexion_overlay_count"],
+        )
+        self.assertEqual(ks["remaining_gap_to_m4_target"], max(0, 120 - ks["total_verified_active_entries"]))
         self.assertEqual(ks["duplicate_entry_ids"], 0)
         self.assertEqual(ks["holdout_leak_count"], 0)
-        self.assertEqual(len(self.kb_bundle["entries"]), 86)
+        self.assertEqual(len(self.kb_bundle["entries"]), ks["total_verified_active_entries"])
         planned_add = sum(item["planned_entries"] for item in ks["expansion_roadmap"])
         self.assertGreaterEqual(planned_add, ks["remaining_gap_to_m4_target"])
 
@@ -103,7 +107,8 @@ class TestPD08MidtermBundle(unittest.TestCase):
         self.assertIsNone(re.search(r'(?:src|href)=["\']https?://', html_str, flags=re.IGNORECASE))
         freeze_short = self.manifest["key_verified_metrics"]["pd07_holdout_isolation"]["freeze_bundle_sha256"][:12]
         self.assertIn(freeze_short, html_str)
-        self.assertIn("86 / 120", html_str)
+        ks = self.manifest["kb_asset_summary"]
+        self.assertIn(f"{ks['total_verified_active_entries']} / {ks['m4_target_entries']}", html_str)
         self.assertIn("KB-LIT-002", html_str)
         self.assertIn("KB-RFL-002", html_str)
 

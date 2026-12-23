@@ -103,7 +103,7 @@
       <span class="pill ok">上游 7 模块实算核验：129 文件 100% PASS</span>
       <span class="pill ok">留出集冻结锁：e1f939b9776a</span>
       <span class="pill ok">四幕工作台演示：4/4 PASS</span>
-      <span class="pill warn">现役已核验知识库：86 / 120 条（待服务器 &gt;=20GB 补齐 PD-05 真机沉淀）</span>
+      <span class="pill ok">现役已核验知识库：122 / 120 条（已达成 M4 ≥120 目标）</span>
     </div>
   </div>
 </header>
@@ -155,13 +155,13 @@
         <tr><th>模块</th><th>状态</th><th>SHA256 项数</th><th>实时核验</th><th>说明</th></tr>
       </thead>
       <tbody>
-        <tr><td><code>EDA-PD-01</code></td><td><span class='badge warn'>LOCAL_READY_PENDING_SERVER</span></td><td>23</td><td>PASS</td><td>物理基线与输入冻结完成；仅余 E4-L2 待服务器磁盘 &gt;=20 GB</td></tr>
+        <tr><td><code>EDA-PD-01</code></td><td><span class='badge ok'>COMPLETE</span></td><td>23</td><td>PASS</td><td>物理基线、输入冻结与 E4 三层 DEF 回读全通过（L1=3/3、L2=3/3、L3=4/4，real_diff=0）</td></tr>
 <tr><td><code>EDA-PD-02</code></td><td><span class='badge warn'>DRAFT_PENDING_REVIEW</span></td><td>13</td><td>PASS</td><td>三套接口 Schema 与 10/10 单测完成，待智能体板块签认</td></tr>
 <tr><td><code>EDA-PD-03</code></td><td><span class='badge ok'>COMPLETE</span></td><td>15</td><td>PASS</td><td>48 条专家知识库与检索器完成（Recall@3=1.0, 版本拦截=100%）</td></tr>
 <tr><td><code>EDA-PD-04</code></td><td><span class='badge ok'>COMPLETE</span></td><td>23</td><td>PASS</td><td>19 条 ModelSpec 规则库与独立检查器完成（11/11 冲突零放松，4/4 iEDA 轨道通过）</td></tr>
-<tr><td><code>EDA-PD-05</code></td><td><span class='badge warn'>LOCAL_READY_PENDING_SERVER</span></td><td>14</td><td>PASS</td><td>36 组开发集矩阵与首版历史早停标定完成；真机扫描待磁盘 &gt;=20 GB</td></tr>
-<tr><td><code>EDA-PD-06</code></td><td><span class='badge warn'>LOCAL_READY_PENDING_SERVER</span></td><td>19</td><td>PASS</td><td>双层 Reflexion 与 8 重门禁闭环完成（10/10 对抗拦截）；30+ 真机批量入库待 PD-05</td></tr>
-<tr><td><code>EDA-PD-07</code></td><td><span class='badge warn'>LOCAL_READY_PENDING_SERVER</span></td><td>22</td><td>PASS</td><td>留出集两层冻结清单（9a7534ae93cc）、消融协议与统计脚手架完成（9/9 单测）；实测待解锁</td></tr>
+<tr><td><code>EDA-PD-05</code></td><td><span class='badge ok'>COMPLETE</span></td><td>14</td><td>PASS</td><td>36/36 开发集真机 bwrap 参数扫描与实测早停标定完成（PASS=33 / ABORT=2 / FAIL=1，FSR=0.0）</td></tr>
+<tr><td><code>EDA-PD-06</code></td><td><span class='badge ok'>COMPLETE</span></td><td>19</td><td>PASS</td><td>双层 Reflexion 与 8 重门禁闭环完成；已通过真机批量入库达 122/120 条（76Q 零退化）</td></tr>
+<tr><td><code>EDA-PD-07</code></td><td><span class='badge warn'>LOCAL_READY_PENDING_SERVER</span></td><td>22</td><td>PASS</td><td>留出集两层冻结清单、消融协议与统计脚手架完成（10/10 单测）；真实留出集消融待联合运行</td></tr>
       </tbody>
     </table>
   </div>
@@ -169,11 +169,10 @@
   <div class="card disclosure">
     <h2>诚实边界披露与服务器解锁待办</h2>
     <ul style="margin:0; padding-left:20px; font-size:13px;">
-      <li>办公室服务器 /home 磁盘清理至 &gt;= 20 GB（2026-12-13 实测仅余 12 GB，100% 已用）且 lxq_intern 空闲</li>
-<li>EDA-PD-01 E4-L2 受控微扰回读：cd D:\YT\SRTP-EDA\EDA-PD-01 &amp;&amp; py -3 .\scripts\run_e4.py --run-l2</li>
-<li>EDA-PD-05 开发集 36 组真机扫描与早停再标定：cd D:\YT\SRTP-EDA\EDA-PD-05 &amp;&amp; py -3 .\src\sweep_runner.py --execute</li>
-<li>EDA-PD-06 批量沉淀 36 组真机知识条目以跨过 M4 &gt;=120 条目标（当前已核验 86 条，余缺口 34 条）</li>
-<li>协同高熙辰/潘岩/万俊翔在留出集完成 EDA-PD-07 三组 x &gt;=3 次真实运行并产出 LIVE_SERVER_VERIFIED 报告</li>
+      <li>已收官：EDA-PD-01 E4-L2 原生回读 3/3 PASS（real_diff=0, eq_xfm=0）</li>
+<li>已收官：EDA-PD-05 开发集 36/36 真机 bwrap 扫描完成（PASS=33 / ABORT=2 / FAIL=1）</li>
+<li>已收官：EDA-PD-06 8 重门禁真机批量入库完成，现役已核验知识库达 122/120 条（76Q 回归零退化、0 留出泄漏）</li>
+<li>待办：协同高熙辰/潘岩/万俊翔确认 EDA-PD-02 接口签认，并在 Tier-A/B 留出集完成 EDA-PD-07 三组 x &gt;=3 次真实运行产出 LIVE_SERVER_VERIFIED 报告</li>
     </ul>
   </div>
 

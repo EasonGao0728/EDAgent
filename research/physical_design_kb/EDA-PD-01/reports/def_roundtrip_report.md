@@ -1,14 +1,14 @@
 # EDA-PD-01 DEF 回读一致性验证报告（E4）
 
-> 检查时间：2026-12-12T23:55:46+08:00 ｜ 服务器磁盘可用：`13G` ｜ `~/pd01`：`24K	/home/lxq_intern/pd01` ｜ 本账号活跃 iEDA 进程数：`16`
+> 检查时间：2026-12-23T22:19:47+08:00 ｜ 服务器磁盘可用：`217G` ｜ `~/pd01`：`24K	/home/lxq_intern/pd01` ｜ 本账号活跃 iEDA 进程数：`0`
 
 ## 一、三层校验总览
 
 | 案例 | 样本 DEF（阶段） | L1 解析自洽 | L2 原生 iEDA 回读 | L3 已有服务器回读证据 | 组件数 / 线网数 / DBU |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **tinyram** | `macro_placement.def` | `PASS` | `BLOCKED_BY_SAFETY_GATE` | `PASS` | 3053 / 3207 / 2000 |
-| **swerv_nangate45** | `macro_placement.def` | `PASS` | `BLOCKED_BY_SAFETY_GATE` | `PASS` | 6780 / 9144 / 2000 |
-| **bp_fe** | `macro_placement.def` | `PASS` | `BLOCKED_BY_SAFETY_GATE` | `PASS` | 25637 / 31856 / 2000 |
+| **tinyram** | `macro_placement.def` | `PASS` | `PASS` | `PASS` | 3053 / 3207 / 2000 |
+| **swerv_nangate45** | `macro_placement.def` | `PASS` | `PASS` | `PASS` | 6780 / 9144 / 2000 |
+| **bp_fe** | `macro_placement.def` | `PASS` | `PASS` | `PASS` | 25637 / 31856 / 2000 |
 | **sky130_sram_pair** | `—（服务器无保留 DEF）` | `NOT_AVAILABLE` | `NOT_AVAILABLE` | `PASS` | — |
 
 ## 二、L1 与 L3 核验明细（零写入实测）
@@ -31,7 +31,7 @@
 
 ## 三、L2（沙箱原生 `def_init -> def_save`）当前门禁与一键补跑命令
 
-- **门禁状态**：`l2_allowed=False`；当前拦截原因：`['DISK_BELOW_20GB (avail=13G < 20G)', 'ACTIVE_LXQ_INTERN_IEDA_PROCS (count=16)']`。
+- **门禁状态**：`l2_allowed=True`；当前拦截原因：`[]`。
 - **规程说明**：硬约束要求服务器可用磁盘 ≥ 20 GB 且 `lxq_intern` 下无其他在途 iEDA 进程方可启动原生沙箱。待管理员清理磁盘且共用作业结束后，运行以下单条命令即可自动执行 L2、校验差异并清理临时 `B.def`：
 
 ```powershell

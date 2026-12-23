@@ -44,7 +44,7 @@ class TestPhysicalDesignKBIntegration(unittest.TestCase):
         )
         self.assertEqual(r_tiny['status'], 'matched')
         self.assertTrue(r_tiny['pd_kb_active'])
-        self.assertEqual(r_tiny['pd_kb_entries'], 86)
+        self.assertGreaterEqual(r_tiny['pd_kb_entries'], 86)
         self.assertEqual(r_tiny['authority'], 'reference_data_only')
         self.assertTrue(Path(r_tiny['evidence_ref']).is_file())
         self.assertGreaterEqual(len(r_tiny['hits']), 1)

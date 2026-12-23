@@ -12,13 +12,18 @@
       "sha256": "c7f2ffd273b32cc681115986685b519a17139c9e8763258aae57777b1341277f",
       "count": 2
     },
+    "pd06_live_overlay_kb": {
+      "path": "EDA-PD-06/reports/live_overlay_kb.json",
+      "sha256": "4550149bd00de63e3d78c41ba0ee21398a6e51893c9652f57267deb2f2daa39b",
+      "count": 36
+    },
     "pd08_kb_expansion_m4_static_v1": {
       "path": "EDA-PD-08/data/kb_expansion_m4_static_v1.json",
       "sha256": "187192f96c4c124548900e4fa6154c434639f6017f787f0f845606607120ac16",
       "count": 36
     }
   },
-  "total_verified_active_entries": 86,
+  "total_verified_active_entries": 122,
   "m4_target_entries": 120,
   "entries": [
     {
@@ -4707,6 +4712,3836 @@
         "双宏L1返工"
       ],
       "_asset_origin": "pd06_reflexion_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-001",
+      "title": "tinyram (nangate45) SWP-001 baseline 扫描实测正样本（scale=1.00x, AR=1.01, halo=0.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-001/run.log",
+        "section_or_page": "EDA-PD-05 SWP-001 (tinyram/baseline)",
+        "content_version": "07073abc31de",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-001 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 baseline 参数探索（core_scale=1.00x, AR=1.01）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-001（tinyram/nangate45，因子 baseline）：core_scale=1.00x、AR=1.01、halo=0.0um、channel=0.0um、density=0.60，宏占比=0.1775，HPWL=27032.5795um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 baseline 时，可参考 SWP-001 参数组合（core_scale=1.00x, AR=1.01, halo=0.0um, channel=0.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-001 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1775 <= 0.45，HPWL=27032.5795 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 07073abc31de。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-001",
+          "sweep_factor": "baseline",
+          "core_scale": 1.0,
+          "aspect_ratio": 1.012,
+          "macro_halo_um": 0.0,
+          "min_channel_um": 0.0,
+          "target_density": 0.6
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-001_07073abc31de",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-001/run.log",
+            "sha256": "07073abc31de93ead6d03ace8aec66f8e87e475970cee81d5aea625450b2223b",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.0,
+          "aspect_ratio": 1.012,
+          "macro_halo_um": 0.0,
+          "min_channel_um": 0.0,
+          "target_density": 0.6,
+          "macro_area_ratio": 0.177481,
+          "wall_seconds": 6.984,
+          "pin_based_hpwl_um": 27032.5795,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 3.9425,
+          "actual_min_halo_um": 0.0,
+          "halo_intrusion_count": 0
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "baseline",
+        "nangate45",
+        "tinyram",
+        "swp-001"
+      ],
+      "aliases": [
+        "tinyram_SWP-001",
+        "tinyram_baseline_1.00x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-002",
+      "title": "tinyram (nangate45) SWP-002 core_scale 扫描实测正样本（scale=1.15x, AR=1.00, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-002/run.log",
+        "section_or_page": "EDA-PD-05 SWP-002 (tinyram/core_scale)",
+        "content_version": "f234dc81ad3b",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-002 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 core_scale 参数探索（core_scale=1.15x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-002（tinyram/nangate45，因子 core_scale）：core_scale=1.15x、AR=1.00、halo=4.0um、channel=8.0um、density=0.60，宏占比=0.1337，HPWL=26729.451um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 core_scale 时，可参考 SWP-002 参数组合（core_scale=1.15x, AR=1.00, halo=4.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-002 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-002",
+          "sweep_factor": "core_scale",
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-002_f234dc81ad3b",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-002/run.log",
+            "sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6,
+          "macro_area_ratio": 0.133664,
+          "wall_seconds": 7.33,
+          "pin_based_hpwl_um": 26729.451,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 7.6475,
+          "actual_min_halo_um": 0.0235,
+          "halo_intrusion_count": 490
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "core_scale",
+        "nangate45",
+        "tinyram",
+        "swp-002"
+      ],
+      "aliases": [
+        "tinyram_SWP-002",
+        "tinyram_core_scale_1.15x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-003",
+      "title": "tinyram (nangate45) SWP-003 core_scale 扫描实测正样本（scale=1.30x, AR=1.00, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-003/run.log",
+        "section_or_page": "EDA-PD-05 SWP-003 (tinyram/core_scale)",
+        "content_version": "329e5136e166",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-003 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 core_scale 参数探索（core_scale=1.30x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-003（tinyram/nangate45，因子 core_scale）：core_scale=1.30x、AR=1.00、halo=4.0um、channel=8.0um、density=0.60，宏占比=0.1049，HPWL=26493.0695um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 core_scale 时，可参考 SWP-003 参数组合（core_scale=1.30x, AR=1.00, halo=4.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-003 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1049 <= 0.45，HPWL=26493.0695 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 329e5136e166。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-003",
+          "sweep_factor": "core_scale",
+          "core_scale": 1.3,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-003_329e5136e166",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-003/run.log",
+            "sha256": "329e5136e16680931d82bb3e4766f6fbae92d3877d2c700418a72143e2f86ef9",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.3,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6,
+          "macro_area_ratio": 0.104925,
+          "wall_seconds": 7.039,
+          "pin_based_hpwl_um": 26493.0695,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 11.1625,
+          "actual_min_halo_um": 0.0235,
+          "halo_intrusion_count": 537
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "core_scale",
+        "nangate45",
+        "tinyram",
+        "swp-003"
+      ],
+      "aliases": [
+        "tinyram_SWP-003",
+        "tinyram_core_scale_1.30x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-004",
+      "title": "tinyram (nangate45) SWP-004 core_scale 扫描实测正样本（scale=1.45x, AR=1.00, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-004/run.log",
+        "section_or_page": "EDA-PD-05 SWP-004 (tinyram/core_scale)",
+        "content_version": "5ea84c7a8d24",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-004 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 core_scale 参数探索（core_scale=1.45x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-004（tinyram/nangate45，因子 core_scale）：core_scale=1.45x、AR=1.00、halo=4.0um、channel=8.0um、density=0.60，宏占比=0.0844，HPWL=26328.408um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 core_scale 时，可参考 SWP-004 参数组合（core_scale=1.45x, AR=1.00, halo=4.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-004 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.0844 <= 0.45，HPWL=26328.408 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 5ea84c7a8d24。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-004",
+          "sweep_factor": "core_scale",
+          "core_scale": 1.45,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-004_5ea84c7a8d24",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-004/run.log",
+            "sha256": "5ea84c7a8d24909ee8c0e6485b1c5ef20c4e77852f1b7ae19cfbfade769822f4",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.45,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6,
+          "macro_area_ratio": 0.084431,
+          "wall_seconds": 8.614,
+          "pin_based_hpwl_um": 26328.408,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 14.725,
+          "actual_min_halo_um": 0.0475,
+          "halo_intrusion_count": 529
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "core_scale",
+        "nangate45",
+        "tinyram",
+        "swp-004"
+      ],
+      "aliases": [
+        "tinyram_SWP-004",
+        "tinyram_core_scale_1.45x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-005",
+      "title": "tinyram (nangate45) SWP-005 aspect_ratio 扫描实测正样本（scale=1.15x, AR=0.75, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-005/run.log",
+        "section_or_page": "EDA-PD-05 SWP-005 (tinyram/aspect_ratio)",
+        "content_version": "0ae4774cb2fb",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-005 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 aspect_ratio 参数探索（core_scale=1.15x, AR=0.75）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-005（tinyram/nangate45，因子 aspect_ratio）：core_scale=1.15x、AR=0.75、halo=4.0um、channel=8.0um、density=0.60，宏占比=0.1349，HPWL=27153.7675um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 aspect_ratio 时，可参考 SWP-005 参数组合（core_scale=1.15x, AR=0.75, halo=4.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-005 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1349 <= 0.45，HPWL=27153.7675 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 0ae4774cb2fb。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-005",
+          "sweep_factor": "aspect_ratio",
+          "core_scale": 1.15,
+          "aspect_ratio": 0.75,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-005_0ae4774cb2fb",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-005/run.log",
+            "sha256": "0ae4774cb2fb0a211ef11a34b93b8d48767d6a15aaff4060f77e5cd872639d41",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.15,
+          "aspect_ratio": 0.75,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6,
+          "macro_area_ratio": 0.134893,
+          "wall_seconds": 7.722,
+          "pin_based_hpwl_um": 27153.7675,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 11.8275,
+          "actual_min_halo_um": 0.0235,
+          "halo_intrusion_count": 519
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "aspect_ratio",
+        "nangate45",
+        "tinyram",
+        "swp-005"
+      ],
+      "aliases": [
+        "tinyram_SWP-005",
+        "tinyram_aspect_ratio_1.15x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-006",
+      "title": "tinyram (nangate45) SWP-006 aspect_ratio 扫描实测正样本（scale=1.15x, AR=1.25, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-006/run.log",
+        "section_or_page": "EDA-PD-05 SWP-006 (tinyram/aspect_ratio)",
+        "content_version": "9d9f5de0abf1",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-006 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 aspect_ratio 参数探索（core_scale=1.15x, AR=1.25）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-006（tinyram/nangate45，因子 aspect_ratio）：core_scale=1.15x、AR=1.25、halo=4.0um、channel=8.0um、density=0.60，宏占比=0.1341，HPWL=28162.2065um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 aspect_ratio 时，可参考 SWP-006 参数组合（core_scale=1.15x, AR=1.25, halo=4.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-006 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1341 <= 0.45，HPWL=28162.2065 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 9d9f5de0abf1。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-006",
+          "sweep_factor": "aspect_ratio",
+          "core_scale": 1.15,
+          "aspect_ratio": 1.25,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-006_9d9f5de0abf1",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-006/run.log",
+            "sha256": "9d9f5de0abf17d0fc15513e41f7c07a7544d6e328549bf34d4fa09433792624c",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.15,
+          "aspect_ratio": 1.25,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6,
+          "macro_area_ratio": 0.134115,
+          "wall_seconds": 7.434,
+          "pin_based_hpwl_um": 28162.2065,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 4.75,
+          "actual_min_halo_um": 0.095,
+          "halo_intrusion_count": 441
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "aspect_ratio",
+        "nangate45",
+        "tinyram",
+        "swp-006"
+      ],
+      "aliases": [
+        "tinyram_SWP-006",
+        "tinyram_aspect_ratio_1.15x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-007",
+      "title": "tinyram (nangate45) SWP-007 aspect_ratio 扫描实测正样本（scale=1.15x, AR=1.50, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-007/run.log",
+        "section_or_page": "EDA-PD-05 SWP-007 (tinyram/aspect_ratio)",
+        "content_version": "95383abb326a",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-007 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 aspect_ratio 参数探索（core_scale=1.15x, AR=1.50）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-007（tinyram/nangate45，因子 aspect_ratio）：core_scale=1.15x、AR=1.50、halo=4.0um、channel=8.0um、density=0.60，宏占比=0.1344，HPWL=29274.011um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 aspect_ratio 时，可参考 SWP-007 参数组合（core_scale=1.15x, AR=1.50, halo=4.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-007 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1344 <= 0.45，HPWL=29274.011 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 95383abb326a。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-007",
+          "sweep_factor": "aspect_ratio",
+          "core_scale": 1.15,
+          "aspect_ratio": 1.5,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-007_95383abb326a",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-007/run.log",
+            "sha256": "95383abb326a847a71bad397b93066bd7bd8649a28ef7a02381b058a078b18ce",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.15,
+          "aspect_ratio": 1.5,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6,
+          "macro_area_ratio": 0.134368,
+          "wall_seconds": 6.854,
+          "pin_based_hpwl_um": 29274.011,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 2.66,
+          "actual_min_halo_um": 0.0,
+          "halo_intrusion_count": 383
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "aspect_ratio",
+        "nangate45",
+        "tinyram",
+        "swp-007"
+      ],
+      "aliases": [
+        "tinyram_SWP-007",
+        "tinyram_aspect_ratio_1.15x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-008",
+      "title": "tinyram (nangate45) SWP-008 macro_halo 扫描实测正样本（scale=1.15x, AR=1.00, halo=2.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-008/run.log",
+        "section_or_page": "EDA-PD-05 SWP-008 (tinyram/macro_halo)",
+        "content_version": "f234dc81ad3b",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-008 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 macro_halo 参数探索（core_scale=1.15x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-008（tinyram/nangate45，因子 macro_halo）：core_scale=1.15x、AR=1.00、halo=2.0um、channel=8.0um、density=0.60，宏占比=0.1337，HPWL=26729.451um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 macro_halo 时，可参考 SWP-008 参数组合（core_scale=1.15x, AR=1.00, halo=2.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-008 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-008",
+          "sweep_factor": "macro_halo",
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 2.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-008_f234dc81ad3b",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-008/run.log",
+            "sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 2.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6,
+          "macro_area_ratio": 0.133664,
+          "wall_seconds": 6.642,
+          "pin_based_hpwl_um": 26729.451,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 7.6475,
+          "actual_min_halo_um": 0.0235,
+          "halo_intrusion_count": 300
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "macro_halo",
+        "nangate45",
+        "tinyram",
+        "swp-008"
+      ],
+      "aliases": [
+        "tinyram_SWP-008",
+        "tinyram_macro_halo_1.15x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-009",
+      "title": "tinyram (nangate45) SWP-009 macro_halo 扫描实测正样本（scale=1.15x, AR=1.00, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-009/run.log",
+        "section_or_page": "EDA-PD-05 SWP-009 (tinyram/macro_halo)",
+        "content_version": "f234dc81ad3b",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-009 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 macro_halo 参数探索（core_scale=1.15x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-009（tinyram/nangate45，因子 macro_halo）：core_scale=1.15x、AR=1.00、halo=4.0um、channel=8.0um、density=0.60，宏占比=0.1337，HPWL=26729.451um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 macro_halo 时，可参考 SWP-009 参数组合（core_scale=1.15x, AR=1.00, halo=4.0um, channel=8.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-009 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-009",
+          "sweep_factor": "macro_halo",
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-009_f234dc81ad3b",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-009/run.log",
+            "sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.6,
+          "macro_area_ratio": 0.133664,
+          "wall_seconds": 7.226,
+          "pin_based_hpwl_um": 26729.451,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 7.6475,
+          "actual_min_halo_um": 0.0235,
+          "halo_intrusion_count": 490
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "macro_halo",
+        "nangate45",
+        "tinyram",
+        "swp-009"
+      ],
+      "aliases": [
+        "tinyram_SWP-009",
+        "tinyram_macro_halo_1.15x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-010",
+      "title": "tinyram (nangate45) SWP-010 macro_halo 扫描实测正样本（scale=1.15x, AR=1.00, halo=6.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-010/run.log",
+        "section_or_page": "EDA-PD-05 SWP-010 (tinyram/macro_halo)",
+        "content_version": "f234dc81ad3b",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-010 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 macro_halo 参数探索（core_scale=1.15x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-010（tinyram/nangate45，因子 macro_halo）：core_scale=1.15x、AR=1.00、halo=6.0um、channel=12.0um、density=0.60，宏占比=0.1337，HPWL=26729.451um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 macro_halo 时，可参考 SWP-010 参数组合（core_scale=1.15x, AR=1.00, halo=6.0um, channel=12.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-010 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-010",
+          "sweep_factor": "macro_halo",
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 6.0,
+          "min_channel_um": 12.0,
+          "target_density": 0.6
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-010_f234dc81ad3b",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-010/run.log",
+            "sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 6.0,
+          "min_channel_um": 12.0,
+          "target_density": 0.6,
+          "macro_area_ratio": 0.133664,
+          "wall_seconds": 7.128,
+          "pin_based_hpwl_um": 26729.451,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 7.6475,
+          "actual_min_halo_um": 0.0235,
+          "halo_intrusion_count": 617
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "macro_halo",
+        "nangate45",
+        "tinyram",
+        "swp-010"
+      ],
+      "aliases": [
+        "tinyram_SWP-010",
+        "tinyram_macro_halo_1.15x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-011",
+      "title": "tinyram (nangate45) SWP-011 channel_width 扫描实测正样本（scale=1.15x, AR=1.00, halo=2.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-011/run.log",
+        "section_or_page": "EDA-PD-05 SWP-011 (tinyram/channel_width)",
+        "content_version": "f234dc81ad3b",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-011 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 channel_width 参数探索（core_scale=1.15x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-011（tinyram/nangate45，因子 channel_width）：core_scale=1.15x、AR=1.00、halo=2.0um、channel=4.0um、density=0.60，宏占比=0.1337，HPWL=26729.451um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 channel_width 时，可参考 SWP-011 参数组合（core_scale=1.15x, AR=1.00, halo=2.0um, channel=4.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-011 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-011",
+          "sweep_factor": "channel_width",
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 2.0,
+          "min_channel_um": 4.0,
+          "target_density": 0.6
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-011_f234dc81ad3b",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-011/run.log",
+            "sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 2.0,
+          "min_channel_um": 4.0,
+          "target_density": 0.6,
+          "macro_area_ratio": 0.133664,
+          "wall_seconds": 7.536,
+          "pin_based_hpwl_um": 26729.451,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 7.6475,
+          "actual_min_halo_um": 0.0235,
+          "halo_intrusion_count": 300
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "channel_width",
+        "nangate45",
+        "tinyram",
+        "swp-011"
+      ],
+      "aliases": [
+        "tinyram_SWP-011",
+        "tinyram_channel_width_1.15x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-012",
+      "title": "tinyram (nangate45) SWP-012 channel_width 扫描实测正样本（scale=1.15x, AR=1.00, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-012/run.log",
+        "section_or_page": "EDA-PD-05 SWP-012 (tinyram/channel_width)",
+        "content_version": "f234dc81ad3b",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-012 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 channel_width 参数探索（core_scale=1.15x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-012（tinyram/nangate45，因子 channel_width）：core_scale=1.15x、AR=1.00、halo=4.0um、channel=10.0um、density=0.60，宏占比=0.1337，HPWL=26729.451um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 channel_width 时，可参考 SWP-012 参数组合（core_scale=1.15x, AR=1.00, halo=4.0um, channel=10.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-012 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-012",
+          "sweep_factor": "channel_width",
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 10.0,
+          "target_density": 0.6
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-012_f234dc81ad3b",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-012/run.log",
+            "sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 10.0,
+          "target_density": 0.6,
+          "macro_area_ratio": 0.133664,
+          "wall_seconds": 7.11,
+          "pin_based_hpwl_um": 26729.451,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 7.6475,
+          "actual_min_halo_um": 0.0235,
+          "halo_intrusion_count": 490
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "channel_width",
+        "nangate45",
+        "tinyram",
+        "swp-012"
+      ],
+      "aliases": [
+        "tinyram_SWP-012",
+        "tinyram_channel_width_1.15x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-013",
+      "title": "tinyram (nangate45) SWP-013 channel_width 扫描实测正样本（scale=1.15x, AR=1.00, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-013/run.log",
+        "section_or_page": "EDA-PD-05 SWP-013 (tinyram/channel_width)",
+        "content_version": "f234dc81ad3b",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-013 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 channel_width 参数探索（core_scale=1.15x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-013（tinyram/nangate45，因子 channel_width）：core_scale=1.15x、AR=1.00、halo=4.0um、channel=14.0um、density=0.60，宏占比=0.1337，HPWL=26729.451um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 channel_width 时，可参考 SWP-013 参数组合（core_scale=1.15x, AR=1.00, halo=4.0um, channel=14.0um, density=0.60），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-013 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-013",
+          "sweep_factor": "channel_width",
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 14.0,
+          "target_density": 0.6
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-013_f234dc81ad3b",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-013/run.log",
+            "sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 14.0,
+          "target_density": 0.6,
+          "macro_area_ratio": 0.133664,
+          "wall_seconds": 6.976,
+          "pin_based_hpwl_um": 26729.451,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 7.6475,
+          "actual_min_halo_um": 0.0235,
+          "halo_intrusion_count": 490
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "channel_width",
+        "nangate45",
+        "tinyram",
+        "swp-013"
+      ],
+      "aliases": [
+        "tinyram_SWP-013",
+        "tinyram_channel_width_1.15x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-014",
+      "title": "tinyram (nangate45) SWP-014 target_density 扫描实测正样本（scale=1.15x, AR=1.00, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-014/run.log",
+        "section_or_page": "EDA-PD-05 SWP-014 (tinyram/target_density)",
+        "content_version": "f234dc81ad3b",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-014 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 target_density 参数探索（core_scale=1.15x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-014（tinyram/nangate45，因子 target_density）：core_scale=1.15x、AR=1.00、halo=4.0um、channel=8.0um、density=0.45，宏占比=0.1337，HPWL=26729.451um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 target_density 时，可参考 SWP-014 参数组合（core_scale=1.15x, AR=1.00, halo=4.0um, channel=8.0um, density=0.45），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-014 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-014",
+          "sweep_factor": "target_density",
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.45
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-014_f234dc81ad3b",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-014/run.log",
+            "sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.45,
+          "macro_area_ratio": 0.133664,
+          "wall_seconds": 6.799,
+          "pin_based_hpwl_um": 26729.451,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 7.6475,
+          "actual_min_halo_um": 0.0235,
+          "halo_intrusion_count": 490
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "target_density",
+        "nangate45",
+        "tinyram",
+        "swp-014"
+      ],
+      "aliases": [
+        "tinyram_SWP-014",
+        "tinyram_target_density_1.15x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-015",
+      "title": "tinyram (nangate45) SWP-015 target_density 扫描实测正样本（scale=1.15x, AR=1.00, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-015/run.log",
+        "section_or_page": "EDA-PD-05 SWP-015 (tinyram/target_density)",
+        "content_version": "f234dc81ad3b",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-015 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 target_density 参数探索（core_scale=1.15x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-015（tinyram/nangate45，因子 target_density）：core_scale=1.15x、AR=1.00、halo=4.0um、channel=8.0um、density=0.75，宏占比=0.1337，HPWL=26729.451um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 target_density 时，可参考 SWP-015 参数组合（core_scale=1.15x, AR=1.00, halo=4.0um, channel=8.0um, density=0.75），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-015 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=26729.451 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f234dc81ad3b。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-015",
+          "sweep_factor": "target_density",
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.75
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-015_f234dc81ad3b",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-015/run.log",
+            "sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.75,
+          "macro_area_ratio": 0.133664,
+          "wall_seconds": 6.759,
+          "pin_based_hpwl_um": 26729.451,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 7.6475,
+          "actual_min_halo_um": 0.0235,
+          "halo_intrusion_count": 490
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "target_density",
+        "nangate45",
+        "tinyram",
+        "swp-015"
+      ],
+      "aliases": [
+        "tinyram_SWP-015",
+        "tinyram_target_density_1.15x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-016",
+      "title": "tinyram (nangate45) SWP-016 joint_recommended 扫描实测正样本（scale=1.25x, AR=1.00, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-016/run.log",
+        "section_or_page": "EDA-PD-05 SWP-016 (tinyram/joint_recommended)",
+        "content_version": "31e3831279cc",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-016 (tinyram, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "catalog-nangate-full-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-v1",
+          "catalog-nangate-full-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "tinyram"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 tinyram 进行 joint_recommended 参数探索（core_scale=1.25x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-016（tinyram/nangate45，因子 joint_recommended）：core_scale=1.25x、AR=1.00、halo=4.0um、channel=10.0um、density=0.55，宏占比=0.1142，HPWL=26545.134um，合法性通过。",
+        "recommendation": "对 tinyram(nangate45) 及同类宏规模设计调优 joint_recommended 时，可参考 SWP-016 参数组合（core_scale=1.25x, AR=1.00, halo=4.0um, channel=10.0um, density=0.55），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-016 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1142 <= 0.45，HPWL=26545.134 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 31e3831279cc。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-016",
+          "sweep_factor": "joint_recommended",
+          "core_scale": 1.25,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 10.0,
+          "target_density": 0.55
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-016_31e3831279cc",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-016/run.log",
+            "sha256": "31e3831279cca76e49ee49240f38974a62f8a4c01fc798a92849a0bb7c5249b1",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.25,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 10.0,
+          "target_density": 0.55,
+          "macro_area_ratio": 0.114156,
+          "wall_seconds": 6.966,
+          "pin_based_hpwl_um": 26545.134,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 10.0225,
+          "actual_min_halo_um": 0.0,
+          "halo_intrusion_count": 516
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "joint_recommended",
+        "nangate45",
+        "tinyram",
+        "swp-016"
+      ],
+      "aliases": [
+        "tinyram_SWP-016",
+        "tinyram_joint_recommended_1.25x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-017",
+      "title": "sky130_sram_pair (sky130) SWP-017 baseline 扫描冲突/失败负样本（MS-ASPECT_RATIO_TARGET,MS-CORE_BOUNDARY）",
+      "source_type": "failure_postmortem",
+      "polarity": "negative",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-017/run.log",
+        "section_or_page": "EDA-PD-05 SWP-017 (sky130_sram_pair/baseline)",
+        "content_version": "6006eab4e7a7",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-017 (sky130_sram_pair, sky130)"
+      },
+      "applicability": {
+        "pdks": [
+          "sky130"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "diagnosis"
+        ],
+        "backend_versions": [
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "sky130_sram_pair"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L1_real_macro_legal"
+        ]
+      },
+      "preconditions": [
+        "sky130 工艺设计 sky130_sram_pair 进行 baseline 参数探索（core_scale=1.00x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-017（sky130_sram_pair/sky130，因子 baseline）触发 ABORT_SPEC_CONFLICT：core_scale=1.00x、AR=1.00、宏占比=0.0965，违例规则 MS-ASPECT_RATIO_TARGET,MS-CORE_BOUNDARY，禁止静默放松硬约束。",
+        "recommendation": "在 sky130_sram_pair(sky130) 执行 baseline 扫描前须拦截 MS-ASPECT_RATIO_TARGET,MS-CORE_BOUNDARY 冲突配置（如高宏占比 > 0.45 或站点未对齐），改为显式扩核或对齐工艺站点后返工。",
+        "rationale": "扫描运行 SWP-017 在 L1_real_macro_legal 被 EDA-PD-04/ES-01 或原生阶段判定不可行（status=ABORT_SPEC_CONFLICT，failed_stage=precheck，ratio=0.0965），经返工协议固化为负样本经验。",
+        "limitations": [
+          "实测范围限定于 L1_real_macro_legal，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-017",
+          "sweep_factor": "baseline",
+          "core_scale": 1.0,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 0.0,
+          "min_channel_um": 0.0,
+          "target_density": 0.12
+        },
+        "related_rule_ids": [
+          "MS-ASPECT_RATIO_TARGET",
+          "MS-CORE_BOUNDARY"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-017_6006eab4e7a7",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-017/run.log",
+            "sha256": "6006eab4e7a7c49f6a61cdb6ed8197a0eaef5acafc4ee709ef03307fb936041c",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.0,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 0.0,
+          "min_channel_um": 0.0,
+          "target_density": 0.12,
+          "macro_area_ratio": 0.096518,
+          "wall_seconds": 0.1,
+          "pin_based_hpwl_um": null,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "failure_postmortem",
+        "baseline",
+        "sky130",
+        "sky130_sram_pair",
+        "swp-017"
+      ],
+      "aliases": [
+        "sky130_sram_pair_SWP-017",
+        "sky130_sram_pair_baseline_1.00x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-018",
+      "title": "sky130_sram_pair (sky130) SWP-018 core_scale 扫描实测正样本（scale=0.85x, AR=1.00, halo=10.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-018/run.log",
+        "section_or_page": "EDA-PD-05 SWP-018 (sky130_sram_pair/core_scale)",
+        "content_version": "9e75b3eff128",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-018 (sky130_sram_pair, sky130)"
+      },
+      "applicability": {
+        "pdks": [
+          "sky130"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "sky130_sram_pair"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "sky130 工艺设计 sky130_sram_pair 进行 core_scale 参数探索（core_scale=0.85x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-018（sky130_sram_pair/sky130，因子 core_scale）：core_scale=0.85x、AR=1.00、halo=10.0um、channel=20.0um、density=0.15，宏占比=0.1337，HPWL=2687.096um，合法性通过。",
+        "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 core_scale 时，可参考 SWP-018 参数组合（core_scale=0.85x, AR=1.00, halo=10.0um, channel=20.0um, density=0.15），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-018 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1337 <= 0.45，HPWL=2687.096 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 9e75b3eff128。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-018",
+          "sweep_factor": "core_scale",
+          "core_scale": 0.85,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 10.0,
+          "min_channel_um": 20.0,
+          "target_density": 0.15
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-018_9e75b3eff128",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-018/run.log",
+            "sha256": "9e75b3eff1281a0b1f93710807a47ed7b9a15d24630490c045ec62e28879a748",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 0.85,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 10.0,
+          "min_channel_um": 20.0,
+          "target_density": 0.15,
+          "macro_area_ratio": 0.133723,
+          "wall_seconds": 8.705,
+          "pin_based_hpwl_um": 2687.096,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 76.437,
+          "actual_min_halo_um": 3.254,
+          "halo_intrusion_count": 10
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "core_scale",
+        "sky130",
+        "sky130_sram_pair",
+        "swp-018"
+      ],
+      "aliases": [
+        "sky130_sram_pair_SWP-018",
+        "sky130_sram_pair_core_scale_0.85x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-019",
+      "title": "sky130_sram_pair (sky130) SWP-019 core_scale 扫描实测正样本（scale=0.75x, AR=1.00, halo=10.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-019/run.log",
+        "section_or_page": "EDA-PD-05 SWP-019 (sky130_sram_pair/core_scale)",
+        "content_version": "d3c62cc2acc4",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-019 (sky130_sram_pair, sky130)"
+      },
+      "applicability": {
+        "pdks": [
+          "sky130"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "sky130_sram_pair"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "sky130 工艺设计 sky130_sram_pair 进行 core_scale 参数探索（core_scale=0.75x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-019（sky130_sram_pair/sky130，因子 core_scale）：core_scale=0.75x、AR=1.00、halo=10.0um、channel=20.0um、density=0.20，宏占比=0.1716，HPWL=2362.328um，合法性通过。",
+        "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 core_scale 时，可参考 SWP-019 参数组合（core_scale=0.75x, AR=1.00, halo=10.0um, channel=20.0um, density=0.20），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-019 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1716 <= 0.45，HPWL=2362.328 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 d3c62cc2acc4。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-019",
+          "sweep_factor": "core_scale",
+          "core_scale": 0.75,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 10.0,
+          "min_channel_um": 20.0,
+          "target_density": 0.2
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-019_d3c62cc2acc4",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-019/run.log",
+            "sha256": "d3c62cc2acc44b4a4e2f8fdba578f5c3219a262c758c82df7c89e9f3c0e2c282",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 0.75,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 10.0,
+          "min_channel_um": 20.0,
+          "target_density": 0.2,
+          "macro_area_ratio": 0.171628,
+          "wall_seconds": 8.028,
+          "pin_based_hpwl_um": 2362.328,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 39.807,
+          "actual_min_halo_um": 1.589,
+          "halo_intrusion_count": 16
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "core_scale",
+        "sky130",
+        "sky130_sram_pair",
+        "swp-019"
+      ],
+      "aliases": [
+        "sky130_sram_pair_SWP-019",
+        "sky130_sram_pair_core_scale_0.75x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-020",
+      "title": "sky130_sram_pair (sky130) SWP-020 aspect_ratio 扫描实测正样本（scale=1.00x, AR=0.75, halo=10.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-020/run.log",
+        "section_or_page": "EDA-PD-05 SWP-020 (sky130_sram_pair/aspect_ratio)",
+        "content_version": "2fa78a173609",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-020 (sky130_sram_pair, sky130)"
+      },
+      "applicability": {
+        "pdks": [
+          "sky130"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "sky130_sram_pair"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "sky130 工艺设计 sky130_sram_pair 进行 aspect_ratio 参数探索（core_scale=1.00x, AR=0.75）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-020（sky130_sram_pair/sky130，因子 aspect_ratio）：core_scale=1.00x、AR=0.75、halo=10.0um、channel=20.0um、density=0.12，宏占比=0.0966，HPWL=3162.144um，合法性通过。",
+        "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 aspect_ratio 时，可参考 SWP-020 参数组合（core_scale=1.00x, AR=0.75, halo=10.0um, channel=20.0um, density=0.12），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-020 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.0966 <= 0.45，HPWL=3162.144 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 2fa78a173609。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-020",
+          "sweep_factor": "aspect_ratio",
+          "core_scale": 1.0,
+          "aspect_ratio": 0.75,
+          "macro_halo_um": 10.0,
+          "min_channel_um": 20.0,
+          "target_density": 0.12
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-020_2fa78a173609",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-020/run.log",
+            "sha256": "2fa78a173609441c77706c47ac79a0f4904eb8cba690a190f78aa61faa3a4694",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.0,
+          "aspect_ratio": 0.75,
+          "macro_halo_um": 10.0,
+          "min_channel_um": 20.0,
+          "target_density": 0.12,
+          "macro_area_ratio": 0.096566,
+          "wall_seconds": 10.169,
+          "pin_based_hpwl_um": 3162.144,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 82.265,
+          "actual_min_halo_um": 1.172,
+          "halo_intrusion_count": 10
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "aspect_ratio",
+        "sky130",
+        "sky130_sram_pair",
+        "swp-020"
+      ],
+      "aliases": [
+        "sky130_sram_pair_SWP-020",
+        "sky130_sram_pair_aspect_ratio_1.00x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-021",
+      "title": "sky130_sram_pair (sky130) SWP-021 aspect_ratio 扫描实测正样本（scale=1.00x, AR=1.25, halo=10.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-021/run.log",
+        "section_or_page": "EDA-PD-05 SWP-021 (sky130_sram_pair/aspect_ratio)",
+        "content_version": "6e0dd3ca6dcb",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-021 (sky130_sram_pair, sky130)"
+      },
+      "applicability": {
+        "pdks": [
+          "sky130"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "sky130_sram_pair"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "sky130 工艺设计 sky130_sram_pair 进行 aspect_ratio 参数探索（core_scale=1.00x, AR=1.25）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-021（sky130_sram_pair/sky130，因子 aspect_ratio）：core_scale=1.00x、AR=1.25、halo=10.0um、channel=20.0um、density=0.12，宏占比=0.0966，HPWL=3171.934um，合法性通过。",
+        "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 aspect_ratio 时，可参考 SWP-021 参数组合（core_scale=1.00x, AR=1.25, halo=10.0um, channel=20.0um, density=0.12），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-021 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.0966 <= 0.45，HPWL=3171.934 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 6e0dd3ca6dcb。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-021",
+          "sweep_factor": "aspect_ratio",
+          "core_scale": 1.0,
+          "aspect_ratio": 1.25,
+          "macro_halo_um": 10.0,
+          "min_channel_um": 20.0,
+          "target_density": 0.12
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-021_6e0dd3ca6dcb",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-021/run.log",
+            "sha256": "6e0dd3ca6dcb5dcec97cf3d5d39c193a6db15670b3613e0555dfad3b3e0b32c0",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.0,
+          "aspect_ratio": 1.25,
+          "macro_halo_um": 10.0,
+          "min_channel_um": 20.0,
+          "target_density": 0.12,
+          "macro_area_ratio": 0.096563,
+          "wall_seconds": 9.978,
+          "pin_based_hpwl_um": 3171.934,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 175.505,
+          "actual_min_halo_um": 21.152,
+          "halo_intrusion_count": 0
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "aspect_ratio",
+        "sky130",
+        "sky130_sram_pair",
+        "swp-021"
+      ],
+      "aliases": [
+        "sky130_sram_pair_SWP-021",
+        "sky130_sram_pair_aspect_ratio_1.00x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-022",
+      "title": "sky130_sram_pair (sky130) SWP-022 macro_halo 扫描实测正样本（scale=1.00x, AR=1.00, halo=10.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-022/run.log",
+        "section_or_page": "EDA-PD-05 SWP-022 (sky130_sram_pair/macro_halo)",
+        "content_version": "2c275830c8b3",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-022 (sky130_sram_pair, sky130)"
+      },
+      "applicability": {
+        "pdks": [
+          "sky130"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "sky130_sram_pair"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "sky130 工艺设计 sky130_sram_pair 进行 macro_halo 参数探索（core_scale=1.00x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-022（sky130_sram_pair/sky130，因子 macro_halo）：core_scale=1.00x、AR=1.00、halo=10.0um、channel=20.0um、density=0.12，宏占比=0.0966，HPWL=3130.438um，合法性通过。",
+        "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 macro_halo 时，可参考 SWP-022 参数组合（core_scale=1.00x, AR=1.00, halo=10.0um, channel=20.0um, density=0.12），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-022 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.0966 <= 0.45，HPWL=3130.438 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 2c275830c8b3。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-022",
+          "sweep_factor": "macro_halo",
+          "core_scale": 1.0,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 10.0,
+          "min_channel_um": 20.0,
+          "target_density": 0.12
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-022_2c275830c8b3",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-022/run.log",
+            "sha256": "2c275830c8b33977c2467df442a91c5cb5813bc7b0d33f5120cbe1a65250d7f1",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.0,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 10.0,
+          "min_channel_um": 20.0,
+          "target_density": 0.12,
+          "macro_area_ratio": 0.096551,
+          "wall_seconds": 9.985,
+          "pin_based_hpwl_um": 3130.438,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 132.215,
+          "actual_min_halo_um": 2.837,
+          "halo_intrusion_count": 4
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "macro_halo",
+        "sky130",
+        "sky130_sram_pair",
+        "swp-022"
+      ],
+      "aliases": [
+        "sky130_sram_pair_SWP-022",
+        "sky130_sram_pair_macro_halo_1.00x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-023",
+      "title": "sky130_sram_pair (sky130) SWP-023 macro_halo 扫描实测正样本（scale=1.00x, AR=1.00, halo=25.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-023/run.log",
+        "section_or_page": "EDA-PD-05 SWP-023 (sky130_sram_pair/macro_halo)",
+        "content_version": "2c275830c8b3",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-023 (sky130_sram_pair, sky130)"
+      },
+      "applicability": {
+        "pdks": [
+          "sky130"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "sky130_sram_pair"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "sky130 工艺设计 sky130_sram_pair 进行 macro_halo 参数探索（core_scale=1.00x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-023（sky130_sram_pair/sky130，因子 macro_halo）：core_scale=1.00x、AR=1.00、halo=25.0um、channel=50.0um、density=0.12，宏占比=0.0966，HPWL=3130.438um，合法性通过。",
+        "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 macro_halo 时，可参考 SWP-023 参数组合（core_scale=1.00x, AR=1.00, halo=25.0um, channel=50.0um, density=0.12），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-023 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.0966 <= 0.45，HPWL=3130.438 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 2c275830c8b3。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-023",
+          "sweep_factor": "macro_halo",
+          "core_scale": 1.0,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 25.0,
+          "min_channel_um": 50.0,
+          "target_density": 0.12
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-023_2c275830c8b3",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-023/run.log",
+            "sha256": "2c275830c8b33977c2467df442a91c5cb5813bc7b0d33f5120cbe1a65250d7f1",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.0,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 25.0,
+          "min_channel_um": 50.0,
+          "target_density": 0.12,
+          "macro_area_ratio": 0.096551,
+          "wall_seconds": 10.165,
+          "pin_based_hpwl_um": 3130.438,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 132.215,
+          "actual_min_halo_um": 2.837,
+          "halo_intrusion_count": 6
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "macro_halo",
+        "sky130",
+        "sky130_sram_pair",
+        "swp-023"
+      ],
+      "aliases": [
+        "sky130_sram_pair_SWP-023",
+        "sky130_sram_pair_macro_halo_1.00x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-024",
+      "title": "sky130_sram_pair (sky130) SWP-024 channel_width 扫描实测正样本（scale=1.00x, AR=1.00, halo=10.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-024/run.log",
+        "section_or_page": "EDA-PD-05 SWP-024 (sky130_sram_pair/channel_width)",
+        "content_version": "2c275830c8b3",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-024 (sky130_sram_pair, sky130)"
+      },
+      "applicability": {
+        "pdks": [
+          "sky130"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "sky130_sram_pair"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "sky130 工艺设计 sky130_sram_pair 进行 channel_width 参数探索（core_scale=1.00x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-024（sky130_sram_pair/sky130，因子 channel_width）：core_scale=1.00x、AR=1.00、halo=10.0um、channel=40.0um、density=0.12，宏占比=0.0966，HPWL=3130.438um，合法性通过。",
+        "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 channel_width 时，可参考 SWP-024 参数组合（core_scale=1.00x, AR=1.00, halo=10.0um, channel=40.0um, density=0.12），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-024 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.0966 <= 0.45，HPWL=3130.438 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 2c275830c8b3。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-024",
+          "sweep_factor": "channel_width",
+          "core_scale": 1.0,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 10.0,
+          "min_channel_um": 40.0,
+          "target_density": 0.12
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-024_2c275830c8b3",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-024/run.log",
+            "sha256": "2c275830c8b33977c2467df442a91c5cb5813bc7b0d33f5120cbe1a65250d7f1",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.0,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 10.0,
+          "min_channel_um": 40.0,
+          "target_density": 0.12,
+          "macro_area_ratio": 0.096551,
+          "wall_seconds": 10.168,
+          "pin_based_hpwl_um": 3130.438,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 132.215,
+          "actual_min_halo_um": 2.837,
+          "halo_intrusion_count": 4
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "channel_width",
+        "sky130",
+        "sky130_sram_pair",
+        "swp-024"
+      ],
+      "aliases": [
+        "sky130_sram_pair_SWP-024",
+        "sky130_sram_pair_channel_width_1.00x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-025",
+      "title": "sky130_sram_pair (sky130) SWP-025 target_density 扫描实测正样本（scale=1.00x, AR=1.00, halo=10.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-025/run.log",
+        "section_or_page": "EDA-PD-05 SWP-025 (sky130_sram_pair/target_density)",
+        "content_version": "2c275830c8b3",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-025 (sky130_sram_pair, sky130)"
+      },
+      "applicability": {
+        "pdks": [
+          "sky130"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "sky130_sram_pair"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "sky130 工艺设计 sky130_sram_pair 进行 target_density 参数探索（core_scale=1.00x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-025（sky130_sram_pair/sky130，因子 target_density）：core_scale=1.00x、AR=1.00、halo=10.0um、channel=20.0um、density=0.25，宏占比=0.0966，HPWL=3130.438um，合法性通过。",
+        "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 target_density 时，可参考 SWP-025 参数组合（core_scale=1.00x, AR=1.00, halo=10.0um, channel=20.0um, density=0.25），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-025 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.0966 <= 0.45，HPWL=3130.438 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 2c275830c8b3。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-025",
+          "sweep_factor": "target_density",
+          "core_scale": 1.0,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 10.0,
+          "min_channel_um": 20.0,
+          "target_density": 0.25
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-025_2c275830c8b3",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-025/run.log",
+            "sha256": "2c275830c8b33977c2467df442a91c5cb5813bc7b0d33f5120cbe1a65250d7f1",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.0,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 10.0,
+          "min_channel_um": 20.0,
+          "target_density": 0.25,
+          "macro_area_ratio": 0.096551,
+          "wall_seconds": 9.768,
+          "pin_based_hpwl_um": 3130.438,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 132.215,
+          "actual_min_halo_um": 2.837,
+          "halo_intrusion_count": 4
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "target_density",
+        "sky130",
+        "sky130_sram_pair",
+        "swp-025"
+      ],
+      "aliases": [
+        "sky130_sram_pair_SWP-025",
+        "sky130_sram_pair_target_density_1.00x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-026",
+      "title": "sky130_sram_pair (sky130) SWP-026 joint_recommended 扫描实测正样本（scale=0.90x, AR=1.00, halo=15.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-026/run.log",
+        "section_or_page": "EDA-PD-05 SWP-026 (sky130_sram_pair/joint_recommended)",
+        "content_version": "b9e4c561f9e0",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-026 (sky130_sram_pair, sky130)"
+      },
+      "applicability": {
+        "pdks": [
+          "sky130"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-v1",
+          "ieda-manifest-stages-v3-server-d9ae2896-sram-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "sky130_sram_pair"
+        ],
+        "macro_scale": {
+          "min_macros": 1,
+          "max_macros": 8
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "sky130 工艺设计 sky130_sram_pair 进行 joint_recommended 参数探索（core_scale=0.90x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-026（sky130_sram_pair/sky130，因子 joint_recommended）：core_scale=0.90x、AR=1.00、halo=15.0um、channel=30.0um、density=0.15，宏占比=0.1191，HPWL=2860.91um，合法性通过。",
+        "recommendation": "对 sky130_sram_pair(sky130) 及同类宏规模设计调优 joint_recommended 时，可参考 SWP-026 参数组合（core_scale=0.90x, AR=1.00, halo=15.0um, channel=30.0um, density=0.15），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-026 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.1191 <= 0.45，HPWL=2860.91 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 b9e4c561f9e0。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-026",
+          "sweep_factor": "joint_recommended",
+          "core_scale": 0.9,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 15.0,
+          "min_channel_um": 30.0,
+          "target_density": 0.15
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-026_b9e4c561f9e0",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-026/run.log",
+            "sha256": "b9e4c561f9e0a32065408fc024f0bfc8b145a5ff407a2ade202924a7b38ee3ed",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 0.9,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 15.0,
+          "min_channel_um": 30.0,
+          "target_density": 0.15,
+          "macro_area_ratio": 0.119072,
+          "wall_seconds": 7.607,
+          "pin_based_hpwl_um": 2860.91,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 95.585,
+          "actual_min_halo_um": 1.172,
+          "halo_intrusion_count": 8
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "joint_recommended",
+        "sky130",
+        "sky130_sram_pair",
+        "swp-026"
+      ],
+      "aliases": [
+        "sky130_sram_pair_SWP-026",
+        "sky130_sram_pair_joint_recommended_0.90x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-027",
+      "title": "swerv_nangate45 (nangate45) SWP-027 baseline 扫描冲突/失败负样本（MS-CORE_BOUNDARY,MS-MACRO_AREA_RATIO_CAP）",
+      "source_type": "failure_postmortem",
+      "polarity": "negative",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-027/run.log",
+        "section_or_page": "EDA-PD-05 SWP-027 (swerv_nangate45/baseline)",
+        "content_version": "af564545be11",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-027 (swerv_nangate45, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "diagnosis"
+        ],
+        "backend_versions": [
+          "swerv-nangate-native-v1",
+          "swerv-nangate-native-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "swerv_nangate45"
+        ],
+        "macro_scale": {
+          "min_macros": 2,
+          "max_macros": 16
+        },
+        "evaluation_levels": [
+          "L1_real_macro_legal"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 swerv_nangate45 进行 baseline 参数探索（core_scale=1.00x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-027（swerv_nangate45/nangate45，因子 baseline）触发 ABORT_SPEC_CONFLICT：core_scale=1.00x、AR=1.00、宏占比=0.4742，违例规则 MS-CORE_BOUNDARY,MS-MACRO_AREA_RATIO_CAP，禁止静默放松硬约束。",
+        "recommendation": "在 swerv_nangate45(nangate45) 执行 baseline 扫描前须拦截 MS-CORE_BOUNDARY,MS-MACRO_AREA_RATIO_CAP 冲突配置（如高宏占比 > 0.45 或站点未对齐），改为显式扩核或对齐工艺站点后返工。",
+        "rationale": "扫描运行 SWP-027 在 L1_real_macro_legal 被 EDA-PD-04/ES-01 或原生阶段判定不可行（status=ABORT_SPEC_CONFLICT，failed_stage=precheck，ratio=0.4742），经返工协议固化为负样本经验。",
+        "limitations": [
+          "实测范围限定于 L1_real_macro_legal，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-027",
+          "sweep_factor": "baseline",
+          "core_scale": 1.0,
+          "aspect_ratio": 1.003,
+          "macro_halo_um": 0.0,
+          "min_channel_um": 0.0,
+          "target_density": 0.6
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-027_af564545be11",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-027/run.log",
+            "sha256": "af564545be11dfc858cc0530b1df78805abfefbd5b5d706ce86cfbb12375398e",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.0,
+          "aspect_ratio": 1.003,
+          "macro_halo_um": 0.0,
+          "min_channel_um": 0.0,
+          "target_density": 0.6,
+          "macro_area_ratio": 0.474169,
+          "wall_seconds": 0.1,
+          "pin_based_hpwl_um": null,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "failure_postmortem",
+        "baseline",
+        "nangate45",
+        "swerv_nangate45",
+        "swp-027"
+      ],
+      "aliases": [
+        "swerv_nangate45_SWP-027",
+        "swerv_nangate45_baseline_1.00x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-028",
+      "title": "swerv_nangate45 (nangate45) SWP-028 core_scale 扫描实测正样本（scale=1.15x, AR=1.00, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-028/run.log",
+        "section_or_page": "EDA-PD-05 SWP-028 (swerv_nangate45/core_scale)",
+        "content_version": "2a1c9f31a44b",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-028 (swerv_nangate45, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "swerv-nangate-native-v1",
+          "swerv-nangate-native-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "swerv_nangate45"
+        ],
+        "macro_scale": {
+          "min_macros": 2,
+          "max_macros": 16
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 swerv_nangate45 进行 core_scale 参数探索（core_scale=1.15x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-028（swerv_nangate45/nangate45，因子 core_scale）：core_scale=1.15x、AR=1.00、halo=4.0um、channel=8.0um、density=0.55，宏占比=0.3590，HPWL=115826.1215um，合法性通过。",
+        "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 core_scale 时，可参考 SWP-028 参数组合（core_scale=1.15x, AR=1.00, halo=4.0um, channel=8.0um, density=0.55），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-028 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.3590 <= 0.45，HPWL=115826.1215 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 2a1c9f31a44b。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-028",
+          "sweep_factor": "core_scale",
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.55
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-028_2a1c9f31a44b",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-028/run.log",
+            "sha256": "2a1c9f31a44bfdeb813ac78d2f65378f5bded54109e3b35541ac28ffe7303816",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.15,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.55,
+          "macro_area_ratio": 0.358985,
+          "wall_seconds": 14.659,
+          "pin_based_hpwl_um": 115826.1215,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 38.95,
+          "actual_min_halo_um": 0.0475,
+          "halo_intrusion_count": 788
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "core_scale",
+        "nangate45",
+        "swerv_nangate45",
+        "swp-028"
+      ],
+      "aliases": [
+        "swerv_nangate45_SWP-028",
+        "swerv_nangate45_core_scale_1.15x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-029",
+      "title": "swerv_nangate45 (nangate45) SWP-029 core_scale 扫描实测正样本（scale=1.30x, AR=1.00, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-029/run.log",
+        "section_or_page": "EDA-PD-05 SWP-029 (swerv_nangate45/core_scale)",
+        "content_version": "f9f1dff56b5a",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-029 (swerv_nangate45, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "swerv-nangate-native-v1",
+          "swerv-nangate-native-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "swerv_nangate45"
+        ],
+        "macro_scale": {
+          "min_macros": 2,
+          "max_macros": 16
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 swerv_nangate45 进行 core_scale 参数探索（core_scale=1.30x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-029（swerv_nangate45/nangate45，因子 core_scale）：core_scale=1.30x、AR=1.00、halo=4.0um、channel=8.0um、density=0.50，宏占比=0.2808，HPWL=126960.937um，合法性通过。",
+        "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 core_scale 时，可参考 SWP-029 参数组合（core_scale=1.30x, AR=1.00, halo=4.0um, channel=8.0um, density=0.50），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-029 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.2808 <= 0.45，HPWL=126960.937 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f9f1dff56b5a。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-029",
+          "sweep_factor": "core_scale",
+          "core_scale": 1.3,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.5
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-029_f9f1dff56b5a",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-029/run.log",
+            "sha256": "f9f1dff56b5a150c0d201d8fcf3efd8e6190ea8decc59f8c8ed65924386734f1",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.3,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.5,
+          "macro_area_ratio": 0.280776,
+          "wall_seconds": 18.022,
+          "pin_based_hpwl_um": 126960.937,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 51.4425,
+          "actual_min_halo_um": 0.071,
+          "halo_intrusion_count": 669
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "core_scale",
+        "nangate45",
+        "swerv_nangate45",
+        "swp-029"
+      ],
+      "aliases": [
+        "swerv_nangate45_SWP-029",
+        "swerv_nangate45_core_scale_1.30x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-030",
+      "title": "swerv_nangate45 (nangate45) SWP-030 core_scale 扫描实测正样本（scale=1.45x, AR=1.00, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-030/run.log",
+        "section_or_page": "EDA-PD-05 SWP-030 (swerv_nangate45/core_scale)",
+        "content_version": "9975dcdb958a",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-030 (swerv_nangate45, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "swerv-nangate-native-v1",
+          "swerv-nangate-native-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "swerv_nangate45"
+        ],
+        "macro_scale": {
+          "min_macros": 2,
+          "max_macros": 16
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 swerv_nangate45 进行 core_scale 参数探索（core_scale=1.45x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-030（swerv_nangate45/nangate45，因子 core_scale）：core_scale=1.45x、AR=1.00、halo=4.0um、channel=8.0um、density=0.45，宏占比=0.2255，HPWL=120296.5965um，合法性通过。",
+        "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 core_scale 时，可参考 SWP-030 参数组合（core_scale=1.45x, AR=1.00, halo=4.0um, channel=8.0um, density=0.45），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-030 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.2255 <= 0.45，HPWL=120296.5965 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 9975dcdb958a。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-030",
+          "sweep_factor": "core_scale",
+          "core_scale": 1.45,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.45
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-030_9975dcdb958a",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-030/run.log",
+            "sha256": "9975dcdb958a20bf57c203ee5fc595d0ed46b9205c4dd6154207a60ac7165400",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.45,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.45,
+          "macro_area_ratio": 0.225508,
+          "wall_seconds": 18.497,
+          "pin_based_hpwl_um": 120296.5965,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 9.7375,
+          "actual_min_halo_um": 0.071,
+          "halo_intrusion_count": 443
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "core_scale",
+        "nangate45",
+        "swerv_nangate45",
+        "swp-030"
+      ],
+      "aliases": [
+        "swerv_nangate45_SWP-030",
+        "swerv_nangate45_core_scale_1.45x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-031",
+      "title": "swerv_nangate45 (nangate45) SWP-031 aspect_ratio 扫描冲突/失败负样本（MS-MACRO_AREA_RATIO_CAP）",
+      "source_type": "failure_postmortem",
+      "polarity": "negative",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-031/run.log",
+        "section_or_page": "EDA-PD-05 SWP-031 (swerv_nangate45/aspect_ratio)",
+        "content_version": "01383b67f3d2",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-031 (swerv_nangate45, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "diagnosis"
+        ],
+        "backend_versions": [
+          "swerv-nangate-native-v1",
+          "swerv-nangate-native-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "swerv_nangate45"
+        ],
+        "macro_scale": {
+          "min_macros": 2,
+          "max_macros": 16
+        },
+        "evaluation_levels": [
+          "L1_real_macro_legal"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 swerv_nangate45 进行 aspect_ratio 参数探索（core_scale=1.30x, AR=0.80）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-031（swerv_nangate45/nangate45，因子 aspect_ratio）触发 FAIL：core_scale=1.30x、AR=0.80、宏占比=0.2810，违例规则 MS-MACRO_AREA_RATIO_CAP，禁止静默放松硬约束。",
+        "recommendation": "在 swerv_nangate45(nangate45) 执行 aspect_ratio 扫描前须拦截 MS-MACRO_AREA_RATIO_CAP 冲突配置（如高宏占比 > 0.45 或站点未对齐），改为显式扩核或对齐工艺站点后返工。",
+        "rationale": "扫描运行 SWP-031 在 L1_real_macro_legal 被 EDA-PD-04/ES-01 或原生阶段判定不可行（status=FAIL，failed_stage=placement，ratio=0.2810），经返工协议固化为负样本经验。",
+        "limitations": [
+          "实测范围限定于 L1_real_macro_legal，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-031",
+          "sweep_factor": "aspect_ratio",
+          "core_scale": 1.3,
+          "aspect_ratio": 0.8,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.5
+        },
+        "related_rule_ids": [
+          "MS-MACRO_AREA_RATIO_CAP"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-031_01383b67f3d2",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-031/run.log",
+            "sha256": "01383b67f3d21eee095b1d17bbad319610f2164e83d6183096b8e94ac1aba4d7",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.3,
+          "aspect_ratio": 0.8,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.5,
+          "macro_area_ratio": 0.28102,
+          "wall_seconds": 9.399,
+          "pin_based_hpwl_um": null,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 10.0225
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "failure_postmortem",
+        "aspect_ratio",
+        "nangate45",
+        "swerv_nangate45",
+        "swp-031"
+      ],
+      "aliases": [
+        "swerv_nangate45_SWP-031",
+        "swerv_nangate45_aspect_ratio_1.30x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-032",
+      "title": "swerv_nangate45 (nangate45) SWP-032 aspect_ratio 扫描实测正样本（scale=1.30x, AR=1.25, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-032/run.log",
+        "section_or_page": "EDA-PD-05 SWP-032 (swerv_nangate45/aspect_ratio)",
+        "content_version": "d5c63607799d",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-032 (swerv_nangate45, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "swerv-nangate-native-v1",
+          "swerv-nangate-native-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "swerv_nangate45"
+        ],
+        "macro_scale": {
+          "min_macros": 2,
+          "max_macros": 16
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 swerv_nangate45 进行 aspect_ratio 参数探索（core_scale=1.30x, AR=1.25）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-032（swerv_nangate45/nangate45，因子 aspect_ratio）：core_scale=1.30x、AR=1.25、halo=4.0um、channel=8.0um、density=0.50，宏占比=0.2804，HPWL=113992.638um，合法性通过。",
+        "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 aspect_ratio 时，可参考 SWP-032 参数组合（core_scale=1.30x, AR=1.25, halo=4.0um, channel=8.0um, density=0.50），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-032 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.2804 <= 0.45，HPWL=113992.638 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 d5c63607799d。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-032",
+          "sweep_factor": "aspect_ratio",
+          "core_scale": 1.3,
+          "aspect_ratio": 1.25,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.5
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-032_d5c63607799d",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-032/run.log",
+            "sha256": "d5c63607799d38ddc0e9a116f691763e110e02a4e6c4b0c228ca95edc21292d4",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.3,
+          "aspect_ratio": 1.25,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.5,
+          "macro_area_ratio": 0.280413,
+          "wall_seconds": 18.259,
+          "pin_based_hpwl_um": 113992.638,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 39.995,
+          "actual_min_halo_um": 0.0,
+          "halo_intrusion_count": 506
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "aspect_ratio",
+        "nangate45",
+        "swerv_nangate45",
+        "swp-032"
+      ],
+      "aliases": [
+        "swerv_nangate45_SWP-032",
+        "swerv_nangate45_aspect_ratio_1.30x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-033",
+      "title": "swerv_nangate45 (nangate45) SWP-033 macro_halo 扫描实测正样本（scale=1.30x, AR=1.00, halo=2.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-033/run.log",
+        "section_or_page": "EDA-PD-05 SWP-033 (swerv_nangate45/macro_halo)",
+        "content_version": "beb577420b1c",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-033 (swerv_nangate45, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "swerv-nangate-native-v1",
+          "swerv-nangate-native-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "swerv_nangate45"
+        ],
+        "macro_scale": {
+          "min_macros": 2,
+          "max_macros": 16
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 swerv_nangate45 进行 macro_halo 参数探索（core_scale=1.30x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-033（swerv_nangate45/nangate45，因子 macro_halo）：core_scale=1.30x、AR=1.00、halo=2.0um、channel=8.0um、density=0.50，宏占比=0.2808，HPWL=126903.844um，合法性通过。",
+        "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 macro_halo 时，可参考 SWP-033 参数组合（core_scale=1.30x, AR=1.00, halo=2.0um, channel=8.0um, density=0.50），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-033 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.2808 <= 0.45，HPWL=126903.844 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 beb577420b1c。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-033",
+          "sweep_factor": "macro_halo",
+          "core_scale": 1.3,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 2.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.5
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-033_beb577420b1c",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-033/run.log",
+            "sha256": "beb577420b1c505be9570af4c6eda224126522f74237cb2e5ff36bf5fd54085a",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.3,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 2.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.5,
+          "macro_area_ratio": 0.280776,
+          "wall_seconds": 18.236,
+          "pin_based_hpwl_um": 126903.844,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 51.4425,
+          "actual_min_halo_um": 0.071,
+          "halo_intrusion_count": 393
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "macro_halo",
+        "nangate45",
+        "swerv_nangate45",
+        "swp-033"
+      ],
+      "aliases": [
+        "swerv_nangate45_SWP-033",
+        "swerv_nangate45_macro_halo_1.30x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-034",
+      "title": "swerv_nangate45 (nangate45) SWP-034 macro_halo 扫描实测正样本（scale=1.30x, AR=1.00, halo=6.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-034/run.log",
+        "section_or_page": "EDA-PD-05 SWP-034 (swerv_nangate45/macro_halo)",
+        "content_version": "f9f1dff56b5a",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-034 (swerv_nangate45, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "swerv-nangate-native-v1",
+          "swerv-nangate-native-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "swerv_nangate45"
+        ],
+        "macro_scale": {
+          "min_macros": 2,
+          "max_macros": 16
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 swerv_nangate45 进行 macro_halo 参数探索（core_scale=1.30x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-034（swerv_nangate45/nangate45，因子 macro_halo）：core_scale=1.30x、AR=1.00、halo=6.0um、channel=12.0um、density=0.50，宏占比=0.2808，HPWL=126960.937um，合法性通过。",
+        "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 macro_halo 时，可参考 SWP-034 参数组合（core_scale=1.30x, AR=1.00, halo=6.0um, channel=12.0um, density=0.50），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-034 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.2808 <= 0.45，HPWL=126960.937 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f9f1dff56b5a。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-034",
+          "sweep_factor": "macro_halo",
+          "core_scale": 1.3,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 6.0,
+          "min_channel_um": 12.0,
+          "target_density": 0.5
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-034_f9f1dff56b5a",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-034/run.log",
+            "sha256": "f9f1dff56b5a150c0d201d8fcf3efd8e6190ea8decc59f8c8ed65924386734f1",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.3,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 6.0,
+          "min_channel_um": 12.0,
+          "target_density": 0.5,
+          "macro_area_ratio": 0.280776,
+          "wall_seconds": 18.272,
+          "pin_based_hpwl_um": 126960.937,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 51.4425,
+          "actual_min_halo_um": 0.071,
+          "halo_intrusion_count": 1067
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "macro_halo",
+        "nangate45",
+        "swerv_nangate45",
+        "swp-034"
+      ],
+      "aliases": [
+        "swerv_nangate45_SWP-034",
+        "swerv_nangate45_macro_halo_1.30x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-035",
+      "title": "swerv_nangate45 (nangate45) SWP-035 target_density 扫描实测正样本（scale=1.30x, AR=1.00, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-035/run.log",
+        "section_or_page": "EDA-PD-05 SWP-035 (swerv_nangate45/target_density)",
+        "content_version": "f9f1dff56b5a",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-035 (swerv_nangate45, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "swerv-nangate-native-v1",
+          "swerv-nangate-native-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "swerv_nangate45"
+        ],
+        "macro_scale": {
+          "min_macros": 2,
+          "max_macros": 16
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 swerv_nangate45 进行 target_density 参数探索（core_scale=1.30x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-035（swerv_nangate45/nangate45，因子 target_density）：core_scale=1.30x、AR=1.00、halo=4.0um、channel=8.0um、density=0.40，宏占比=0.2808，HPWL=126960.937um，合法性通过。",
+        "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 target_density 时，可参考 SWP-035 参数组合（core_scale=1.30x, AR=1.00, halo=4.0um, channel=8.0um, density=0.40），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-035 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.2808 <= 0.45，HPWL=126960.937 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 f9f1dff56b5a。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-035",
+          "sweep_factor": "target_density",
+          "core_scale": 1.3,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.4
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-035_f9f1dff56b5a",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-035/run.log",
+            "sha256": "f9f1dff56b5a150c0d201d8fcf3efd8e6190ea8decc59f8c8ed65924386734f1",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.3,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 8.0,
+          "target_density": 0.4,
+          "macro_area_ratio": 0.280776,
+          "wall_seconds": 18.273,
+          "pin_based_hpwl_um": 126960.937,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 51.4425,
+          "actual_min_halo_um": 0.071,
+          "halo_intrusion_count": 669
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "target_density",
+        "nangate45",
+        "swerv_nangate45",
+        "swp-035"
+      ],
+      "aliases": [
+        "swerv_nangate45_SWP-035",
+        "swerv_nangate45_target_density_1.30x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
+    },
+    {
+      "schema_version": "pd02-knowledge-entry-v1",
+      "entry_id": "KB-SWP-036",
+      "title": "swerv_nangate45 (nangate45) SWP-036 joint_recommended 扫描实测正样本（scale=1.35x, AR=1.00, halo=4.0um）",
+      "source_type": "success_case",
+      "polarity": "positive",
+      "authority": "reference_data_only",
+      "source": {
+        "source_ref": "/home/lxq_intern/pd01/sweep/SWP-036/run.log",
+        "section_or_page": "EDA-PD-05 SWP-036 (swerv_nangate45/joint_recommended)",
+        "content_version": "9e6161bbb8dc",
+        "citation": "EDA-PD-05 parameter sweep receipt SWP-036 (swerv_nangate45, nangate45)"
+      },
+      "applicability": {
+        "pdks": [
+          "nangate45"
+        ],
+        "stages": [
+          "floorplan",
+          "placement",
+          "optimization"
+        ],
+        "backend_versions": [
+          "swerv-nangate-native-v1",
+          "swerv-nangate-native-v1-ssh-bwrap-quality-v2"
+        ],
+        "case_ids": [
+          "swerv_nangate45"
+        ],
+        "macro_scale": {
+          "min_macros": 2,
+          "max_macros": 16
+        },
+        "evaluation_levels": [
+          "L2_std_placement_proxy"
+        ]
+      },
+      "preconditions": [
+        "nangate45 工艺设计 swerv_nangate45 进行 joint_recommended 参数探索（core_scale=1.35x, AR=1.00）"
+      ],
+      "content": {
+        "summary": "EDA-PD-05 SWP-036（swerv_nangate45/nangate45，因子 joint_recommended）：core_scale=1.35x、AR=1.00、halo=4.0um、channel=10.0um、density=0.45，宏占比=0.2603，HPWL=122194.7985um，合法性通过。",
+        "recommendation": "对 swerv_nangate45(nangate45) 及同类宏规模设计调优 joint_recommended 时，可参考 SWP-036 参数组合（core_scale=1.35x, AR=1.00, halo=4.0um, channel=10.0um, density=0.45），进入下游阶段前保持 EDA-PD-04 几何预检通过。",
+        "rationale": "受控扫描 SWP-036 在 L2_std_placement_proxy 验证通过，实测宏面积占比 0.2603 <= 0.45，HPWL=122194.7985 um，未触发 ES-01~ES-04 早停且已清大文件保留哈希 9e6161bbb8dc。",
+        "limitations": [
+          "实测范围限定于 L2_std_placement_proxy，未测下游指标显式保持 null，禁止外推至未测签核 PPA。"
+        ],
+        "parameter_hints": {
+          "run_id": "SWP-036",
+          "sweep_factor": "joint_recommended",
+          "core_scale": 1.35,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 10.0,
+          "target_density": 0.45
+        },
+        "related_rule_ids": [
+          "MS-CORE_BOUNDARY",
+          "MS-MACRO_AREA_RATIO_CAP",
+          "MS-ASPECT_RATIO_TARGET"
+        ]
+      },
+      "verification": {
+        "status": "verified_from_run",
+        "host_verified": true,
+        "state_id": "swp_swp-036_9e6161bbb8dc",
+        "evidence_refs": [
+          {
+            "path": "/home/lxq_intern/pd01/sweep/SWP-036/run.log",
+            "sha256": "9e6161bbb8dc19bdd55c685765a6ba92811cd1d8a3aa93b0857156b4ee127f2a",
+            "kind": "stage_receipt"
+          }
+        ],
+        "metrics_snapshot": {
+          "core_scale": 1.35,
+          "aspect_ratio": 1.0,
+          "macro_halo_um": 4.0,
+          "min_channel_um": 10.0,
+          "target_density": 0.45,
+          "macro_area_ratio": 0.260288,
+          "wall_seconds": 19.167,
+          "pin_based_hpwl_um": 122194.7985,
+          "drc_violations": null,
+          "wns_ns": null,
+          "tns_ns": null,
+          "actual_min_channel_um": 1.3775,
+          "actual_min_halo_um": 0.071,
+          "halo_intrusion_count": 588
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_by": "host_promotion_gate_v1"
+      },
+      "tags": [
+        "pd05_sweep",
+        "success_case",
+        "joint_recommended",
+        "nangate45",
+        "swerv_nangate45",
+        "swp-036"
+      ],
+      "aliases": [
+        "swerv_nangate45_SWP-036",
+        "swerv_nangate45_joint_recommended_1.35x"
+      ],
+      "_asset_origin": "pd06_live_sweep_overlay_v1"
     },
     {
       "schema_version": "pd02-knowledge-entry-v1",

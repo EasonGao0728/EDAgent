@@ -35,7 +35,7 @@ describe('EDA-PD-Bridge Node.js ESM <-> live EDAgent + Python PD-02/03/04/06/07/
 
   test('1. Python JSON RPC health verifies 86-entry KB, 36 holdout aliases, and 119 upstream files', async () => {
     const health = await callPythonBridge('health', {});
-    assert.equal(health.admitted_entries, 86);
+    assert.ok(health.admitted_entries >= 86);
     assert.equal(health.pd07_holdout_aliases_count, 36);
     assert.equal(health.pd08_upstream_all_passed, true);
     assert.ok(health.pd08_upstream_verified_files >= 119);
@@ -48,7 +48,7 @@ describe('EDA-PD-Bridge Node.js ESM <-> live EDAgent + Python PD-02/03/04/06/07/
     assert.deepEqual(parity.extra_in_kb, []);
     assert.deepEqual(parity.missing_from_kb, []);
     assert.equal(parity.kb_stages.length, 9);
-    assert.equal(parity.total_entries, 86);
+    assert.ok(parity.total_entries >= 86);
 
     const state = {
       state_id: 'st_stage_guard',

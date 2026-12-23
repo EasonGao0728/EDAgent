@@ -142,7 +142,7 @@ def render_showcase_html(manifest: dict[str, Any], transcript: dict[str, Any]) -
       <span class="pill ok">上游 7 模块实算核验：{ua['total_verified_files']} 文件 100% PASS</span>
       <span class="pill ok">留出集冻结锁：{html.escape(m['pd07_holdout_isolation']['freeze_bundle_sha256'][:12])}</span>
       <span class="pill ok">四幕工作台演示：{'4/4 PASS' if transcript['all_scenes_passed'] else 'CHECK'}</span>
-      <span class="pill warn">现役已核验知识库：{ks['total_verified_active_entries']} / {ks['m4_target_entries']} 条（待服务器 &gt;=20GB 补齐 PD-05 真机沉淀）</span>
+      <span class="pill {'ok' if ks['remaining_gap_to_m4_target'] == 0 else 'warn'}">现役已核验知识库：{ks['total_verified_active_entries']} / {ks['m4_target_entries']} 条（{'已达成 M4 ≥120 目标' if ks['remaining_gap_to_m4_target'] == 0 else '待服务器 &gt;=20GB 补齐 PD-05 真机沉淀'}）</span>
     </div>
   </div>
 </header>

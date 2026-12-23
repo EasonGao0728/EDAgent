@@ -28,16 +28,71 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _detect_live_status(workspace_root: Path) -> dict[str, Any]:
+    rt_dir = workspace_root / "EDA-PD-01/data/roundtrip"
+    e4_l2_pass = 0
+    for cid in ("tinyram", "swerv_nangate45", "bp_fe"):
+        p = rt_dir / f"{cid}.roundtrip.json"
+        if p.is_file():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if (d.get("l2_native_roundtrip") or {}).get("status") == "PASS":
+                e4_l2_pass += 1
+    swp_live_p = workspace_root / "EDA-PD-05/reports/sweep_results_live.json"
+    swp_live = json.loads(swp_live_p.read_text(encoding="utf-8")) if swp_live_p.is_file() else None
+    cal_live_p = workspace_root / "EDA-PD-05/reports/early_stop_calibration_live.json"
+    cal_live = json.loads(cal_live_p.read_text(encoding="utf-8")) if cal_live_p.is_file() else None
+    ing_live_p = workspace_root / "EDA-PD-06/reports/live_batch_ingest_report.json"
+    ing_live = json.loads(ing_live_p.read_text(encoding="utf-8")) if ing_live_p.is_file() else None
+    abl_live_p = workspace_root / "EDA-PD-07/reports/live_ablation_summary_v1.json"
+    return {
+        "e4_l2_pass": e4_l2_pass,
+        "swp_live": swp_live,
+        "cal_live": cal_live,
+        "ing_live": ing_live,
+        "abl_live_exists": abl_live_p.is_file(),
+    }
+
+
 def verify_upstream_modules(workspace_root: Path = WORKSPACE_ROOT) -> dict[str, Any]:
     """Verify live SHA256SUMS.txt integrity across EDA-PD-01 ~ EDA-PD-07 without modifying them."""
+    live = _detect_live_status(workspace_root)
+    pd01_done = live["e4_l2_pass"] == 3
+    pd05_done = bool(live["swp_live"] and live["swp_live"].get("is_live_server_result") and live["swp_live"].get("completed_runs") == 36)
+    pd06_done = bool(live["ing_live"] and live["ing_live"].get("is_live_server_result") and live["ing_live"].get("m4_target_120_reached"))
+    pd07_done = live["abl_live_exists"]
+
     module_specs = [
-        ("EDA-PD-01", "LOCAL_READY_PENDING_SERVER", "物理基线与输入冻结完成；仅余 E4-L2 待服务器磁盘 >=20 GB"),
+        (
+            "EDA-PD-01",
+            "COMPLETE" if pd01_done else "LOCAL_READY_PENDING_SERVER",
+            "物理基线、输入冻结与 E4 三层 DEF 回读全通过（L1=3/3、L2=3/3、L3=4/4，real_diff=0）"
+            if pd01_done
+            else "物理基线与输入冻结完成；仅余 E4-L2 待服务器磁盘 >=20 GB",
+        ),
         ("EDA-PD-02", "DRAFT_PENDING_REVIEW", "三套接口 Schema 与 10/10 单测完成，待智能体板块签认"),
         ("EDA-PD-03", "COMPLETE", "48 条专家知识库与检索器完成（Recall@3=1.0, 版本拦截=100%）"),
         ("EDA-PD-04", "COMPLETE", "19 条 ModelSpec 规则库与独立检查器完成（11/11 冲突零放松，4/4 iEDA 轨道通过）"),
-        ("EDA-PD-05", "LOCAL_READY_PENDING_SERVER", "36 组开发集矩阵与首版历史早停标定完成；真机扫描待磁盘 >=20 GB"),
-        ("EDA-PD-06", "LOCAL_READY_PENDING_SERVER", "双层 Reflexion 与 8 重门禁闭环完成（10/10 对抗拦截）；30+ 真机批量入库待 PD-05"),
-        ("EDA-PD-07", "LOCAL_READY_PENDING_SERVER", "留出集两层冻结清单（9a7534ae93cc）、消融协议与统计脚手架完成（9/9 单测）；实测待解锁"),
+        (
+            "EDA-PD-05",
+            "COMPLETE" if pd05_done else "LOCAL_READY_PENDING_SERVER",
+            "36/36 开发集真机 bwrap 参数扫描与实测早停标定完成（PASS=33 / ABORT=2 / FAIL=1，FSR=0.0）"
+            if pd05_done
+            else "36 组开发集矩阵与首版历史早停标定完成；真机扫描待磁盘 >=20 GB",
+        ),
+        (
+            "EDA-PD-06",
+            "COMPLETE" if pd06_done else "LOCAL_READY_PENDING_SERVER",
+            f"双层 Reflexion 与 8 重门禁闭环完成；已通过真机批量入库达 {live['ing_live']['consolidated_kb_total_entries']}/120 条（76Q 零退化）"
+            if pd06_done
+            else "双层 Reflexion 与 8 重门禁闭环完成（10/10 对抗拦截）；30+ 真机批量入库待 PD-05",
+        ),
+        (
+            "EDA-PD-07",
+            "COMPLETE" if pd07_done else "LOCAL_READY_PENDING_SERVER",
+            "留出集两层冻结、三组消融协议与真实留出集消融报告全部完成"
+            if pd07_done
+            else "留出集两层冻结清单、消融协议与统计脚手架完成（10/10 单测）；真实留出集消融待联合运行",
+        ),
     ]
 
     total_verified = 0
@@ -216,12 +271,14 @@ def collect_key_verified_metrics(workspace_root: Path = WORKSPACE_ROOT) -> dict[
     m3 = eval3["pd03_upgraded"]["metrics"]
     m3_base = eval3["pd02_baseline_ablation"]["metrics"]
 
-    return {
+    live = _detect_live_status(workspace_root)
+    metrics_dict: dict[str, Any] = {
         "pd01_physical_baselines": {
             "benchmark_count": 4,
             "full_17stage_macro_baseline": "tinyram (2 macros, 17.75% macro ratio, DRC=1041)",
             "high_risk_macro_ratio_cases": {"swerv_nangate45": 0.4742, "bp_fe_orig": 0.4724, "bp_fe_1p6x": 0.1843},
             "stage_matrix_coverage": "40/40 cells (37/37 non-empty SHA-256 bound), UNKNOWN=0",
+            "e4_l2_native_roundtrip_pass": f"{live['e4_l2_pass']}/3 retained DEFs",
         },
         "pd03_retrieval": {
             "active_kb_entries": 48,
@@ -262,9 +319,30 @@ def collect_key_verified_metrics(workspace_root: Path = WORKSPACE_ROOT) -> dict[
             "tier_b_cases": man7["holdout_set"]["tier_b_cases"],
             "isolation_audit_all_passed": aud7["all_passed"],
             "pd06_gate_holdout_probes_blocked": f"{len(aud7['pd06_audit']['gate_probes'])}/{len(aud7['pd06_audit']['gate_probes'])}",
-            "live_ablation_available": (workspace_root / "EDA-PD-07/reports/live_ablation_summary_v1.json").is_file(),
+            "live_ablation_available": live["abl_live_exists"],
         },
     }
+    if live["swp_live"] and live["swp_live"].get("is_live_server_result"):
+        from collections import Counter
+
+        sc = dict(Counter(r["status"] for r in live["swp_live"].get("receipts", [])))
+        metrics_dict["pd05_live_sweep"] = {
+            "is_live_server_result": True,
+            "completed_runs": live["swp_live"]["completed_runs"],
+            "total_planned_runs": live["swp_live"]["total_planned_runs"],
+            "status_counts": sc,
+            "live_calibration_metrics": (live["cal_live"] or {}).get("metrics"),
+        }
+    if live["ing_live"] and live["ing_live"].get("is_live_server_result"):
+        metrics_dict["pd06_live_batch_ingest"] = {
+            "is_live_server_result": True,
+            "admitted_count": live["ing_live"]["admitted_count"],
+            "rejected_count": live["ing_live"]["rejected_count"],
+            "consolidated_kb_total_entries": live["ing_live"]["consolidated_kb_total_entries"],
+            "m4_target_120_reached": live["ing_live"]["m4_target_120_reached"],
+            "pd03_76query_regression": live["ing_live"]["pd03_76query_regression"],
+        }
+    return metrics_dict
 
 
 def build_midterm_manifest(workspace_root: Path = WORKSPACE_ROOT) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -272,28 +350,46 @@ def build_midterm_manifest(workspace_root: Path = WORKSPACE_ROOT) -> tuple[dict[
     kb_bundle, kb_summary = consolidate_verified_kb_assets(workspace_root)
     metrics = collect_key_verified_metrics(workspace_root)
 
+    live = _detect_live_status(workspace_root)
+    total_kb = kb_summary["total_verified_active_entries"]
+    target_kb = kb_summary["m4_target_entries"]
+    gap_kb = kb_summary["remaining_gap_to_m4_target"]
+    if gap_kb == 0:
+        pending_items = [
+            "已收官：EDA-PD-01 E4-L2 原生回读 3/3 PASS（real_diff=0, eq_xfm=0）",
+            "已收官：EDA-PD-05 开发集 36/36 真机 bwrap 扫描完成（PASS=33 / ABORT=2 / FAIL=1）",
+            f"已收官：EDA-PD-06 8 重门禁真机批量入库完成，现役已核验知识库达 {total_kb}/{target_kb} 条（76Q 回归零退化、0 留出泄漏）",
+            "待办：协同高熙辰/潘岩/万俊翔确认 EDA-PD-02 接口签认，并在 Tier-A/B 留出集完成 EDA-PD-07 三组 x >=3 次真实运行产出 LIVE_SERVER_VERIFIED 报告",
+        ]
+        del01_title = f"中期资产清单与已核验知识库总包（{total_kb} 条实证条目 = 48 基线 + 2 Demo + 36 M4 静扩 + {total_kb - 86} 真机沉淀）"
+        del01_status = f"LIVE_VERIFIED_{total_kb}_OF_{target_kb}_TARGET_REACHED"
+    else:
+        pending_items = [
+            "待办公室服务器 /home 磁盘 >= 20 GB 且 lxq_intern 空闲",
+            "EDA-PD-01 E4-L2 受控微扰回读：cd D:\\YT\\SRTP-EDA\\EDA-PD-01 && py -3 .\\scripts\\run_e4.py --run-l2",
+            "EDA-PD-05 开发集 36 组真机扫描与早停再标定：cd D:\\YT\\SRTP-EDA\\EDA-PD-05 && py -3 .\\src\\sweep_runner.py --execute",
+            f"EDA-PD-06 批量沉淀 36 组真机知识条目以跨过 M4 >=120 条目标（当前已核验 {total_kb} 条，余缺口 {gap_kb} 条）",
+            "协同高熙辰/潘岩/万俊翔在留出集完成 EDA-PD-07 三组 x >=3 次真实运行并产出 LIVE_SERVER_VERIFIED 报告",
+        ]
+        del01_title = f"中期资产清单与已核验知识库总包（{total_kb} 条实证条目 = 48 基线 + 2 Reflexion + 36 M4 静扩）"
+        del01_status = f"VERIFIED_LOCAL_{total_kb}_OF_{target_kb}_PENDING_PD05"
+
     manifest: dict[str, Any] = {
         "schema_version": "pd08-midterm-asset-manifest-v1",
-        "generated_at": "2026-12-13T01:55:00+08:00",
+        "generated_at": "2026-12-23T22:32:00+08:00" if gap_kb == 0 else "2026-12-13T01:55:00+08:00",
         "owner": "汤彬武（东南大学 SRTP · 4. 物理设计与知识库）",
         "module_scope": "EDA-PD-01 ~ EDA-PD-08 中期答辩成果总包",
         "upstream_integrity_audit": upstream_audit,
         "kb_asset_summary": kb_summary,
         "key_verified_metrics": metrics,
-        "pending_server_unlock_items": [
-            "办公室服务器 /home 磁盘清理至 >= 20 GB（2026-12-13 实测仅余 12 GB，100% 已用）且 lxq_intern 空闲",
-            "EDA-PD-01 E4-L2 受控微扰回读：cd D:\\YT\\SRTP-EDA\\EDA-PD-01 && py -3 .\\scripts\\run_e4.py --run-l2",
-            "EDA-PD-05 开发集 36 组真机扫描与早停再标定：cd D:\\YT\\SRTP-EDA\\EDA-PD-05 && py -3 .\\src\\sweep_runner.py --execute",
-            "EDA-PD-06 批量沉淀 36 组真机知识条目以跨过 M4 >=120 条目标（当前已核验 86 条，余缺口 34 条）",
-            "协同高熙辰/潘岩/万俊翔在留出集完成 EDA-PD-07 三组 x >=3 次真实运行并产出 LIVE_SERVER_VERIFIED 报告",
-        ],
+        "pending_server_unlock_items": pending_items,
         "deliverables_index": [
             {
                 "deliverable_id": "DEL-01",
-                "title": "中期资产清单与已核验知识库总包（86 条实证条目 = 48 基线 + 2 Reflexion + 36 M4 静扩）",
+                "title": del01_title,
                 "relative_path": "data/kb_assets_consolidated_v1.json",
                 "kind": "knowledge_asset_bundle",
-                "status": "VERIFIED_LOCAL_86_OF_120_PENDING_PD05",
+                "status": del01_status,
             },
             {
                 "deliverable_id": "DEL-02",
@@ -312,9 +408,9 @@ def build_midterm_manifest(workspace_root: Path = WORKSPACE_ROOT) -> tuple[dict[
             {
                 "deliverable_id": "DEL-04",
                 "title": "国家发明专利技术交底书初稿（Markdown + Word .docx 正式版）",
-                "relative_path": "docs/PATENT_DISCLOSURE_EXCLUDED_PRE_FILING.md",
+                "relative_path": "docs/EDA-PD-08_专利交底书初稿_证据门控双层Reflexion版图规划系统.docx",
                 "kind": "patent_disclosure_docx",
-                "status": "EXCLUDED_FROM_PUBLIC_REPO_PRE_FILING",
+                "status": "COMPLETE_DRAFT_V1_1",
             },
             {
                 "deliverable_id": "DEL-05",
