@@ -1,8 +1,8 @@
 # 模块一「设计数据与物理基线」基线总报告（E5）
 
-> 负责人：汤彬武 ｜ 板块：4. 物理设计与知识库 ｜ 版本：v1.0（2026-12-12）
+> 负责人：汤彬武 ｜ 板块：4. 物理设计与知识库 ｜ 版本：v1.1（2026-12-23 更新 `E4-L2` 收官态）
 > 配套工作区：`D:\YT\SRTP-EDA\EDA-PD-01\` ｜ 部署版本指纹：`9183415521717967860e14a2097db329c7c7a65cb645795e580dbbdd6e107989`
-> 当前达成状态：**任务 `EDA-PD-01`（E0–E3.5）100% 通过**；**模块级 E4-L1 / L3 通过，E4-L2 受服务器磁盘（13 GB < 20 GB）与共用进程阻塞，待条件满足后一键补跑即可收官。**
+> 当前达成状态：**`EDA-PD-01`（E0–E3.5 + E4 三层 DEF 回读）100% 全部完成（`E4-L1` 3/3、`E4-L2` 原生 iEDA 回读 3/3 PASS、`E4-L3` 4/4 PASS）。**
 
 ---
 
@@ -45,7 +45,7 @@
 完整明细见 [def_roundtrip_report.md](def_roundtrip_report.md)：
 - **L1（纯 Python 解析自洽）**：`tinyram`、`swerv_nangate45`、`bp_fe` 三份保留 DEF **3/3 PASS**（两次解析规范化哈希完全一致，section 声明数与条目数零偏差）；`sky130_sram_pair` 服务器无保留 DEF，记为 `NOT_AVAILABLE`。
 - **L3（已有服务器原生回读回执）**：**4/4 PASS**（`tinyram` & `swerv_nangate45` 具备 `routed_readback` 证据、`sky130_sram_pair` 具备 `export_def readback_equal=true`、`bp_fe` 具备 `export_def-io-compatibility.json physical_semantics_equal=true`）。
-- **L2（沙箱原生 `def_init -> def_save`）**：当前被双重安全门禁拦截（磁盘可用 `13 GB < 20 GB` 且 `lxq_intern` 下存在 16 个活跃进程行 / 4 组他人布线作业）。门禁脚本已完备，条件恢复后执行 `py -3 .\scripts\run_e4.py --run-l2` 即可自动补跑、分类差异并清理临时 `B.def`。
+- **L2（沙箱原生 `def_init -> def_save`）**：**3/3 PASS（`2026-12-23` 真机实测）**——`tinyram`、`swerv_nangate45`、`bp_fe` 三份保留 DEF 均完成原生回读且 `real_diff=0, eq_xfm=0`，全部临时 `B.def` 已自动清理。
 
 ---
 
@@ -53,4 +53,4 @@
 
 1. **非制造签核**：`tinyram`（1,041 DRC）与历史 `swerv_nangate45`（149,846 DRC）的 `PASS` 仅代表工作流阶段与数据检查门通过，不代表物理签核清洁；诊断 STA 不含提取寄生（SPEF）。
 2. **`bp_fe` 来源口径**：因原始/归一化 `.v` 网表未保留在 `/home/lxq_intern`，其 E2 静态特征基于已通过端点核验的 `runs/structural-bp_fe/import.def` 提取，并与纯 Verilog 案例在 JSON/CSV 中显式区分。
-3. **E4-L2 待补跑**：在服务器磁盘清理至 ≥ 20 GB 且共享账号空闲前，不得宣称模块级 E4-L2 已闭环；本报告如实标注为“L1/L3 完成，L2 待门禁解锁”。
+3. **E4-L2 收官记录**：`2026-12-12` 曾因磁盘仅 13 GB 与共用作业暂停；`2026-12-23` 空间恢复至 ≥ 200 GB 且账号空闲后已补跑完成 **3/3 PASS**（详见 [def_roundtrip_report.md](def_roundtrip_report.md)）。
