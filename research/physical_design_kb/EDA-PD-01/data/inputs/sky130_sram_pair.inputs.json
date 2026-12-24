@@ -1,0 +1,124 @@
+{
+  "schema_version": "pd01-inputs-v1",
+  "case_id": "sky130_sram_pair",
+  "collected_at": "2026-12-12T23:38:43+08:00",
+  "deployment_manifest_sha256": "9183415521717967860e14a2097db329c7c7a65cb645795e580dbbdd6e107989",
+  "case_root": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair",
+  "manifest": {
+    "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/manifest.json",
+    "bytes": 2311,
+    "sha256": "6997b5045e7dbd3b55f808d338e57d0b4827dba576ddbf062b8aa40e88c8ab1b"
+  },
+  "manifest_summary": {
+    "top": "gcd",
+    "core_site": "unit",
+    "die_area_microns": [
+      0,
+      0,
+      1500,
+      1500
+    ],
+    "core_area_microns": [
+      10,
+      10,
+      1490,
+      1490
+    ]
+  },
+  "files": [
+    {
+      "role": "netlist",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/netlist/gcd_sram.v",
+      "bytes": 4280,
+      "sha256": "996e04d0d7c2923e5cb1e82dae32da6528c6173457dbfb575838f60d676cbca6",
+      "status": "present",
+      "manifest_rel": "netlist/gcd_sram.v"
+    },
+    {
+      "role": "tech_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_fd_sc_hs.tlef",
+      "bytes": 17554,
+      "sha256": "d7009fddb01fa25da59518d2f9faae3a370b22765ddcdec740e7f1f1d7565f2d",
+      "status": "present",
+      "manifest_rel": "pdk/lef/sky130_fd_sc_hs.tlef"
+    },
+    {
+      "role": "cell_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_fd_sc_hs_merged.lef",
+      "bytes": 2036182,
+      "sha256": "bcf8e2f0c90417b4002d2b96b348e63c806d69f6d44b9a465e0c830215b67a5a",
+      "status": "present",
+      "manifest_rel": "pdk/lef/sky130_fd_sc_hs_merged.lef"
+    },
+    {
+      "role": "cell_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lef/sky130_sram_1rw1r_44x64_8.lef",
+      "bytes": 9706511,
+      "sha256": "d7b002a00fb84d9b141740265e58daa9f2b235763585b104746fc9230c4de706",
+      "status": "present",
+      "manifest_rel": "pdk/lef/sky130_sram_1rw1r_44x64_8.lef"
+    },
+    {
+      "role": "lib",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lib/sky130_fd_sc_hs__tt_025C_1v80.lib",
+      "bytes": 72103673,
+      "sha256": "b4ab7002a1a2d4c3bffc8be3af0456c713b2d9ac53e6c7a73f07e55f5c0ffabb",
+      "status": "present",
+      "manifest_rel": "pdk/lib/sky130_fd_sc_hs__tt_025C_1v80.lib"
+    },
+    {
+      "role": "lib",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/pdk/lib/sky130_sram_1rw1r_44x64_8_TT_1p8V_25C.lib",
+      "bytes": 15778,
+      "sha256": "e92808d1dd8d3cc4d827e36e64fc07c7c080a93e7d62853c4f28e6a5ad3cd26f",
+      "status": "present",
+      "manifest_rel": "pdk/lib/sky130_sram_1rw1r_44x64_8_TT_1p8V_25C.lib"
+    },
+    {
+      "role": "sdc",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/sdc/gcd.sdc",
+      "bytes": 210,
+      "sha256": "865f3bf0d31df8a0f7eb80a5a91f759fd7c25fe016eb8038babb8163b9be38f3",
+      "status": "present",
+      "manifest_rel": "sdc/gcd.sdc"
+    }
+  ],
+  "provenance_files": [
+    {
+      "role": "design_json",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/design.json",
+      "bytes": 228,
+      "sha256": "07cfaf0564a3d87ba8712a8247512a0415038eb3925377ddd5be9b82f07e2f29",
+      "status": "present"
+    },
+    {
+      "role": "provenance_sources",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/provenance/sources.json",
+      "bytes": 28696,
+      "sha256": "8e5b6030350d930938d743ad12e2f8938138e3bb4e2a92360b89f8cb7a16e34e",
+      "status": "present"
+    },
+    {
+      "role": "hmetis_binary",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/sky130_sram_pair/tools/hmetis2.0pre1",
+      "bytes": 771600,
+      "sha256": "200ed2efb9243e2f532265b2850e0fcddfa1ec93e180ea1cc339f1a743fd5db9",
+      "status": "present"
+    }
+  ],
+  "catalog_comparison": [
+    {
+      "role": "catalog_filename_set",
+      "catalog_sha256": null,
+      "server_sha256": null,
+      "match": true,
+      "catalog_files_count": 9,
+      "missing_basenames_on_server": [],
+      "explanation": "case-packages.json lists filenames without SHA-256 for this registered case; all declared filenames are present on server"
+    }
+  ],
+  "missing": [],
+  "notes": [
+    "Integration harness (top=gcd, 64 HS buffers + 2 SRAM macros); goal=placement_def only."
+  ]
+}

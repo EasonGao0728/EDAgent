@@ -1,0 +1,2683 @@
+{
+  "schema_version": "pd05-sweep-results-v1",
+  "is_live_server_result": true,
+  "simulation_marker": null,
+  "updated_at": "2026-12-23T22:29:34+08:00",
+  "total_planned_runs": 36,
+  "completed_runs": 36,
+  "newly_executed": 35,
+  "blocked_reasons": [],
+  "receipts": [
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-001",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "baseline",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.012,
+        "macro_halo_um": 0.0,
+        "min_channel_um": 0.0,
+        "target_density": 0.6
+      },
+      "applied_pl_config": {
+        "target_density": 0.6,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        96.14,
+        100.8
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        98.23,
+        106.4
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 3.9425,
+        "actual_min_halo_um": 0.0,
+        "halo_intrusion_count": 0
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 27032.5795,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.075,
+        "macro_placement": 0.115,
+        "placement": 6.794
+      },
+      "wall_seconds": 6.984,
+      "def_sha256": "07073abc31de93ead6d03ace8aec66f8e87e475970cee81d5aea625450b2223b",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-001/run.log",
+      "log_sha256": "ceeb16bb03a857b13459885639c070526932a068fd941ff27cb6dcac58f914de",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 5,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:20:14+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.177481,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-002",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "applied_pl_config": {
+        "target_density": 0.6,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        113.05,
+        120.4
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 7.6475,
+        "actual_min_halo_um": 0.0235,
+        "halo_intrusion_count": 490
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 26729.451,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.091,
+        "macro_placement": 0.111,
+        "placement": 7.128
+      },
+      "wall_seconds": 7.33,
+      "def_sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-002/run.log",
+      "log_sha256": "f35ad6b7356372f12c4c96a34606dd00c49029eda070310e06b1e635cdfa09d7",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 7,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:20:39+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-003",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "applied_pl_config": {
+        "target_density": 0.6,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        125.02,
+        128.8
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        127.11,
+        134.4
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 11.1625,
+        "actual_min_halo_um": 0.0235,
+        "halo_intrusion_count": 537
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 26493.0695,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.072,
+        "macro_placement": 0.137,
+        "placement": 6.83
+      },
+      "wall_seconds": 7.039,
+      "def_sha256": "329e5136e16680931d82bb3e4766f6fbae92d3877d2c700418a72143e2f86ef9",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-003/run.log",
+      "log_sha256": "291e6b7036489820f41e7ac914673a511c9795a7bcde1a6284e1849a46dcb22d",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 9,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:20:50+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.104925,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-004",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 1.45,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "applied_pl_config": {
+        "target_density": 0.6,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        139.27,
+        142.8
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        141.36,
+        148.4
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 14.725,
+        "actual_min_halo_um": 0.0475,
+        "halo_intrusion_count": 529
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 26328.408,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.074,
+        "macro_placement": 0.126,
+        "placement": 8.414
+      },
+      "wall_seconds": 8.614,
+      "def_sha256": "5ea84c7a8d24909ee8c0e6485b1c5ef20c4e77852f1b7ae19cfbfade769822f4",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-004/run.log",
+      "log_sha256": "2f6aef516968343437fc72bfc473593aae1d781e08e210cc8651163a6a569d9a",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 10,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:21:02+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.084431,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-005",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "aspect_ratio",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 0.75,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "applied_pl_config": {
+        "target_density": 0.6,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        127.68,
+        99.4
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        129.77,
+        105.0
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 11.8275,
+        "actual_min_halo_um": 0.0235,
+        "halo_intrusion_count": 519
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 27153.7675,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.07,
+        "macro_placement": 0.108,
+        "placement": 7.544
+      },
+      "wall_seconds": 7.722,
+      "def_sha256": "0ae4774cb2fb0a211ef11a34b93b8d48767d6a15aaff4060f77e5cd872639d41",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-005/run.log",
+      "log_sha256": "9d11c1b255b0242b9a229cce02c7cf5969a8a37b50d0f039dea9f37380511309",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 12,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:21:13+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.134893,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-006",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "aspect_ratio",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.25,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "applied_pl_config": {
+        "target_density": 0.6,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        99.37,
+        127.4
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        101.46,
+        133.0
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 4.75,
+        "actual_min_halo_um": 0.095,
+        "halo_intrusion_count": 441
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 28162.2065,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.073,
+        "macro_placement": 0.11,
+        "placement": 7.251
+      },
+      "wall_seconds": 7.434,
+      "def_sha256": "9d9f5de0abf17d0fc15513e41f7c07a7544d6e328549bf34d4fa09433792624c",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-006/run.log",
+      "log_sha256": "f75ed7eb00b693a14c4cd3edf75436f0e7a9ef5b5b98a33be2736568afe5fd66",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 13,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:21:24+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.134115,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-007",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "aspect_ratio",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.5,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "applied_pl_config": {
+        "target_density": 0.6,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        91.01,
+        138.6
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        93.1,
+        144.2
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 2.66,
+        "actual_min_halo_um": 0.0,
+        "halo_intrusion_count": 383
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 29274.011,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.073,
+        "macro_placement": 0.103,
+        "placement": 6.678
+      },
+      "wall_seconds": 6.854,
+      "def_sha256": "95383abb326a847a71bad397b93066bd7bd8649a28ef7a02381b058a078b18ce",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-007/run.log",
+      "log_sha256": "ea56201413afb2dff2106cd018b3c6f65211fb3a13e2a451cb894bc8d60416b7",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 15,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:21:34+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.134368,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-008",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "macro_halo",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 2.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "applied_pl_config": {
+        "target_density": 0.6,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        113.05,
+        120.4
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 7.6475,
+        "actual_min_halo_um": 0.0235,
+        "halo_intrusion_count": 300
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 26729.451,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.075,
+        "macro_placement": 0.132,
+        "placement": 6.435
+      },
+      "wall_seconds": 6.642,
+      "def_sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-008/run.log",
+      "log_sha256": "01e47c6ef92216e81865c8287aeb47f03e363984359c7374c4059bcc322cad59",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 16,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:21:45+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-009",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "macro_halo",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.6
+      },
+      "applied_pl_config": {
+        "target_density": 0.6,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        113.05,
+        120.4
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 7.6475,
+        "actual_min_halo_um": 0.0235,
+        "halo_intrusion_count": 490
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 26729.451,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.078,
+        "macro_placement": 0.12,
+        "placement": 7.028
+      },
+      "wall_seconds": 7.226,
+      "def_sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-009/run.log",
+      "log_sha256": "86f501443986cd052b4c1456a4a2d7c937342077800dc09a943f7bac5a5cd44c",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 18,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:21:57+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-010",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "macro_halo",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 6.0,
+        "min_channel_um": 12.0,
+        "target_density": 0.6
+      },
+      "applied_pl_config": {
+        "target_density": 0.6,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        113.05,
+        120.4
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 7.6475,
+        "actual_min_halo_um": 0.0235,
+        "halo_intrusion_count": 617
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 26729.451,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.077,
+        "macro_placement": 0.106,
+        "placement": 6.945
+      },
+      "wall_seconds": 7.128,
+      "def_sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-010/run.log",
+      "log_sha256": "e5252e1280a39db5c18cfa03707a784de90d645adfaf786c201611a2e6fd57b2",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 19,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:22:09+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-011",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "channel_width",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 2.0,
+        "min_channel_um": 4.0,
+        "target_density": 0.6
+      },
+      "applied_pl_config": {
+        "target_density": 0.6,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        113.05,
+        120.4
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 7.6475,
+        "actual_min_halo_um": 0.0235,
+        "halo_intrusion_count": 300
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 26729.451,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.074,
+        "macro_placement": 0.119,
+        "placement": 7.343
+      },
+      "wall_seconds": 7.536,
+      "def_sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-011/run.log",
+      "log_sha256": "27ef50126de015ba2f5e652bf19f9836bc1d48ec196600a3735276ab2b3e5b02",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 21,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:22:20+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-012",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "channel_width",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 10.0,
+        "target_density": 0.6
+      },
+      "applied_pl_config": {
+        "target_density": 0.6,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        113.05,
+        120.4
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 7.6475,
+        "actual_min_halo_um": 0.0235,
+        "halo_intrusion_count": 490
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 26729.451,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.07,
+        "macro_placement": 0.111,
+        "placement": 6.929
+      },
+      "wall_seconds": 7.11,
+      "def_sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-012/run.log",
+      "log_sha256": "c9a504b07b37cb83baf95666fd2c9dccb7f1fb5cbbd64d97342925417c69e96a",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 23,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:22:31+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-013",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "channel_width",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 14.0,
+        "target_density": 0.6
+      },
+      "applied_pl_config": {
+        "target_density": 0.6,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        113.05,
+        120.4
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 7.6475,
+        "actual_min_halo_um": 0.0235,
+        "halo_intrusion_count": 490
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 26729.451,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.066,
+        "macro_placement": 0.102,
+        "placement": 6.808
+      },
+      "wall_seconds": 6.976,
+      "def_sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-013/run.log",
+      "log_sha256": "c31ff28c8bf7904bbdd6eeb1d7d2e9608424ff6c5fd36c497e9bdec84e33f1f2",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 24,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:22:41+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-014",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "target_density",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.45
+      },
+      "applied_pl_config": {
+        "target_density": 0.45,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        113.05,
+        120.4
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 7.6475,
+        "actual_min_halo_um": 0.0235,
+        "halo_intrusion_count": 490
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 26729.451,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.073,
+        "macro_placement": 0.11,
+        "placement": 6.616
+      },
+      "wall_seconds": 6.799,
+      "def_sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-014/run.log",
+      "log_sha256": "4284758bb1ca280cd55a7bcb9ac59dd728f49e84404c03e01f262490bb03b317",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 26,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:22:52+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-015",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "target_density",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.75
+      },
+      "applied_pl_config": {
+        "target_density": 0.75,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        110.96,
+        114.8
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        113.05,
+        120.4
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 7.6475,
+        "actual_min_halo_um": 0.0235,
+        "halo_intrusion_count": 490
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 26729.451,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.067,
+        "macro_placement": 0.102,
+        "placement": 6.59
+      },
+      "wall_seconds": 6.759,
+      "def_sha256": "f234dc81ad3b1ce3c911a7ab6f50ff02b9e49e25ca1b8bfb1474a08191aa076a",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-015/run.log",
+      "log_sha256": "b8d48facfdceca55acf0050a98c3c28742dd13e6b13debf9e812e77fb9759735",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 27,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:23:02+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133664,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-016",
+      "case_id": "tinyram",
+      "pdk": "nangate45",
+      "sweep_factor": "joint_recommended",
+      "params": {
+        "core_scale": 1.25,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 10.0,
+        "target_density": 0.55
+      },
+      "applied_pl_config": {
+        "target_density": 0.55,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        120.46,
+        123.2
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        122.55,
+        128.8
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 10.0225,
+        "actual_min_halo_um": 0.0,
+        "halo_intrusion_count": 516
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 26545.134,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.067,
+        "macro_placement": 0.1,
+        "placement": 6.799
+      },
+      "wall_seconds": 6.966,
+      "def_sha256": "31e3831279cca76e49ee49240f38974a62f8a4c01fc798a92849a0bb7c5249b1",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-016/run.log",
+      "log_sha256": "21c683059662a797c7203ee04acf4cd290c9ef0ca7794d760b91a15ea23f2e8f",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 29,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:23:12+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.114156,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-017",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "baseline",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 0.0,
+        "min_channel_um": 0.0,
+        "target_density": 0.12
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1490,
+        1490
+      ],
+      "pd04_precheck_status": "ABORT_SPEC_CONFLICT",
+      "pd04_precheck_macro_area_ratio": 0.096518,
+      "pd04_precheck_violated_rules": [
+        "MS-ASPECT_RATIO_TARGET",
+        "MS-CORE_BOUNDARY"
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L1_real_macro_legal",
+      "status": "ABORT_SPEC_CONFLICT",
+      "returncode": 2,
+      "mp_failed": true,
+      "ipl_legality_violations": 0,
+      "hpwl_um": null,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.1
+      },
+      "wall_seconds": 0.1,
+      "def_sha256": null,
+      "log_sha256": "6006eab4e7a7c49f6a61cdb6ed8197a0eaef5acafc4ee709ef03307fb936041c",
+      "cleaned_large_artifacts": [],
+      "executed_at": "2026-12-23T22:23:17+08:00"
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-018",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 0.85,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 10.0,
+        "min_channel_um": 20.0,
+        "target_density": 0.15
+      },
+      "applied_pl_config": {
+        "target_density": 0.15,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 2
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1268.1,
+        1266.64
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        1278.1,
+        1276.64
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 76.437,
+        "actual_min_halo_um": 3.254,
+        "halo_intrusion_count": 10
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 2687.096,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.219,
+        "macro_placement": 0.29,
+        "placement": 8.196
+      },
+      "wall_seconds": 8.705,
+      "def_sha256": "9e75b3eff1281a0b1f93710807a47ed7b9a15d24630490c045ec62e28879a748",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-018/run.log",
+      "log_sha256": "59df12ed254095f03a4f2151335db04c25c4c8042d87d0f7b24bd23b64a26ed6",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 30,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:23:25+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.133723,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-019",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 0.75,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 10.0,
+        "min_channel_um": 20.0,
+        "target_density": 0.2
+      },
+      "applied_pl_config": {
+        "target_density": 0.2,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 2
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1119.98,
+        1119.76
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        1129.98,
+        1129.76
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 39.807,
+        "actual_min_halo_um": 1.589,
+        "halo_intrusion_count": 16
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 2362.328,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.236,
+        "macro_placement": 0.28,
+        "placement": 7.512
+      },
+      "wall_seconds": 8.028,
+      "def_sha256": "d3c62cc2acc44b4a4e2f8fdba578f5c3219a262c758c82df7c89e9f3c0e2c282",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-019/run.log",
+      "log_sha256": "d3ac84dda00d00034c7a14f0ffdff5960f773279c8a35b2725ddde7199f96b41",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 31,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:23:38+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.171628,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-020",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "aspect_ratio",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 0.75,
+        "macro_halo_um": 10.0,
+        "min_channel_um": 20.0,
+        "target_density": 0.12
+      },
+      "applied_pl_config": {
+        "target_density": 0.12,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 2
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1718.9,
+        1291.12
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        1728.9,
+        1301.12
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 82.265,
+        "actual_min_halo_um": 1.172,
+        "halo_intrusion_count": 10
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 3162.144,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.23,
+        "macro_placement": 0.319,
+        "placement": 9.62
+      },
+      "wall_seconds": 10.169,
+      "def_sha256": "2fa78a173609441c77706c47ac79a0f4904eb8cba690a190f78aa61faa3a4694",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-020/run.log",
+      "log_sha256": "f1977b9e475859c3a3c56a0f42d06afeada234b2cc4d54021f4939f7f3b5daeb",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 31,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:23:52+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.096566,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-021",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "aspect_ratio",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.25,
+        "macro_halo_um": 10.0,
+        "min_channel_um": 20.0,
+        "target_density": 0.12
+      },
+      "applied_pl_config": {
+        "target_density": 0.12,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 2
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1333.88,
+        1663.76
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        1343.88,
+        1673.76
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 175.505,
+        "actual_min_halo_um": 21.152,
+        "halo_intrusion_count": 0
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 3171.934,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.218,
+        "macro_placement": 0.311,
+        "placement": 9.449
+      },
+      "wall_seconds": 9.978,
+      "def_sha256": "6e0dd3ca6dcb5dcec97cf3d5d39c193a6db15670b3613e0555dfad3b3e0b32c0",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-021/run.log",
+      "log_sha256": "2cdff7442aacea95d3d0e161ae6ee02de765d2d62db322ebc7bfb89f73230b2e",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 31,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:24:04+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.096563,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-022",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "macro_halo",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 10.0,
+        "min_channel_um": 20.0,
+        "target_density": 0.12
+      },
+      "applied_pl_config": {
+        "target_density": 0.12,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 2
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1489.82,
+        1489.68
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        1499.82,
+        1499.68
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 132.215,
+        "actual_min_halo_um": 2.837,
+        "halo_intrusion_count": 4
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 3130.438,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.216,
+        "macro_placement": 0.307,
+        "placement": 9.462
+      },
+      "wall_seconds": 9.985,
+      "def_sha256": "2c275830c8b33977c2467df442a91c5cb5813bc7b0d33f5120cbe1a65250d7f1",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-022/run.log",
+      "log_sha256": "e81dce67022ceea79d8ee5dee9b92e9f7c4e2d1e38dd840949c26e84157112c2",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 32,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:24:17+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.096551,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-023",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "macro_halo",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 25.0,
+        "min_channel_um": 50.0,
+        "target_density": 0.12
+      },
+      "applied_pl_config": {
+        "target_density": 0.12,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 2
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1489.82,
+        1489.68
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        1499.82,
+        1499.68
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 132.215,
+        "actual_min_halo_um": 2.837,
+        "halo_intrusion_count": 6
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 3130.438,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.216,
+        "macro_placement": 0.309,
+        "placement": 9.64
+      },
+      "wall_seconds": 10.165,
+      "def_sha256": "2c275830c8b33977c2467df442a91c5cb5813bc7b0d33f5120cbe1a65250d7f1",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-023/run.log",
+      "log_sha256": "a9a77d47f02d6d331243cbb2c279f8940b5f44ea5c7a14aa1f6abdc390e6c57f",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 32,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:24:31+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.096551,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-024",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "channel_width",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 10.0,
+        "min_channel_um": 40.0,
+        "target_density": 0.12
+      },
+      "applied_pl_config": {
+        "target_density": 0.12,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 2
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1489.82,
+        1489.68
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        1499.82,
+        1499.68
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 132.215,
+        "actual_min_halo_um": 2.837,
+        "halo_intrusion_count": 4
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 3130.438,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.217,
+        "macro_placement": 0.312,
+        "placement": 9.639
+      },
+      "wall_seconds": 10.168,
+      "def_sha256": "2c275830c8b33977c2467df442a91c5cb5813bc7b0d33f5120cbe1a65250d7f1",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-024/run.log",
+      "log_sha256": "f581fd9cb1bedbc0095dd746762f52f628c7fe3c461e725bc3bdaa1d3b913d86",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 32,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:24:43+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.096551,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-025",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "target_density",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 10.0,
+        "min_channel_um": 20.0,
+        "target_density": 0.25
+      },
+      "applied_pl_config": {
+        "target_density": 0.25,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 2
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1489.82,
+        1489.68
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        1499.82,
+        1499.68
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 132.215,
+        "actual_min_halo_um": 2.837,
+        "halo_intrusion_count": 4
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 3130.438,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.218,
+        "macro_placement": 0.308,
+        "placement": 9.242
+      },
+      "wall_seconds": 9.768,
+      "def_sha256": "2c275830c8b33977c2467df442a91c5cb5813bc7b0d33f5120cbe1a65250d7f1",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-025/run.log",
+      "log_sha256": "f5e54b391c0735d3264dc5299d4bef1f9475f3423fbdac91ce07dbe0e938b4c4",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 33,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:24:55+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.096551,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-026",
+      "case_id": "sky130_sram_pair",
+      "pdk": "sky130",
+      "sweep_factor": "joint_recommended",
+      "params": {
+        "core_scale": 0.9,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 15.0,
+        "min_channel_um": 30.0,
+        "target_density": 0.15
+      },
+      "applied_pl_config": {
+        "target_density": 0.15,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 2
+      },
+      "derived_core_rect_um": [
+        10,
+        10,
+        1342.16,
+        1342.8
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        1352.16,
+        1352.8
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 95.585,
+        "actual_min_halo_um": 1.172,
+        "halo_intrusion_count": 8
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 2860.91,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.223,
+        "macro_placement": 0.301,
+        "placement": 7.083
+      },
+      "wall_seconds": 7.607,
+      "def_sha256": "b9e4c561f9e0a32065408fc024f0bfc8b145a5ff407a2ade202924a7b38ee3ed",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-026/run.log",
+      "log_sha256": "65e00e2ee7e0fcee9a38af5027d935c8ec6fa12b8b8c71c8cb08d707cb1f8983",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 33,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:25:05+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.119072,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-027",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "baseline",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.003,
+        "macro_halo_um": 0.0,
+        "min_channel_um": 0.0,
+        "target_density": 0.6
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        335.54,
+        340.2
+      ],
+      "pd04_precheck_status": "ABORT_SPEC_CONFLICT",
+      "pd04_precheck_macro_area_ratio": 0.474169,
+      "pd04_precheck_violated_rules": [
+        "MS-CORE_BOUNDARY",
+        "MS-MACRO_AREA_RATIO_CAP"
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L1_real_macro_legal",
+      "status": "ABORT_SPEC_CONFLICT",
+      "returncode": 2,
+      "mp_failed": true,
+      "ipl_legality_violations": 0,
+      "hpwl_um": null,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 0.1
+      },
+      "wall_seconds": 0.1,
+      "def_sha256": null,
+      "log_sha256": "af564545be11dfc858cc0530b1df78805abfefbd5b5d706ce86cfbb12375398e",
+      "cleaned_large_artifacts": [],
+      "executed_at": "2026-12-23T22:25:12+08:00"
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-028",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 1.15,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.55
+      },
+      "applied_pl_config": {
+        "target_density": 0.55,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        386.27,
+        389.2
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        388.36,
+        394.8
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 38.95,
+        "actual_min_halo_um": 0.0475,
+        "halo_intrusion_count": 788
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 115826.1215,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 2.91,
+        "macro_placement": 0.297,
+        "placement": 11.452
+      },
+      "wall_seconds": 14.659,
+      "def_sha256": "2a1c9f31a44bfdeb813ac78d2f65378f5bded54109e3b35541ac28ffe7303816",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-028/run.log",
+      "log_sha256": "1c208f28b4f9d23d7d5bcdc9eddfc3a9087150d267f28c67a42d01a7a0469e51",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 33,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:25:32+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.358985,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-029",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.5
+      },
+      "applied_pl_config": {
+        "target_density": 0.5,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        436.24,
+        439.6
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        438.33,
+        445.2
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 51.4425,
+        "actual_min_halo_um": 0.071,
+        "halo_intrusion_count": 669
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 126960.937,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 2.93,
+        "macro_placement": 0.329,
+        "placement": 14.763
+      },
+      "wall_seconds": 18.022,
+      "def_sha256": "f9f1dff56b5a150c0d201d8fcf3efd8e6190ea8decc59f8c8ed65924386734f1",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-029/run.log",
+      "log_sha256": "9b6944c2d451087a8ff3351d0fba2e78f5dac7200a468b49d4a28ac6ab8b53ec",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 37,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:26:05+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.280776,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-030",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "core_scale",
+      "params": {
+        "core_scale": 1.45,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.45
+      },
+      "applied_pl_config": {
+        "target_density": 0.45,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        486.4,
+        490.0
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        488.49,
+        495.6
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 9.7375,
+        "actual_min_halo_um": 0.071,
+        "halo_intrusion_count": 443
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 120296.5965,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 2.898,
+        "macro_placement": 0.322,
+        "placement": 15.277
+      },
+      "wall_seconds": 18.497,
+      "def_sha256": "9975dcdb958a20bf57c203ee5fc595d0ed46b9205c4dd6154207a60ac7165400",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-030/run.log",
+      "log_sha256": "dd7c03a6f79f30a6fab5b03ae9a802002ac557bc639b63d429806189935c9003",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 217,
+        "pd01_mb": 41,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:26:33+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.225508,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-031",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "aspect_ratio",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 0.8,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.5
+      },
+      "applied_pl_config": {
+        "target_density": 0.5,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        487.54,
+        393.4
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        489.63,
+        399.0
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L1_real_macro_legal",
+      "status": "FAIL",
+      "failed_stage": "placement",
+      "returncode": 1,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 10.0225,
+        "actual_min_halo_um": null,
+        "halo_intrusion_count": null
+      },
+      "ipl_legality_violations": null,
+      "hpwl_um": null,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 2.899,
+        "macro_placement": 0.289,
+        "placement": 6.211
+      },
+      "wall_seconds": 9.399,
+      "def_sha256": "01383b67f3d21eee095b1d17bbad319610f2164e83d6183096b8e94ac1aba4d7",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-031/run.log",
+      "log_sha256": "fa89ee14c35689d268379cfa609b7387549c7351e57e041ed90aa931eab0b1ec",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 216,
+        "pd01_mb": 44,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:26:54+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.28102,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-032",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "aspect_ratio",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.25,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.5
+      },
+      "applied_pl_config": {
+        "target_density": 0.5,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        390.45,
+        491.4
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        392.54,
+        497.0
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 39.995,
+        "actual_min_halo_um": 0.0,
+        "halo_intrusion_count": 506
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 113992.638,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 3.02,
+        "macro_placement": 0.343,
+        "placement": 14.896
+      },
+      "wall_seconds": 18.259,
+      "def_sha256": "d5c63607799d38ddc0e9a116f691763e110e02a4e6c4b0c228ca95edc21292d4",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-032/run.log",
+      "log_sha256": "f5039bdc150c83447acbdd523f651950a4c4f2db1fc7c0eb4a6fc6b61375be45",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 216,
+        "pd01_mb": 48,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:27:23+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.280413,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-033",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "macro_halo",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 2.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.5
+      },
+      "applied_pl_config": {
+        "target_density": 0.5,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        436.24,
+        439.6
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        438.33,
+        445.2
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 51.4425,
+        "actual_min_halo_um": 0.071,
+        "halo_intrusion_count": 393
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 126903.844,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 2.977,
+        "macro_placement": 0.317,
+        "placement": 14.942
+      },
+      "wall_seconds": 18.236,
+      "def_sha256": "beb577420b1c505be9570af4c6eda224126522f74237cb2e5ff36bf5fd54085a",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-033/run.log",
+      "log_sha256": "ad4600defbf88919c4d3433d570ec75a9259ae4ed69a1bfa700b270238727999",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 216,
+        "pd01_mb": 52,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:27:53+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.280776,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-034",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "macro_halo",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 6.0,
+        "min_channel_um": 12.0,
+        "target_density": 0.5
+      },
+      "applied_pl_config": {
+        "target_density": 0.5,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        436.24,
+        439.6
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        438.33,
+        445.2
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 51.4425,
+        "actual_min_halo_um": 0.071,
+        "halo_intrusion_count": 1067
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 126960.937,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 2.966,
+        "macro_placement": 0.335,
+        "placement": 14.971
+      },
+      "wall_seconds": 18.272,
+      "def_sha256": "f9f1dff56b5a150c0d201d8fcf3efd8e6190ea8decc59f8c8ed65924386734f1",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-034/run.log",
+      "log_sha256": "e2f1a67b39875d55a2217351b4344bed5cb06d9c3312c6760b2a3efada13717c",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 216,
+        "pd01_mb": 55,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:28:27+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.280776,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-035",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "target_density",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 8.0,
+        "target_density": 0.4
+      },
+      "applied_pl_config": {
+        "target_density": 0.4,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        436.24,
+        439.6
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        438.33,
+        445.2
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 51.4425,
+        "actual_min_halo_um": 0.071,
+        "halo_intrusion_count": 669
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 126960.937,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 2.956,
+        "macro_placement": 0.321,
+        "placement": 14.996
+      },
+      "wall_seconds": 18.273,
+      "def_sha256": "f9f1dff56b5a150c0d201d8fcf3efd8e6190ea8decc59f8c8ed65924386734f1",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-035/run.log",
+      "log_sha256": "66668313dd1a444c3adba3ef7a23e24165fe0ac6abd76a619d021d4060bb0251",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 216,
+        "pd01_mb": 59,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:28:56+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.280776,
+      "pd04_precheck_violated_rules": []
+    },
+    {
+      "schema_version": "pd05-sweep-run-receipt-v1",
+      "run_id": "SWP-036",
+      "case_id": "swerv_nangate45",
+      "pdk": "nangate45",
+      "sweep_factor": "joint_recommended",
+      "params": {
+        "core_scale": 1.35,
+        "aspect_ratio": 1.0,
+        "macro_halo_um": 4.0,
+        "min_channel_um": 10.0,
+        "target_density": 0.45
+      },
+      "applied_pl_config": {
+        "target_density": 0.45,
+        "bin_cnt_x": 64,
+        "bin_cnt_y": 64,
+        "num_threads": 4
+      },
+      "derived_core_rect_um": [
+        2.09,
+        5.6,
+        452.96,
+        456.4
+      ],
+      "derived_die_rect_um": [
+        0.0,
+        0.0,
+        455.05,
+        462.0
+      ],
+      "is_live_server_result": true,
+      "evaluation_stage": "L2_std_placement_proxy",
+      "status": "PASS",
+      "failed_stage": null,
+      "returncode": 0,
+      "mp_failed": false,
+      "macro_geometry_audit": {
+        "passed": true,
+        "errors": [],
+        "actual_min_channel_um": 1.3775,
+        "actual_min_halo_um": 0.071,
+        "halo_intrusion_count": 588
+      },
+      "ipl_legality_violations": 0,
+      "hpwl_um": 122194.7985,
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "stage_seconds": {
+        "floorplan": 2.97,
+        "macro_placement": 0.309,
+        "placement": 15.888
+      },
+      "wall_seconds": 19.167,
+      "def_sha256": "9e6161bbb8dc19bdd55c685765a6ba92811cd1d8a3aa93b0857156b4ee127f2a",
+      "log_path": "/home/lxq_intern/pd01/sweep/SWP-036/run.log",
+      "log_sha256": "75e4f59132fd844c87dce8c16653f8114cd755bb435f698ce37cd28b122a17b9",
+      "cleaned_large_artifacts": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "preflight_gates": {
+        "allowed": true,
+        "disk_avail_gb": 215,
+        "pd01_mb": 63,
+        "active_ieda_procs": 0,
+        "blocked_reasons": []
+      },
+      "executed_at": "2026-12-23T22:29:30+08:00",
+      "pd04_precheck_status": "PASS",
+      "pd04_precheck_macro_area_ratio": 0.260288,
+      "pd04_precheck_violated_rules": []
+    }
+  ]
+}

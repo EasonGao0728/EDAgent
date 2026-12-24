@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srtp-eda.local/schemas/pd04-modelspec-check-result-v1.schema.json",
+  "title": "PD04 ModelSpec Check Result Schema v1",
+  "description": "Structured fail-closed evaluation and conflict diagnostic report emitted by the standalone ModelSpec geometry checker.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "model_spec_id",
+    "case_id",
+    "evaluation_stage",
+    "status",
+    "passed_hard_constraints",
+    "passed_soft_preferences",
+    "conflict_detected",
+    "conflict_policy",
+    "conflict_policy_enforced",
+    "spec_conflicts",
+    "hard_violations",
+    "soft_violations",
+    "violated_rule_ids",
+    "rule_results",
+    "objectives",
+    "ieda_equivalent_flags",
+    "unsupported_reasons",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "pd04-check-result-v1" },
+    "model_spec_id": { "type": "string" },
+    "case_id": { "type": "string" },
+    "evaluation_stage": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "PASS_WITH_SOFT_WARNINGS",
+        "FAIL_HARD_CONSTRAINT",
+        "ABORT_SPEC_CONFLICT",
+        "REJECTED_UNSUPPORTED_METRIC",
+        "REJECTED_INVALID_SPEC"
+      ]
+    },
+    "passed_hard_constraints": { "type": "boolean" },
+    "passed_soft_preferences": { "type": "boolean" },
+    "conflict_detected": { "type": "boolean" },
+    "conflict_policy": { "type": "string", "const": "report_and_abort_never_relax_hard_constraints" },
+    "conflict_policy_enforced": { "type": "boolean", "const": true },
+    "spec_conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["conflict_id", "conflicting_rule_ids", "reason_code", "message", "details", "relaxed"],
+        "properties": {
+          "conflict_id": { "type": "string" },
+          "conflicting_rule_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^MS-[A-Z0-9_]+$" }
+          },
+          "reason_code": { "type": "string" },
+          "message": { "type": "string" },
+          "details": { "type": "object" },
+          "relaxed": { "type": "boolean", "const": false }
+        }
+      }
+    },
+    "hard_violations": { "type": "array", "items": { "$ref": "#/$defs/violation_item" } },
+    "soft_violations": { "type": "array", "items": { "$ref": "#/$defs/violation_item" } },
+    "violated_rule_ids": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^MS-[A-Z0-9_]+$" }
+    },
+    "rule_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule_id", "kind", "category", "passed", "checked", "violation_count", "metrics"],
+        "properties": {
+          "rule_id": { "type": "string", "pattern": "^MS-[A-Z0-9_]+$" },
+          "kind": { "type": "string" },
+          "category": { "type": "string", "enum": ["hard_constraint", "soft_preference"] },
+          "passed": { "type": "boolean" },
+          "checked": { "type": "boolean" },
+          "violation_count": { "type": "integer", "minimum": 0 },
+          "metrics": { "type": "object" }
+        }
+      }
+    },
+    "objectives": { "type": ["object", "null"] },
+    "ieda_equivalent_flags": { "type": "object" },
+    "unsupported_reasons": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string" }
+  },
+  "$defs": {
+    "violation_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule_id", "kind", "severity", "entities", "expected", "actual", "gap", "unit", "message"],
+      "properties": {
+        "rule_id": { "type": "string", "pattern": "^MS-[A-Z0-9_]+$" },
+        "kind": { "type": "string" },
+        "severity": { "type": "string", "enum": ["hard_error", "soft_warning"] },
+        "entities": { "type": "array", "items": { "type": "string" } },
+        "expected": {},
+        "actual": {},
+        "gap": {},
+        "unit": { "type": ["string", "null"] },
+        "message": { "type": "string" }
+      }
+    }
+  }
+}

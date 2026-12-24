@@ -1,0 +1,62 @@
+{
+  "schema_version": "pd01-roundtrip-v1",
+  "case_id": "tinyram",
+  "collected_at": "2026-12-23T22:19:47+08:00",
+  "preflight_gates": {
+    "disk_avail_gb": 217,
+    "disk_avail_str": "217G",
+    "pd01_du": "24K\t/home/lxq_intern/pd01",
+    "pd01_kb": 24,
+    "active_ieda_proc_count": 0,
+    "l2_allowed": true,
+    "blocked_reasons": []
+  },
+  "l1_parse_consistency": {
+    "status": "PASS",
+    "def_a_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/attempts/a4563e04d1b1/result/macro_placement.def",
+    "def_a_bytes": 437627,
+    "def_a_sha256": "8418f636d0c2f466f47f1422eb0acc4c8f74ec6ad01b4f3a79259f92a4963236",
+    "parse_run1_sha256": "2d682fff4864eb048b4c2678ef1c473a6c705da5759a8b9b7f3d71f2d641cb62",
+    "parse_run2_sha256": "2d682fff4864eb048b4c2678ef1c473a6c705da5759a8b9b7f3d71f2d641cb62",
+    "identical": true,
+    "summary": {
+      "design": "tinyram",
+      "units_dbu_per_micron": 2000,
+      "die": [
+        0,
+        0,
+        196460,
+        212800
+      ],
+      "components": 3053,
+      "placed_or_fixed_components": 2,
+      "fixed_components": 2,
+      "nets": 3207,
+      "pins": 44,
+      "rows": 68,
+      "tracks": 20,
+      "blockages": 0,
+      "specialnets": 0
+    }
+  },
+  "l2_native_roundtrip": {
+    "status": "PASS",
+    "returncode": 0,
+    "b_def_bytes": 471364,
+    "b_def_sha256": "5447df5dda958e25c1e74bc7ed6ea3d859828f76e75af051e8af939fb413736d",
+    "b_def_cleaned_up": true,
+    "diff": {
+      "passed": true,
+      "real_difference_count": 0,
+      "equivalent_transform_count": 0,
+      "differences": []
+    }
+  },
+  "l3_existing_readback": {
+    "status": "PASS",
+    "evidence_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/remote-dd07d4706ec85d914e6a4d10/attempts/d1189ebcd3ed/routed_readback-evidence.json",
+    "evidence_sha256": "b43241c63e41549d28e2de11d20b872d8ef728dc1fb447da9d28448932eb1c82",
+    "readback_equal": true,
+    "scope": "Existing native routed_readback receipt (supplemental L3, does not replace fresh L2)"
+  }
+}

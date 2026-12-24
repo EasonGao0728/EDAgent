@@ -1,0 +1,111 @@
+{
+  "schema_version": "pd04-layout-state-v1",
+  "case_id": "tinyram_clean_floorplan_example",
+  "state_id": "tinyram_pd04_clean_v1",
+  "evaluation_stage": "L1_real_macro_legal",
+  "units": {
+    "distance_unit": "um",
+    "dbu_per_micron": 2000
+  },
+  "core_rect": [2.09, 5.6, 96.14, 100.8],
+  "die_rect": [0.0, 0.0, 98.23, 106.4],
+  "site": {
+    "name": "FreePDK45_38x28_10R_NP_162NW_34O",
+    "width": 0.19,
+    "height": 1.4
+  },
+  "rows": [
+    {"name": "ROW_0", "site": "FreePDK45_38x28_10R_NP_162NW_34O", "x": 2.09, "y": 5.6, "orient": "FS", "count": 495, "step": 0.19},
+    {"name": "ROW_1", "site": "FreePDK45_38x28_10R_NP_162NW_34O", "x": 2.09, "y": 7.0, "orient": "N", "count": 495, "step": 0.19},
+    {"name": "ROW_10", "site": "FreePDK45_38x28_10R_NP_162NW_34O", "x": 2.09, "y": 19.6, "orient": "FS", "count": 495, "step": 0.19}
+  ],
+  "macros": [
+    {
+      "id": "gen_2946_",
+      "master": "fakeram45_32x32",
+      "x": 2.09,
+      "y": 10.0,
+      "width": 19.57,
+      "height": 40.6,
+      "orientation": "N",
+      "status": "PLACED",
+      "fixed": false,
+      "allowed_orientations": ["N", "FN", "S", "FS"],
+      "pin_sides": ["E"],
+      "pins": {"D0": [19.57, 20.0], "Q0": [19.57, 30.0]}
+    },
+    {
+      "id": "gen_5929_",
+      "master": "fakeram45_32x32",
+      "x": 76.57,
+      "y": 10.0,
+      "width": 19.57,
+      "height": 40.6,
+      "orientation": "FN",
+      "status": "PLACED",
+      "fixed": false,
+      "allowed_orientations": ["N", "FN", "S", "FS"],
+      "pin_sides": ["E"],
+      "pins": {"D0": [19.57, 20.0], "Q0": [19.57, 30.0]}
+    }
+  ],
+  "stdcells": [
+    {
+      "id": "u_center_0",
+      "master": "NAND2_X1",
+      "x": 40.09,
+      "y": 19.6,
+      "width": 0.57,
+      "height": 1.4,
+      "orientation": "FS",
+      "status": "PLACED",
+      "site": "FreePDK45_38x28_10R_NP_162NW_34O",
+      "is_filler": false,
+      "pins": {"A1": [0.19, 0.7], "ZN": [0.38, 0.7]}
+    }
+  ],
+  "stdcell_total_area": 3742.62,
+  "blockages": [],
+  "ports": [
+    {"id": "clk", "x": 49.0, "y": 0.48}
+  ],
+  "nets": [
+    {
+      "id": "sram_bus_0",
+      "weight": 1.0,
+      "endpoints": [{"inst": "gen_2946_", "pin": "Q0"}, {"inst": "gen_5929_", "pin": "D0"}, {"inst": "u_center_0", "pin": "A1"}]
+    },
+    {
+      "id": "sram_bus_1",
+      "weight": 1.0,
+      "endpoints": [{"inst": "gen_2946_", "pin": "D0"}, {"inst": "gen_5929_", "pin": "Q0"}]
+    },
+    {
+      "id": "sram_bus_2",
+      "weight": 1.0,
+      "endpoints": [{"inst": "gen_2946_", "pin": "Q0"}, {"inst": "gen_5929_", "pin": "Q0"}]
+    },
+    {
+      "id": "sram_bus_3",
+      "weight": 1.0,
+      "endpoints": [{"inst": "gen_2946_", "pin": "D0"}, {"inst": "gen_5929_", "pin": "D0"}]
+    },
+    {
+      "id": "clk_net",
+      "weight": 1.0,
+      "endpoints": [{"inst": "PIN", "pin": "clk"}, {"inst": "u_center_0", "pin": "ZN"}]
+    }
+  ],
+  "baseline_snapshot": {
+    "instance_masters": {
+      "gen_2946_": "fakeram45_32x32",
+      "gen_5929_": "fakeram45_32x32",
+      "u_center_0": "NAND2_X1"
+    },
+    "fixed_positions": {},
+    "macro_positions": {
+      "gen_2946_": {"x": 2.09, "y": 10.0, "orientation": "N"},
+      "gen_5929_": {"x": 76.57, "y": 10.0, "orientation": "FN"}
+    }
+  }
+}

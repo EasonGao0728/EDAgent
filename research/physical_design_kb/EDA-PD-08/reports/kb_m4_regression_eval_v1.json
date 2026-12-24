@@ -1,0 +1,33 @@
+{
+  "schema_version": "pd08-kb-m4-regression-eval-v1",
+  "evaluated_at": "2026-12-13T02:15:00+08:00",
+  "expanded_kb_counts": {
+    "pd03_static_frozen": 48,
+    "pd06_reflexion_overlay": 2,
+    "pd08_m4_static_expansion": 36,
+    "total_verified_active_entries": 86,
+    "m4_target_entries": 120,
+    "remaining_server_run_gap": 34
+  },
+  "validation_summary": {
+    "all_36_entries_passed_pd02_pd03_validators": true,
+    "local_evidence_files_sha256_verified": 26,
+    "holdout_leak_count": 0,
+    "pd03_baseline_file_untouched": true
+  },
+  "pd03_76query_regression_on_86_entries": {
+    "total_queries": 76,
+    "recall_at_3": 1.0,
+    "hit_at_1": 1.0,
+    "no_match_accuracy": 1.0,
+    "version_interception_rate": 1.0,
+    "failures": []
+  },
+  "m4_36query_targeted_eval_on_86_entries": {
+    "total_queries": 36,
+    "recall_at_3": 1.0,
+    "hit_at_1": 1.0,
+    "failures": []
+  },
+  "all_gates_passed": true
+}

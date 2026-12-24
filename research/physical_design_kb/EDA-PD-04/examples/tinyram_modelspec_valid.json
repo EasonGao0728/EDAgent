@@ -1,0 +1,151 @@
+{
+  "schema_version": "pd02-modelspec-v1",
+  "model_spec_id": "MSPEC-TINYRAM-FULL-V1",
+  "request_id": "req_pd04_tinyram_full_01",
+  "base_state_id": "tinyram_pd04_clean_v1",
+  "evaluation_stage": "L1_real_macro_legal",
+  "units": {
+    "distance_unit": "um",
+    "dbu_per_micron": 2000,
+    "area_unit": "um^2"
+  },
+  "variables": {
+    "movable_macro_ids": ["gen_2946_", "gen_5929_"],
+    "fixed_macro_ids": [],
+    "allow_rotation": true,
+    "allowed_orientations": ["N", "FN", "S", "FS"],
+    "allow_core_resize": false,
+    "description": "Two fakeram45_32x32 SRAM macros inside tinyram core [2.09, 5.6, 96.14, 100.8] um"
+  },
+  "objective": {
+    "template_id": "legal_then_weighted_normalized_multi",
+    "primary_metric": "pin_based_hpwl_um",
+    "direction": "minimize",
+    "combination_mode": "weighted_normalized",
+    "secondary_terms": [
+      {
+        "metric": "mean_boundary_distance_um",
+        "direction": "minimize",
+        "unit": "um",
+        "priority": 2,
+        "weight": 0.25,
+        "normalization_ref": "half_core_perimeter_um",
+        "normalization_scale": 189.25,
+        "epsilon_bound": null,
+        "delta": null
+      },
+      {
+        "metric": "boundary_coverage_ratio",
+        "direction": "maximize",
+        "unit": "ratio",
+        "priority": 3,
+        "weight": 0.15,
+        "normalization_ref": "unit_interval_ratio",
+        "normalization_scale": 1.0,
+        "epsilon_bound": null,
+        "delta": 10.0
+      }
+    ]
+  },
+  "hard_constraints": [
+    {
+      "rule_id": "MS-CORE_BOUNDARY",
+      "kind": "core_boundary",
+      "params": {"core_rect": [2.09, 5.6, 96.14, 100.8], "die_rect": [0.0, 0.0, 98.23, 106.4], "include_stdcells": true, "check_die_bounds": true},
+      "unit": "um"
+    },
+    {
+      "rule_id": "MS-GRID",
+      "kind": "grid",
+      "params": {"step_x": 0.0005, "step_y": 0.0005, "allowed_orientations": ["N", "FN", "S", "FS"], "apply_to_macros": true, "check_stdcell_rows": true, "require_core_site_aligned": true, "site_width": 0.19, "site_height": 1.4},
+      "unit": "um"
+    },
+    {
+      "rule_id": "MS-FIXED_MACROS",
+      "kind": "fixed_macros",
+      "params": {"ids": [], "require_fixed_status": true},
+      "unit": null
+    },
+    {
+      "rule_id": "MS-NON_OVERLAP",
+      "kind": "non_overlap",
+      "params": {"scope": "all_placed"},
+      "unit": "um"
+    },
+    {
+      "rule_id": "MS-MIN_SPACING",
+      "kind": "min_spacing",
+      "params": {"min_gap": 4.0, "apply_to_blockages": true},
+      "unit": "um"
+    },
+    {
+      "rule_id": "MS-BLOCKAGES",
+      "kind": "blockages",
+      "params": {"respect_all_keepouts": true, "blockage_types": ["placement", "macro"], "margin": 0.0},
+      "unit": "um"
+    },
+    {
+      "rule_id": "MS-TARGET_SCOPE",
+      "kind": "target_scope",
+      "params": {"allowed_ids": ["gen_2946_", "gen_5929_"], "forbid_out_of_scope_moves": true, "require_all_targets_placed": true, "require_netlist_conservation": true},
+      "unit": null
+    },
+    {
+      "rule_id": "MS-MACRO_HALO",
+      "kind": "macro_halo",
+      "params": {"halo_x": 4.0, "halo_y": 4.0, "halo_pair_mode": "expanded_non_overlap", "check_stdcells": true, "check_blockages": true, "enforce_core_edge": false},
+      "unit": "um"
+    },
+    {
+      "rule_id": "MS-CHANNEL_WIDTH",
+      "kind": "channel_width",
+      "params": {"min_channel": 8.0, "allow_abutment": false, "pin_facing_only": false},
+      "unit": "um"
+    },
+    {
+      "rule_id": "MS-BOUNDARY_AFFINITY_RATIO",
+      "kind": "boundary_affinity_ratio",
+      "params": {"min_ratio_p": 1.0, "max_dist_delta": 10.0},
+      "unit": "um"
+    },
+    {
+      "rule_id": "MS-MACRO_AREA_RATIO_CAP",
+      "kind": "macro_area_ratio_cap",
+      "params": {"max_ratio": 0.40},
+      "unit": "ratio"
+    },
+    {
+      "rule_id": "MS-CORE_UTILIZATION_RANGE",
+      "kind": "core_utilization_range",
+      "params": {"min_util": 0.05, "max_util": 0.75, "stdcell_excl_max": 0.70, "require_positive_stdcell_area": true},
+      "unit": "ratio"
+    },
+    {
+      "rule_id": "MS-ASPECT_RATIO_TARGET",
+      "kind": "aspect_ratio_target",
+      "params": {"min_aspect_ratio": 0.8, "max_aspect_ratio": 1.25, "target_ratio": 1.0, "tolerance": 0.1, "site_width": 0.19, "site_height": 1.4},
+      "unit": "ratio"
+    },
+    {
+      "rule_id": "MS-PIN_ACCESS_KEEPOUT",
+      "kind": "pin_access_keepout",
+      "params": {"keepout_depth": 2.0, "check_core_clearance": true, "check_macro_blockage_overlap": true, "check_stdcells": true, "prefer_pins_facing_core_center": true},
+      "unit": "um"
+    }
+  ],
+  "soft_preferences": [
+    {
+      "rule_id": "MS-HIGH_INTERCONNECT_MACRO_CLUSTER",
+      "kind": "high_interconnect_macro_cluster",
+      "params": {"min_shared_nets": 4, "max_manhattan_dist": 100.0, "distance_mode": "center_manhattan"},
+      "unit": "um",
+      "knowledge_entry_ref": "KB-LIT-006"
+    }
+  ],
+  "conflict_policy": "report_and_abort_never_relax_hard_constraints",
+  "knowledge_refs": ["KB-LIT-001", "KB-LIT-006", "KB-HEU-001", "KB-HEU-002", "KB-HEU-004", "KB-HEU-005", "KB-HEU-006"],
+  "open_questions": [],
+  "assumptions": ["Site-aligned core [2.09, 5.6, 96.14, 100.8] um; Nangate45 2000 DBU/um"],
+  "limitations": ["L1 geometric check does not replace post-route iDRC or SPEF STA"],
+  "host_status": "accepted_template"
+}

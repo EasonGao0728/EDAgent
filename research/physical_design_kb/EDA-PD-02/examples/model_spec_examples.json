@@ -1,0 +1,146 @@
+{
+  "valid_l0_toy_compatible": {
+    "schema_version": "pd02-modelspec-v1",
+    "model_spec_id": "MSPEC-TOY-CONNECTED-01",
+    "request_id": "req_0123456789abcdef01234567",
+    "base_state_id": "a1b2c3d4e5f60718293a",
+    "evaluation_stage": "L0_toy_geometry",
+    "units": {"distance_unit": "grid_unit", "dbu_per_micron": null, "area_unit": "grid_unit^2"},
+    "variables": {
+      "movable_macro_ids": ["m0", "m1"],
+      "fixed_macro_ids": ["m_fixed"],
+      "allow_rotation": false,
+      "allowed_orientations": ["N"],
+      "allow_core_resize": false,
+      "description": "Bottom-left coordinates (x_i, y_i) of movable macros m0, m1 on integer placement grid"
+    },
+    "objective": {
+      "template_id": "legal_then_min_weighted_hpwl",
+      "primary_metric": "weighted_macro_center_hpwl",
+      "direction": "minimize",
+      "combination_mode": "single",
+      "secondary_terms": []
+    },
+    "hard_constraints": [
+      {"rule_id": "MS-CORE_BOUNDARY", "kind": "core_boundary", "params": {"core_rect": [0, 0, 100, 100]}, "unit": "grid_unit"},
+      {"rule_id": "MS-GRID", "kind": "grid", "params": {"step_x": 1, "step_y": 1}, "unit": "grid_unit"},
+      {"rule_id": "MS-FIXED_MACROS", "kind": "fixed_macros", "params": {"ids": ["m_fixed"]}, "unit": null},
+      {"rule_id": "MS-NON_OVERLAP", "kind": "non_overlap", "params": {}, "unit": "grid_unit"},
+      {"rule_id": "MS-MIN_SPACING", "kind": "min_spacing", "params": {"min_gap": 2}, "unit": "grid_unit"},
+      {"rule_id": "MS-BLOCKAGES", "kind": "blockages", "params": {"respect_all_keepouts": true}, "unit": "grid_unit"},
+      {"rule_id": "MS-TARGET_SCOPE", "kind": "target_scope", "params": {"allowed_ids": ["m0", "m1"]}, "unit": null}
+    ],
+    "soft_preferences": [],
+    "conflict_policy": "report_and_abort_never_relax_hard_constraints",
+    "knowledge_refs": ["KB-LIT-001"],
+    "open_questions": [],
+    "assumptions": ["Fixed macro orientation N; toy macro-center HPWL proxy only"],
+    "limitations": ["Does not evaluate stdcell placement, routing congestion, DRC, or timing"],
+    "host_status": "accepted_template"
+  },
+  "valid_l1_nangate45_macro_floorplan": {
+    "schema_version": "pd02-modelspec-v1",
+    "model_spec_id": "MSPEC-TINYRAM-FP-01",
+    "request_id": "req_fedcba9876543210fedcba98",
+    "base_state_id": "95602b1943486d7e7983c790",
+    "evaluation_stage": "L1_real_macro_legal",
+    "units": {"distance_unit": "um", "dbu_per_micron": 2000, "area_unit": "um^2"},
+    "variables": {
+      "movable_macro_ids": ["gen_2946_", "gen_5929_"],
+      "fixed_macro_ids": [],
+      "allow_rotation": false,
+      "allowed_orientations": ["N"],
+      "allow_core_resize": false,
+      "description": "Two fakeram45_32x32 SRAM macros inside tinyram core [2.09, 5.6, 96.14, 100.8] um"
+    },
+    "objective": {
+      "template_id": "legal_then_lexicographic_boundary_hpwl",
+      "primary_metric": "pin_based_hpwl_um",
+      "direction": "minimize",
+      "combination_mode": "lexicographic",
+      "secondary_terms": [
+        {"metric": "mean_boundary_distance_um", "direction": "minimize", "unit": "um", "priority": 2, "weight": null, "normalization_ref": null, "epsilon_bound": null}
+      ]
+    },
+    "hard_constraints": [
+      {"rule_id": "MS-CORE_BOUNDARY", "kind": "core_boundary", "params": {"core_rect": [2.09, 5.6, 96.14, 100.8]}, "unit": "um"},
+      {"rule_id": "MS-NON_OVERLAP", "kind": "non_overlap", "params": {}, "unit": "um"},
+      {"rule_id": "MS-MACRO_HALO", "kind": "macro_halo", "params": {"halo_x": 4.0, "halo_y": 4.0}, "unit": "um", "math_definition": "Expanded bbox [x-hx, y-hy, x+w+hx, y+h+hy] non-overlapping"},
+      {"rule_id": "MS-CHANNEL_WIDTH", "kind": "channel_width", "params": {"min_channel": 8.0}, "unit": "um"},
+      {"rule_id": "MS-BOUNDARY_AFFINITY_RATIO", "kind": "boundary_affinity_ratio", "params": {"min_ratio_p": 1.0, "max_dist_delta": 10.0}, "unit": "um", "math_definition": "fraction(d_i <= 10.0 um) >= 1.0"},
+      {"rule_id": "MS-MACRO_AREA_RATIO_CAP", "kind": "macro_area_ratio_cap", "params": {"max_ratio": 0.40}, "unit": "ratio"}
+    ],
+    "soft_preferences": [
+      {"rule_id": "MS-PIN_ACCESS_KEEPOUT", "kind": "pin_access_keepout", "params": {"prefer_pins_facing_core_center": true}, "knowledge_entry_ref": "KB-DRC-001"}
+    ],
+    "conflict_policy": "report_and_abort_never_relax_hard_constraints",
+    "knowledge_refs": ["KB-FP-001", "KB-LIT-001", "KB-DRC-001"],
+    "open_questions": [],
+    "assumptions": ["Site-aligned placement coordinates; 2000 DBU/um Nangate45 tech LEF"],
+    "limitations": ["L1 checks macro legality and pin-HPWL proxy only; routing DRC requires L3"],
+    "host_status": "accepted_template"
+  },
+  "invalid_unsupported_metric_l0": {
+    "test_case_name": "reject_unsupported_metric_at_l0",
+    "expected_error": "unsupported_metric",
+    "spec": {
+      "schema_version": "pd02-modelspec-v1",
+      "model_spec_id": "MSPEC-BAD-METRIC-01",
+      "request_id": "req_0123456789abcdef01234567",
+      "base_state_id": "a1b2c3d4e5f60718293a",
+      "evaluation_stage": "L0_toy_geometry",
+      "units": {"distance_unit": "grid_unit", "dbu_per_micron": null, "area_unit": "grid_unit^2"},
+      "variables": {"movable_macro_ids": ["m0"], "fixed_macro_ids": [], "allow_rotation": false, "allow_core_resize": false},
+      "objective": {"template_id": "legal_then_min_pin_hpwl_proxy", "primary_metric": "pin_based_hpwl_um", "direction": "minimize", "combination_mode": "single", "secondary_terms": []},
+      "hard_constraints": [{"rule_id": "MS-CORE_BOUNDARY", "kind": "core_boundary", "params": {"core_rect": [0, 0, 100, 100]}, "unit": "grid_unit"}],
+      "conflict_policy": "report_and_abort_never_relax_hard_constraints",
+      "assumptions": ["test"],
+      "limitations": ["test"],
+      "host_status": "draft"
+    }
+  },
+  "invalid_mixed_unit_unnormalized_weighted": {
+    "test_case_name": "reject_unnormalized_weighted_multi",
+    "expected_error": "normalization_ref",
+    "spec": {
+      "schema_version": "pd02-modelspec-v1",
+      "model_spec_id": "MSPEC-BAD-WEIGHT-01",
+      "request_id": "req_0123456789abcdef01234567",
+      "base_state_id": "a1b2c3d4e5f60718293a",
+      "evaluation_stage": "L1_real_macro_legal",
+      "units": {"distance_unit": "um", "dbu_per_micron": 2000},
+      "variables": {"movable_macro_ids": ["gen_2946_"], "fixed_macro_ids": [], "allow_rotation": false, "allow_core_resize": false},
+      "objective": {
+        "template_id": "legal_then_weighted_normalized_multi",
+        "primary_metric": "pin_based_hpwl_um",
+        "direction": "minimize",
+        "combination_mode": "weighted_normalized",
+        "secondary_terms": [{"metric": "boundary_coverage_ratio", "direction": "maximize", "unit": "ratio", "weight": 0.5, "normalization_ref": null}]
+      },
+      "hard_constraints": [{"rule_id": "MS-CORE_BOUNDARY", "kind": "core_boundary", "params": {"core_rect": [0, 0, 100, 100]}, "unit": "um"}],
+      "conflict_policy": "report_and_abort_never_relax_hard_constraints",
+      "assumptions": ["test"],
+      "limitations": ["test"],
+      "host_status": "draft"
+    }
+  },
+  "invalid_movable_fixed_overlap": {
+    "test_case_name": "reject_movable_and_fixed_conflict",
+    "expected_error": "movable_macro_ids",
+    "spec": {
+      "schema_version": "pd02-modelspec-v1",
+      "model_spec_id": "MSPEC-BAD-VARS-01",
+      "request_id": "req_0123456789abcdef01234567",
+      "base_state_id": "a1b2c3d4e5f60718293a",
+      "evaluation_stage": "L1_real_macro_legal",
+      "units": {"distance_unit": "um", "dbu_per_micron": 2000},
+      "variables": {"movable_macro_ids": ["gen_2946_"], "fixed_macro_ids": ["gen_2946_"], "allow_rotation": false, "allow_core_resize": false},
+      "objective": {"template_id": "legal_then_min_pin_hpwl_proxy", "primary_metric": "pin_based_hpwl_um", "direction": "minimize", "combination_mode": "single", "secondary_terms": []},
+      "hard_constraints": [{"rule_id": "MS-CORE_BOUNDARY", "kind": "core_boundary", "params": {"core_rect": [0, 0, 100, 100]}, "unit": "um"}],
+      "conflict_policy": "report_and_abort_never_relax_hard_constraints",
+      "assumptions": ["test"],
+      "limitations": ["test"],
+      "host_status": "draft"
+    }
+  }
+}

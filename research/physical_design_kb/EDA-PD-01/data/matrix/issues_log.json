@@ -1,0 +1,133 @@
+{
+  "schema_version": "pd01-issues-v1",
+  "updated_at": "2026-12-12T23:55:00+08:00",
+  "owner": "汤彬武",
+  "summary": {
+    "total": 11,
+    "resolved_or_mitigated_locally": 7,
+    "blocked_on_external_resource_or_permission": 4
+  },
+  "issues": [
+    {
+      "issue_id": "ISS-01",
+      "severity": "P0",
+      "category": "RESOURCE_LIMIT",
+      "target": "office server /dev/nvme0n1p2",
+      "status": "BLOCKED_EXTERNAL_MITIGATED_FOR_READONLY",
+      "observed": "Server root filesystem has only 13G free (100% used), below the 20G hard threshold for launching any EDA process.",
+      "local_mitigation": "Executed E0-E3.5 and E4-L1/L3 with 0 bytes written to server (~/pd01 remains 24K); blocked E4-L2 automatically via pre-flight guard.",
+      "required_action": "Contact server admin <server-admin> to free >= 20 GB on / before running E4-L2 or any new EDA job.",
+      "owner": "admin <server-admin> / 汤彬武"
+    },
+    {
+      "issue_id": "ISS-02",
+      "severity": "P0",
+      "category": "RESOURCE_LIMIT",
+      "target": "shared account lxq_intern",
+      "status": "BLOCKED_EXTERNAL_CONCURRENCY",
+      "observed": "4 active bwrap+iEDA routing jobs (stage-ds-dbf17283, 056e1b69, 28d125f0, 01a7799a) observed under lxq_intern on 2026-12-12 23:53.",
+      "local_mitigation": "Aborted native E4-L2 launch per E4 prerequisite (pgrep -u lxq_intern -f iEDA must be empty); built automatic process check into scripts/e4_roundtrip_remote.py.",
+      "required_action": "Schedule E4-L2 after teammates' routing jobs complete and disk >= 20 GB.",
+      "owner": "课题组共用成员 / 汤彬武"
+    },
+    {
+      "issue_id": "ISS-03",
+      "severity": "P1",
+      "category": "INPUT_MISSING",
+      "target": "bp_fe",
+      "status": "PARTIALLY_RESOLVED_LOCAL_FALLBACK",
+      "observed": "bp_fe unregistered in cases/; bringup attempt-ks1vh8yz/data/input0.v..input10.lib absent; raw/normalized .v netlist not under /home/lxq_intern.",
+      "local_mitigation": "Located 10/11 exact SHA-256 matched PDK & SDC files elsewhere on server; computed verified E2 profile & E4-L1 check from hash-frozen runs/structural-bp_fe/import.def with explicit caveat.",
+      "required_action": "Request original benchmark root access from 高熙辰 if raw Verilog re-import is required.",
+      "owner": "高熙辰 / 汤彬武"
+    },
+    {
+      "issue_id": "ISS-04",
+      "severity": "P1",
+      "category": "NOT_QUALIFIED_ON_DEPLOYMENT",
+      "target": "swerv_nangate45",
+      "status": "ROOT_CAUSE_CONFIRMED_PENDING_REQUAL",
+      "observed": "case_readiness.ready('swerv_nangate45') raises ValueError('No intact complete-flow result for this input package'); excluded from runnable_cases.",
+      "local_mitigation": "Verified exact root cause against runs/remote-ba81f7bdbfebcf944da30462: historical routing took 11,363.61 s (> 5,400 s default) and 2 backend files (swerv_backend.py, aes_transforms.py) changed SHA-256.",
+      "required_action": "Coordinate with 测评 board to re-qualify swerv_nangate45 on current deployment once disk >= 20 GB.",
+      "owner": "测评 / 高熙辰"
+    },
+    {
+      "issue_id": "ISS-05",
+      "severity": "P1",
+      "category": "RUNTIME_BUDGET",
+      "target": "swerv_nangate45",
+      "status": "MITIGATED_BY_LAYERED_EVAL",
+      "observed": "Routing runtime 11,363.61 s (~3.16 h) exceeds default routing_seconds=5,400 s and wall_seconds=7,200 s.",
+      "local_mitigation": "Restrict early EDA-PD-04/05 sweeps to L1/L2 placement stages (< 25 s total) and reserve tmux long-budget runs for shortlisted candidates.",
+      "required_action": "Align layered evaluation budget with 测评 board.",
+      "owner": "物理设计与知识库 / 测评"
+    },
+    {
+      "issue_id": "ISS-06",
+      "severity": "P1",
+      "category": "MACRO_PLACEMENT_FAIL",
+      "target": "bp_fe (original core)",
+      "status": "DIAGNOSED_CONVERTED_TO_KB_CASE",
+      "observed": "Original core (583.68x583.8 um) failed native placer_run_mp (rc=1, Macro constraint cost 6.03288e+09).",
+      "local_mitigation": "E2 quantified 11-macro area ratio = 47.24% (nominal util 60.33%); 1.6x linear scaling lowers macro ratio to 18.43% and passes MP. Preserved as negative/positive knowledge pair for EDA-PD-03/04.",
+      "required_action": "Encode macro area ratio packing threshold rule in ModelSpec v1.",
+      "owner": "物理设计与知识库 / 布局算法"
+    },
+    {
+      "issue_id": "ISS-07",
+      "severity": "P1",
+      "category": "RUNTIME_BUDGET",
+      "target": "bp_fe (1.6x adapted core)",
+      "status": "DIAGNOSED_ASSIGNED_TO_EARLY_STOP",
+      "observed": "1.6x scaled variant timed out at routing (5,400.676 s / 5,400 s deadline, rc=124, TopologyGenerator ~28,000/29,276 nets).",
+      "local_mitigation": "Excluded from online full-backend runnable set; retained as early-stop & routing-budget benchmark for EDA-PD-05.",
+      "required_action": "Calibrate pre-route early-stop criteria with 测评 board.",
+      "owner": "测评 / 布局算法 / 物理设计与知识库"
+    },
+    {
+      "issue_id": "ISS-08",
+      "severity": "P2",
+      "category": "DRC_RESIDUAL",
+      "target": "tinyram / swerv_nangate45",
+      "status": "DOCUMENTED_BASELINE_BOUNDARY",
+      "observed": "tinyram retains 1,041 native DRC violations (route_complete=false); historical swerv_nangate45 retains 149,846 DRC violations; physical_quality_passed=false.",
+      "local_mitigation": "Explicitly separated workflow certification from physical signoff in all reports; frozen as DRC optimization baseline.",
+      "required_action": "Attribute DRC hotspots to macro halo/channel spacing in EDA-PD-04/05.",
+      "owner": "全组四板块"
+    },
+    {
+      "issue_id": "ISS-09",
+      "severity": "P2",
+      "category": "NOT_QUALIFIED_ON_DEPLOYMENT",
+      "target": "sky130_sram_pair",
+      "status": "RESOLVED_SCOPE_DEFINED",
+      "observed": "6-stage placement_def integration harness only; no retained .def on server (qualification receipt originated on D:\\aiEDA).",
+      "local_mitigation": "Scoped strictly to L1 placement/script bringup; reused server-side tool-ieda_imp_sram_pair.json (readback_equal=true) for L3 evidence.",
+      "required_action": "None; do not cite for routing/timing/power conclusions.",
+      "owner": "物理设计与知识库"
+    },
+    {
+      "issue_id": "ISS-10",
+      "severity": "P3",
+      "category": "CONFIG_DRIFT",
+      "target": "deployment-manifest.json & local workbench",
+      "status": "RESOLVED_VERSION_PINNED",
+      "observed": "Server deployment-manifest.json updated on 2026-12-12 00:31:50 (f7df67a9 -> 91834155); local workbench (127.0.0.1:4173) was offline during E0.",
+      "local_mitigation": "Pinned latest deployment_manifest_sha256 in every E1 JSON output; verified server readiness directly via server macro_agent/case_readiness.py.",
+      "required_action": "Capture fresh /api/remote-status snapshot when workbench is launched.",
+      "owner": "汤彬武"
+    },
+    {
+      "issue_id": "ISS-11",
+      "severity": "P3",
+      "category": "SCRIPT_COMPAT",
+      "target": "Windows PowerShell 5.1 SSH invocation",
+      "status": "RESOLVED",
+      "observed": "Inline PowerShell 5.1 SSH strings break on ||, nested quotes, and CRLF line endings.",
+      "local_mitigation": "Standardized all remote execution to standalone scripts piped via Python subprocess stdin / Get-Content -Raw | tr -d '\\r'.",
+      "required_action": "None.",
+      "owner": "汤彬武"
+    }
+  ]
+}

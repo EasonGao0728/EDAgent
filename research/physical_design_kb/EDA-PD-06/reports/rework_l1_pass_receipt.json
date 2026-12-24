@@ -1,0 +1,249 @@
+{
+  "schema_version": "pd04-check-result-v1",
+  "model_spec_id": "MSPEC-TINYRAM-FULL-V1",
+  "case_id": "tinyram_clean_floorplan_example",
+  "evaluation_stage": "L1_real_macro_legal",
+  "status": "PASS",
+  "passed_hard_constraints": true,
+  "passed_soft_preferences": true,
+  "conflict_detected": false,
+  "conflict_policy": "report_and_abort_never_relax_hard_constraints",
+  "conflict_policy_enforced": true,
+  "spec_conflicts": [],
+  "hard_violations": [],
+  "soft_violations": [],
+  "violated_rule_ids": [],
+  "rule_results": [
+    {
+      "rule_id": "MS-CORE_BOUNDARY",
+      "kind": "core_boundary",
+      "category": "hard_constraint",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "checked_instances": 3,
+        "core_rect_canon": [
+          4180,
+          11200,
+          192280,
+          201600
+        ]
+      }
+    },
+    {
+      "rule_id": "MS-GRID",
+      "kind": "grid",
+      "category": "hard_constraint",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "macros_checked": 2,
+        "stdcell_row_violations": 0,
+        "stdcell_power_orient_violations": 0
+      }
+    },
+    {
+      "rule_id": "MS-FIXED_MACROS",
+      "kind": "fixed_macros",
+      "category": "hard_constraint",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "fixed_count": 0
+      }
+    },
+    {
+      "rule_id": "MS-NON_OVERLAP",
+      "kind": "non_overlap",
+      "category": "hard_constraint",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "checked_boxes": 3,
+        "overlap_pairs": 0
+      }
+    },
+    {
+      "rule_id": "MS-MIN_SPACING",
+      "kind": "min_spacing",
+      "category": "hard_constraint",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "min_gap_canon": 8000
+      }
+    },
+    {
+      "rule_id": "MS-BLOCKAGES",
+      "kind": "blockages",
+      "category": "hard_constraint",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "blockage_count": 0
+      }
+    },
+    {
+      "rule_id": "MS-TARGET_SCOPE",
+      "kind": "target_scope",
+      "category": "hard_constraint",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "allowed_ids_count": 2
+      }
+    },
+    {
+      "rule_id": "MS-MACRO_HALO",
+      "kind": "macro_halo",
+      "category": "hard_constraint",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "halo_x_canon": 8000,
+        "halo_y_canon": 8000,
+        "stdcell_halo_intrusions": 0
+      }
+    },
+    {
+      "rule_id": "MS-CHANNEL_WIDTH",
+      "kind": "channel_width",
+      "category": "hard_constraint",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "min_channel_canon": 16000,
+        "min_observed_channel": 54.91
+      }
+    },
+    {
+      "rule_id": "MS-BOUNDARY_AFFINITY_RATIO",
+      "kind": "boundary_affinity_ratio",
+      "category": "hard_constraint",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "actual_ratio": 1.0,
+        "near_count": 2,
+        "target_count": 2,
+        "distances": {
+          "gen_2946_": 0.0,
+          "gen_5929_": 0.0
+        }
+      }
+    },
+    {
+      "rule_id": "MS-MACRO_AREA_RATIO_CAP",
+      "kind": "macro_area_ratio_cap",
+      "category": "hard_constraint",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "macro_area_ratio": 0.177481,
+        "max_ratio": 0.4
+      }
+    },
+    {
+      "rule_id": "MS-CORE_UTILIZATION_RANGE",
+      "kind": "core_utilization_range",
+      "category": "hard_constraint",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "nominal_utilization": 0.595484,
+        "stdcell_util_excl_macro": 0.508199
+      }
+    },
+    {
+      "rule_id": "MS-ASPECT_RATIO_TARGET",
+      "kind": "aspect_ratio_target",
+      "category": "hard_constraint",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "aspect_ratio": 1.012228
+      }
+    },
+    {
+      "rule_id": "MS-PIN_ACCESS_KEEPOUT",
+      "kind": "pin_access_keepout",
+      "category": "hard_constraint",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "corridors_checked": 2,
+        "keepout_depth_canon": 4000,
+        "stdcell_pin_corridor_intrusions": 0
+      }
+    },
+    {
+      "rule_id": "MS-HIGH_INTERCONNECT_MACRO_CLUSTER",
+      "kind": "high_interconnect_macro_cluster",
+      "category": "soft_preference",
+      "passed": true,
+      "checked": true,
+      "violation_count": 0,
+      "metrics": {
+        "checked_pairs": 1,
+        "shared_net_pairs": {
+          "gen_2946_:gen_5929_": 4
+        }
+      }
+    }
+  ],
+  "objectives": {
+    "template_id": "legal_then_weighted_normalized_multi",
+    "combination_mode": "weighted_normalized",
+    "primary": {
+      "metric": "pin_based_hpwl_um",
+      "direction": "minimize",
+      "value": 277.69,
+      "unit": "um"
+    },
+    "secondary_terms": [
+      {
+        "metric": "mean_boundary_distance_um",
+        "direction": "minimize",
+        "value": 0.0,
+        "unit": "um",
+        "priority": 2,
+        "weight": 0.25,
+        "normalization_ref": "half_core_perimeter_um",
+        "epsilon_bound": null
+      },
+      {
+        "metric": "boundary_coverage_ratio",
+        "direction": "maximize",
+        "value": 1.0,
+        "unit": "ratio",
+        "priority": 3,
+        "weight": 0.15,
+        "normalization_ref": "unit_interval_ratio",
+        "epsilon_bound": null
+      }
+    ]
+  },
+  "ieda_equivalent_flags": {
+    "core_range_ok": true,
+    "overlap_ok": true,
+    "row_site_alignment_ok": true,
+    "power_alignment_ok": true,
+    "ieda_native_subset_passed": true
+  },
+  "unsupported_reasons": [],
+  "summary": "PASSED all 14 hard constraints cleanly."
+}

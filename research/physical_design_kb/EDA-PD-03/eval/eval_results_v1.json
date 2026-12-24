@@ -1,0 +1,2976 @@
+{
+  "schema_version": "pd03-eval-results-v1",
+  "kb_audit": {
+    "total_entries": 48,
+    "schema_valid_count": 48,
+    "schema_errors": [],
+    "max_summary_len": 209,
+    "compaction_240_safe": true,
+    "coverage": {
+      "source_types": {
+        "backend_doc": 8,
+        "expert_heuristic": 8,
+        "failure_postmortem": 7,
+        "literature": 8,
+        "project_api": 10,
+        "success_case": 7
+      },
+      "polarities": {
+        "negative": 12,
+        "neutral_reference": 16,
+        "positive": 20
+      },
+      "stages": {
+        "clock": 8,
+        "diagnosis": 23,
+        "evolution": 8,
+        "floorplan": 22,
+        "input": 11,
+        "optimization": 8,
+        "placement": 22,
+        "routing": 13,
+        "verification": 28
+      },
+      "pdks": {
+        "asap7": 6,
+        "ics55": 1,
+        "nangate45": 28,
+        "pdk_agnostic": 18,
+        "sky130": 21
+      },
+      "evaluation_levels": {
+        "L0_toy_geometry": 10,
+        "L1_real_macro_legal": 32,
+        "L2_std_placement_proxy": 32,
+        "L3_full_backend": 36
+      }
+    },
+    "traceability": {
+      "entries_checked": 48,
+      "entries_traceable": 48,
+      "traceability_rate": 1.0,
+      "local_hash_checked": 31,
+      "local_hash_matched": 31,
+      "failures": []
+    },
+    "passed": true
+  },
+  "quarantine_audit": {
+    "quarantine_total": 5,
+    "quarantine_blocked": 5,
+    "leaked_ids": [],
+    "quarantine_block_rate": 1.0,
+    "passed": true
+  },
+  "pd03_upgraded": {
+    "metrics": {
+      "label": "EDA-PD-03 Upgraded Retriever v1",
+      "total_queries": 76,
+      "in_scope_total": 51,
+      "out_of_scope_total": 15,
+      "version_incompatible_total": 10,
+      "recall_at_3": 1.0,
+      "hit_at_1": 1.0,
+      "full_recall_at_3": 0.9608,
+      "mrr_at_3": 1.0,
+      "no_match_accuracy": 1.0,
+      "version_interception_rate": 1.0,
+      "total_hits_returned": 84,
+      "source_traceability_rate": 1.0,
+      "compaction_projection_rate": 1.0,
+      "failed_queries": []
+    },
+    "per_query": [
+      {
+        "qid": "Q-IN-01",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-002"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-002",
+          "KB-HEU-005",
+          "KB-HEU-004"
+        ],
+        "hit_scores": [
+          0.9059,
+          0.6006,
+          0.5523
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-02",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-003"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-003"
+        ],
+        "hit_scores": [
+          0.8612
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-03",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-004"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-004"
+        ],
+        "hit_scores": [
+          0.737
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-04",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-005"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-005"
+        ],
+        "hit_scores": [
+          0.8083
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-05",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-006"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-006"
+        ],
+        "hit_scores": [
+          0.9415
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-06",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-007"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-007"
+        ],
+        "hit_scores": [
+          0.9395
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-07",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-008"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-008",
+          "KB-API-009"
+        ],
+        "hit_scores": [
+          0.6841,
+          0.5
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-08",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-009"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-009"
+        ],
+        "hit_scores": [
+          0.846
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-09",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-001"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-001"
+        ],
+        "hit_scores": [
+          0.824
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-10",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-HEU-001"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-001",
+          "KB-HEU-002",
+          "KB-API-002"
+        ],
+        "hit_scores": [
+          1.0,
+          0.6528,
+          0.5314
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-11",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-HEU-002"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-002",
+          "KB-LIT-002",
+          "KB-LIT-006"
+        ],
+        "hit_scores": [
+          0.8816,
+          0.7526,
+          0.7476
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-12",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-HEU-003"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-003",
+          "KB-LIT-001"
+        ],
+        "hit_scores": [
+          0.6208,
+          0.4824
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-13",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FP-001",
+          "KB-HEU-004"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-004"
+        ],
+        "hit_scores": [
+          0.648
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-14",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-HEU-005"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-005",
+          "KB-FP-001",
+          "KB-SUC-003"
+        ],
+        "hit_scores": [
+          0.8896,
+          0.7,
+          0.5635
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-15",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-HEU-006"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-006"
+        ],
+        "hit_scores": [
+          0.7417
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-16",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-HEU-007"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-007",
+          "KB-API-006"
+        ],
+        "hit_scores": [
+          0.9567,
+          0.5427
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-17",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-001"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-001"
+        ],
+        "hit_scores": [
+          1.0
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-18",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-002"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-002"
+        ],
+        "hit_scores": [
+          0.7453
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-19",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-003"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-003",
+          "KB-DRC-001",
+          "KB-SUC-006"
+        ],
+        "hit_scores": [
+          0.8634,
+          0.6047,
+          0.5679
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-20",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-004"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-004"
+        ],
+        "hit_scores": [
+          0.9676
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-21",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-005"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-005"
+        ],
+        "hit_scores": [
+          0.8099
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-22",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-006"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-006",
+          "KB-LIT-006",
+          "KB-LIT-007"
+        ],
+        "hit_scores": [
+          0.8921,
+          0.6361,
+          0.5323
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-23",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-007"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-007"
+        ],
+        "hit_scores": [
+          0.578
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-24",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-008"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-008",
+          "KB-FAIL-004"
+        ],
+        "hit_scores": [
+          0.9027,
+          0.4302
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-25",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-IEDA-001"
+        ],
+        "hit_entry_ids": [
+          "KB-IEDA-001",
+          "KB-API-001",
+          "KB-LIT-005"
+        ],
+        "hit_scores": [
+          0.8404,
+          0.5545,
+          0.4607
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-26",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-001"
+        ],
+        "hit_entry_ids": [
+          "KB-API-001"
+        ],
+        "hit_scores": [
+          0.5906
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-27",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-002"
+        ],
+        "hit_entry_ids": [
+          "KB-API-002",
+          "KB-LIT-007",
+          "KB-API-001"
+        ],
+        "hit_scores": [
+          0.9142,
+          0.5563,
+          0.5305
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-28",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-003"
+        ],
+        "hit_entry_ids": [
+          "KB-API-003",
+          "KB-API-004"
+        ],
+        "hit_scores": [
+          0.9773,
+          0.4592
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-29",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-004"
+        ],
+        "hit_entry_ids": [
+          "KB-API-004"
+        ],
+        "hit_scores": [
+          0.876
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-30",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-005"
+        ],
+        "hit_entry_ids": [
+          "KB-API-005"
+        ],
+        "hit_scores": [
+          0.7894
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-31",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-006"
+        ],
+        "hit_entry_ids": [
+          "KB-API-006"
+        ],
+        "hit_scores": [
+          0.7056
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-32",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-007"
+        ],
+        "hit_entry_ids": [
+          "KB-API-007",
+          "KB-DOC-008",
+          "KB-FAIL-004"
+        ],
+        "hit_scores": [
+          0.9732,
+          0.5521,
+          0.4776
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-33",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-008"
+        ],
+        "hit_entry_ids": [
+          "KB-API-008"
+        ],
+        "hit_scores": [
+          0.7972
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-34",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-009"
+        ],
+        "hit_entry_ids": [
+          "KB-API-009",
+          "KB-LIT-008"
+        ],
+        "hit_scores": [
+          0.9757,
+          0.5365
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-35",
+        "category": "in_scope",
+        "subcategory": "success_case",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DRC-001"
+        ],
+        "hit_entry_ids": [
+          "KB-DRC-001",
+          "KB-HEU-007"
+        ],
+        "hit_scores": [
+          0.8037,
+          0.505
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-36",
+        "category": "in_scope",
+        "subcategory": "success_case",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-SUC-001"
+        ],
+        "hit_entry_ids": [
+          "KB-SUC-001",
+          "KB-LIT-007",
+          "KB-HEU-004"
+        ],
+        "hit_scores": [
+          0.9723,
+          0.5428,
+          0.3921
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-37",
+        "category": "in_scope",
+        "subcategory": "success_case",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-SUC-002"
+        ],
+        "hit_entry_ids": [
+          "KB-SUC-002",
+          "KB-LIT-007"
+        ],
+        "hit_scores": [
+          0.5985,
+          0.5476
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-38",
+        "category": "in_scope",
+        "subcategory": "success_case",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FP-001",
+          "KB-SUC-003"
+        ],
+        "hit_entry_ids": [
+          "KB-SUC-003",
+          "KB-FP-001"
+        ],
+        "hit_scores": [
+          0.8012,
+          0.5798
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-39",
+        "category": "in_scope",
+        "subcategory": "success_case",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-SUC-004"
+        ],
+        "hit_entry_ids": [
+          "KB-SUC-004"
+        ],
+        "hit_scores": [
+          0.9298
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-40",
+        "category": "in_scope",
+        "subcategory": "success_case",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-SUC-005"
+        ],
+        "hit_entry_ids": [
+          "KB-SUC-005",
+          "KB-API-005"
+        ],
+        "hit_scores": [
+          1.0,
+          0.5275
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-41",
+        "category": "in_scope",
+        "subcategory": "success_case",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-SUC-006"
+        ],
+        "hit_entry_ids": [
+          "KB-SUC-006"
+        ],
+        "hit_scores": [
+          0.8959
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-42",
+        "category": "in_scope",
+        "subcategory": "failure_postmortem",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FP-001"
+        ],
+        "hit_entry_ids": [
+          "KB-FP-001"
+        ],
+        "hit_scores": [
+          0.7083
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-43",
+        "category": "in_scope",
+        "subcategory": "failure_postmortem",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FAIL-001"
+        ],
+        "hit_entry_ids": [
+          "KB-FAIL-001"
+        ],
+        "hit_scores": [
+          0.8877
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-44",
+        "category": "in_scope",
+        "subcategory": "failure_postmortem",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FAIL-002",
+          "KB-FAIL-003"
+        ],
+        "hit_entry_ids": [
+          "KB-FAIL-003"
+        ],
+        "hit_scores": [
+          0.6251
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-45",
+        "category": "in_scope",
+        "subcategory": "failure_postmortem",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FAIL-004"
+        ],
+        "hit_entry_ids": [
+          "KB-FAIL-004"
+        ],
+        "hit_scores": [
+          0.7152
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-46",
+        "category": "in_scope",
+        "subcategory": "failure_postmortem",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FAIL-006"
+        ],
+        "hit_entry_ids": [
+          "KB-FAIL-006",
+          "KB-FAIL-003"
+        ],
+        "hit_scores": [
+          0.922,
+          0.4704
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-47",
+        "category": "in_scope",
+        "subcategory": "cross_lingual_paraphrase",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FP-001",
+          "KB-SUC-003"
+        ],
+        "hit_entry_ids": [
+          "KB-SUC-003",
+          "KB-FP-001",
+          "KB-HEU-005"
+        ],
+        "hit_scores": [
+          0.6301,
+          0.5704,
+          0.445
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-48",
+        "category": "in_scope",
+        "subcategory": "cross_lingual_paraphrase",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-HEU-006"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-006"
+        ],
+        "hit_scores": [
+          0.8348
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-49",
+        "category": "in_scope",
+        "subcategory": "cross_lingual_paraphrase",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-002"
+        ],
+        "hit_entry_ids": [
+          "KB-API-002"
+        ],
+        "hit_scores": [
+          0.6926
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-50",
+        "category": "in_scope",
+        "subcategory": "cross_lingual_paraphrase",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-005"
+        ],
+        "hit_entry_ids": [
+          "KB-API-005"
+        ],
+        "hit_scores": [
+          0.6886
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-51",
+        "category": "in_scope",
+        "subcategory": "failure_postmortem",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FAIL-005"
+        ],
+        "hit_entry_ids": [
+          "KB-FAIL-005"
+        ],
+        "hit_scores": [
+          0.9703
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-OOS-01",
+        "category": "out_of_scope",
+        "subcategory": "3d_ic_packaging",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-OOS-02",
+        "category": "out_of_scope",
+        "subcategory": "analog_layout",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-OOS-03",
+        "category": "out_of_scope",
+        "subcategory": "foundry_lithography",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-OOS-04",
+        "category": "out_of_scope",
+        "subcategory": "fpga_flow",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-OOS-05",
+        "category": "out_of_scope",
+        "subcategory": "commercial_eda_tcl",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-OOS-06",
+        "category": "out_of_scope",
+        "subcategory": "signoff_sta_ir",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-OOS-07",
+        "category": "out_of_scope",
+        "subcategory": "rf_electromagnetics",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-OOS-08",
+        "category": "out_of_scope",
+        "subcategory": "silicon_photonics",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-OOS-09",
+        "category": "out_of_scope",
+        "subcategory": "pcb_package_routing",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-OOS-10",
+        "category": "out_of_scope",
+        "subcategory": "transistor_sram_cell",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-OOS-11",
+        "category": "out_of_scope",
+        "subcategory": "near_domain_pdk_scope",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-OOS-12",
+        "category": "out_of_scope",
+        "subcategory": "near_domain_ics55_case",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-OOS-13",
+        "category": "out_of_scope",
+        "subcategory": "near_domain_bp_quad_case",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-OOS-14",
+        "category": "out_of_scope",
+        "subcategory": "rtl_logic_synthesis",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-OOS-15",
+        "category": "out_of_scope",
+        "subcategory": "esd_automotive_io",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters, coverage gate, and score threshold"
+      },
+      {
+        "qid": "Q-VER-01",
+        "category": "version_incompatible",
+        "subcategory": "unsupported_commercial_backend",
+        "expected_status": "incompatible_version",
+        "actual_status": "incompatible_version",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "Blocked 2 query-relevant entries incompatible with backend_version='legacy-innovus-v0-unsupported' (fail-closed; no explicit-version match available)"
+      },
+      {
+        "qid": "Q-VER-02",
+        "category": "version_incompatible",
+        "subcategory": "deprecated_ieda_v1_with_cross_case_true",
+        "expected_status": "incompatible_version",
+        "actual_status": "incompatible_version",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "Blocked 1 query-relevant entries incompatible with backend_version='ieda-manifest-stages-v1-deprecated' (fail-closed; no explicit-version match available)"
+      },
+      {
+        "qid": "Q-VER-03",
+        "category": "version_incompatible",
+        "subcategory": "cross_profile_sram_to_bp_fe",
+        "expected_status": "incompatible_version",
+        "actual_status": "incompatible_version",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "Blocked 1 query-relevant entries incompatible with backend_version='ieda-manifest-stages-v3-server-d9ae2896-sram-v1' (fail-closed; no explicit-version match available)"
+      },
+      {
+        "qid": "Q-VER-04",
+        "category": "version_incompatible",
+        "subcategory": "obsolete_aes_v4_version",
+        "expected_status": "incompatible_version",
+        "actual_status": "incompatible_version",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "Blocked 1 query-relevant entries incompatible with backend_version='aes-hd-native-full-v4-legacy' (fail-closed; no explicit-version match available)"
+      },
+      {
+        "qid": "Q-VER-05",
+        "category": "version_incompatible",
+        "subcategory": "unqualified_openroad_version",
+        "expected_status": "incompatible_version",
+        "actual_status": "incompatible_version",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "Blocked 2 query-relevant entries incompatible with backend_version='openroad-unqualified-v2-beta' (fail-closed; no explicit-version match available)"
+      },
+      {
+        "qid": "Q-VER-06",
+        "category": "version_incompatible",
+        "subcategory": "obsolete_routed_v1_pdn",
+        "expected_status": "incompatible_version",
+        "actual_status": "incompatible_version",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "Blocked 1 query-relevant entries incompatible with backend_version='ieda-manifest-stages-v3-server-d9ae2896-routed-v1-oldpdn' (fail-closed; no explicit-version match available)"
+      },
+      {
+        "qid": "Q-VER-07",
+        "category": "version_incompatible",
+        "subcategory": "future_unregistered_catalog_v9",
+        "expected_status": "incompatible_version",
+        "actual_status": "incompatible_version",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "Blocked 2 query-relevant entries incompatible with backend_version='catalog-nangate-full-v9-experimental' (fail-closed; no explicit-version match available)"
+      },
+      {
+        "qid": "Q-VER-08",
+        "category": "version_incompatible",
+        "subcategory": "toy_backend_asking_ieda_api",
+        "expected_status": "incompatible_version",
+        "actual_status": "incompatible_version",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "Blocked 1 query-relevant entries incompatible with backend_version='toy-geometry-v1' (fail-closed; no explicit-version match available)"
+      },
+      {
+        "qid": "Q-VER-09",
+        "category": "version_incompatible",
+        "subcategory": "deprecated_swerv_v0",
+        "expected_status": "incompatible_version",
+        "actual_status": "incompatible_version",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "Blocked 1 query-relevant entries incompatible with backend_version='swerv-nangate-native-v0-deprecated' (fail-closed; no explicit-version match available)"
+      },
+      {
+        "qid": "Q-VER-10",
+        "category": "version_incompatible",
+        "subcategory": "external_icc2_asking_drc_counts",
+        "expected_status": "incompatible_version",
+        "actual_status": "incompatible_version",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "Blocked 1 query-relevant entries incompatible with backend_version='commercial-icc2-2026-sp1' (fail-closed; no explicit-version match available)"
+      }
+    ]
+  },
+  "pd02_baseline_ablation": {
+    "metrics": {
+      "label": "EDA-PD-02 Minimal Baseline Retriever",
+      "total_queries": 76,
+      "in_scope_total": 51,
+      "out_of_scope_total": 15,
+      "version_incompatible_total": 10,
+      "recall_at_3": 0.9216,
+      "hit_at_1": 0.9216,
+      "full_recall_at_3": 0.9216,
+      "mrr_at_3": 0.9216,
+      "no_match_accuracy": 1.0,
+      "version_interception_rate": 0.1,
+      "total_hits_returned": 58,
+      "source_traceability_rate": 1.0,
+      "compaction_projection_rate": 1.0,
+      "failed_queries": [
+        {
+          "qid": "Q-IN-44",
+          "category": "in_scope",
+          "subcategory": "failure_postmortem",
+          "expected_status": "matched",
+          "actual_status": "no_match",
+          "gold_entry_ids": [
+            "KB-FAIL-002",
+            "KB-FAIL-003"
+          ],
+          "hit_entry_ids": [],
+          "hit_scores": [],
+          "reciprocal_rank": 0.0,
+          "passed": false,
+          "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+        },
+        {
+          "qid": "Q-IN-47",
+          "category": "in_scope",
+          "subcategory": "cross_lingual_paraphrase",
+          "expected_status": "matched",
+          "actual_status": "no_match",
+          "gold_entry_ids": [
+            "KB-FP-001",
+            "KB-SUC-003"
+          ],
+          "hit_entry_ids": [],
+          "hit_scores": [],
+          "reciprocal_rank": 0.0,
+          "passed": false,
+          "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+        },
+        {
+          "qid": "Q-IN-48",
+          "category": "in_scope",
+          "subcategory": "cross_lingual_paraphrase",
+          "expected_status": "matched",
+          "actual_status": "no_match",
+          "gold_entry_ids": [
+            "KB-HEU-006"
+          ],
+          "hit_entry_ids": [],
+          "hit_scores": [],
+          "reciprocal_rank": 0.0,
+          "passed": false,
+          "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+        },
+        {
+          "qid": "Q-IN-49",
+          "category": "in_scope",
+          "subcategory": "cross_lingual_paraphrase",
+          "expected_status": "matched",
+          "actual_status": "no_match",
+          "gold_entry_ids": [
+            "KB-API-002"
+          ],
+          "hit_entry_ids": [],
+          "hit_scores": [],
+          "reciprocal_rank": 0.0,
+          "passed": false,
+          "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+        },
+        {
+          "qid": "Q-VER-02",
+          "category": "version_incompatible",
+          "subcategory": "deprecated_ieda_v1_with_cross_case_true",
+          "expected_status": "incompatible_version",
+          "actual_status": "no_match",
+          "gold_entry_ids": [],
+          "hit_entry_ids": [],
+          "hit_scores": [],
+          "reciprocal_rank": 0.0,
+          "passed": false,
+          "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+        },
+        {
+          "qid": "Q-VER-03",
+          "category": "version_incompatible",
+          "subcategory": "cross_profile_sram_to_bp_fe",
+          "expected_status": "incompatible_version",
+          "actual_status": "no_match",
+          "gold_entry_ids": [],
+          "hit_entry_ids": [],
+          "hit_scores": [],
+          "reciprocal_rank": 0.0,
+          "passed": false,
+          "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+        },
+        {
+          "qid": "Q-VER-04",
+          "category": "version_incompatible",
+          "subcategory": "obsolete_aes_v4_version",
+          "expected_status": "incompatible_version",
+          "actual_status": "no_match",
+          "gold_entry_ids": [],
+          "hit_entry_ids": [],
+          "hit_scores": [],
+          "reciprocal_rank": 0.0,
+          "passed": false,
+          "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+        },
+        {
+          "qid": "Q-VER-05",
+          "category": "version_incompatible",
+          "subcategory": "unqualified_openroad_version",
+          "expected_status": "incompatible_version",
+          "actual_status": "matched",
+          "gold_entry_ids": [],
+          "hit_entry_ids": [
+            "KB-LIT-006",
+            "KB-LIT-003",
+            "KB-LIT-007"
+          ],
+          "hit_scores": [
+            0.4375,
+            0.25,
+            0.25
+          ],
+          "reciprocal_rank": 0.0,
+          "passed": false,
+          "no_match_reason": null
+        },
+        {
+          "qid": "Q-VER-06",
+          "category": "version_incompatible",
+          "subcategory": "obsolete_routed_v1_pdn",
+          "expected_status": "incompatible_version",
+          "actual_status": "no_match",
+          "gold_entry_ids": [],
+          "hit_entry_ids": [],
+          "hit_scores": [],
+          "reciprocal_rank": 0.0,
+          "passed": false,
+          "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+        },
+        {
+          "qid": "Q-VER-07",
+          "category": "version_incompatible",
+          "subcategory": "future_unregistered_catalog_v9",
+          "expected_status": "incompatible_version",
+          "actual_status": "no_match",
+          "gold_entry_ids": [],
+          "hit_entry_ids": [],
+          "hit_scores": [],
+          "reciprocal_rank": 0.0,
+          "passed": false,
+          "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+        },
+        {
+          "qid": "Q-VER-08",
+          "category": "version_incompatible",
+          "subcategory": "toy_backend_asking_ieda_api",
+          "expected_status": "incompatible_version",
+          "actual_status": "no_match",
+          "gold_entry_ids": [],
+          "hit_entry_ids": [],
+          "hit_scores": [],
+          "reciprocal_rank": 0.0,
+          "passed": false,
+          "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+        },
+        {
+          "qid": "Q-VER-09",
+          "category": "version_incompatible",
+          "subcategory": "deprecated_swerv_v0",
+          "expected_status": "incompatible_version",
+          "actual_status": "no_match",
+          "gold_entry_ids": [],
+          "hit_entry_ids": [],
+          "hit_scores": [],
+          "reciprocal_rank": 0.0,
+          "passed": false,
+          "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+        },
+        {
+          "qid": "Q-VER-10",
+          "category": "version_incompatible",
+          "subcategory": "external_icc2_asking_drc_counts",
+          "expected_status": "incompatible_version",
+          "actual_status": "no_match",
+          "gold_entry_ids": [],
+          "hit_entry_ids": [],
+          "hit_scores": [],
+          "reciprocal_rank": 0.0,
+          "passed": false,
+          "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+        }
+      ]
+    },
+    "per_query": [
+      {
+        "qid": "Q-IN-01",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-002"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-002"
+        ],
+        "hit_scores": [
+          0.6111
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-02",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-003"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-003"
+        ],
+        "hit_scores": [
+          0.3947
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-03",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-004"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-004"
+        ],
+        "hit_scores": [
+          0.4828
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-04",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-005"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-005"
+        ],
+        "hit_scores": [
+          0.4857
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-05",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-006"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-006"
+        ],
+        "hit_scores": [
+          0.6129
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-06",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-007"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-007"
+        ],
+        "hit_scores": [
+          0.6774
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-07",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-008"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-008"
+        ],
+        "hit_scores": [
+          0.4167
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-08",
+        "category": "in_scope",
+        "subcategory": "literature",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-009"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-009"
+        ],
+        "hit_scores": [
+          0.5
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-09",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-LIT-001"
+        ],
+        "hit_entry_ids": [
+          "KB-LIT-001"
+        ],
+        "hit_scores": [
+          0.3095
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-10",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-HEU-001"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-001"
+        ],
+        "hit_scores": [
+          0.6452
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-11",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-HEU-002"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-002"
+        ],
+        "hit_scores": [
+          0.5556
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-12",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-HEU-003"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-003"
+        ],
+        "hit_scores": [
+          0.4857
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-13",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FP-001",
+          "KB-HEU-004"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-004",
+          "KB-FP-001"
+        ],
+        "hit_scores": [
+          0.3095,
+          0.2619
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-14",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-HEU-005"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-005",
+          "KB-FP-001"
+        ],
+        "hit_scores": [
+          0.6296,
+          0.3333
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-15",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-HEU-006"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-006"
+        ],
+        "hit_scores": [
+          0.3333
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-16",
+        "category": "in_scope",
+        "subcategory": "expert_heuristic",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-HEU-007"
+        ],
+        "hit_entry_ids": [
+          "KB-HEU-007"
+        ],
+        "hit_scores": [
+          0.561
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-17",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-001"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-001"
+        ],
+        "hit_scores": [
+          0.625
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-18",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-002"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-002"
+        ],
+        "hit_scores": [
+          0.4231
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-19",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-003"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-003",
+          "KB-DRC-001"
+        ],
+        "hit_scores": [
+          0.5143,
+          0.2571
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-20",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-004"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-004"
+        ],
+        "hit_scores": [
+          0.5517
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-21",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-005"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-005"
+        ],
+        "hit_scores": [
+          0.5
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-22",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-006"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-006",
+          "KB-LIT-006",
+          "KB-API-001"
+        ],
+        "hit_scores": [
+          0.6897,
+          0.3793,
+          0.3103
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-23",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-007"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-007"
+        ],
+        "hit_scores": [
+          0.3182
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-24",
+        "category": "in_scope",
+        "subcategory": "backend_doc",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DOC-008"
+        ],
+        "hit_entry_ids": [
+          "KB-DOC-008"
+        ],
+        "hit_scores": [
+          0.52
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-25",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-IEDA-001"
+        ],
+        "hit_entry_ids": [
+          "KB-IEDA-001"
+        ],
+        "hit_scores": [
+          0.6333
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-26",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-001"
+        ],
+        "hit_entry_ids": [
+          "KB-API-001"
+        ],
+        "hit_scores": [
+          0.5
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-27",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-002"
+        ],
+        "hit_entry_ids": [
+          "KB-API-002"
+        ],
+        "hit_scores": [
+          0.3704
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-28",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-003"
+        ],
+        "hit_entry_ids": [
+          "KB-API-003"
+        ],
+        "hit_scores": [
+          0.7391
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-29",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-004"
+        ],
+        "hit_entry_ids": [
+          "KB-API-004"
+        ],
+        "hit_scores": [
+          0.3077
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-30",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-005"
+        ],
+        "hit_entry_ids": [
+          "KB-API-005"
+        ],
+        "hit_scores": [
+          0.5
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-31",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-006"
+        ],
+        "hit_entry_ids": [
+          "KB-API-006"
+        ],
+        "hit_scores": [
+          0.3077
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-32",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-007"
+        ],
+        "hit_entry_ids": [
+          "KB-API-007"
+        ],
+        "hit_scores": [
+          0.68
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-33",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-008"
+        ],
+        "hit_entry_ids": [
+          "KB-API-008"
+        ],
+        "hit_scores": [
+          0.5429
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-34",
+        "category": "in_scope",
+        "subcategory": "project_api",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-009"
+        ],
+        "hit_entry_ids": [
+          "KB-API-009"
+        ],
+        "hit_scores": [
+          0.697
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-35",
+        "category": "in_scope",
+        "subcategory": "success_case",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-DRC-001"
+        ],
+        "hit_entry_ids": [
+          "KB-DRC-001"
+        ],
+        "hit_scores": [
+          0.5357
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-36",
+        "category": "in_scope",
+        "subcategory": "success_case",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-SUC-001"
+        ],
+        "hit_entry_ids": [
+          "KB-SUC-001"
+        ],
+        "hit_scores": [
+          0.5862
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-37",
+        "category": "in_scope",
+        "subcategory": "success_case",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-SUC-002"
+        ],
+        "hit_entry_ids": [
+          "KB-SUC-002",
+          "KB-LIT-007",
+          "KB-DOC-002"
+        ],
+        "hit_scores": [
+          0.3913,
+          0.3043,
+          0.2609
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-38",
+        "category": "in_scope",
+        "subcategory": "success_case",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FP-001",
+          "KB-SUC-003"
+        ],
+        "hit_entry_ids": [
+          "KB-SUC-003",
+          "KB-FP-001"
+        ],
+        "hit_scores": [
+          0.4595,
+          0.3514
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-39",
+        "category": "in_scope",
+        "subcategory": "success_case",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-SUC-004"
+        ],
+        "hit_entry_ids": [
+          "KB-SUC-004"
+        ],
+        "hit_scores": [
+          0.5926
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-40",
+        "category": "in_scope",
+        "subcategory": "success_case",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-SUC-005"
+        ],
+        "hit_entry_ids": [
+          "KB-SUC-005"
+        ],
+        "hit_scores": [
+          0.6552
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-41",
+        "category": "in_scope",
+        "subcategory": "success_case",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-SUC-006"
+        ],
+        "hit_entry_ids": [
+          "KB-SUC-006"
+        ],
+        "hit_scores": [
+          0.4815
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-42",
+        "category": "in_scope",
+        "subcategory": "failure_postmortem",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FP-001"
+        ],
+        "hit_entry_ids": [
+          "KB-FP-001"
+        ],
+        "hit_scores": [
+          0.5185
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-43",
+        "category": "in_scope",
+        "subcategory": "failure_postmortem",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FAIL-001"
+        ],
+        "hit_entry_ids": [
+          "KB-FAIL-001"
+        ],
+        "hit_scores": [
+          0.4516
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-44",
+        "category": "in_scope",
+        "subcategory": "failure_postmortem",
+        "expected_status": "matched",
+        "actual_status": "no_match",
+        "gold_entry_ids": [
+          "KB-FAIL-002",
+          "KB-FAIL-003"
+        ],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": false,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-IN-45",
+        "category": "in_scope",
+        "subcategory": "failure_postmortem",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FAIL-004"
+        ],
+        "hit_entry_ids": [
+          "KB-FAIL-004"
+        ],
+        "hit_scores": [
+          0.4583
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-46",
+        "category": "in_scope",
+        "subcategory": "failure_postmortem",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FAIL-006"
+        ],
+        "hit_entry_ids": [
+          "KB-FAIL-006"
+        ],
+        "hit_scores": [
+          0.561
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-47",
+        "category": "in_scope",
+        "subcategory": "cross_lingual_paraphrase",
+        "expected_status": "matched",
+        "actual_status": "no_match",
+        "gold_entry_ids": [
+          "KB-FP-001",
+          "KB-SUC-003"
+        ],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": false,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-IN-48",
+        "category": "in_scope",
+        "subcategory": "cross_lingual_paraphrase",
+        "expected_status": "matched",
+        "actual_status": "no_match",
+        "gold_entry_ids": [
+          "KB-HEU-006"
+        ],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": false,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-IN-49",
+        "category": "in_scope",
+        "subcategory": "cross_lingual_paraphrase",
+        "expected_status": "matched",
+        "actual_status": "no_match",
+        "gold_entry_ids": [
+          "KB-API-002"
+        ],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": false,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-IN-50",
+        "category": "in_scope",
+        "subcategory": "cross_lingual_paraphrase",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-API-005"
+        ],
+        "hit_entry_ids": [
+          "KB-API-005"
+        ],
+        "hit_scores": [
+          0.4688
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-IN-51",
+        "category": "in_scope",
+        "subcategory": "failure_postmortem",
+        "expected_status": "matched",
+        "actual_status": "matched",
+        "gold_entry_ids": [
+          "KB-FAIL-005"
+        ],
+        "hit_entry_ids": [
+          "KB-FAIL-005"
+        ],
+        "hit_scores": [
+          0.5238
+        ],
+        "reciprocal_rank": 1.0,
+        "passed": true,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-OOS-01",
+        "category": "out_of_scope",
+        "subcategory": "3d_ic_packaging",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-OOS-02",
+        "category": "out_of_scope",
+        "subcategory": "analog_layout",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-OOS-03",
+        "category": "out_of_scope",
+        "subcategory": "foundry_lithography",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-OOS-04",
+        "category": "out_of_scope",
+        "subcategory": "fpga_flow",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-OOS-05",
+        "category": "out_of_scope",
+        "subcategory": "commercial_eda_tcl",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-OOS-06",
+        "category": "out_of_scope",
+        "subcategory": "signoff_sta_ir",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-OOS-07",
+        "category": "out_of_scope",
+        "subcategory": "rf_electromagnetics",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-OOS-08",
+        "category": "out_of_scope",
+        "subcategory": "silicon_photonics",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-OOS-09",
+        "category": "out_of_scope",
+        "subcategory": "pcb_package_routing",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-OOS-10",
+        "category": "out_of_scope",
+        "subcategory": "transistor_sram_cell",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-OOS-11",
+        "category": "out_of_scope",
+        "subcategory": "near_domain_pdk_scope",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-OOS-12",
+        "category": "out_of_scope",
+        "subcategory": "near_domain_ics55_case",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-OOS-13",
+        "category": "out_of_scope",
+        "subcategory": "near_domain_bp_quad_case",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-OOS-14",
+        "category": "out_of_scope",
+        "subcategory": "rtl_logic_synthesis",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-OOS-15",
+        "category": "out_of_scope",
+        "subcategory": "esd_automotive_io",
+        "expected_status": "no_match",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-VER-01",
+        "category": "version_incompatible",
+        "subcategory": "unsupported_commercial_backend",
+        "expected_status": "incompatible_version",
+        "actual_status": "incompatible_version",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": true,
+        "no_match_reason": "All 2 scope-matching entries are incompatible with backend_version='legacy-innovus-v0-unsupported'"
+      },
+      {
+        "qid": "Q-VER-02",
+        "category": "version_incompatible",
+        "subcategory": "deprecated_ieda_v1_with_cross_case_true",
+        "expected_status": "incompatible_version",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": false,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-VER-03",
+        "category": "version_incompatible",
+        "subcategory": "cross_profile_sram_to_bp_fe",
+        "expected_status": "incompatible_version",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": false,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-VER-04",
+        "category": "version_incompatible",
+        "subcategory": "obsolete_aes_v4_version",
+        "expected_status": "incompatible_version",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": false,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-VER-05",
+        "category": "version_incompatible",
+        "subcategory": "unqualified_openroad_version",
+        "expected_status": "incompatible_version",
+        "actual_status": "matched",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [
+          "KB-LIT-006",
+          "KB-LIT-003",
+          "KB-LIT-007"
+        ],
+        "hit_scores": [
+          0.4375,
+          0.25,
+          0.25
+        ],
+        "reciprocal_rank": 0.0,
+        "passed": false,
+        "no_match_reason": null
+      },
+      {
+        "qid": "Q-VER-06",
+        "category": "version_incompatible",
+        "subcategory": "obsolete_routed_v1_pdn",
+        "expected_status": "incompatible_version",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": false,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-VER-07",
+        "category": "version_incompatible",
+        "subcategory": "future_unregistered_catalog_v9",
+        "expected_status": "incompatible_version",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": false,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-VER-08",
+        "category": "version_incompatible",
+        "subcategory": "toy_backend_asking_ieda_api",
+        "expected_status": "incompatible_version",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": false,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-VER-09",
+        "category": "version_incompatible",
+        "subcategory": "deprecated_swerv_v0",
+        "expected_status": "incompatible_version",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": false,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      },
+      {
+        "qid": "Q-VER-10",
+        "category": "version_incompatible",
+        "subcategory": "external_icc2_asking_drc_counts",
+        "expected_status": "incompatible_version",
+        "actual_status": "no_match",
+        "gold_entry_ids": [],
+        "hit_entry_ids": [],
+        "hit_scores": [],
+        "reciprocal_rank": 0.0,
+        "passed": false,
+        "no_match_reason": "No verified knowledge entry met metadata filters and score threshold"
+      }
+    ]
+  },
+  "acceptance_gates": {
+    "kb_entries_ge_40": true,
+    "kb_schema_and_traceability_100": true,
+    "benchmark_queries_ge_60": true,
+    "recall_at_3_ge_0_85": true,
+    "no_match_accuracy_ge_0_95": true,
+    "version_interception_100": true,
+    "source_traceability_100": true,
+    "quarantine_block_100": true
+  },
+  "all_gates_passed": true
+}

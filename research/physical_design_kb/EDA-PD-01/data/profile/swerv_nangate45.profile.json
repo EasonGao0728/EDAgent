@@ -1,0 +1,225 @@
+{
+  "schema_version": "pd01-profile-v1",
+  "case_id": "swerv_nangate45",
+  "status": "observed",
+  "source_mode": "verilog_netlist_and_lef_sdc",
+  "collected_at": "2026-12-12T23:56:39+08:00",
+  "top": "swerv_wrapper",
+  "units_dbu_per_micron": 2000,
+  "manifest_consistency_checks": [
+    {
+      "check": "macro_masters_vs_expected",
+      "expected": {
+        "gen_11599_": "fakeram45_256x34",
+        "gen_11600_": "fakeram45_64x21",
+        "gen_5613_": "fakeram45_2048x39"
+      },
+      "actual": {
+        "gen_11599_": "fakeram45_256x34",
+        "gen_11600_": "fakeram45_64x21",
+        "gen_5613_": "fakeram45_2048x39"
+      },
+      "passed": true
+    },
+    {
+      "check": "macro_names_vs_manifest",
+      "expected": [
+        "gen_11599_",
+        "gen_11600_",
+        "gen_5613_"
+      ],
+      "actual": [
+        "gen_11599_",
+        "gen_11600_",
+        "gen_5613_"
+      ],
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "instances": {
+      "value": 6780,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6)",
+      "reason": null
+    },
+    "stdcells": {
+      "value": 6777,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_2048x39.lef (sha256:45deb6479b953073); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_256x34.lef (sha256:2445d41d3cd0621a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_64x21.lef (sha256:ff1fba6e051992ad)",
+      "reason": null
+    },
+    "hard_macros": {
+      "value": 3,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_2048x39.lef (sha256:45deb6479b953073); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_256x34.lef (sha256:2445d41d3cd0621a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_64x21.lef (sha256:ff1fba6e051992ad)",
+      "reason": null
+    },
+    "macro_masters": {
+      "value": {
+        "gen_11599_": "fakeram45_256x34",
+        "gen_11600_": "fakeram45_64x21",
+        "gen_5613_": "fakeram45_2048x39"
+      },
+      "unit": "instance->master",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_2048x39.lef (sha256:45deb6479b953073); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_256x34.lef (sha256:2445d41d3cd0621a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_64x21.lef (sha256:ff1fba6e051992ad)",
+      "reason": null
+    },
+    "macro_sizes": {
+      "value": {
+        "fakeram45_2048x39": {
+          "count": 1,
+          "width_um": 206.91,
+          "height_um": 219.8,
+          "area_um2": 45478.818
+        },
+        "fakeram45_256x34": {
+          "count": 1,
+          "width_um": 98.42,
+          "height_um": 65.8,
+          "area_um2": 6476.036
+        },
+        "fakeram45_64x21": {
+          "count": 1,
+          "width_um": 15.77,
+          "height_um": 60.2,
+          "area_um2": 949.354
+        }
+      },
+      "unit": "um / um^2",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_2048x39.lef (sha256:45deb6479b953073); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_256x34.lef (sha256:2445d41d3cd0621a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_64x21.lef (sha256:ff1fba6e051992ad)",
+      "reason": null
+    },
+    "stdcell_area": {
+      "value": 14198.814,
+      "unit": "um^2",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_2048x39.lef (sha256:45deb6479b953073); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_256x34.lef (sha256:2445d41d3cd0621a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_64x21.lef (sha256:ff1fba6e051992ad)",
+      "reason": null
+    },
+    "macro_area": {
+      "value": 52904.208,
+      "unit": "um^2",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_2048x39.lef (sha256:45deb6479b953073); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_256x34.lef (sha256:2445d41d3cd0621a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_64x21.lef (sha256:ff1fba6e051992ad)",
+      "reason": null
+    },
+    "core_area": {
+      "value": 111572.37,
+      "unit": "um^2",
+      "kind": "declared",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/manifest.json (sha256:ce7f3eda70a783aa)",
+      "reason": "core_area_microns=[2.09, 5.6, 335.54, 340.2] (333.45 x 334.6 um)"
+    },
+    "macro_area_ratio": {
+      "value": 0.474169,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_2048x39.lef (sha256:45deb6479b953073); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_256x34.lef (sha256:2445d41d3cd0621a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_64x21.lef (sha256:ff1fba6e051992ad); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/manifest.json (sha256:ce7f3eda70a783aa)",
+      "reason": "macro_area / core_area; ignores routing halo/blockages"
+    },
+    "nominal_utilization": {
+      "value": 0.60143,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_2048x39.lef (sha256:45deb6479b953073); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_256x34.lef (sha256:2445d41d3cd0621a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_64x21.lef (sha256:ff1fba6e051992ad); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/manifest.json (sha256:ce7f3eda70a783aa)",
+      "reason": "(stdcell_area + macro_area) / core_area; ignores row/site/blockage availability"
+    },
+    "stdcell_util_excl_macro": {
+      "value": 0.242019,
+      "unit": "ratio",
+      "kind": "estimated",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/NangateOpenCellLibrary.macro.mod.lef (sha256:a43aea339f12a57a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_2048x39.lef (sha256:45deb6479b953073); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_256x34.lef (sha256:2445d41d3cd0621a); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/fakeram45_64x21.lef (sha256:ff1fba6e051992ad); /home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/manifest.json (sha256:ce7f3eda70a783aa)",
+      "reason": "stdcell_area / (core_area - macro_area); ignores halo/blockages"
+    },
+    "nets": {
+      "value": 9144,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6)",
+      "reason": null
+    },
+    "net_degree_p50": {
+      "value": 2,
+      "unit": "endpoints/net",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6)",
+      "reason": null
+    },
+    "net_degree_p95": {
+      "value": 6,
+      "unit": "endpoints/net",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6)",
+      "reason": null
+    },
+    "net_degree_max": {
+      "value": 1646,
+      "unit": "endpoints/net",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6)",
+      "reason": null
+    },
+    "macro_pin_nets": {
+      "value": {
+        "total": 242,
+        "per_macro": {
+          "gen_11599_": 79,
+          "gen_11600_": 72,
+          "gen_5613_": 92
+        }
+      },
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6)",
+      "reason": null
+    },
+    "macro_macro_shared_nets": {
+      "value": 1,
+      "unit": "count",
+      "kind": "measured",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/netlist/design.v (sha256:c58b2673da6728a6)",
+      "reason": null
+    },
+    "clock_statements": {
+      "value": [
+        "create_clock -name $clk_name -period $clk_period [get_ports $clk_port]"
+      ],
+      "unit": "sdc_commands",
+      "kind": "declared",
+      "source": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/sdc/design.sdc (sha256:6bbffe9815c59fc5)",
+      "reason": null
+    },
+    "timing": {
+      "value": null,
+      "unit": null,
+      "kind": "unknown",
+      "source": null,
+      "reason": "static input profile; no physical implementation evaluated"
+    },
+    "congestion": {
+      "value": null,
+      "unit": null,
+      "kind": "unknown",
+      "source": null,
+      "reason": "static input profile; no physical implementation evaluated"
+    },
+    "power": {
+      "value": null,
+      "unit": null,
+      "kind": "unknown",
+      "source": null,
+      "reason": "static input profile; no physical implementation evaluated"
+    }
+  },
+  "repeatability": {
+    "run1_sha256": "1872c13e4c83a1cb6ea50a42f82e27bf4958bc91779a39ecc87f72cf28338a03",
+    "run2_sha256": "1872c13e4c83a1cb6ea50a42f82e27bf4958bc91779a39ecc87f72cf28338a03",
+    "identical": true
+  }
+}

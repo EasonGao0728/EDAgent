@@ -1,0 +1,276 @@
+{
+  "schema_version": "pd06-batch-ingest-report-v1",
+  "generated_at": "2026-12-23T22:46:26+08:00",
+  "source_sweep_file": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-05\\reports\\sweep_results_live.json",
+  "is_live_server_result": true,
+  "simulation_marker": null,
+  "holdout_aliases_armed": 36,
+  "processed_receipts": 36,
+  "admitted_count": 36,
+  "duplicate_count": 0,
+  "rejected_count": 0,
+  "live_overlay_total_entries": 36,
+  "consolidated_kb_total_entries": 122,
+  "m4_target_120_reached": true,
+  "pd03_76query_regression": {
+    "recall_at_3": 1.0,
+    "hit_at_1": 1.0,
+    "no_match_accuracy": 1.0,
+    "version_interception_rate": 1.0,
+    "zero_regression_passed": true
+  },
+  "decisions": [
+    {
+      "run_id": "SWP-001",
+      "entry_id": "KB-SWP-001",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-002",
+      "entry_id": "KB-SWP-002",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-003",
+      "entry_id": "KB-SWP-003",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-004",
+      "entry_id": "KB-SWP-004",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-005",
+      "entry_id": "KB-SWP-005",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-006",
+      "entry_id": "KB-SWP-006",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-007",
+      "entry_id": "KB-SWP-007",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-008",
+      "entry_id": "KB-SWP-008",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-009",
+      "entry_id": "KB-SWP-009",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-010",
+      "entry_id": "KB-SWP-010",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-011",
+      "entry_id": "KB-SWP-011",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-012",
+      "entry_id": "KB-SWP-012",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-013",
+      "entry_id": "KB-SWP-013",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-014",
+      "entry_id": "KB-SWP-014",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-015",
+      "entry_id": "KB-SWP-015",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-016",
+      "entry_id": "KB-SWP-016",
+      "case_id": "tinyram",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-017",
+      "entry_id": "KB-SWP-017",
+      "case_id": "sky130_sram_pair",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-018",
+      "entry_id": "KB-SWP-018",
+      "case_id": "sky130_sram_pair",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-019",
+      "entry_id": "KB-SWP-019",
+      "case_id": "sky130_sram_pair",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-020",
+      "entry_id": "KB-SWP-020",
+      "case_id": "sky130_sram_pair",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-021",
+      "entry_id": "KB-SWP-021",
+      "case_id": "sky130_sram_pair",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-022",
+      "entry_id": "KB-SWP-022",
+      "case_id": "sky130_sram_pair",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-023",
+      "entry_id": "KB-SWP-023",
+      "case_id": "sky130_sram_pair",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-024",
+      "entry_id": "KB-SWP-024",
+      "case_id": "sky130_sram_pair",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-025",
+      "entry_id": "KB-SWP-025",
+      "case_id": "sky130_sram_pair",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-026",
+      "entry_id": "KB-SWP-026",
+      "case_id": "sky130_sram_pair",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-027",
+      "entry_id": "KB-SWP-027",
+      "case_id": "swerv_nangate45",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-028",
+      "entry_id": "KB-SWP-028",
+      "case_id": "swerv_nangate45",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-029",
+      "entry_id": "KB-SWP-029",
+      "case_id": "swerv_nangate45",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-030",
+      "entry_id": "KB-SWP-030",
+      "case_id": "swerv_nangate45",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-031",
+      "entry_id": "KB-SWP-031",
+      "case_id": "swerv_nangate45",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-032",
+      "entry_id": "KB-SWP-032",
+      "case_id": "swerv_nangate45",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-033",
+      "entry_id": "KB-SWP-033",
+      "case_id": "swerv_nangate45",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-034",
+      "entry_id": "KB-SWP-034",
+      "case_id": "swerv_nangate45",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-035",
+      "entry_id": "KB-SWP-035",
+      "case_id": "swerv_nangate45",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    },
+    {
+      "run_id": "SWP-036",
+      "entry_id": "KB-SWP-036",
+      "case_id": "swerv_nangate45",
+      "outcome": "ADMITTED",
+      "rejection_codes": []
+    }
+  ]
+}

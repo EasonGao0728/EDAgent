@@ -1,0 +1,484 @@
+{
+  "schema_version": "pd01-inputs-v1",
+  "case_id": "bp_fe",
+  "collected_at": "2026-12-12T23:38:43+08:00",
+  "deployment_manifest_sha256": "9183415521717967860e14a2097db329c7c7a65cb645795e580dbbdd6e107989",
+  "case_root": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz",
+  "manifest": {
+    "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/manifest.json",
+    "bytes": 1704,
+    "sha256": "73dab4f85bfec133b7d7634d0dac518b191311c6aa3b6a24b8a048292eb4f84a"
+  },
+  "manifest_summary": {
+    "top": "bp_fe_top",
+    "core_site": "FreePDK45_38x28_10R_NP_162NW_34O",
+    "die_area_microns": [
+      0.0,
+      0.0,
+      938.22,
+      946.4
+    ],
+    "core_area_microns": [
+      2.09,
+      5.6,
+      936.13,
+      940.8
+    ],
+    "expected_instances": 25637,
+    "expected_macro_masters": {
+      "gen_23324_": "fakeram45_512x64",
+      "gen_47886_": "fakeram45_512x64",
+      "gen_47887_": "fakeram45_512x64",
+      "gen_47888_": "fakeram45_512x64",
+      "gen_47889_": "fakeram45_512x64",
+      "gen_47890_": "fakeram45_512x64",
+      "gen_47891_": "fakeram45_512x64",
+      "gen_47892_": "fakeram45_512x64",
+      "gen_47893_": "fakeram45_512x64",
+      "gen_47894_": "fakeram45_64x7",
+      "gen_47895_": "fakeram45_64x96"
+    },
+    "floorplan_adaptation": {
+      "scale": 1.6,
+      "original": {
+        "die": [
+          0.0,
+          0.0,
+          587.86,
+          595.0
+        ],
+        "core": [
+          2.09,
+          5.6,
+          585.77,
+          589.4
+        ]
+      },
+      "reason": "Native macro placement needs additional legal packing space"
+    }
+  },
+  "files": [
+    {
+      "role": "netlist",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input0.v",
+      "bytes": null,
+      "sha256": null,
+      "status": "missing",
+      "manifest_rel": "data/input0.v"
+    },
+    {
+      "role": "tech_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input2.lef",
+      "bytes": null,
+      "sha256": null,
+      "status": "missing",
+      "manifest_rel": "data/input2.lef"
+    },
+    {
+      "role": "cell_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input3.lef",
+      "bytes": null,
+      "sha256": null,
+      "status": "missing",
+      "manifest_rel": "data/input3.lef"
+    },
+    {
+      "role": "cell_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input4.lef",
+      "bytes": null,
+      "sha256": null,
+      "status": "missing",
+      "manifest_rel": "data/input4.lef"
+    },
+    {
+      "role": "cell_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input5.lef",
+      "bytes": null,
+      "sha256": null,
+      "status": "missing",
+      "manifest_rel": "data/input5.lef"
+    },
+    {
+      "role": "cell_lef",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input6.lef",
+      "bytes": null,
+      "sha256": null,
+      "status": "missing",
+      "manifest_rel": "data/input6.lef"
+    },
+    {
+      "role": "lib",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input7.lib",
+      "bytes": null,
+      "sha256": null,
+      "status": "missing",
+      "manifest_rel": "data/input7.lib"
+    },
+    {
+      "role": "lib",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input8.lib",
+      "bytes": null,
+      "sha256": null,
+      "status": "missing",
+      "manifest_rel": "data/input8.lib"
+    },
+    {
+      "role": "lib",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input9.lib",
+      "bytes": null,
+      "sha256": null,
+      "status": "missing",
+      "manifest_rel": "data/input9.lib"
+    },
+    {
+      "role": "lib",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input10.lib",
+      "bytes": null,
+      "sha256": null,
+      "status": "missing",
+      "manifest_rel": "data/input10.lib"
+    },
+    {
+      "role": "sdc",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input1.sdc",
+      "bytes": null,
+      "sha256": null,
+      "status": "missing",
+      "manifest_rel": "data/input1.sdc"
+    }
+  ],
+  "provenance_files": [
+    {
+      "role": "structural_import_receipt",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.json",
+      "bytes": 1947,
+      "sha256": "6e8abf143c6e19c003c0c76b531cd40122eb1720fdd6290ac60d526e0fadb169",
+      "status": "present"
+    },
+    {
+      "role": "source_proof",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/source-proof.json",
+      "bytes": 220,
+      "sha256": "db3bbe75e2bc4f28fc50621c57747390ab3dbea7762ec2981009cad57a1874d2",
+      "status": "present"
+    },
+    {
+      "role": "structural_import_def",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe/import.def",
+      "bytes": 4178341,
+      "sha256": "2bf4a5c745110e8ee430320f5c3f815931f783228d25b8398add88e84d6c2596",
+      "status": "present"
+    },
+    {
+      "role": "hold_ref_manifest",
+      "path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/manifest.json",
+      "bytes": 690,
+      "sha256": "2dd8763fe0ba4480e98926c36db241be058f090cda8b70e8d7bab88de046e761",
+      "status": "present"
+    }
+  ],
+  "catalog_comparison": [
+    {
+      "role": "netlist",
+      "catalog_file": "netlist/bp_fe_top.v",
+      "catalog_sha256": "85b08e40bc6b13a8e5b621aa56860b6099bff83d6f15bb4c957190304a4a0586",
+      "server_sha256": null,
+      "match": false,
+      "explanation": "Raw netlist not kept in bringup attempt dir (status=missing), but runs/structural-bp_fe/import.json inputs['netlist/bp_fe_top.v'] matches catalog sha256; normalized_verilog sha256=d88b64715011cd8a23e55328c436489566d40ad037e9c470a9e3bcf410726337"
+    },
+    {
+      "role": "sdc",
+      "catalog_file": "sdc/bp_fe.sdc",
+      "catalog_sha256": "6fa93ff130fea06815e6d9b4bd57cad3393cc9ab7a560132e9ff38f0b8a51ced",
+      "server_sha256": null,
+      "match": false,
+      "explanation": "Missing under bringup data/ dir, but runs/structural-bp_fe/import.json matches catalog sha256; identical-hash copy on server: ['/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/sdc/design.sdc']"
+    },
+    {
+      "role": "design",
+      "catalog_file": "design.json",
+      "catalog_sha256": "46fb57004d387272d3f7d3bad605ce4e9c81f09b408e2a0aab95ad8c167fec96",
+      "server_sha256": null,
+      "match": false,
+      "explanation": "bp_fe is unregistered in cases/; no standalone design.json in bringup attempt dir"
+    }
+  ],
+  "missing": [
+    {
+      "role": "netlist",
+      "expected_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input0.v",
+      "manifest_rel": "data/input0.v",
+      "reason": "Not retained under bringup attempt data/ directory; see structural_import_inputs & alternate_on_server_by_hash for exact hashes and alternate PDK copies",
+      "searched_locations": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45"
+      ]
+    },
+    {
+      "role": "tech_lef",
+      "expected_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input2.lef",
+      "manifest_rel": "data/input2.lef",
+      "reason": "Not retained under bringup attempt data/ directory; see structural_import_inputs & alternate_on_server_by_hash for exact hashes and alternate PDK copies",
+      "searched_locations": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45"
+      ]
+    },
+    {
+      "role": "cell_lef",
+      "expected_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input3.lef",
+      "manifest_rel": "data/input3.lef",
+      "reason": "Not retained under bringup attempt data/ directory; see structural_import_inputs & alternate_on_server_by_hash for exact hashes and alternate PDK copies",
+      "searched_locations": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45"
+      ]
+    },
+    {
+      "role": "cell_lef",
+      "expected_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input4.lef",
+      "manifest_rel": "data/input4.lef",
+      "reason": "Not retained under bringup attempt data/ directory; see structural_import_inputs & alternate_on_server_by_hash for exact hashes and alternate PDK copies",
+      "searched_locations": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45"
+      ]
+    },
+    {
+      "role": "cell_lef",
+      "expected_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input5.lef",
+      "manifest_rel": "data/input5.lef",
+      "reason": "Not retained under bringup attempt data/ directory; see structural_import_inputs & alternate_on_server_by_hash for exact hashes and alternate PDK copies",
+      "searched_locations": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45"
+      ]
+    },
+    {
+      "role": "cell_lef",
+      "expected_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input6.lef",
+      "manifest_rel": "data/input6.lef",
+      "reason": "Not retained under bringup attempt data/ directory; see structural_import_inputs & alternate_on_server_by_hash for exact hashes and alternate PDK copies",
+      "searched_locations": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45"
+      ]
+    },
+    {
+      "role": "lib",
+      "expected_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input7.lib",
+      "manifest_rel": "data/input7.lib",
+      "reason": "Not retained under bringup attempt data/ directory; see structural_import_inputs & alternate_on_server_by_hash for exact hashes and alternate PDK copies",
+      "searched_locations": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45"
+      ]
+    },
+    {
+      "role": "lib",
+      "expected_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input8.lib",
+      "manifest_rel": "data/input8.lib",
+      "reason": "Not retained under bringup attempt data/ directory; see structural_import_inputs & alternate_on_server_by_hash for exact hashes and alternate PDK copies",
+      "searched_locations": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45"
+      ]
+    },
+    {
+      "role": "lib",
+      "expected_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input9.lib",
+      "manifest_rel": "data/input9.lib",
+      "reason": "Not retained under bringup attempt data/ directory; see structural_import_inputs & alternate_on_server_by_hash for exact hashes and alternate PDK copies",
+      "searched_locations": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45"
+      ]
+    },
+    {
+      "role": "lib",
+      "expected_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input10.lib",
+      "manifest_rel": "data/input10.lib",
+      "reason": "Not retained under bringup attempt data/ directory; see structural_import_inputs & alternate_on_server_by_hash for exact hashes and alternate PDK copies",
+      "searched_locations": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45"
+      ]
+    },
+    {
+      "role": "sdc",
+      "expected_path": "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz/data/input1.sdc",
+      "manifest_rel": "data/input1.sdc",
+      "reason": "Not retained under bringup attempt data/ directory; see structural_import_inputs & alternate_on_server_by_hash for exact hashes and alternate PDK copies",
+      "searched_locations": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45"
+      ]
+    }
+  ],
+  "notes": [
+    "bp_fe is NOT registered under cases/; manifest.json comes from experimental bringup runs/bringup-bp_fe-area160/attempt-ks1vh8yz (1.6x core scaling).",
+    "Original raw/normalized input paths recorded in runs/structural-bp_fe/import.json."
+  ],
+  "structural_import_inputs": {
+    "netlist/bp_fe_top.v": "85b08e40bc6b13a8e5b621aa56860b6099bff83d6f15bb4c957190304a4a0586",
+    "sdc/bp_fe.sdc": "6fa93ff130fea06815e6d9b4bd57cad3393cc9ab7a560132e9ff38f0b8a51ced",
+    "$PDK/lef/NangateOpenCellLibrary.tech.lef": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+    "$PDK/lef/NangateOpenCellLibrary.macro.mod.lef": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+    "$PDK/lef/fakeram45_512x64.lef": "2d88d8204b5990182efad59f783c62253395a7a11c60b2c998a0b0088f496f62",
+    "$PDK/lef/fakeram45_64x7.lef": "dff8ccf9124e87c68887d864a54d4991a022cf8bc48d947bdb0c6808880ddf0d",
+    "$PDK/lef/fakeram45_64x96.lef": "242402aea41d73efea77e1fd7b86ebe066466f3c3eb9b67d54520c9d9cb51478",
+    "$PDK/lib/NangateOpenCellLibrary_typical.lib": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "$PDK/lib/fakeram45_512x64.lib": "52bec9c35e3ed922459e336aa0e3f9a9e90c1caff6a6d9fff1743902e00e5dce",
+    "$PDK/lib/fakeram45_64x7.lib": "ba1159fae40f3a57bc261eca0225c2a0453edf911e8a66a427c395dffe84dfe7",
+    "$PDK/lib/fakeram45_64x96.lib": "86fa0230648545219a13bf78e1d9a03892d21f953d63e1702df5beb35417456e",
+    "normalized_verilog": "d88b64715011cd8a23e55328c436489566d40ad037e9c470a9e3bcf410726337",
+    "normalization_report": "a16fa29e72912a2a25a19137a7a6b94952236cfe9947a11645615597d52a3693"
+  },
+  "structural_import_summary": {
+    "instances": 25637,
+    "nets": 31856,
+    "def_hash": "2bf4a5c745110e8ee430320f5c3f815931f783228d25b8398add88e84d6c2596",
+    "tie_cells": {
+      "LOGIC1_X1": 524,
+      "LOGIC0_X1": 540
+    },
+    "binary": "d9ae28962bf622f1139e2b438c6f69deb646d93a48ece783da80a082d607694a",
+    "normalized_import": {
+      "passed": true,
+      "errors": [],
+      "source_instances": 25637,
+      "source_nets": 31856,
+      "aliases_checked": 2511,
+      "scope": "Flat structural netlist and bit-exact wire aliases; not RTL/formal functional equivalence"
+    }
+  },
+  "searched_locations": [
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/bp_fe",
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/bp_fe",
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/bringup-bp_fe-area160/attempt-ks1vh8yz",
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/structural-bp_fe",
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe",
+    "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45"
+  ],
+  "alternate_on_server_by_hash": {
+    "netlist/bp_fe_top.v": {
+      "expected_sha256": "85b08e40bc6b13a8e5b621aa56860b6099bff83d6f15bb4c957190304a4a0586",
+      "found_paths": []
+    },
+    "sdc/bp_fe.sdc": {
+      "expected_sha256": "6fa93ff130fea06815e6d9b4bd57cad3393cc9ab7a560132e9ff38f0b8a51ced",
+      "found_paths": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/sdc/design.sdc"
+      ]
+    },
+    "$PDK/lef/NangateOpenCellLibrary.tech.lef": {
+      "expected_sha256": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+      "found_paths": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/pdk/lef/NangateOpenCellLibrary.tech.lef",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/NangateOpenCellLibrary.tech.lef"
+      ]
+    },
+    "$PDK/lef/NangateOpenCellLibrary.macro.mod.lef": {
+      "expected_sha256": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+      "found_paths": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/pdk/lef/NangateOpenCellLibrary.macro.mod.lef",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lef/NangateOpenCellLibrary.macro.mod.lef"
+      ]
+    },
+    "$PDK/lef/fakeram45_512x64.lef": {
+      "expected_sha256": "2d88d8204b5990182efad59f783c62253395a7a11c60b2c998a0b0088f496f62",
+      "found_paths": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_512x64.lef"
+      ]
+    },
+    "$PDK/lef/fakeram45_64x7.lef": {
+      "expected_sha256": "dff8ccf9124e87c68887d864a54d4991a022cf8bc48d947bdb0c6808880ddf0d",
+      "found_paths": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x7.lef"
+      ]
+    },
+    "$PDK/lef/fakeram45_64x96.lef": {
+      "expected_sha256": "242402aea41d73efea77e1fd7b86ebe066466f3c3eb9b67d54520c9d9cb51478",
+      "found_paths": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lef/fakeram45_64x96.lef"
+      ]
+    },
+    "$PDK/lib/NangateOpenCellLibrary_typical.lib": {
+      "expected_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "found_paths": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/runs/hold-calibration-20261115-v1/references/bp_fe/pdk/lib/NangateOpenCellLibrary_typical.lib",
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/cases/ibench/swerv_nangate45/pdk/lib/NangateOpenCellLibrary_typical.lib"
+      ]
+    },
+    "$PDK/lib/fakeram45_512x64.lib": {
+      "expected_sha256": "52bec9c35e3ed922459e336aa0e3f9a9e90c1caff6a6d9fff1743902e00e5dce",
+      "found_paths": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lib/fakeram45_512x64.lib"
+      ]
+    },
+    "$PDK/lib/fakeram45_64x7.lib": {
+      "expected_sha256": "ba1159fae40f3a57bc261eca0225c2a0453edf911e8a66a427c395dffe84dfe7",
+      "found_paths": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lib/fakeram45_64x7.lib"
+      ]
+    },
+    "$PDK/lib/fakeram45_64x96.lib": {
+      "expected_sha256": "86fa0230648545219a13bf78e1d9a03892d21f953d63e1702df5beb35417456e",
+      "found_paths": [
+        "/home/lxq_intern/ibench-demo/main-agent-remote-v1/qualification-evidence/catalog-v1/pdks/nangate45/lib/fakeram45_64x96.lib"
+      ]
+    },
+    "normalized_verilog": {
+      "expected_sha256": "d88b64715011cd8a23e55328c436489566d40ad037e9c470a9e3bcf410726337",
+      "found_paths": []
+    },
+    "normalization_report": {
+      "expected_sha256": "a16fa29e72912a2a25a19137a7a6b94952236cfe9947a11645615597d52a3693",
+      "found_paths": []
+    }
+  }
+}

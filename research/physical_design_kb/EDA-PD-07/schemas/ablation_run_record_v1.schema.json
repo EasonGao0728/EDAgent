@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srtp-eda.local/schemas/pd07-ablation-run-record-v1.schema.json",
+  "title": "EDA-PD-07 Single Ablation Run Record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "data_provenance",
+    "arm_id",
+    "case_id",
+    "base_design_id",
+    "rtl_family",
+    "holdout_tier",
+    "repeat_idx",
+    "random_seed",
+    "evaluation_stage",
+    "model_id",
+    "tool_catalog_sha256",
+    "freeze_bundle_sha256",
+    "budget",
+    "outcomes",
+    "physical_metrics",
+    "cost_metrics",
+    "compliance",
+    "evidence_refs"
+  ],
+  "properties": {
+    "schema_version": { "const": "pd07-ablation-run-record-v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "data_provenance": {
+      "enum": ["LIVE_SERVER_VERIFIED", "SIMULATED_DRY_RUN_SMOKE_ONLY"]
+    },
+    "arm_id": {
+      "enum": ["G0_no_kb", "G1_static_kb", "G2_static_kb_plus_dual_reflexion"]
+    },
+    "case_id": { "type": "string", "minLength": 1 },
+    "base_design_id": { "type": "string", "minLength": 1 },
+    "rtl_family": { "type": "string", "minLength": 1 },
+    "holdout_tier": {
+      "enum": ["tier_a_strict_unseen_rtl_family", "tier_b_intra_family_cross_scale"]
+    },
+    "repeat_idx": { "type": "integer", "minimum": 0 },
+    "random_seed": { "type": "integer", "minimum": 0 },
+    "evaluation_stage": {
+      "enum": [
+        "L0_toy_geometry",
+        "L1_real_macro_legal",
+        "L2_std_placement_proxy",
+        "L3_full_backend"
+      ]
+    },
+    "model_id": { "type": "string", "minLength": 1 },
+    "tool_catalog_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "freeze_bundle_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_backend_runs", "max_wall_seconds", "max_llm_calls", "cpu_threads", "memory_gb"],
+      "properties": {
+        "max_backend_runs": { "type": "integer", "minimum": 1 },
+        "max_wall_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "max_llm_calls": { "type": "integer", "minimum": 1 },
+        "cpu_threads": { "type": "integer", "minimum": 1 },
+        "memory_gb": { "type": "number", "exclusiveMinimum": 0 },
+        "early_stop_policy": { "type": "string", "minLength": 1 }
+      }
+    },
+    "outcomes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "legal_passed",
+        "routable_passed",
+        "backend_runs_used",
+        "runs_to_legal_routable",
+        "early_stopped_runs",
+        "early_stop_saved_seconds",
+        "termination_reason"
+      ],
+      "properties": {
+        "legal_passed": { "type": "boolean" },
+        "routable_passed": { "type": "boolean" },
+        "backend_runs_used": { "type": "integer", "minimum": 0 },
+        "runs_to_legal_routable": { "type": ["integer", "null"], "minimum": 1 },
+        "early_stopped_runs": { "type": "integer", "minimum": 0 },
+        "early_stop_saved_seconds": { "type": "number", "minimum": 0 },
+        "termination_reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "physical_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hpwl_um",
+        "hpwl_definition",
+        "dbu_per_micron",
+        "drc_violations",
+        "wns_ns",
+        "tns_ns",
+        "unmeasured_reasons"
+      ],
+      "properties": {
+        "hpwl_um": { "type": ["number", "null"], "minimum": 0 },
+        "hpwl_definition": { "type": ["string", "null"] },
+        "dbu_per_micron": { "type": ["integer", "null"], "minimum": 1 },
+        "drc_violations": { "type": ["integer", "null"], "minimum": 0 },
+        "wns_ns": { "type": ["number", "null"] },
+        "tns_ns": { "type": ["number", "null"] },
+        "unmeasured_reasons": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "cost_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_tokens",
+        "prompt_tokens",
+        "completion_tokens",
+        "context_json_chars",
+        "llm_calls",
+        "maker_calls",
+        "wall_seconds",
+        "agent_llm_seconds",
+        "backend_eda_seconds"
+      ],
+      "properties": {
+        "total_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "prompt_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "completion_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "context_json_chars": { "type": ["integer", "null"], "minimum": 0 },
+        "llm_calls": { "type": "integer", "minimum": 0 },
+        "maker_calls": { "type": "integer", "minimum": 0 },
+        "wall_seconds": { "type": "number", "minimum": 0 },
+        "agent_llm_seconds": { "type": "number", "minimum": 0 },
+        "backend_eda_seconds": { "type": "number", "minimum": 0 }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kb_citations_total",
+        "kb_citations_traceable",
+        "hard_constraint_relaxation_count",
+        "unsupported_metric_refusals",
+        "holdout_promoted_entries_count",
+        "promoted_kb_case_ids"
+      ],
+      "properties": {
+        "kb_citations_total": { "type": "integer", "minimum": 0 },
+        "kb_citations_traceable": { "type": "integer", "minimum": 0 },
+        "hard_constraint_relaxation_count": { "type": "integer", "minimum": 0 },
+        "unsupported_metric_refusals": { "type": "integer", "minimum": 0 },
+        "holdout_promoted_entries_count": { "type": "integer", "minimum": 0 },
+        "promoted_kb_case_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "kind"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "kind": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
