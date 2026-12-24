@@ -65,12 +65,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -142,12 +142,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -219,12 +219,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -296,12 +296,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -373,12 +373,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -450,12 +450,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -527,12 +527,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -604,12 +604,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -681,12 +681,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -758,12 +758,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -835,12 +835,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -912,12 +912,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -989,12 +989,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -1066,12 +1066,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -1143,12 +1143,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -1220,12 +1220,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -1297,12 +1297,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -1374,12 +1374,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -1451,12 +1451,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -1528,12 +1528,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -1605,12 +1605,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -1683,12 +1683,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -1760,12 +1760,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -1837,12 +1837,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -1914,12 +1914,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -1991,12 +1991,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -2068,12 +2068,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -2145,12 +2145,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -2222,12 +2222,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -2299,12 +2299,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -2376,12 +2376,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -2453,12 +2453,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -2530,12 +2530,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -2607,12 +2607,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -2684,12 +2684,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -2761,12 +2761,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -2838,12 +2838,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -2915,12 +2915,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -2992,12 +2992,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -3069,12 +3069,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -3146,12 +3146,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -3223,12 +3223,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -3300,12 +3300,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -3377,12 +3377,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }
@@ -3454,12 +3454,12 @@
     },
     "evidence_refs": [
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\holdout_freeze_manifest_v1.json",
         "sha256": "c04f2bd8bb6f4aeab91f83d2686703120aaed2b24e010a02be5de2138bc7403d",
         "kind": "freeze_manifest_smoke_anchor"
       },
       {
-        "path": "D:\\YT\\SRTP-EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
+        "path": "D:\\YT\\SRTP\\EDA\\_deploy_edagent\\research\\physical_design_kb\\EDA-PD-07\\data\\ablation_protocol_v1.json",
         "sha256": "cbd4d72591fe516e5c60f68b3d24b443a7d67f2feb88946b9025c6b5c5be5324",
         "kind": "protocol_smoke_anchor"
       }

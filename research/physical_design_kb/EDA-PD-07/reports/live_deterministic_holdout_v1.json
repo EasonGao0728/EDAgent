@@ -1,0 +1,2041 @@
+{
+  "schema_version": "pd07-deterministic-holdout-summary-v1",
+  "generated_at": "2026-12-24T20:35:19+08:00",
+  "data_provenance": "LIVE_SERVER_DETERMINISTIC_NO_LLM",
+  "is_llm_ablation": false,
+  "planned_trials": 20,
+  "completed_trials": 20,
+  "all_completed": true,
+  "stage": "L1_real_macro_legal_plus_ipl",
+  "drc_wns_tns_status": "ALL_NULL_UNMEASURED_AT_L1",
+  "by_policy": {
+    "D0_default": {
+      "total_trials": 5,
+      "pass_count": 3,
+      "pass_rate": 0.6,
+      "fail_count": 2,
+      "es03b_triggered_count": 0,
+      "hpwl_um_mean": 4950921.8975,
+      "hpwl_um_present": 3,
+      "min_channel_um_min": 17.3375,
+      "channel_ge_4um_count": 3,
+      "channel_ge_8um_count": 3,
+      "final_overflow_max": 0.0998894,
+      "wall_seconds_total": 4246.808
+    },
+    "D1_static_kb": {
+      "total_trials": 5,
+      "pass_count": 5,
+      "pass_rate": 1.0,
+      "fail_count": 0,
+      "es03b_triggered_count": 0,
+      "hpwl_um_mean": 3911894.6729,
+      "hpwl_um_present": 5,
+      "min_channel_um_min": 24.32,
+      "channel_ge_4um_count": 5,
+      "channel_ge_8um_count": 5,
+      "final_overflow_max": 0.0999455,
+      "wall_seconds_total": 3351.321
+    },
+    "D2_dev_overlay": {
+      "total_trials": 5,
+      "pass_count": 5,
+      "pass_rate": 1.0,
+      "fail_count": 0,
+      "es03b_triggered_count": 0,
+      "hpwl_um_mean": 4024183.4972,
+      "hpwl_um_present": 5,
+      "min_channel_um_min": 39.045,
+      "channel_ge_4um_count": 5,
+      "channel_ge_8um_count": 5,
+      "final_overflow_max": 0.0998727,
+      "wall_seconds_total": 3432.069
+    },
+    "D3_es03b_stress": {
+      "total_trials": 5,
+      "pass_count": 5,
+      "pass_rate": 1.0,
+      "fail_count": 0,
+      "es03b_triggered_count": 0,
+      "hpwl_um_mean": 4040943.1161,
+      "hpwl_um_present": 5,
+      "min_channel_um_min": 18.8415,
+      "channel_ge_4um_count": 5,
+      "channel_ge_8um_count": 5,
+      "final_overflow_max": 0.0998031,
+      "wall_seconds_total": 3495.717
+    }
+  },
+  "es03b_ood_evaluation": {
+    "placement_trials_evaluated": 18,
+    "true_stops": 0,
+    "false_stops": 0,
+    "missed_failures": 0,
+    "true_continues": 18,
+    "false_stop_rate": 0.0,
+    "true_stop_recall": null
+  },
+  "paired_d2_vs_d0": [
+    {
+      "case_id": "bp_be",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "d0_status": "FAIL_MACRO_PLACEMENT",
+      "d2_status": "PASS",
+      "d0_hpwl_um": null,
+      "d2_hpwl_um": 1758700.5645,
+      "d2_vs_d0_hpwl_delta_pct": null,
+      "d0_min_channel_um": null,
+      "d2_min_channel_um": 45.7425
+    },
+    {
+      "case_id": "bp_multi",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "d0_status": "FAIL_MACRO_PLACEMENT",
+      "d2_status": "PASS",
+      "d0_hpwl_um": null,
+      "d2_hpwl_um": 2509762.6745,
+      "d2_vs_d0_hpwl_delta_pct": null,
+      "d0_min_channel_um": null,
+      "d2_min_channel_um": 39.045
+    },
+    {
+      "case_id": "bp",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "d0_status": "PASS",
+      "d2_status": "PASS",
+      "d0_hpwl_um": 3040791.355,
+      "d2_hpwl_um": 3478872.301,
+      "d2_vs_d0_hpwl_delta_pct": 14.41,
+      "d0_min_channel_um": 40.812,
+      "d2_min_channel_um": 98.8
+    },
+    {
+      "case_id": "ariane133",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "d0_status": "PASS",
+      "d2_status": "PASS",
+      "d0_hpwl_um": 5165254.767,
+      "d2_hpwl_um": 5620577.7155,
+      "d2_vs_d0_hpwl_delta_pct": 8.82,
+      "d0_min_channel_um": 17.3375,
+      "d2_min_channel_um": 45.8375
+    },
+    {
+      "case_id": "ariane136",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "d0_status": "PASS",
+      "d2_status": "PASS",
+      "d0_hpwl_um": 6646719.5705,
+      "d2_hpwl_um": 6753004.2305,
+      "d2_vs_d0_hpwl_delta_pct": 1.6,
+      "d0_min_channel_um": 18.7465,
+      "d2_min_channel_um": 47.674
+    }
+  ],
+  "tier_counts": {
+    "tier_a_strict_unseen_rtl_family": 8,
+    "tier_b_intra_family_cross_scale": 12
+  },
+  "trials": [
+    {
+      "trial_id": "DET-bp_be-D0_default",
+      "case_id": "bp_be",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "rtl_family": "blackparrot",
+      "policy_id": "D0_default",
+      "label_zh": "默认基线参数（无知识库）",
+      "source_ref": "uninformed_default",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-bp_be-D0_default",
+      "die_area_um": [
+        0.0,
+        0.0,
+        614.27,
+        621.6
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        612.18,
+        616.0
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 31.667,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 1,
+          "seconds": 1.971,
+          "ok": false
+        }
+      },
+      "macro_check": null,
+      "placement_summary": null,
+      "hpwl_microns": null,
+      "hpwl_definition": null,
+      "dbu_per_micron": 2000,
+      "final_overflow": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "fc946ad72677c0c506f4a2a5a85e9d09f4ab08b60e6fb48149aec38fa8e3f3c7"
+      },
+      "cleaned_large_files": [
+        "floorplan.def",
+        "sanitized_import.def"
+      ],
+      "status": "FAIL_MACRO_PLACEMENT",
+      "log_tail": "I20261223 17:24:49.468563 123407150048384 PlacerDB.cc:832] 2. ResetNets Num : 0\nI20261223 17:24:49.468563 123407150048384 PlacerDB.cc:833] 3. SignalNets Num : 52546\nI20261223 17:24:49.468564 123407150048384 PlacerDB.cc:834] 4. FakeNets Num : 0\nI20261223 17:24:49.468565 123407150048384 PlacerDB.cc:835] Don't Care Net Num : 41\nI20261223 17:24:49.469628 123407150048384 PlacerDB.cc:870] Pins Num : 173461\nI20261223 17:24:49.469633 123407150048384 PlacerDB.cc:871] 1. IO Ports Num : 3029\nI20261223 17:24:49.469634 123407150048384 PlacerDB.cc:872] 2. Instance Ports Num : 170432\nI20261223 17:24:49.469634 123407150048384 PlacerDB.cc:873] 3. Fake Pins Num : 0\nI20261223 17:24:49.469635 123407150048384 PlacerDB.cc:883] Regions Num : 0\nI20261223 17:24:49.779502 123407150048384 MacroPlacer.cc:73] -----------------Start Macro Placement-----------------\nI20261223 17:24:49.779688 123407150048384 MacroPlacer.cc:93] Found 10 macro instances.\nI20261223 17:24:49.780009 123407150048384 MacroPlacer.cc:372] Placed macro gen_41519_ at (461747, 163800) with constraint penalty 0\nI20261223 17:24:49.780029 123407150048384 MacroPlacer.cc:372] Placed macro gen_83783_ at (461747, 469000) with constraint penalty 0\nI20261223 17:24:49.780033 123407150048384 MacroPlacer.cc:372] Placed macro gen_83784_ at (461747, 774200) with constraint penalty 0\nI20261223 17:24:49.780038 123407150048384 MacroPlacer.cc:372] Placed macro gen_83785_ at (461747, 1079400) with constraint penalty 0\nI20261223 17:24:49.780043 123407150048384 MacroPlacer.cc:372] Placed macro gen_83786_ at (766792, 163800) with constraint penalty 2.1546e+07\nI20261223 17:24:49.780050 123407150048384 MacroPlacer.cc:372] Placed macro gen_83787_ at (766792, 469000) with constraint penalty 2.1546e+07\nI20261223 17:24:49.780055 123407150048384 MacroPlacer.cc:372] Placed macro gen_83788_ at (766792, 774200) with constraint penalty 2.1546e+07\nI20261223 17:24:49.780061 123407150048384 MacroPlacer.cc:372] Placed macro gen_83789_ at (766792, 1079400) with constraint penalty 2.1546e+07\nI20261223 17:24:49.780065 123407150048384 MacroPlacer.cc:372] Placed macro gen_83790_ at (156702, 163800) with constraint penalty 0\nI20261223 17:24:49.780072 123407150048384 MacroPlacer.cc:372] Placed macro gen_83791_ at (1071837, 163800) with constraint penalty 0\nI20261223 17:24:49.780073 123407150048384 MacroPlacer.cc:106] Macro constraint cost: 0\nI20261223 17:24:49.803251 123407150048384 MacroPlacer.cc:119] -----------------Finish Macro Placement-----------------\n",
+      "elapsed_wall_seconds": 33.695
+    },
+    {
+      "trial_id": "DET-bp_be-D1_static_kb",
+      "case_id": "bp_be",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "rtl_family": "blackparrot",
+      "policy_id": "D1_static_kb",
+      "label_zh": "静态规则扩核（PD-03/04）",
+      "source_ref": "EDA-PD-03/04 frozen macro-headroom heuristic",
+      "params": {
+        "core_scale": 1.2,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-bp_be-D1_static_kb",
+      "die_area_um": [
+        0.0,
+        0.0,
+        736.44,
+        743.4
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        734.35,
+        737.8
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 28.987,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 2.231,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 89.21,
+          "ok": true,
+          "final_overflow": 0.0991173,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 10,
+        "actual_min_channel_um": 30.495,
+        "restored_sentinels": 42288
+      },
+      "placement_summary": {
+        "hpwl_dbu": 3566705501,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 1783352.7505,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0991173,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "e55404de0cc067faa7234f28bd6ff56af9b1ed532e9ec6b08c4c4e3a5de4bb70",
+        "macro_placement.def": "1d3850f3b6f5745b560c962025dcca30a5c9a0e825d93ad39054b3e6498e2e62"
+      },
+      "cleaned_large_files": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 450.593
+    },
+    {
+      "trial_id": "DET-bp_be-D2_dev_overlay",
+      "case_id": "bp_be",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "rtl_family": "blackparrot",
+      "policy_id": "D2_dev_overlay",
+      "label_zh": "开发集经验推荐（PD-05/06）",
+      "source_ref": "EDA-PD-05/06 dev-verified balanced point (aspect_ratio=1.0, avoiding SWP-031)",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-bp_be-D2_dev_overlay",
+      "die_area_um": [
+        0.0,
+        0.0,
+        797.43,
+        805.0
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        795.34,
+        799.4
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 26.736,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 2.271,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 84.162,
+          "ok": true,
+          "final_overflow": 0.0994831,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 10,
+        "actual_min_channel_um": 45.7425,
+        "restored_sentinels": 42288
+      },
+      "placement_summary": {
+        "hpwl_dbu": 3517401129,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 1758700.5645,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0994831,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "1f609832328d41259a9654e1e8b1ddefa83a4d5314693f693fcf8220435402c1",
+        "macro_placement.def": "be1fd0ee2b2dd5d577ecdc80bae0937df3fb9f236dd6bf62468855e2a6425a39"
+      },
+      "cleaned_large_files": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 447.614
+    },
+    {
+      "trial_id": "DET-bp_be-D3_es03b_stress",
+      "case_id": "bp_be",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "rtl_family": "blackparrot",
+      "policy_id": "D3_es03b_stress",
+      "label_zh": "SWP-031 发散风险盲测（ES-03b OOD 验证）",
+      "source_ref": "EDA-PD-05 SWP-031 exact failure point transferred blind to holdout families",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 0.8,
+        "target_density": 0.5,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-bp_be-D3_es03b_stress",
+      "die_area_um": [
+        0.0,
+        0.0,
+        713.64,
+        897.4
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        711.55,
+        891.8
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 30.406,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 2.171,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 80.785,
+          "ok": true,
+          "final_overflow": 0.0996689,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 10,
+        "actual_min_channel_um": 24.795,
+        "restored_sentinels": 42288
+      },
+      "placement_summary": {
+        "hpwl_dbu": 3616154637,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 1808077.3185,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0996689,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "682e48a18e379e590e9dfc9305e4fd6762abc4ca2e9597acd32aad2c1d86fb30",
+        "macro_placement.def": "9194760f0a9eb15b991e851bfd2018eb35eb9d5e6c49aa608da6daec6064689a"
+      },
+      "cleaned_large_files": [
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 397.159
+    },
+    {
+      "trial_id": "DET-bp_multi-D0_default",
+      "case_id": "bp_multi",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "rtl_family": "blackparrot",
+      "policy_id": "D0_default",
+      "label_zh": "默认基线参数（无知识库）",
+      "source_ref": "uninformed_default",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-bp_multi-D0_default",
+      "die_area_um": [
+        0.0,
+        0.0,
+        888.63,
+        896.0
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        886.54,
+        890.4
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 4.977,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 1,
+          "seconds": 3.373,
+          "ok": false
+        }
+      },
+      "macro_check": null,
+      "placement_summary": null,
+      "hpwl_microns": null,
+      "hpwl_definition": null,
+      "dbu_per_micron": 2000,
+      "final_overflow": null,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "78dbd47856718eb8ed398856793a4aa82d01ea5b7678fa75d01a381e8c49e782"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "sanitized_import.def"
+      ],
+      "status": "FAIL_MACRO_PLACEMENT",
+      "log_tail": "laced macro gen_139841_ at (446404, 1249920) with constraint penalty 0\nI20261224 03:50:26.245755 127661250188416 MacroPlacer.cc:372] Placed macro gen_139842_ at (1036036, 1249920) with constraint penalty 0\nI20261224 03:50:26.245763 127661250188416 MacroPlacer.cc:372] Placed macro gen_139843_ at (446404, 1603840) with constraint penalty 0\nI20261224 03:50:26.245770 127661250188416 MacroPlacer.cc:372] Placed macro gen_139844_ at (1625668, 188160) with constraint penalty 0\nI20261224 03:50:26.245780 127661250188416 MacroPlacer.cc:372] Placed macro gen_139845_ at (151588, 542080) with constraint penalty 0\nI20261224 03:50:26.245790 127661250188416 MacroPlacer.cc:372] Placed macro gen_139846_ at (1036036, 1603840) with constraint penalty 0\nI20261224 03:50:26.245800 127661250188416 MacroPlacer.cc:372] Placed macro gen_139847_ at (1330852, 542080) with constraint penalty 2.34148e+09\nI20261224 03:50:26.245811 127661250188416 MacroPlacer.cc:372] Placed macro gen_139848_ at (1330852, 896000) with constraint penalty 2.34148e+09\nI20261224 03:50:26.245821 127661250188416 MacroPlacer.cc:372] Placed macro gen_139849_ at (1330852, 1249920) with constraint penalty 2.34148e+09\nI20261224 03:50:26.245831 127661250188416 MacroPlacer.cc:372] Placed macro gen_139850_ at (1330852, 1603840) with constraint penalty 2.34148e+09\nI20261224 03:50:26.245842 127661250188416 MacroPlacer.cc:372] Placed macro gen_139851_ at (741220, 542080) with constraint penalty 4.68297e+09\nI20261224 03:50:26.245853 127661250188416 MacroPlacer.cc:372] Placed macro gen_139852_ at (741220, 896000) with constraint penalty 4.68297e+09\nI20261224 03:50:26.245864 127661250188416 MacroPlacer.cc:372] Placed macro gen_139853_ at (741220, 1249920) with constraint penalty 4.68297e+09\nI20261224 03:50:26.245876 127661250188416 MacroPlacer.cc:372] Placed macro gen_139854_ at (741220, 1603840) with constraint penalty 4.68297e+09\nI20261224 03:50:26.245887 127661250188416 MacroPlacer.cc:372] Placed macro gen_139855_ at (1625668, 542080) with constraint penalty 0\nI20261224 03:50:26.245901 127661250188416 MacroPlacer.cc:372] Placed macro gen_139856_ at (151588, 896000) with constraint penalty 0\nI20261224 03:50:26.245915 127661250188416 MacroPlacer.cc:372] Placed macro gen_69198_ at (1625668, 896000) with constraint penalty 0\nI20261224 03:50:26.245917 127661250188416 MacroPlacer.cc:106] Macro constraint cost: 0\nI20261224 03:50:26.290496 127661250188416 MacroPlacer.cc:119] -----------------Finish Macro Placement-----------------\n",
+      "elapsed_wall_seconds": 8.424
+    },
+    {
+      "trial_id": "DET-bp_multi-D1_static_kb",
+      "case_id": "bp_multi",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "rtl_family": "blackparrot",
+      "policy_id": "D1_static_kb",
+      "label_zh": "静态规则扩核（PD-03/04）",
+      "source_ref": "EDA-PD-03/04 frozen macro-headroom heuristic",
+      "params": {
+        "core_scale": 1.2,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-bp_multi-D1_static_kb",
+      "die_area_um": [
+        0.0,
+        0.0,
+        1065.52,
+        1072.4
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        1063.43,
+        1066.8
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 5.026,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 5.227,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 152.662,
+          "ok": true,
+          "final_overflow": 0.0996002,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 26,
+        "actual_min_channel_um": 24.32,
+        "restored_sentinels": 71320
+      },
+      "placement_summary": {
+        "hpwl_dbu": 4826416148,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 2413208.074,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0996002,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "6daf36b941739317bff081d68a2775212d98aca4ea989c2748d686c2415f1355",
+        "macro_placement.def": "af290ef3e0b3e9c53a002d9bfadea312841ea8eb302743be909e84edff94403c"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 891.656
+    },
+    {
+      "trial_id": "DET-bp_multi-D2_dev_overlay",
+      "case_id": "bp_multi",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "rtl_family": "blackparrot",
+      "policy_id": "D2_dev_overlay",
+      "label_zh": "开发集经验推荐（PD-05/06）",
+      "source_ref": "EDA-PD-05/06 dev-verified balanced point (aspect_ratio=1.0, avoiding SWP-031)",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-bp_multi-D2_dev_overlay",
+      "die_area_um": [
+        0.0,
+        0.0,
+        1153.87,
+        1160.6
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        1151.78,
+        1155.0
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 4.926,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 3.773,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 146.661,
+          "ok": true,
+          "final_overflow": 0.0998727,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 26,
+        "actual_min_channel_um": 39.045,
+        "restored_sentinels": 71320
+      },
+      "placement_summary": {
+        "hpwl_dbu": 5019525349,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 2509762.6745,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0998727,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "061fb686d5b03918ac199d201ebca9962a0be877085bffb70f210ee028788ead",
+        "macro_placement.def": "97804f7a42edf7ea32c305d3e91a70480ec14426732dfa2c103155cf23d009bb"
+      },
+      "cleaned_large_files": [
+        "placement.log(trimmed>2097152B)",
+        "macros_fixed.def",
+        "placement.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 905.854
+    },
+    {
+      "trial_id": "DET-bp_multi-D3_es03b_stress",
+      "case_id": "bp_multi",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "rtl_family": "blackparrot",
+      "policy_id": "D3_es03b_stress",
+      "label_zh": "SWP-031 发散风险盲测（ES-03b OOD 验证）",
+      "source_ref": "EDA-PD-05 SWP-031 exact failure point transferred blind to holdout families",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 0.8,
+        "target_density": 0.5,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-bp_multi-D3_es03b_stress",
+      "die_area_um": [
+        0.0,
+        0.0,
+        1032.65,
+        1296.4
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        1030.56,
+        1290.8
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 5.276,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 3.873,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 173.112,
+          "ok": true,
+          "final_overflow": 0.0998031,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 26,
+        "actual_min_channel_um": 18.8415,
+        "restored_sentinels": 71320
+      },
+      "placement_summary": {
+        "hpwl_dbu": 5027712039,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 2513856.0195,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0998031,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "c1ef77251b1e10de0bb336445583d531ab6deb30aecf8649c79c437b3d478c12",
+        "macro_placement.def": "8f03ac2d2eb921d59374b1babbb4f7bc4275db7db398854c049e8f85717a595a"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 943.769
+    },
+    {
+      "trial_id": "DET-bp-D0_default",
+      "case_id": "bp",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "rtl_family": "blackparrot",
+      "policy_id": "D0_default",
+      "label_zh": "默认基线参数（无知识库）",
+      "source_ref": "uninformed_default",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-bp-D0_default",
+      "die_area_um": [
+        0.0,
+        0.0,
+        971.09,
+        978.6
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        969.0,
+        973.0
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 7.032,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 7.634,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 268.542,
+          "ok": true,
+          "final_overflow": 0.0998571,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 24,
+        "actual_min_channel_um": 40.812,
+        "restored_sentinels": 120701
+      },
+      "placement_summary": {
+        "hpwl_dbu": 6081582710,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 3040791.355,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0998571,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "f9c76f964fef28d36a8fa2f001048be7ba304f4de9c67685c29c04cf5e48fd09",
+        "macro_placement.def": "0a319dcbbdfaad4c90fba5e7e45945e288bcbb82b74268e24ece704266bb6141"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 2363.93
+    },
+    {
+      "trial_id": "DET-bp-D1_static_kb",
+      "case_id": "bp",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "rtl_family": "blackparrot",
+      "policy_id": "D1_static_kb",
+      "label_zh": "静态规则扩核（PD-03/04）",
+      "source_ref": "EDA-PD-03/04 frozen macro-headroom heuristic",
+      "params": {
+        "core_scale": 1.2,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-bp-D1_static_kb",
+      "die_area_um": [
+        0.0,
+        0.0,
+        1164.51,
+        1171.8
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        1162.42,
+        1166.2
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 7.08,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 7.781,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 324.611,
+          "ok": true,
+          "final_overflow": 0.0998205,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 24,
+        "actual_min_channel_um": 79.496,
+        "restored_sentinels": 120701,
+        "frozen_macros": 24
+      },
+      "placement_summary": {
+        "hpwl_dbu": 6533727121,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 3266863.5605,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0998205,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "979a14aa2ff013cfcc149b7dcc20c6385edf5debf9760467a56a78e41bd1face",
+        "macro_placement.def": "172d0ddfcde07b3c9c4f88951d14bde4a271d82c30b5751bd8687f4318a7d1cd"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 340.556
+    },
+    {
+      "trial_id": "DET-bp-D2_dev_overlay",
+      "case_id": "bp",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "rtl_family": "blackparrot",
+      "policy_id": "D2_dev_overlay",
+      "label_zh": "开发集经验推荐（PD-05/06）",
+      "source_ref": "EDA-PD-05/06 dev-verified balanced point (aspect_ratio=1.0, avoiding SWP-031)",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-bp-D2_dev_overlay",
+      "die_area_um": [
+        0.0,
+        0.0,
+        1261.03,
+        1268.4
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        1258.94,
+        1262.8
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 7.032,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 7.583,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 343.642,
+          "ok": true,
+          "final_overflow": 0.0997305,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 24,
+        "actual_min_channel_um": 98.8,
+        "restored_sentinels": 120701,
+        "frozen_macros": 24
+      },
+      "placement_summary": {
+        "hpwl_dbu": 6957744602,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 3478872.301,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0997305,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "c95af17d0cd4f9bea78ed675e8dd61ddd148c0e08c3047e250714ebfc9017a0c",
+        "macro_placement.def": "a164cdcc58bd72370a3a4b7ab6cf6df236d5bbc01939ac09ca5e444704f3a452"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 359.36
+    },
+    {
+      "trial_id": "DET-bp-D3_es03b_stress",
+      "case_id": "bp",
+      "holdout_tier": "tier_b_intra_family_cross_scale",
+      "rtl_family": "blackparrot",
+      "policy_id": "D3_es03b_stress",
+      "label_zh": "SWP-031 发散风险盲测（ES-03b OOD 验证）",
+      "source_ref": "EDA-PD-05 SWP-031 exact failure point transferred blind to holdout families",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 0.8,
+        "target_density": 0.5,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-bp-D3_es03b_stress",
+      "die_area_um": [
+        0.0,
+        0.0,
+        1128.41,
+        1416.8
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        1126.32,
+        1411.2
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 7.082,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 7.834,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 356.016,
+          "ok": true,
+          "final_overflow": 0.0994064,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 24,
+        "actual_min_channel_um": 72.276,
+        "restored_sentinels": 120701,
+        "frozen_macros": 24
+      },
+      "placement_summary": {
+        "hpwl_dbu": 6948219721,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 3474109.8605,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0994064,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "55c6fdc0ddceb1b72a081edaad594c6915b56245fe58c54d304e90ea8cb5162c",
+        "macro_placement.def": "9d7ef6d517d78f8ecd71be7e2e4d76e52d56d96ca1043ffcfd5a0b48f24982e1"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 372.046
+    },
+    {
+      "trial_id": "DET-ariane133-D0_default",
+      "case_id": "ariane133",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "rtl_family": "ariane",
+      "policy_id": "D0_default",
+      "label_zh": "默认基线参数（无知识库）",
+      "source_ref": "uninformed_default",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-ariane133-D0_default",
+      "die_area_um": [
+        0.0,
+        0.0,
+        1144.75,
+        1152.2
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        1142.66,
+        1146.6
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 4.93,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 8.985,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 494.093,
+          "ok": true,
+          "final_overflow": 0.0995419,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 132,
+        "actual_min_channel_um": 17.3375,
+        "restored_sentinels": 168949,
+        "frozen_macros": 132
+      },
+      "placement_summary": {
+        "hpwl_dbu": 10330509534,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 5165254.767,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0995419,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "a79db159c5ae53c6fea5e36c14ac45575845105233a812c3206b62188ec5014d",
+        "macro_placement.def": "31821cf49f210b2d0d53b3354fcfbcece8397abc90371a356efa2e234c7d369d"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 509.649
+    },
+    {
+      "trial_id": "DET-ariane133-D1_static_kb",
+      "case_id": "ariane133",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "rtl_family": "ariane",
+      "policy_id": "D1_static_kb",
+      "label_zh": "静态规则扩核（PD-03/04）",
+      "source_ref": "EDA-PD-03/04 frozen macro-headroom heuristic",
+      "params": {
+        "core_scale": 1.2,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-ariane133-D1_static_kb",
+      "die_area_um": [
+        0.0,
+        0.0,
+        1372.75,
+        1380.4
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        1370.66,
+        1374.8
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 5.029,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 9.139,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 451.76,
+          "ok": true,
+          "final_overflow": 0.099461,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 132,
+        "actual_min_channel_um": 36.3375,
+        "restored_sentinels": 168949,
+        "frozen_macros": 132
+      },
+      "placement_summary": {
+        "hpwl_dbu": 10883185923,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 5441592.9615,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.099461,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "1a835d194564ca705c2c44ef809dca2fef3da67e249dbac1aa44a6357d64acb1",
+        "macro_placement.def": "31eaa2b0085bffcb70260154e71253880136dad5dab0f2faa9aa30770cf3161a"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 467.576
+    },
+    {
+      "trial_id": "DET-ariane133-D2_dev_overlay",
+      "case_id": "ariane133",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "rtl_family": "ariane",
+      "policy_id": "D2_dev_overlay",
+      "label_zh": "开发集经验推荐（PD-05/06）",
+      "source_ref": "EDA-PD-05/06 dev-verified balanced point (aspect_ratio=1.0, avoiding SWP-031)",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-ariane133-D2_dev_overlay",
+      "die_area_um": [
+        0.0,
+        0.0,
+        1486.75,
+        1493.8
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        1484.66,
+        1488.2
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 5.33,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 9.741,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 482.498,
+          "ok": true,
+          "final_overflow": 0.0990338,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 132,
+        "actual_min_channel_um": 45.8375,
+        "restored_sentinels": 168949,
+        "frozen_macros": 132
+      },
+      "placement_summary": {
+        "hpwl_dbu": 11241155431,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 5620577.7155,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0990338,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "d89c4d124247ba443016272f6901201fcfd7652ce16c8790badab42f7eb0d9e6",
+        "macro_placement.def": "ca2be0b23cf4179fd18de20a0385101cfea29f8ec2083da3881546b6bf41a339"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 499.301
+    },
+    {
+      "trial_id": "DET-ariane133-D3_es03b_stress",
+      "case_id": "ariane133",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "rtl_family": "ariane",
+      "policy_id": "D3_es03b_stress",
+      "label_zh": "SWP-031 发散风险盲测（ES-03b OOD 验证）",
+      "source_ref": "EDA-PD-05 SWP-031 exact failure point transferred blind to holdout families",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 0.8,
+        "target_density": 0.5,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-ariane133-D3_es03b_stress",
+      "die_area_um": [
+        0.0,
+        0.0,
+        1330.38,
+        1668.8
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        1328.29,
+        1663.2
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 5.081,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 9.444,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 469.688,
+          "ok": true,
+          "final_overflow": 0.0996398,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 132,
+        "actual_min_channel_um": 32.8065,
+        "restored_sentinels": 168949,
+        "frozen_macros": 132
+      },
+      "placement_summary": {
+        "hpwl_dbu": 11283561882,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 5641780.941,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0996398,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "cb5b2227abaf2fb70e0861b342698b5616de410aacd6beeaa120873d9c5dbfb1",
+        "macro_placement.def": "e6036a989d56ccb1c4438df4588e65f51e39ab843b7492cc19b8c128f035a592"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 485.98
+    },
+    {
+      "trial_id": "DET-ariane136-D0_default",
+      "case_id": "ariane136",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "rtl_family": "ariane",
+      "policy_id": "D0_default",
+      "label_zh": "默认基线参数（无知识库）",
+      "source_ref": "uninformed_default",
+      "params": {
+        "core_scale": 1.0,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-ariane136-D0_default",
+      "die_area_um": [
+        0.0,
+        0.0,
+        1161.66,
+        1169.0
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        1159.57,
+        1163.4
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 2.624,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 7.084,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 1319.645,
+          "ok": true,
+          "final_overflow": 0.0998894,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 136,
+        "actual_min_channel_um": 18.7465,
+        "restored_sentinels": 174893,
+        "frozen_macros": 136
+      },
+      "placement_summary": {
+        "hpwl_dbu": 13293439141,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 6646719.5705,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0998894,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "c7697b485620de04ef49d224c2012c68db0b7523060346675323c247e695a25c",
+        "macro_placement.def": "52d8fcc17209d5e755dfc750f60baef23f5218f03b382053f70b82f3dcef29e6"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 1331.11
+    },
+    {
+      "trial_id": "DET-ariane136-D1_static_kb",
+      "case_id": "ariane136",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "rtl_family": "ariane",
+      "policy_id": "D1_static_kb",
+      "label_zh": "静态规则扩核（PD-03/04）",
+      "source_ref": "EDA-PD-03/04 frozen macro-headroom heuristic",
+      "params": {
+        "core_scale": 1.2,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-ariane136-D1_static_kb",
+      "die_area_um": [
+        0.0,
+        0.0,
+        1393.08,
+        1400.0
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        1390.99,
+        1394.4
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 2.475,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 7.185,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 1189.571,
+          "ok": true,
+          "final_overflow": 0.0999455,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 136,
+        "actual_min_channel_um": 38.0315,
+        "restored_sentinels": 174893,
+        "frozen_macros": 136
+      },
+      "placement_summary": {
+        "hpwl_dbu": 13308912036,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 6654456.018,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0999455,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "27d1ad81f658cc2e5fc7bf851fc397043cc0ef91b67ea9507e878a197ba15628",
+        "macro_placement.def": "8a5e17c7a661cbaac212bc906f9191ff37497773ab951f6af1d16614e6b578c5"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 1200.94
+    },
+    {
+      "trial_id": "DET-ariane136-D2_dev_overlay",
+      "case_id": "ariane136",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "rtl_family": "ariane",
+      "policy_id": "D2_dev_overlay",
+      "label_zh": "开发集经验推荐（PD-05/06）",
+      "source_ref": "EDA-PD-05/06 dev-verified balanced point (aspect_ratio=1.0, avoiding SWP-031)",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 1.0,
+        "target_density": 0.6,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-ariane136-D2_dev_overlay",
+      "die_area_um": [
+        0.0,
+        0.0,
+        1508.79,
+        1516.2
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        1506.7,
+        1510.6
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 2.526,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 7.441,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 1208.288,
+          "ok": true,
+          "final_overflow": 0.0997214,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 136,
+        "actual_min_channel_um": 47.674,
+        "restored_sentinels": 174893,
+        "frozen_macros": 136
+      },
+      "placement_summary": {
+        "hpwl_dbu": 13506008461,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 6753004.2305,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.0997214,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "3b1d46f6c5370bfa40e2b0ee534fed4827b52f88bc256b8569c83e6a0cbef01c",
+        "macro_placement.def": "d7cce3bac66e186536d625aeebdc775db0fc20e49ac549f5962d6db33573fbbf"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 1219.94
+    },
+    {
+      "trial_id": "DET-ariane136-D3_es03b_stress",
+      "case_id": "ariane136",
+      "holdout_tier": "tier_a_strict_unseen_rtl_family",
+      "rtl_family": "ariane",
+      "policy_id": "D3_es03b_stress",
+      "label_zh": "SWP-031 发散风险盲测（ES-03b OOD 验证）",
+      "source_ref": "EDA-PD-05 SWP-031 exact failure point transferred blind to holdout families",
+      "params": {
+        "core_scale": 1.3,
+        "aspect_ratio": 0.8,
+        "target_density": 0.5,
+        "macro_channel_um": 0.0
+      },
+      "drc_violations": null,
+      "wns_ns": null,
+      "tns_ns": null,
+      "schema_version": "pd07-holdout-trial-receipt-v1",
+      "data_provenance": "LIVE_SERVER_VERIFIED",
+      "episode_id": "det_holdout_v1",
+      "attempt_id": "DET-ariane136-D3_es03b_stress",
+      "die_area_um": [
+        0.0,
+        0.0,
+        1349.95,
+        1694.0
+      ],
+      "core_area_um": [
+        2.09,
+        5.6,
+        1347.86,
+        1688.4
+      ],
+      "stages": {
+        "floorplan": {
+          "rc": 0,
+          "seconds": 2.627,
+          "ok": true
+        },
+        "macro_placement": {
+          "rc": 0,
+          "seconds": 7.589,
+          "ok": true
+        },
+        "placement": {
+          "rc": 0,
+          "seconds": 1284.882,
+          "ok": true,
+          "final_overflow": 0.099132,
+          "divergence": false
+        }
+      },
+      "macro_check": {
+        "passed": true,
+        "errors": [],
+        "units_dbu_per_micron": 2000,
+        "macro_count": 136,
+        "actual_min_channel_um": 34.4375,
+        "restored_sentinels": 174893,
+        "frozen_macros": 136
+      },
+      "placement_summary": {
+        "hpwl_dbu": 13533782882,
+        "violations": {
+          "Core Range Violated Count": 0,
+          "Row/Site Alignment Violated Count": 0,
+          "Power Alignment Violated Count": 0,
+          "Overlap Violated Count": 0
+        },
+        "total_legality_violations": 0,
+        "placement_checks_passed": true
+      },
+      "hpwl_microns": 6766891.441,
+      "hpwl_definition": "pin_based_hpwl_um",
+      "dbu_per_micron": 2000,
+      "final_overflow": 0.099132,
+      "unmeasured_reasons": {
+        "drc_violations": "Not measured at L1_real_macro_legal",
+        "wns_ns": "Not measured at L1_real_macro_legal",
+        "tns_ns": "Not measured at L1_real_macro_legal"
+      },
+      "artifact_hashes": {
+        "floorplan.def": "2331b3d30a757af875ab27f9c91f7763f41a3b0abb45030e6955084fb32a8c14",
+        "macro_placement.def": "063525f4330bc8ccc92d19e4fa0be519810cd8822eb9d01d1f820059e2c3ddc2"
+      },
+      "cleaned_large_files": [
+        "macro_placement.log(trimmed>2097152B)",
+        "placement.log(trimmed>2097152B)",
+        "floorplan.def",
+        "macro_placement.def",
+        "macros_fixed.def",
+        "placement.def",
+        "sanitized_import.def"
+      ],
+      "nesterov_divergence_detected": false,
+      "es03b_triggered": false,
+      "status": "PASS",
+      "elapsed_wall_seconds": 1296.763
+    }
+  ]
+}

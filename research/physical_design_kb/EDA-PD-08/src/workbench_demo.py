@@ -250,7 +250,14 @@ def _run_scene_2_avoid_failure_and_early_stop(retriever: PD03Retriever) -> dict[
 def _run_scene_3_dual_reflexion_closed_loop() -> dict[str, Any]:
     """Scene 3: Task-scoped short-term isolation + 8-gate adversarial & holdout blocking + cross-task Top-1 hit."""
     demo_overlay = json.loads((WORKSPACE_ROOT / "EDA-PD-06/reports/demo_overlay_kb.json").read_text(encoding="utf-8"))
-    kb_rfl_002 = next(e for e in demo_overlay["entries"] if e["entry_id"] == "KB-RFL-002")
+    kb_rfl_002 = json.loads(json.dumps(next(e for e in demo_overlay["entries"] if e["entry_id"] == "KB-RFL-002")))
+    # Rebind the portable in-repo evidence receipt path so Scene-03 verifies cleanly after directory moves or on CI.
+    local_receipt = WORKSPACE_ROOT / "EDA-PD-06/reports/rework_l1_pass_receipt.json"
+    if local_receipt.is_file():
+        kb_rfl_002["source"]["source_ref"] = str(local_receipt)
+        for ev in kb_rfl_002.get("verification", {}).get("evidence_refs", []):
+            if str(ev.get("path", "")).endswith("rework_l1_pass_receipt.json"):
+                ev["path"] = str(local_receipt)
 
     with tempfile.TemporaryDirectory(prefix="pd08_demo_") as tmp:
         tmp_dir = Path(tmp)

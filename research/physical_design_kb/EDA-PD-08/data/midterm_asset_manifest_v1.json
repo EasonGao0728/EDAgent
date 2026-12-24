@@ -5,7 +5,7 @@
   "module_scope": "EDA-PD-01 ~ EDA-PD-08 中期答辩成果总包",
   "upstream_integrity_audit": {
     "all_checksum_manifests_passed": true,
-    "total_verified_files": 140,
+    "total_verified_files": 149,
     "failed_files": [],
     "modules": [
       {
@@ -53,7 +53,7 @@
       {
         "module_id": "EDA-PD-07",
         "status": "LOCAL_READY_PENDING_SERVER",
-        "checksum_entries": 22,
+        "checksum_entries": 31,
         "verified_ok": true,
         "notes": "留出集两层冻结清单、消融协议与统计脚手架完成（10/10 单测）；真实留出集消融待联合运行"
       }
@@ -76,7 +76,7 @@
       "success_case": 41,
       "failure_postmortem": 11
     },
-    "consolidated_kb_sha256": "38b7854706eba81e771a32ce31237cc46228ff7faf2cd479c4f570fb3488c1be",
+    "consolidated_kb_sha256": "54f06ef38db4b35e933ae3d65b68933ecfcd8bde22838230218cef9efcee5cd1",
     "expansion_roadmap": [
       {
         "source_stream": "EDA-PD-05 开发集 36 组真机参数扫描经 EDA-PD-06 8 重门禁沉淀（已达成 86+36=122 >= 120）",

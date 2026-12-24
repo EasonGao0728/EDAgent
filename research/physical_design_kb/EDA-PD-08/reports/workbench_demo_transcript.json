@@ -110,7 +110,7 @@
         },
         "verified_promotion_decision": {
           "outcome": "ADMITTED",
-          "admitted_entry_sha256": "2c46a7489d88dfd382c84b708516daa306d004ee3a20a6b186a2dd5eca67c201"
+          "admitted_entry_sha256": "5eb7141fadd45dd06e47618c25cd836e1a128cbca7c5d02a240ea9bec2cf97cc"
         },
         "task_c_cross_task_retrieval_top1": {
           "status": "matched",
