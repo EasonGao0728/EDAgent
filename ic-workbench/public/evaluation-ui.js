@@ -7,11 +7,14 @@ const url = new URL(location.href);
 const query = url.searchParams;
 const labels = {queued:'已排队',running:'执行中',paused:'等待重连',failed:'失败',completed:'已完成',cancelled:'已取消'};
 const archivePage=location.pathname==='/evolution/archive';
-const views = ['layout','dispatch','reports','maker'];
+const views = ['layout','dispatch','reports','tiered','maker'];
 const state = {view:archivePage?'maker':views.includes(query.get('view'))?query.get('view'):(query.has('evaluation')?'reports':'dispatch'),
   campaigns:[],recent:[],campaign:query.get('evaluation')||'',slot:query.get('candidate')||'',baseline:'baseline',
   run:query.get('run')||'',record:null,receipt:null,catalog:null,archive:null,case:query.get('case')||'',tools:{},requestId:null,
-  submitting:false,round:Number.NaN,overview:false,source:'archive',error:''};
+  submitting:false,round:Number.NaN,overview:false,source:'archive',error:'',
+  evalRuns:[],evalCases:[],evalRunId:query.get('eval_run')||'',evalData:null,evalBusy:false,
+  evalTool:'',evalCase:'',evalSeeds:'7',evalRetest:{busy:false,result:null,error:''},
+  evalTask:'',evalSync:{busy:false,result:null,error:''}};
 let archiveVersion=0, jobVersion=0, memoVersion=0, catalogVersion=0, refreshing=false;
 const enc=encodeURIComponent;
 const reportUrl=(id,file) => '/api/lab/runs/'+enc(id)+'/file/'+file;
@@ -33,9 +36,10 @@ function message(e) {
 }
 function syncUrl() {
   const p=new URLSearchParams({view:state.view});
-  if(state.campaign && state.view!=='dispatch')p.set('evaluation',state.campaign);
-  if(state.slot && state.view!=='dispatch')p.set('candidate',state.slot);
+  if(state.campaign && state.view!=='dispatch' && state.view!=='tiered')p.set('evaluation',state.campaign);
+  if(state.slot && state.view!=='dispatch' && state.view!=='tiered')p.set('candidate',state.slot);
   if(state.run && (state.view==='dispatch'||state.view==='reports'&&state.source==='dispatch'))p.set('run',state.run);
+  if(state.evalRunId && state.view==='tiered')p.set('eval_run',state.evalRunId);
   if(state.view==='maker'){p.delete('view');history.replaceState(null,'','/evolution/archive?'+p);}else history.replaceState(null,'','/evaluation?'+p);
 }
 function download(name,data) {
@@ -51,7 +55,7 @@ function render() {
   renderRail();
   const error=state.error?`<div class="banner error" role="alert">${esc(state.error)}　<button data-do="retry">重新读取</button></div>`:'';
   if(state.view==='layout' && space.querySelector('layout-picker') && !error)return;
-  space.innerHTML=error+(state.view==='layout'?title('布局工具测评','选择案例和布局工具，按同一配置在服务器测量一次。')+'<layout-picker mode="evaluate"></layout-picker>':state.view==='dispatch'?dispatchPage():state.view==='maker'?makerPage():reportPage());
+  space.innerHTML=error+(state.view==='layout'?title('布局工具测评','选择案例和布局工具，按同一配置在服务器测量一次。')+'<layout-picker mode="evaluate"></layout-picker>':state.view==='dispatch'?dispatchPage():state.view==='tiered'?tieredPage():state.view==='maker'?makerPage():reportPage());
 }
 function archiveMenu() {
   return `<label>实验档案<select id="campaign" class="archive-select">${state.campaigns.map(c=>opt(c.id,c.id+' · '+c.placement.measured+' 份',state.campaign)).join('')}</select></label>`;
@@ -132,7 +136,85 @@ function reportPage() {
   <p class="note">${esc(state.archive.history.scope)}</p><div class="toolbar"><label>候选版本<select id="candidate">${items.map(o=>opt(o.slot,o.slot,c.slot)).join('')}</select></label><label>对照版本<select id="baseline">${items.map(o=>opt(o.slot,o.slot,state.baseline)).join('')}</select></label></div>
   <p class="note">按当前布线后协议重排 · 测前 ${esc(c.selection.before||'—')} → 测后 ${esc(c.selection.after)}。先比较引擎错误、连通、未布网、DRC、宏偏格、Hold TNS，再比较归一化综合分。</p>
   <div class="evidence"><a href="${archived(c.slot,'postroute')}" target="_blank" rel="noopener">布线后回执</a><a href="${archived(c.slot,'native')}" target="_blank" rel="noopener">iPL 回执</a>${c.hpwl?.def_hpwl_um!=null?`<a href="${archived(c.slot,'hpwl')}" target="_blank" rel="noopener">引脚 HPWL 复算</a>`:''}<button data-do="export">导出候选报告</button><button data-do="to-maker">查看该轮谱系</button></div>
-  ${metricTable(values(c),b?values(b):null,b?.slot)}<details class="sources"><summary>QoR 权重与 DRC 分类</summary><p>功耗 25%，Setup WNS 缺口 25%，Setup TNS 缺口 20%，实例面积 10%，实际布线长 10%，电气违规网数之和 10%。各分量以原始基线归一化。</p><p>DRC 分类 · ${esc(Object.entries(c.ppa.drc_types||{}).map(([k,v])=>k+' × '+v).join('、')||'无标记')}</p></details>${sources()}`;
+  ${metricTable(values(c),b?values(b):null,b?.slot)}<details class="sources"><summary>QoR 权重与 DRC 分类</summary><p>功耗 25%，Setup WNS 缺口 25%，Setup TNS 缺口 20%，实例面积 10%，实际布线长 10%，电气违规网数之和 10%。各分量以原始基线归一化。</p><p>DRC 分类 · ${esc(Object.entries(c.ppa.drc_types||{}).map(([k,v])=>k+' × '+v).join('、')||'无标记')}</p></details>${costLedgerMarkup(p.cost_summary)}${fidelityMarkup(p.proxy_fidelity)}${sources()}`;
+}
+const pct=v=>v==null?'未测':(v*100).toFixed(2)+'%';
+const signedPct=v=>v==null?'未测':((v>=0?'+':'')+(v*100).toFixed(2)+'%');
+function costLedgerMarkup(cs){
+  if(!cs)return '';
+  return `<details class="sources" open><summary>演化性价比账本（Token 与服务器机时）</summary><div class="table-wrap"><table><thead><tr><th>候选数</th><th>提案调用</th><th>总 Token</th><th>原生总耗时 (s)</th><th>最佳 QoR 增益</th><th>每 1% 增益 Token</th><th>每 1% 增益机时 (s)</th></tr></thead><tbody><tr><td>${num(cs.candidate_count)}</td><td>${num(cs.proposal_calls)}</td><td>${num(cs.total_tokens)}</td><td>${num(cs.total_native_seconds)}</td><td>${esc(pct(cs.best_qor_gain_ratio))}</td><td>${num(cs.tokens_per_1pct_qor_gain)}</td><td>${num(cs.native_seconds_per_1pct_qor_gain)}</td></tr></tbody></table></div></details>`;
+}
+function fidelityMarkup(fid){
+  if(!fid||!fid.comparisons?.length)return '';
+  return `<details class="sources" open><summary>代理指标 vs 布线后 PPA 排序保真度（N=${fid.candidate_count}）</summary><p class="note">正值表示低代理值对应更优布线后 PPA；Top-1 / Top-3 反映代理筛选对真实最优解的命中能力。</p><div class="table-wrap"><table><thead><tr><th>代理指标</th><th>布线后目标</th><th>N</th><th>Spearman ρ</th><th>Kendall τ-b</th><th>Top-1 命中</th><th>Top-3 命中率</th></tr></thead><tbody>${fid.comparisons.map(r=>`<tr><td><code>${esc(r.proxy_metric)}</code></td><td><code>${esc(r.target_metric)}</code></td><td>${r.n}</td><td>${num(r.spearman_rho)}</td><td>${num(r.kendall_tau_b)}</td><td>${num(r.top_1_match)}</td><td>${esc(pct(r.top_3_hit_rate))}</td></tr>`).join('')}</tbody></table></div></details>`;
+}
+function parseSeedsList(text){
+  const raw=(text||'').trim();
+  if(!raw)return null;
+  const parts=raw.split(/[\s,，]+/).filter(Boolean);
+  if(!parts.length||parts.length>10)throw Error('seeds 需为 1 到 10 个整数（如 7 或 7,11,13）');
+  const nums=parts.map(p=>{if(!/^\d+$/.test(p))throw Error('每个 seed 需为非负整数');const n=Number(p);if(n>100000)throw Error('seed 不能超过 100000');return n;});
+  if(new Set(nums).size!==nums.length)throw Error('seeds 不能重复');
+  return nums;
+}
+async function loadTieredList(){
+  const [runsRes,casesRes]=await Promise.all([api('/api/evaluation'),api('/api/evaluation/cases')]);
+  state.evalRuns=runsRes.runs||[];state.evalCases=casesRes.cases||[];
+  if(!state.evalRunId||!state.evalRuns.some(r=>r.id===state.evalRunId))state.evalRunId=state.evalRuns[0]?.id||'';
+  if(!state.evalCase&&state.evalCases.length)state.evalCase=state.evalCases[0].id;
+}
+async function loadTieredRun(id,{refresh=false}={}){
+  if(!id){state.evalData=null;render();return;}
+  state.evalRunId=id;state.evalBusy=true;render();
+  try{
+    state.evalData=await api('/api/evaluation/'+enc(id)+(refresh?'?refresh=1':''));
+    const tools=(state.evalData.report.requests||[]).filter(r=>r.status==='delivered'&&r.tool_id).map(r=>r.tool_id);
+    if(!tools.includes(state.evalTool))state.evalTool=tools[0]||'';
+    if(!state.evalCases.some(c=>c.id===state.evalCase))state.evalCase=state.evalCases[0]?.id||'';
+  }finally{state.evalBusy=false;syncUrl();render();}
+}
+async function runTieredRetest(){
+  if(state.evalRetest.busy||!state.evalRunId||!state.evalTool||!state.evalCase)return;
+  let seeds=null;
+  try{seeds=parseSeedsList(state.evalSeeds);}catch(e){state.evalRetest={busy:false,result:null,error:e.message};render();return;}
+  state.evalRetest={busy:true,result:null,error:''};render();
+  try{
+    const body={tool_id:state.evalTool,case_id:state.evalCase};if(seeds)body.seeds=seeds;
+    state.evalRetest.result=await api('/api/evaluation/'+enc(state.evalRunId)+'/generalize',body);
+    await loadTieredRun(state.evalRunId,{refresh:true});
+  }catch(e){state.evalRetest.error=e.message;}finally{state.evalRetest.busy=false;render();}
+}
+async function runTieredSync(){
+  if(state.evalSync.busy||!state.evalRunId)return;
+  const taskId=(state.evalTask||'').trim();
+  if(!/^remote-[a-f0-9]{24}$/.test(taskId)){state.evalSync={busy:false,result:null,error:'任务 ID 格式应为 remote- 加 24 位十六进制'};render();return;}
+  state.evalSync={busy:true,result:null,error:''};render();
+  try{
+    state.evalSync.result=await api('/api/evaluation/'+enc(state.evalRunId)+'/sync',{task_id:taskId});
+    await loadTieredRun(state.evalRunId,{refresh:true});
+  }catch(e){state.evalSync.error=e.message;}finally{state.evalSync.busy=false;render();}
+}
+function tieredPage(){
+  const header=title('分层评测与泛化','统一查看 L0–L3 物理证据、同快照固定基线对照、多种子泛化复测、演化性价比与代理保真度。');
+  const runMenu=`<div class="toolbar"><label>测评记录<select id="tiered-run">${state.evalRuns.length?state.evalRuns.map(r=>opt(r.id,`${r.id} · ${r.validation_level||'未生成'}`,state.evalRunId)).join(''):opt('','暂无本地 run','')}</select></label><button data-do="tiered-refresh" ${!state.evalRunId||state.evalBusy?'disabled':''}>刷新报告</button></div>`;
+  if(state.evalBusy)return header+runMenu+'<p class="muted">正在读取测评报告…</p>';
+  if(!state.evalData)return header+runMenu+'<p class="note">选择一个本地 run 查看 tool-evaluation-v2 报告。</p>';
+  const {report,judgment}=state.evalData, t=report.totals||{};
+  const levels=(report.validation_levels||[report.validation_level]).join(' · ');
+  const summary=`<section class="sheet pad"><div class="section-heading"><h2>${esc(state.evalRunId)}</h2><span class="status">${esc(report.schema_version)} · ${esc(levels)}</span></div><p class="note">请求 ${t.requests||0}（交付 ${t.delivered||0} / 失败 ${t.failed||0}） · 总 Token ${num(t.total_tokens)} · 原生回放 ${t.native_experiments||0} · L1 ${t.l1_audits||0} / L2 ${t.l2_reviews||0} / L3 ${t.l3_qualifications||0} · 调度 ${t.dispatch_runs||0} · 演化 ${t.evolution_runs||0}</p></section>`;
+  const reqTable=report.requests?.length?`<section class="sheet pad"><h3>L0 生成算子与固定基线对照</h3><div class="table-wrap"><table><thead><tr><th>请求</th><th>状态</th><th>调用/尝试</th><th>Token</th><th>合法率</th><th>最佳 HPWL 改进</th><th>相对最优基线</th><th>每 1% 改进 Token</th></tr></thead><tbody>${report.requests.map(r=>`<tr><td><code>${esc(r.request_id)}</code></td><td>${esc(r.status)}</td><td>${r.cost.model_calls}/${r.cost.code_attempts}</td><td>${num(r.cost.total_tokens)}</td><td>${esc(pct(r.efficiency?.overall_legality_rate))}</td><td>${esc(pct(r.cost_effectiveness?.best_improvement_ratio))}</td><td>${esc(signedPct(r.baseline_comparison?.delta_vs_best_baseline))}</td><td>${num(r.cost_effectiveness?.tokens_per_improvement_percent)}</td></tr>`).join('')}</tbody></table></div></section>`:'';
+  const genRows=(report.requests||[]).flatMap(r=>(r.generalization?.summary_by_case||[]).map(s=>({rid:r.request_id,...s})));
+  const deliveredTools=(report.requests||[]).filter(r=>r.status==='delivered'&&r.tool_id);
+  const genSection=(genRows.length||deliveredTools.length)?`<section class="sheet pad"><h3>跨设计多种子泛化复测（按案例去重）</h3>${genRows.length?`<div class="table-wrap"><table><thead><tr><th>案例</th><th>复测(认证)</th><th>Seeds</th><th>状态</th><th>HPWL mean±std</th><th>平均耗时 (s)</th><th>备注</th></tr></thead><tbody>${genRows.map(s=>`<tr><td>${esc(s.case_id)}</td><td>${s.runs_count} (${s.certified_runs})</td><td>${esc((s.seeds_tested||[]).join(',')||'7')}</td><td>${esc(s.latest_status)}</td><td>${s.mean_improvement_ratio!=null?`${(s.mean_improvement_ratio*100).toFixed(2)}% ± ${(s.std_improvement_ratio*100).toFixed(2)}%`:'—'}</td><td>${num(s.mean_sandbox_seconds)}</td><td>${esc(s.missing_target_ids?.length?'缺失: '+s.missing_target_ids.join(', '):s.delta_vs_best_baseline!=null?'vs 基线 '+signedPct(s.delta_vs_best_baseline):'—')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">尚无跨设计复测记录。</p>'}${deliveredTools.length?`<div class="toolbar"><label>已交付工具<select id="tiered-tool">${deliveredTools.map(r=>opt(r.tool_id,r.tool_id,state.evalTool)).join('')}</select></label><label>复测案例<select id="tiered-case">${state.evalCases.map(c=>opt(c.id,`${c.case_id||c.id} (${c.macros} 宏)`,state.evalCase)).join('')}</select></label><label>Seeds<input id="tiered-seeds" value="${esc(state.evalSeeds)}" placeholder="7,11,13" maxlength="60"></label><button data-do="tiered-retest" ${state.evalRetest.busy?'disabled':''}>${state.evalRetest.busy?'复测中…':'运行多种子复测'}</button></div>`:''}${state.evalRetest.error?`<p class="error">${esc(state.evalRetest.error)}</p>`:''}</section>`:'';
+  const nativeRows=report.native_experiments||[];
+  const nativeSection=`<section class="sheet pad"><h3>L3 原生单阶段回放与收据同步</h3>${nativeRows.length?`<div class="table-wrap"><table><thead><tr><th>案例</th><th>实验</th><th>Baseline → 候选 DRC</th><th>Delta</th><th>回退规则</th><th>耗时 (s)</th><th>哈希</th></tr></thead><tbody>${nativeRows.map(n=>`<tr><td>${esc(n.case_id||'—')}</td><td><code>${esc(n.experiment_id||n.plan_id)}</code></td><td>${num(n.baseline_drc_total)} → ${num(n.candidate_drc_total)}</td><td>${n.drc_delta_total!=null?(n.drc_delta_total>=0?'+':'')+n.drc_delta_total:'—'}</td><td>${esc((n.regressed_rule_types||[]).join(', ')||'无')}</td><td>${num(n.native_seconds)}</td><td>${n.artifact_verified===true?'已核验':n.artifact_verified===false?'不匹配':'仅存档'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">本 run 尚无原生单阶段回执。</p>'}<div class="toolbar"><label>远程任务 ID<input id="tiered-sync-task" value="${esc(state.evalTask)}" placeholder="remote-&lt;24位十六进制&gt;" maxlength="80"></label><button data-do="tiered-sync" ${state.evalSync.busy?'disabled':''}>${state.evalSync.busy?'同步中…':'同步原生收据'}</button></div>${state.evalSync.error?`<p class="error">${esc(state.evalSync.error)}</p>`:''}</section>`;
+  const te=report.tiered_evidence||{};
+  const l1=te.l1_pin_audits||[], l2=te.l2_quality_reviews||[], l3=te.l3_full_backend||[];
+  const tieredSection=(l1.length||l2.length||l3.length)?`<section class="sheet pad"><h3>L1–L3 分层物理证据</h3>${l1.length?`<div class="table-wrap"><table><thead><tr><th>L1 案例</th><th>一致</th><th>原生 DBU</th><th>独立 DBU</th><th>偏差</th><th>HPWL (µm)</th></tr></thead><tbody>${l1.map(x=>`<tr><td>${esc(x.case_id||'—')}</td><td>${num(x.passed)}</td><td>${num(x.native_dbu)}</td><td>${num(x.independent_dbu)}</td><td>${num(x.difference_dbu)}</td><td>${num(x.hpwl_um)}</td></tr>`).join('')}</tbody></table></div>`:''}${l2.length?`<div class="table-wrap"><table><thead><tr><th>L2 案例</th><th>状态</th><th>门禁选择</th><th>允许布线</th><th>合格/候选</th></tr></thead><tbody>${l2.map(x=>`<tr><td>${esc(x.case_id||'—')}</td><td>${esc(x.status)}</td><td>${esc(x.selected||'无')}</td><td>${num(x.routing_allowed)}</td><td>${x.eligible_count}/${x.candidate_count}</td></tr>`).join('')}</tbody></table></div>`:''}${l3.length?`<div class="table-wrap"><table><thead><tr><th>L3 案例</th><th>状态</th><th>硬宏</th><th>阶段</th><th>布线 (s)</th><th>DRC</th><th>GDS 字节</th><th>DEF 回读</th></tr></thead><tbody>${l3.map(x=>`<tr><td>${esc(x.case_id||'—')}</td><td>${esc(x.status)}</td><td>${num(x.hard_macros)}</td><td>${x.stage_count}</td><td>${num(x.routing_seconds)}</td><td>${num(x.drc_violations)}</td><td>${num(x.gds_bytes)}</td><td>${num(x.routed_readback_semantic_match)}</td></tr>`).join('')}</tbody></table></div>`:''}</section>`:'';
+  const evoSection=(report.evolution_runs||[]).length?`<section class="sheet pad"><h3>算法演化性价比与保真度</h3><div class="table-wrap"><table><thead><tr><th>演化任务</th><th>案例</th><th>提案方式</th><th>试验</th><th>精英</th><th>QoR 增益</th><th>总 Token</th><th>机时 (s)</th><th>Token/1%</th></tr></thead><tbody>${report.evolution_runs.map(e=>`<tr><td><code>${esc(e.id)}</code></td><td>${esc(e.case_id)}</td><td>${esc(e.proposer)}</td><td>${e.trials_completed}/${e.trials_total}</td><td>${esc(e.elite||'—')}</td><td>${esc(pct(e.cost_summary?.best_qor_gain_ratio))}</td><td>${num(e.cost_summary?.total_tokens)}</td><td>${num(e.cost_summary?.total_native_seconds)}</td><td>${num(e.cost_summary?.tokens_per_1pct_qor_gain)}</td></tr>`).join('')}</tbody></table></div>${report.evolution_runs.map(e=>fidelityMarkup(e.proxy_fidelity)).join('')}</section>`:'';
+  const placementExtra=report.placement?`<section class="sheet pad">${costLedgerMarkup(report.placement.cost_summary)}${fidelityMarkup(report.placement.proxy_fidelity)}</section>`:'';
+  const judgeSection=judgment?.status==='completed'?`<section class="sheet pad"><h3>LLM 建议性判断与宿主钳制审计</h3><p class="note">模型 ${esc(judgment.model)} · 仅建议性，不改变宿主验收。</p><div class="table-wrap"><table><thead><tr><th>请求</th><th>建议</th><th>作用域</th><th>宿主钳制</th><th>理由</th></tr></thead><tbody>${(judgment.verdicts||[]).map(v=>`<tr><td><code>${esc(v.request_id)}</code></td><td>${esc(v.recommendation)}</td><td>${esc(v.scope_note||'—')}</td><td>${v.host_clamped?'是':'否'}</td><td>${esc(v.reason)}</td></tr>`).join('')}</tbody></table></div>${judgment.host_clamps?.length?`<ul>${judgment.host_clamps.map(c=>`<li><code>${esc(c.request_id)}</code>：${esc(c.from??'缺失')} → ${esc(c.to)}（${esc(c.rule)}）</li>`).join('')}</ul>`:''}<p class="note">${esc(judgment.summary)}</p></section>`:'';
+  return header+runMenu+summary+reqTable+genSection+tieredSection+nativeSection+evoSection+placementExtra+judgeSection+`<p class="note">${esc(report.limitations)}</p>`;
 }
 function roundComparison(round,report) {
   const rows=[...new Set([round.before,...round.parents.filter(p=>!round.slots.includes(p)),...round.slots].filter(Boolean))];
@@ -204,6 +286,7 @@ function visit(view) {
   state.error='';$('notice').textContent='';state.view=view;syncUrl();render();
   window.scrollTo(0,0);
   if((view==='maker'||view==='reports'&&state.source==='archive')&&!state.archive&&state.campaign)getArchive(state.slot).catch(message);
+  if(view==='tiered'){loadTieredList().then(()=>state.evalRunId?loadTieredRun(state.evalRunId):render()).catch(message);}
 }
 function setRound(number) {
   const r=state.archive.history.rounds.find(q=>q.round===number);
@@ -267,6 +350,9 @@ async function interact(e) {
   if(op==='seeds'){setRound(0);return;}
   if(op==='prev'||op==='next'){setRound(state.round+(op==='prev'?-1:1));return;}
   if(op==='to-maker'){location.assign('/evolution/archive?evaluation='+enc(state.campaign)+'&candidate='+enc(state.slot));return;}
+  if(op==='tiered-refresh')return loadTieredRun(state.evalRunId,{refresh:true});
+  if(op==='tiered-retest')return runTieredRetest();
+  if(op==='tiered-sync')return runTieredSync();
   if(op==='export'){
     const {report,history}=state.archive,c=report.candidates.find(r=>r.slot===state.slot);
     download(state.campaign+'-'+c.slot+'.json',{experiment:state.campaign,scope:history.scope,weights:report.weights,
@@ -290,8 +376,12 @@ async function change(e) {
   if(el.id==='job-choice'){await selectJob(el.value);syncUrl();return;}
   if(el.id==='round'){setRound(Number(el.value));return;}
   if(el.id==='baseline'){state.baseline=el.value;render();return;}
-  if(el.id==='candidate'){state.slot=el.value;state.round=state.archive.history.nodes.find(n=>n.slot===el.value).round;syncUrl();render();}
+  if(el.id==='candidate'){state.slot=el.value;state.round=state.archive.history.nodes.find(n=>n.slot===el.value).round;syncUrl();render();return;}
+  if(el.id==='tiered-run'){await loadTieredRun(el.value);return;}
+  if(el.id==='tiered-tool'){state.evalTool=el.value;return;}
+  if(el.id==='tiered-case'){state.evalCase=el.value;return;}
 }
+document.addEventListener('input',e=>{if(e.target.id==='tiered-seeds')state.evalSeeds=e.target.value;if(e.target.id==='tiered-sync-task')state.evalTask=e.target.value;});
 document.addEventListener('click',e=>interact(e).catch(message));
 document.addEventListener('change',e=>change(e).catch(message));
 document.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&e.target.closest('g[data-node]')){e.preventDefault();interact(e).catch(message);}});
@@ -305,7 +395,7 @@ async function boot() {
   state.run ||= state.recent[0]?.id||'';
   if(query.has('run')&&state.view==='reports')state.source='dispatch';
   const needsArchive=state.view==='maker'||state.view==='reports'&&state.source==='archive';
-  await Promise.all([getCatalog(),needsArchive?getArchive(state.slot):null,state.run?selectJob(state.run):null]);
+  await Promise.all([getCatalog(),needsArchive?getArchive(state.slot):null,state.run?selectJob(state.run):null,state.view==='tiered'?loadTieredList().then(()=>state.evalRunId?loadTieredRun(state.evalRunId):null):null]);
   render();
 }
 setInterval(async()=>{

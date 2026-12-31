@@ -45,12 +45,29 @@ def main():
     evaluate = sub.add_parser("evaluate", help="advisory quality/efficiency/cost report for generated tools; no execution")
     evaluate.add_argument("directory", type=Path, help="run directory containing algorithm/req_* jobs")
     evaluate.add_argument("--judge", action="store_true", help="add an advisory LLM judgment over the report (one model call)")
+    evaluate.add_argument("--require-generalization", action="store_true", help="clamp LLM accept to retest unless cross-design reuse is certified")
     evaluate.add_argument("--model")
     evaluate.add_argument("--profile")
     generalize = sub.add_parser("generalize", help="advisory retest of a delivered tool on a different design snapshot; main design unchanged")
     generalize.add_argument("directory", type=Path, help="run directory containing the delivered algorithm/req_* job")
     generalize.add_argument("tool_id", help="delivered generated tool ID")
     generalize.add_argument("--case", type=Path, required=True, help="different toy design snapshot JSON")
+    generalize.add_argument("--seeds", help="comma-separated integer seeds for multi-seed statistics (e.g. 7,11,13); default 7")
+    sync = sub.add_parser("sync", help="sync hash-verified native experiment receipts from a remote task; no native execution")
+    sync.add_argument("directory", type=Path, help="local run directory under runs/")
+    sync.add_argument("--task", required=True, help="remote task ID (remote-<24 hex>)")
+    import_native = sub.add_parser("import-native", help="register an archived reviewed native experiment locally; no execution")
+    import_native.add_argument("directory", type=Path, help="local run directory under runs/")
+    import_native.add_argument("--case-id", required=True)
+    import_native.add_argument("--experiment-id", required=True)
+    import_native.add_argument("--receipt", type=Path, required=True, help="archived reviewed experiment receipt JSON")
+    import_native.add_argument("--candidate-def", type=Path, required=True, help="candidate routed DEF matching the receipt hash")
+    import_native.add_argument("--scope", required=True)
+    import_ev = sub.add_parser("import-evidence", help="register a verified L1/L2/L3 physical evidence JSON receipt into a run; no execution")
+    import_ev.add_argument("directory", type=Path, help="local run directory under runs/")
+    import_ev.add_argument("--tier", choices=["l1", "l2", "l3"], required=True, help="evidence tier: l1 (pin HPWL audit), l2 (pre-route review), l3 (full-backend)")
+    import_ev.add_argument("--file", type=Path, required=True, help="path to verified JSON receipt (e.g. docs/pilot-s35932_nangate45_t.json)")
+    import_ev.add_argument("--case-id", help="optional case ID override when not embedded in the receipt")
     run = sub.add_parser("run", help="run an actual model-driven optimization loop")
     run.add_argument("--case", type=Path, default=root / "cases/toy/connected_groups.json")
     run.add_argument("--provider", choices=["ollama", "chatgpt"], default="ollama")
@@ -115,14 +132,48 @@ def execute(args, root):
         print(json.dumps(report, ensure_ascii=False, indent=2))
         if args.judge:
             from .tool_judgment import judge_run
-            judgment = judge_run(directory, provider=chatgpt_provider(args))
+            judgment = judge_run(
+                directory,
+                provider=chatgpt_provider(args),
+                model=args.model,
+                require_generalization=args.require_generalization,
+            )
             print(json.dumps(judgment, ensure_ascii=False, indent=2))
         print(str(directory / "tool-evaluation.md"))
         return 0
     if args.command == "generalize":
         from .algorithm_agent import retest_generalization
-        record = retest_generalization(args.directory.resolve(), {"case": load_case(args.case.resolve())}, args.tool_id)
+        seeds = None
+        if args.seeds is not None:
+            parts = [p.strip() for p in args.seeds.split(",") if p.strip()]
+            if not parts or any(not p.isdigit() for p in parts):
+                raise ValueError("--seeds must be comma-separated non-negative integers")
+            seeds = [int(p) for p in parts]
+        record = retest_generalization(
+            args.directory.resolve(),
+            {"case": load_case(args.case.resolve())},
+            args.tool_id,
+            seeds=seeds,
+        )
         print(json.dumps(record, ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "sync":
+        from .receipt_sync import sync_experiments
+        manifest = sync_experiments(args.directory.resolve(), args.task)
+        print(json.dumps(manifest, ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "import-native":
+        from .receipt_sync import import_archived_experiment
+        result = import_archived_experiment(
+            args.directory.resolve(), args.case_id, args.experiment_id,
+            args.receipt.resolve(), args.candidate_def.resolve(), scope=args.scope)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "import-evidence":
+        from .tool_evaluation import import_tiered_evidence
+        result = import_tiered_evidence(
+            args.directory.resolve(), args.tier, args.file.resolve(), case_id=args.case_id)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     if args.command == "report":
         directory = args.directory.resolve()

@@ -13,7 +13,7 @@ test('evaluation links open the human dispatcher and viewing a run cannot start 
     assert.equal(old.status,302);
     assert.equal(old.headers.get('location'),'/evaluation?evaluation=test-fixture&candidate=seed');
     const page=await fetch(base+'/evaluation');
-    assert.match(await page.text(),/全流程调度[\s\S]+测评报告[\s\S]+算法演化/);
+    assert.match(await page.text(),/全流程调度[\s\S]+测评报告[\s\S]+分层评测与泛化[\s\S]+算法演化/);
     const evo=await fetch(base+'/evolution');
     assert.match(await evo.text(),/演化任务[\s\S]+跨任务经验[\s\S]+历史演化谱系/);
     const previous=await fetch(base+'/evaluation?view=maker&evaluation=history&candidate=r2-mutation',{redirect:'manual'});

@@ -12,7 +12,7 @@ import {apiBridge} from './provider.mjs';
 import {modelWithRecovery} from '../dsh/model-recovery.mjs';
 import {catalog,searchTools} from '../dsh/tool-library.mjs';
 import {evaluationLab} from './evaluation-lab.mjs';
-import {evaluationRuns,evaluationReport,toyCases,generalizeRetest} from './evaluation.mjs';
+import {evaluationRuns,evaluationReport,toyCases,generalizeRetest,syncReceipts} from './evaluation.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const root=path.dirname(here);
@@ -76,11 +76,20 @@ export function createServer({hub=new AgentHub()}={}){let ready;return http.crea
       if(!req.headers['content-type']?.startsWith('application/json'))throw Error('json_required');
       let size=0,parts=[];for await(const c of req){size+=c.length;if(size>2000)throw Error('request_too_large');parts.push(c);}
       const b=JSON.parse(Buffer.concat(parts).toString('utf8'));
-      return json(res,200,await generalizeRetest(retestMatch[1],b.tool_id,b.case_id));
+      return json(res,200,await generalizeRetest(retestMatch[1],b.tool_id,b.case_id,undefined,{seeds:b.seeds}));
+    }catch(e){return json(res,400,{error:e instanceof SyntaxError?'invalid_json':e.message});}
+  }
+  const syncMatch=url.pathname.match(/^\/api\/evaluation\/([A-Za-z0-9_.-]+)\/sync$/);
+  if(req.method==='POST' && syncMatch){
+    try{
+      if(!req.headers['content-type']?.startsWith('application/json'))throw Error('json_required');
+      let size=0,parts=[];for await(const c of req){size+=c.length;if(size>2000)throw Error('request_too_large');parts.push(c);}
+      const b=JSON.parse(Buffer.concat(parts).toString('utf8'));
+      return json(res,200,await syncReceipts(syncMatch[1],b.task_id));
     }catch(e){return json(res,400,{error:e instanceof SyntaxError?'invalid_json':e.message});}
   }
   const evaluationMatch=url.pathname.match(/^\/api\/evaluation\/([A-Za-z0-9_.-]+)$/);
-  if(req.method==='GET' && evaluationMatch){try{return json(res,200,await evaluationReport(evaluationMatch[1]));}catch(e){return json(res,400,{error:e.message});}}
+  if(req.method==='GET' && evaluationMatch){try{return json(res,200,await evaluationReport(evaluationMatch[1],undefined,{refresh:url.searchParams.get('refresh')==='1'}));}catch(e){return json(res,400,{error:e.message});}}
   if(url.pathname.startsWith('/api/agent')||url.pathname.startsWith('/api/sessions')||url.pathname.startsWith('/api/providers')){
     try{
       ready??=hub.init();await ready;

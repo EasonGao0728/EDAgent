@@ -56,28 +56,35 @@ The figure also shows the target **Algorithm Agent**. When the library lacks a s
 
 ## Tool evaluation (advisory)
 
-The evaluation sub-agent measures the **quality, efficiency and cost** of generated algorithm tools and writes an advisory report. It never changes delivery or acceptance: the host evaluator keeps that authority, and every LLM judgment is clamped by host rules.
+The evaluation sub-agent measures the **quality, efficiency and cost** of generated algorithm tools and unifies tiered physical evidence into one advisory report (`tool-evaluation.json` / `.md`, schema `tool-evaluation-v2`). It never changes delivery or acceptance: the host evaluator keeps that authority, and every LLM judgment is clamped by host rules (including failed generalization retests, baseline underperformance, and unresolved native DRC regressions).
 
-Three evidence levels feed one report (`tool-evaluation.json` / `.md` in the run directory):
+Four evidence layers feed one report:
 
-1. **Snapshot proxy** — candidates run only in the Windows AppContainer sandbox; the trusted host evaluator scores macro-center HPWL and legality on the frozen request snapshot.
-2. **Cost accounting** — model calls, prompt/output tokens and wall time are read from the recorded responses; sandbox seconds and tokens per 1% improvement are derived, never estimated.
-3. **Native single-stage replay** — reviewed worker experiment receipts are ingested read-only and the candidate DEF is re-hashed. The recorded AES met3 experiment, for example, regressed DRC from 3876 to 5266 in the frozen 308-net neighborhood; the report shows the regression as-is, with no promotion and production untouched.
-
-A delivered tool is tested on its request snapshot only. **Cross-design generalization** is a separate, explicit retest on a different design snapshot; it is measurement-only and never modifies the main design. Certification is per retest record, and an incompatible macro scope is recorded as a capability gap rather than fabricated success.
+1. **L0 snapshot proxy & fixed baseline comparison** — candidates run only in the Windows AppContainer sandbox; the trusted host evaluator scores macro-center HPWL, candidate legality rate, and same-snapshot deterministic baselines (`neighbor_v1`, `swap_v1`) under the identical `target_ids` and candidate budget.
+2. **Cost accounting** — model calls, prompt/output tokens (broken down by `model_spec` / `code_generation` / `repair` stage) and wall time are read from the recorded responses; sandbox seconds and tokens per 1% improvement are derived, never estimated.
+3. **Cross-design generalization (single or multi-seed)** — explicit, read-only retest of a delivered tool on a different design snapshot (`--seeds 7,11,13` computes pass rate and mean±std HPWL gain). Reports deduplicate retests by case and snapshot hash, and incompatible macro scopes are recorded as capability gaps rather than fabricated success.
+4. **L1–L3 tiered physical evidence & placement campaigns** — read-only ingestion of L1 integer-DBU pin HPWL audits (`pin_metrics`), L2 pre-route timing/area/net quality gates (`quality_review`), L3 native single-stage replay receipts (`sync` / `import-native`, with DRC deltas, regressed rule types, and candidate DEF SHA-256 re-hashing), L3 full-backend qualification receipts (`import-evidence`, such as `docs/pilot-s35932_nangate45_t.json` and `docs/pilot-tinyram.json`), and dual-SRAM post-route placement evolution campaigns.
 
 ```powershell
 # Advisory report for a run (no model or native execution)
 .\.venv-agent\Scripts\python.exe -m macro_agent evaluate runs\generalization-demo
 
-# Add one advisory LLM judgment (host rules clamp every verdict)
-.\.venv-agent\Scripts\python.exe -m macro_agent evaluate runs\generalization-demo --judge
+# Add one advisory LLM judgment (host rules clamp every verdict; --require-generalization enforces strict reuse)
+.\.venv-agent\Scripts\python.exe -m macro_agent evaluate runs\generalization-demo --judge --require-generalization
 
-# Retest a delivered tool on a different design snapshot
-.\.venv-agent\Scripts\python.exe -m macro_agent generalize runs\generalization-demo <tool_id> --case cases\toy\connected_groups_variant.json
+# Retest a delivered tool on a different design snapshot with multi-seed statistics
+.\.venv-agent\Scripts\python.exe -m macro_agent generalize runs\generalization-demo <tool_id> --case cases\toy\connected_groups_variant.json --seeds 7,11,13
+
+# Sync hash-verified native single-stage experiment receipts from a remote task (no iEDA execution)
+.\.venv-agent\Scripts\python.exe -m macro_agent sync runs\aes-native-sync-demo --task remote-<24hex>
+
+# Register an archived L1/L2/L3 physical evidence JSON receipt into a local run
+.\.venv-agent\Scripts\python.exe -m macro_agent import-evidence runs\tiered-benchmark-demo --tier l3 --file docs\pilot-s35932_nangate45_t.json
 ```
 
-Open **工具测评 → 全流程调度** to select the registered tool for each stage of a design, submit the frozen configuration to the authorized Linux worker, and track the same job through delivery. The report includes measured HPWL, area, timing, power, routing and rule checks with their units and coverage. Missing measurements are labeled. The dual-SRAM placement experiment supports independent macro- and standard-cell tool versions and a fixed post-route evaluator.
+Open **工具测评 → 全流程调度** to select the registered tool for each stage of a design, submit the frozen configuration to the authorized Linux worker, and track the same job through delivery. The report includes measured HPWL, area, timing, power, routing and rule checks with their units and coverage. Missing measurements are labeled. The dual-SRAM placement experiment supports independent macro- and standard-cell tool versions and a fixed post-route evaluator (now parameterized via `case_spec` for multi-case extension, with a token/compute cost-effectiveness ledger and proxy-vs-postroute PPA rank fidelity: Spearman ρ, Kendall τ-b, and Top-1/Top-3 hit rates).
+
+Open **工具测评 → 分层评测与泛化** to inspect `tool-evaluation-v2` reports directly in the modern evaluation workspace: fixed baseline comparison, deduplicated multi-seed cross-design retests, hash-verified native receipt sync, L1–L3 tiered physical evidence, evolution cost ledgers, proxy-vs-PPA fidelity, and host-clamped LLM judgments.
 
 Open **算法演化** to choose a placement checkpoint and macro / standard-cell seeds, run an evolution task, and follow each candidate to its evaluation receipt. Short-term feedback guides the current task. Completed tasks contribute independent observations to a cross-task library grouped by case characteristics and measurement protocol. Historical lineage remains available from this workspace. **历史工具回执** opens the earlier snapshot evaluation and generalization tools. See the [Chinese operating guide](docs/README.zh-CN.md#人工调度与-tool-maker-谱系).
 

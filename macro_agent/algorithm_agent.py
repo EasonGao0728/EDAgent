@@ -219,12 +219,29 @@ def run_tool(run,state,tool_id,*,sandbox=None):
         'validation_level':'toy_geometry_and_macro_center_proxy'}
 
 
-def retest_generalization(run,state,tool_id,*,sandbox=None):
+def _normalize_seeds(seed, seeds):
+    if seeds is None:
+        if type(seed) is not int or not 0 <= seed <= 100000:
+            raise ValueError('seed must be an integer in 0..100000')
+        return [seed]
+    seed_list = list(seeds)
+    if not seed_list or len(seed_list) > 20:
+        raise ValueError('seeds must contain 1..20 integers')
+    if any(type(s) is not int or not 0 <= s <= 100000 for s in seed_list):
+        raise ValueError('each seed must be an integer in 0..100000')
+    if len(set(seed_list)) != len(seed_list):
+        raise ValueError('seeds must be distinct')
+    return seed_list
+
+
+def retest_generalization(run,state,tool_id,*,sandbox=None,seed=7,seeds=None):
     """Advisory retest of a delivered tool on a DIFFERENT design snapshot.
 
     Measurement only: the passed state is never mutated and no delivery or
     acceptance artifact changes. Certification is recorded per retest.
+    Supports single-seed (default 7) or multi-seed statistical evaluation.
     """
+    seed_list = _normalize_seeds(seed, seeds)
     matches=[p for p in packages(run) if p['tool_id']==tool_id]
     if len(matches)!=1:raise ValueError('generated tool unavailable or ambiguous')
     package=matches[0];directory=job_path(run,package['request_id'])
@@ -238,7 +255,8 @@ def retest_generalization(run,state,tool_id,*,sandbox=None):
     record={'schema_version':'tool-generalization-v1','tool_id':tool_id,'request_id':package['request_id'],
         'source_hash':package['source_hash'],'origin_state_id':job['request']['base_state_id'],
         'test_state_id':test_id,'case_id':case.get('case_id'),'main_design_changed':False,
-        'tested_at':time.time(),'validation_level':'toy_geometry_and_macro_center_proxy',
+        'tested_at':time.time(),'seed':seed_list[0],'seeds':seed_list,
+        'validation_level':'toy_geometry_and_macro_center_proxy',
         'limitations':'Snapshot proxy retest on one other design; not routed PPA and not a universal reuse claim.'}
     movable={m['id'] for m in case['macros'] if not m.get('fixed')}
     if not set(package['target_ids'])<=movable:
@@ -250,21 +268,60 @@ def retest_generalization(run,state,tool_id,*,sandbox=None):
     if sandbox is None:
         from .windows_sandbox import WindowsSandbox
         sandbox=WindowsSandbox(ROOT,timeout=10)
-    outcome=sandbox.run({'case':case,'source':source,'seed':7,
-        'budget':{'target_macro_ids':package['target_ids'],'max_candidates':8}})
-    batches=outcome.get('candidates',[]) if outcome.get('ok') else []
-    if not isinstance(batches,list) or len(batches)>8:
-        record.update(status='execution_failed',execution_ok=False,legal=False,improved=False,
-            cross_design_reuse_certified=False,evaluated=0,records=[],error='invalid candidate count')
-        write_json(directory/f'generalization-{number}.json',record)
-        return record
-    records=[evaluate(case,b,package['target_ids'])[1] for b in batches]
-    legal=bool(records) and all(r['legal'] for r in records)
-    improved=any(r.get('improved') for r in records)
-    record.update(status='completed' if outcome.get('ok') else 'execution_failed',
-        execution_ok=bool(outcome.get('ok')),error=outcome.get('error'),
-        elapsed_seconds=outcome.get('elapsed_seconds'),legal=legal,improved=improved,
-        cross_design_reuse_certified=bool(outcome.get('ok')) and legal and improved,
-        evaluated=len(records),records=records)
+    from .tool_evaluation import _attach_baseline_delta, _best_improvement, _numeric_stats, evaluate_fixed_baselines
+    seed_runs=[]
+    primary_records=[]
+    for idx, current_seed in enumerate(seed_list):
+        outcome=sandbox.run({'case':case,'source':source,'seed':current_seed,
+            'budget':{'target_macro_ids':package['target_ids'],'max_candidates':8}})
+        batches=outcome.get('candidates',[]) if outcome.get('ok') else []
+        if not isinstance(batches,list) or len(batches)>8:
+            seed_runs.append({'seed':current_seed,'status':'execution_failed','execution_ok':False,
+                'error':'invalid candidate count','elapsed_seconds':outcome.get('elapsed_seconds'),
+                'legal':False,'improved':False,'certified':False,'evaluated':0,'legal_candidates':0,
+                'legality_rate':None,'best_improvement_ratio':None})
+            continue
+        records=[evaluate(case,b,package['target_ids'])[1] for b in batches]
+        if idx==0:
+            primary_records=records
+        legal_cnt=sum(1 for r in records if r['legal'])
+        legal_ok=bool(records) and all(r['legal'] for r in records)
+        imp_ok=any(r.get('improved') for r in records)
+        best_imp=_best_improvement(records)
+        exec_ok=bool(outcome.get('ok'))
+        seed_runs.append({'seed':current_seed,'status':'completed' if exec_ok else 'execution_failed',
+            'execution_ok':exec_ok,'error':outcome.get('error'),
+            'elapsed_seconds':outcome.get('elapsed_seconds'),'legal':legal_ok,'improved':imp_ok,
+            'certified':exec_ok and legal_ok and imp_ok,'evaluated':len(records),
+            'legal_candidates':legal_cnt,'legality_rate':round(legal_cnt/len(records),4) if records else None,
+            'best_improvement_ratio':best_imp['improvement_ratio'] if best_imp else None,
+            'best_improvement':best_imp})
+    exec_all=all(r['execution_ok'] for r in seed_runs)
+    legal_all=all(r['legal'] for r in seed_runs)
+    imp_all=all(r['improved'] for r in seed_runs)
+    certified_all=all(r['certified'] for r in seed_runs)
+    pass_count=sum(1 for r in seed_runs if r['certified'])
+    elapsed_vals=[r['elapsed_seconds'] for r in seed_runs if isinstance(r.get('elapsed_seconds'),(int,float))]
+    ratio_vals=[r['best_improvement_ratio'] for r in seed_runs if isinstance(r.get('best_improvement_ratio'),(int,float))]
+    stats={'seeds':seed_list,'num_seeds':len(seed_list),'pass_count':pass_count,
+        'pass_rate':round(pass_count/len(seed_list),4),
+        'improvement_ratio':_numeric_stats(ratio_vals),
+        'elapsed_seconds':_numeric_stats(elapsed_vals)}
+    best_imp=None
+    for sr in seed_runs:
+        bi=sr.get('best_improvement')
+        if bi and (best_imp is None or bi['improvement_ratio']>best_imp['improvement_ratio']):
+            best_imp=bi
+    base_comp=evaluate_fixed_baselines(case,package['target_ids'],max_candidates=8)
+    baseline_comparison=_attach_baseline_delta(base_comp,best_imp['improvement_ratio'] if best_imp else None)
+    first_err=next((r['error'] for r in seed_runs if r.get('error')),None)
+    total_elapsed=(seed_runs[0]['elapsed_seconds'] if len(seed_runs)==1
+        else (round(sum(elapsed_vals),4) if elapsed_vals else None))
+    record.update(status='completed' if exec_all else 'execution_failed',
+        execution_ok=exec_all,error=first_err,elapsed_seconds=total_elapsed,
+        legal=legal_all,improved=imp_all,cross_design_reuse_certified=certified_all,
+        evaluated=sum(r['evaluated'] for r in seed_runs),records=primary_records,
+        best_improvement=best_imp,baseline_comparison=baseline_comparison,
+        stats=stats,seed_runs=[{k:v for k,v in sr.items() if k!='best_improvement'} for sr in seed_runs])
     write_json(directory/f'generalization-{number}.json',record)
     return record

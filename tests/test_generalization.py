@@ -140,9 +140,41 @@ class GeneralizationTests(unittest.TestCase):
         self.assertTrue(request['generalization']['tested'])
         self.assertTrue(request['generalization']['cross_design_reuse_certified'])
         self.assertEqual(request['generalization']['retests'][0]['case_id'], 'connected_groups_variant')
+        self.assertEqual(len(request['generalization']['summary_by_case']), 1)
+        self.assertIsNotNone(request['generalization']['summary_by_case'][0]['best_improvement_ratio'])
+        self.assertIsNotNone(request['baseline_comparison'])
         text = render_markdown(report)
         self.assertIn('Cross-design generalization retest', text)
         self.assertIn('connected_groups_variant', text)
+        self.assertIn('Same-snapshot fixed baseline comparison', text)
+
+    def test_multi_seed_retest_computes_statistics_and_deduplicates_summary(self):
+        other = self.variant_state()
+        record = aa.retest_generalization(self.run, other, self.tool_id,
+                                          sandbox=self.sandbox, seeds=[7, 11, 13])
+        self.assertEqual(record['status'], 'completed')
+        self.assertTrue(record['cross_design_reuse_certified'])
+        self.assertEqual(record['seeds'], [7, 11, 13])
+        self.assertEqual(record['stats']['num_seeds'], 3)
+        self.assertEqual(record['stats']['pass_count'], 3)
+        self.assertEqual(record['stats']['pass_rate'], 1.0)
+        self.assertIsNotNone(record['stats']['improvement_ratio']['mean'])
+        self.assertEqual(record['stats']['improvement_ratio']['std'], 0.0)
+        self.assertIsNotNone(record['baseline_comparison'])
+        # Second retest on same case should be grouped into one summary_by_case row
+        aa.retest_generalization(self.run, other, self.tool_id, sandbox=self.sandbox, seeds=[17])
+        report = evaluate_run(self.run)
+        summary = report['requests'][0]['generalization']['summary_by_case']
+        self.assertEqual(len(summary), 1)
+        self.assertEqual(summary[0]['runs_count'], 2)
+        self.assertEqual(summary[0]['seeds_tested'], [7, 11, 13, 17])
+
+    def test_invalid_seeds_rejected(self):
+        other = self.variant_state()
+        with self.assertRaisesRegex(ValueError, 'distinct'):
+            aa.retest_generalization(self.run, other, self.tool_id, sandbox=self.sandbox, seeds=[7, 7])
+        with self.assertRaisesRegex(ValueError, '1..20'):
+            aa.retest_generalization(self.run, other, self.tool_id, sandbox=self.sandbox, seeds=[])
 
 
 @unittest.skipUnless(os.name == 'nt', 'Windows AppContainer sandbox required')

@@ -32,30 +32,37 @@ npm.cmd start
 
 ## 工具测评（建议性）
 
-评测子 agent 度量生成算法工具的**质量、效率与代价**，输出建议性报告（run 目录下的 `tool-evaluation.json` / `.md`）。它不改变交付与验收：验收权始终在宿主评估器，LLM 判断也会被宿主规则钳制。
+评测子 agent 度量生成算法工具的**质量、效率与代价**，并将 L0–L3 分层物理证据与双 SRAM 布局演化回执统一汇总为建议性报告（run 目录下的 `tool-evaluation.json` / `.md`，schema 为 `tool-evaluation-v2`）。它不改变交付与验收：验收权始终在宿主评估器，LLM 判断也会被宿主规则钳制（泛化复测失败、未超越同快照基线、原生 DRC 回退或产物哈希不符均会钳制 `accept` 为 `retest`）。
 
-报告汇总三层证据：
+报告汇总四层证据：
 
-1. **快照代理**：候选只在 Windows AppContainer 沙箱中执行；受信任的宿主评估器在冻结的请求快照上计算宏中心 HPWL 与合法性。
-2. **代价核算**：模型调用数、prompt/output token 与墙钟时间取自留存的响应记录；沙箱耗时与「每 1% 改进的 token」由记录推导，不做估算。
-3. **原生单阶段回放**：只读纳入服务器上已评审的实验回执，并对候选 DEF 重新哈希核验。例如已记录的 AES met3 实验在冻结 308-net 邻域内 DRC 从 3876 升到 5266，报告如实展示回退，不晋升、不改生产产物。
-
-交付的工具只在请求快照上测试过。**跨设计泛化**是另一次显式复测：在另一个设计快照上只读测量，不修改主设计；认证按复测记录给出，宏作用域不匹配会如实记录为能力缺口。
+1. **L0 快照代理与固定基线对照**：候选只在 Windows AppContainer 沙箱中执行；受信任的宿主评估器在冻结的请求快照上计算宏中心 HPWL、候选合法率，并在相同的 `target_ids` 与候选预算下运行确定性固定基线（`neighbor_v1`、`swap_v1`）作同场对照。
+2. **代价核算**：模型调用数、分阶段（`model_spec` / `code_generation` / `repair`）prompt/output token 与墙钟时间取自留存响应；沙箱耗时与「每 1% 改进的 token」由记录推导，不做估算。
+3. **跨设计多种子泛化复测**：在另一个设计快照上只读复测已交付工具，支持 `--seeds 7,11,13` 统计多种子通过率与 `mean±std` HPWL 增益；报告按案例与快照指纹去重汇总，宏作用域不匹配会如实记录为能力缺口。
+4. **L1–L3 分层物理证据与布局演化回执**：只读纳入 L1 整数 DBU 引脚 HPWL 一致性审计（`pin_metrics`）、L2 预布线时序/面积/网络成本门禁（`quality_review`）、L3 原生单阶段回放回执（`sync` / `import-native`，展示 DRC 规则级增量、回退规则列表与 `routed.def` SHA-256 核验）、L3 完整后端认证回执（`import-evidence`，如 `docs/pilot-s35932_nangate45_t.json`、`docs/pilot-tinyram.json`）以及双 SRAM 布线后布局演化回执。
 
 ```powershell
 # 生成建议性报告（不调用模型、不执行原生工具）
 .\.venv-agent\Scripts\python.exe -m macro_agent evaluate runs\generalization-demo
 
-# 追加一次建议性 LLM 判断（宿主规则钳制每条结论）
-.\.venv-agent\Scripts\python.exe -m macro_agent evaluate runs\generalization-demo --judge
+# 追加一次建议性 LLM 判断（宿主规则钳制每条结论；--require-generalization 启用严格复用门禁）
+.\.venv-agent\Scripts\python.exe -m macro_agent evaluate runs\generalization-demo --judge --require-generalization
 
-# 在另一个设计快照上复测已交付工具
-.\.venv-agent\Scripts\python.exe -m macro_agent generalize runs\generalization-demo <tool_id> --case cases\toy\connected_groups_variant.json
+# 在另一个设计快照上对已交付工具做多种子泛化复测
+.\.venv-agent\Scripts\python.exe -m macro_agent generalize runs\generalization-demo <tool_id> --case cases\toy\connected_groups_variant.json --seeds 7,11,13
+
+# 从远程任务只读同步并哈希校验原生单阶段实验回执（不启动 iEDA）
+.\.venv-agent\Scripts\python.exe -m macro_agent sync runs\aes-native-sync-demo --task remote-<24hex>
+
+# 将已验证的 L1/L2/L3 物理证据 JSON 回执导入本地测评 run
+.\.venv-agent\Scripts\python.exe -m macro_agent import-evidence runs\tiered-benchmark-demo --tier l3 --file docs\pilot-s35932_nangate45_t.json
 ```
 
 ### 工具测评与算法演化
 
 在「工具测评 → 全流程调度」选择案例。逐阶段选择已登记的工具，点击「运行服务器全流程」。工作台冻结配置，显示服务器作业编号。关闭浏览器后，桌面调度进程继续执行。返回「最近调度」查看已验收的阶段、连接同一作业或取消剩余流程。普通网表案例按服务器当前准入运行至布线 DEF、网表与抽象 GDS。
+
+在「工具测评 → 分层评测与泛化」可直接查看 `tool-evaluation-v2` 统一报告：L0 固定基线对照、跨设计多种子泛化复测、原生回执同步、L1–L3 分层物理证据、全流程调度/算法演化性价比账本（每 1% QoR 增益的 Token 与机时），以及代理指标 vs 布线后 PPA 排序保真度（Spearman ρ、Kendall τ-b 与 Top-1/Top-3 命中率）。`placement_evaluation.py` 现已通过 `case_spec` 参数化支持扩展到多案例布线后协议。
 
 打开「工具测评 → 全流程调度」，选择 **Sky130 双 SRAM**。布局输入、宏单元布局、标准单元布局、布局检查、详细布线、DRC 与连通检查、时序与功耗分析均可逐项选择服务器上的 iEDA 或 Innovus。点「运行服务器全流程」提交配置。已有实验的 iMP、iPL 版本也可用于对应的布局阶段。其他案例保留各自的输入、阶段和已登记工具。
 
