@@ -142,6 +142,52 @@ class JudgmentTests(unittest.TestCase):
         flat = {"status": "delivered", "latest_attempt": {"legal": True, "improved": False}}
         self.assertEqual(tj.host_recommendation(flat), "reject")
 
+    def test_accept_clamped_when_generalization_failed_or_strict_required(self):
+        directory = make_job(self.run)
+        # Strict mode requires certified cross-design reuse
+        strict = tj.judge_run(self.run, provider=JudgeFixture(), guard=lambda: None,
+                              require_generalization=True)
+        self.assertEqual(strict["verdicts"][0]["recommendation"], "retest")
+        self.assertTrue(strict["verdicts"][0]["host_clamped"])
+        self.assertEqual(strict["verdicts"][0]["scope_note"], "request_snapshot_only")
+        # Attempted generalization that failed/incompatible clamps even without strict flag
+        write_json(directory / "generalization-1.json", {
+            "case_id": "blocked_channel", "test_state_id": "1" * 64,
+            "status": "incompatible_scope", "legal": False, "improved": False,
+            "cross_design_reuse_certified": False, "missing_target_ids": ["a", "b"],
+        })
+        te.evaluate_run(self.run)
+        after = self.judge(JudgeFixture())
+        self.assertEqual(after["verdicts"][0]["recommendation"], "retest")
+        self.assertTrue(after["verdicts"][0]["host_clamped"])
+        self.assertIn("generalization retest", after["host_clamps"][0]["rule"])
+
+    def test_accept_clamped_when_native_regression_or_baseline_underperforms(self):
+        make_job(self.run)
+        # Add a native regression receipt in the same run
+        nat = self.run / "decision-experiments" / "plan-reg"
+        (nat / "result").mkdir(parents=True)
+        (nat / "result" / "routed.def").write_bytes(b"DEF")
+        import hashlib
+        write_json(nat / "receipt.json", {
+            "status": "completed", "plan_id": "plan-reg", "baseline_reused": True,
+            "production_modified": False, "sources_unchanged": True,
+            "stages": [{"stage": "route", "returncode": 0, "seconds": 10.0}],
+            "baseline": {"drc": {"total": 100, "by_type": {"Short": 100}}},
+            "candidate": {"drc": {"total": 150, "by_type": {"Short": 150}},
+                          "artifact_sha256": hashlib.sha256(b"DEF").hexdigest()},
+            "comparison": {"comparable": True, "experimental_improvement": False,
+                           "regressed_rule_types": ["Short"]},
+        })
+        te.evaluate_run(self.run)
+        judgment = self.judge(JudgeFixture())
+        self.assertEqual(judgment["verdicts"][0]["recommendation"], "retest")
+        self.assertTrue(judgment["verdicts"][0]["host_clamped"])
+        self.assertIn("native_drc_regression", judgment["host_clamps"][0]["rule"])
+
+    def test_default_model_aligned_with_workbench(self):
+        self.assertEqual(tj.default_model(), "gpt-6-astra")
+
 
 if __name__ == "__main__":
     unittest.main()

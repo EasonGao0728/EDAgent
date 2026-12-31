@@ -62,11 +62,14 @@ class SyntheticArtifactTests(unittest.TestCase):
     def test_delivered_job_aggregates_quality_efficiency_cost(self):
         make_job(self.run)
         report = te.evaluate_run(self.run)
-        self.assertEqual(report["schema_version"], "tool-evaluation-v1")
+        self.assertEqual(report["schema_version"], "tool-evaluation-v2")
         self.assertTrue(report["advisory"])
         self.assertEqual(report["totals"], {"requests": 1, "delivered": 1, "failed": 0,
                                             "model_calls": 2, "code_attempts": 1,
-                                            "total_tokens": 1200, "native_experiments": 0})
+                                            "total_tokens": 1200, "native_experiments": 0,
+                                            "l1_audits": 0, "l2_reviews": 0,
+                                            "l3_qualifications": 0,
+                                            "dispatch_runs": 0, "evolution_runs": 0})
         r = report["requests"][0]
         self.assertEqual(r["status"], "delivered")
         self.assertEqual(r["tool_id"], "generated_x")
@@ -74,12 +77,14 @@ class SyntheticArtifactTests(unittest.TestCase):
         self.assertEqual(r["cost"]["prompt_tokens"], 1000)
         self.assertEqual(r["cost"]["model_wall_seconds"], 3.5)
         self.assertEqual(r["efficiency"]["sandbox_seconds"], 0.5)
+        self.assertEqual(r["efficiency"]["overall_legality_rate"], 0.5)
         self.assertEqual(r["latest_attempt"]["candidates"], 2)
         self.assertEqual(r["latest_attempt"]["legal_candidates"], 1)
         self.assertEqual(r["cost_effectiveness"]["best_improvement_ratio"], 0.1)
         self.assertEqual(r["cost_effectiveness"]["tokens_per_improvement_percent"], 120.0)
         self.assertFalse(r["generalization_tested"])
         self.assertEqual(r["validation_level"], "toy_geometry_and_macro_center_proxy")
+        self.assertEqual(report["validation_levels"], ["L0_toy_macro_center_proxy"])
 
     def test_report_is_read_only_towards_job_artifacts(self):
         directory = make_job(self.run)
@@ -176,11 +181,15 @@ class NativeReceiptTests(unittest.TestCase):
     def test_completed_receipt_ingested_with_real_metrics(self):
         make_receipt(self.run)
         report = te.evaluate_run(self.run)
+        self.assertEqual(report["validation_level"], "native_single_stage_replay")
+        self.assertEqual(report["validation_levels"], ["L3_native_single_stage_replay"])
         self.assertEqual(report["totals"]["native_experiments"], 1)
         n = report["native_experiments"][0]
         self.assertEqual(n["status"], "completed")
         self.assertEqual(n["baseline_drc_total"], 60)
         self.assertEqual(n["candidate_drc_total"], 48)
+        self.assertEqual(n["drc_delta_total"], -12)
+        self.assertEqual(n["drc_delta_by_type"], {"Short": -12})
         self.assertEqual(n["native_seconds"], 128.5)
         self.assertTrue(n["artifact_verified"])
         self.assertTrue(n["comparison"]["experimental_improvement"])
@@ -189,6 +198,113 @@ class NativeReceiptTests(unittest.TestCase):
         markdown = (self.run / "tool-evaluation.md").read_text(encoding="utf-8")
         self.assertIn("Native single-stage replay evidence", markdown)
         self.assertIn("verified", markdown)
+        self.assertIn("-12", markdown)
+
+    def test_tiered_l1_l2_l3_evidence_ingested_including_both_pilots(self):
+        root = Path(__file__).resolve().parents[1]
+        l1 = {"case_id": "swerv_nangate45", "passed": True, "native_dbu": 272810809,
+              "independent_dbu": 272810809, "difference_dbu": 0, "tolerance_dbu": 0,
+              "measurement": {"hpwl_um": 136405.4045, "instances": 6777, "nets": 7200, "units": 2000}}
+        l2 = {"schema_version": "hold-cost-review-v1", "case_id": "swerv_nangate45",
+              "status": "accepted_for_pre_route", "passed": True, "selected": "cap05",
+              "routing_allowed": True, "signoff_clean": False, "production_replaced": False,
+              "policy": {"version": "hold-cost-review-v1"},
+              "candidates": [
+                  {"label": "skip", "added_buffers": 0, "area_growth": 0.0, "net_growth": 0.0,
+                   "hpwl_change_um": 0.0, "timing": {"max_worst_slack_ns": 0.7, "min_worst_slack_ns": -0.2, "min_tns_ns": -10.0},
+                   "measurement": {"standard_cell_area_um2": 100.0}, "eligible": False, "rejection_reasons": ["hold_not_clean"]},
+                  {"label": "cap05", "added_buffers": 5, "area_growth": 0.05, "net_growth": 0.05,
+                   "hpwl_change_um": 12.5, "timing": {"max_worst_slack_ns": 0.7, "min_worst_slack_ns": 0.0, "min_tns_ns": 0.0},
+                   "measurement": {"standard_cell_area_um2": 105.0}, "eligible": True, "rejection_reasons": []}]}
+        write_json(self.run / "hpwl-audit.json", l1)
+        write_json(self.run / "quality-review.json", l2)
+        (self.run / "qualification").mkdir()
+        pilots = [root / "docs" / name for name in ("pilot-s35932_nangate45_t.json", "pilot-tinyram.json")
+                  if (root / "docs" / name).is_file()]
+        for p in pilots:
+            (self.run / "qualification" / p.name).write_bytes(p.read_bytes())
+        report = te.evaluate_run(self.run)
+        self.assertEqual(report["validation_level"], "mixed_tiered_evidence")
+        self.assertEqual(report["totals"]["l1_audits"], 1)
+        self.assertEqual(report["totals"]["l2_reviews"], 1)
+        self.assertEqual(report["totals"]["l3_qualifications"], len(pilots))
+        by_case = {x["case_id"]: x for x in report["tiered_evidence"]["l3_full_backend"]}
+        if "s35932_nangate45_t" in by_case:
+            self.assertEqual(by_case["s35932_nangate45_t"]["drc_violations"], 48)
+        if "tinyram" in by_case:
+            self.assertEqual(by_case["tinyram"]["drc_violations"], 1041)
+            self.assertEqual(by_case["tinyram"]["hard_macros"], 2)
+        markdown = (self.run / "tool-evaluation.md").read_text(encoding="utf-8")
+        self.assertIn("Tiered physical evidence (L1–L3)", markdown)
+        self.assertIn("swerv_nangate45", markdown)
+
+    def test_import_tiered_evidence_is_idempotent_and_validates(self):
+        root = Path(__file__).resolve().parents[1]
+        pilot = root / "docs" / "pilot-tinyram.json"
+        if not pilot.is_file():
+            self.skipTest("pilot receipt absent")
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp)
+            run_dir = fake_root / "runs" / "tier-run"
+            run_dir.mkdir(parents=True)
+            first = te.import_tiered_evidence(run_dir, "l3", pilot, root=fake_root)
+            self.assertEqual(first["outcome"], "imported")
+            self.assertEqual(first["totals"]["l3_qualifications"], 1)
+            second = te.import_tiered_evidence(run_dir, "l3", pilot, root=fake_root)
+            self.assertEqual(second["outcome"], "up_to_date")
+            bad = fake_root / "bad.json"
+            write_json(bad, {"hello": "world"})
+            with self.assertRaisesRegex(ValueError, "does not satisfy L3"):
+                te.import_tiered_evidence(run_dir, "l3", bad, root=fake_root)
+
+    def test_fixed_baseline_comparison_on_request_snapshot(self):
+        root = Path(__file__).resolve().parents[1]
+        case = read_json(root / "cases/toy/connected_groups.json")
+        comp = te.evaluate_fixed_baselines(case, ["a", "b"], max_candidates=8)
+        self.assertIsNotNone(comp)
+        ids = [b["tool_id"] for b in comp["baselines"]]
+        self.assertEqual(ids, ["neighbor_v1", "swap_v1"])
+        self.assertIsNotNone(comp["best_baseline"])
+        self.assertGreater(comp["best_baseline"]["best_improvement_ratio"], 0)
+
+    def test_dispatch_and_evolution_ingestion_with_cost_and_fidelity(self):
+        write_json(self.run / "dispatch-report.json", {
+            "id": "dispatch-" + "a" * 32,
+            "plan": {"case": "swerv_nangate45", "family": "full_backend", "stages": [{"id": "placement"}, {"id": "routing"}]},
+            "values": {"native_hpwl_um": 120000.0, "wire_um": 180000.0, "drc_count": 12, "flow_s": 420.5, "score": 0.94},
+            "reference": {"native_hpwl_um": 125000.0, "wire_um": 190000.0, "drc_count": 20, "score": 1.0},
+            "scope": "full backend test",
+        })
+        write_json(self.run / "evolution.json", {
+            "id": "evolution-" + "b" * 32,
+            "case": {"id": "sky130_sram_pair", "family": "sram"},
+            "params": {"proposer": "qwen3.5:4b", "rounds": 2},
+            "status": "completed",
+            "elite": "r2-mut",
+            "trials": [
+                {"slot": "seed", "status": "completed", "score": 1.0,
+                 "values": {"native_hpwl_um": 500.0, "wire_um": 1000.0, "flow_s": 30.0}},
+                {"slot": "r1-cross", "status": "completed", "score": 0.96,
+                 "values": {"native_hpwl_um": 480.0, "wire_um": 960.0, "flow_s": 32.0},
+                 "usage": {"prompt_tokens": 500, "output_tokens": 100, "total_tokens": 600}},
+                {"slot": "r2-mut", "status": "completed", "score": 0.92,
+                 "values": {"native_hpwl_um": 450.0, "wire_um": 910.0, "flow_s": 34.0},
+                 "usage": {"prompt_tokens": 600, "output_tokens": 200, "total_tokens": 800}},
+            ],
+            "short": [],
+        })
+        report = te.evaluate_run(self.run)
+        self.assertEqual(report["totals"]["dispatch_runs"], 1)
+        self.assertEqual(report["totals"]["evolution_runs"], 1)
+        self.assertEqual(report["dispatch_runs"][0]["deltas_vs_reference"]["drc_count"], -8)
+        evo = report["evolution_runs"][0]
+        self.assertEqual(evo["cost_summary"]["total_tokens"], 1400)
+        self.assertEqual(evo["cost_summary"]["best_qor_gain_ratio"], 0.08)
+        self.assertEqual(evo["cost_summary"]["tokens_per_1pct_qor_gain"], 175.0)
+        self.assertEqual(evo["proxy_fidelity"]["comparisons"][0]["spearman_rho"], 1.0)
+        md = (self.run / "tool-evaluation.md").read_text(encoding="utf-8")
+        self.assertIn("Full-flow / stage dispatch reports", md)
+        self.assertIn("Placement evolution cost & fidelity summary", md)
 
     def test_tampered_artifact_is_flagged(self):
         directory = make_receipt(self.run)

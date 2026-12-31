@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {evaluationRuns,evaluationReport,toyCases,generalizeRetest} from '../evaluation.mjs';
+import {evaluationRuns,evaluationReport,toyCases,generalizeRetest,syncReceipts} from '../evaluation.mjs';
 import {createServer} from '../server.mjs';
 
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -28,30 +28,46 @@ async function makeRun(dir,name){
   return run;
 }
 
-test('evaluation lists only runs with algorithm jobs or native experiments',async()=>{
+test('evaluation lists only runs with algorithm jobs, native experiments, tiered evidence, dispatch, or evolution',async()=>{
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'eval-runs-'));
   await makeRun(dir,'run-a');
   await fs.mkdir(path.join(dir,'run-native','decision-experiments'),{recursive:true});
+  await fs.mkdir(path.join(dir,'run-archived','native-experiments'),{recursive:true});
+  await fs.mkdir(path.join(dir,'run-tiered','tiered-evidence'),{recursive:true});
+  await fs.mkdir(path.join(dir,'run-dispatch'),{recursive:true});
+  await fs.writeFile(path.join(dir,'run-dispatch','dispatch-report.json'),'{}');
+  await fs.mkdir(path.join(dir,'run-evo'),{recursive:true});
+  await fs.writeFile(path.join(dir,'run-evo','evolution.json'),'{}');
+  await fs.mkdir(path.join(dir,'run-custom-camp'),{recursive:true});
+  await fs.writeFile(path.join(dir,'run-custom-camp','campaign.json'),JSON.stringify({case:'tinyram',search_metric:'postroute_ppa',trials:[]}));
   await fs.mkdir(path.join(dir,'run-empty'),{recursive:true});
   const {runs}=await evaluationRuns(dir);
-  assert.deepEqual(runs.map(r=>r.id).sort(),['run-a','run-native']);
+  assert.deepEqual(runs.map(r=>r.id).sort(),['run-a','run-archived','run-custom-camp','run-dispatch','run-evo','run-native','run-tiered']);
 });
 
-test('evaluation report aggregates a job in UTF-8 and omits advice from an older measurement',async()=>{
+test('evaluation report aggregates a job in UTF-8, uses read-only cache, and omits advice from an older measurement',async()=>{
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'eval-report-'));
   const run=await makeRun(dir,'run-a');
   await fs.writeFile(path.join(run,'tool-judgment.json'),JSON.stringify({
     status:'completed',report_hash:'older-measurement',summary:'Previous assessment',verdicts:[]
   }));
-  const {report,judgment}=await evaluationReport('run-a',dir);
-  assert.equal(report.totals.requests,1);
-  assert.equal(report.totals.delivered,1);
-  assert.equal(report.totals.total_tokens,500);
-  assert.equal(report.requests[0].efficiency.sandbox_seconds,0.25);
-  assert.equal(report.requests[0].capability_gap,'布局质量');
-  assert.equal(report.requests[0].cost_effectiveness.best_improvement_ratio,0.1);
-  assert.equal(judgment,null);
+  const first=await evaluationReport('run-a',dir);
+  assert.equal(first.cached,false);
+  assert.equal(first.report.schema_version,'tool-evaluation-v2');
+  assert.equal(first.report.totals.requests,1);
+  assert.equal(first.report.totals.delivered,1);
+  assert.equal(first.report.totals.total_tokens,500);
+  assert.equal(first.report.requests[0].efficiency.sandbox_seconds,0.25);
+  assert.equal(first.report.requests[0].capability_gap,'布局质量');
+  assert.equal(first.report.requests[0].cost_effectiveness.best_improvement_ratio,0.1);
+  assert.equal(first.judgment,null);
   assert.ok((await fs.stat(path.join(dir,'run-a','tool-evaluation.json'))).isFile());
+  const second=await evaluationReport('run-a',dir);
+  assert.equal(second.cached,true);
+  assert.equal(second.judgment,null);
+  assert.equal(second.report.generated_at,first.report.generated_at);
+  const refreshed=await evaluationReport('run-a',dir,{refresh:true});
+  assert.equal(refreshed.cached,false);
 });
 
 test('evaluation refuses path traversal and invalid run ids',async()=>{
@@ -81,12 +97,23 @@ test('toyCases lists the registered toy snapshots',async()=>{
   for(const c of cases){assert.ok(c.case_id);assert.ok(c.macros>0);}
 });
 
-test('generalizeRetest rejects invalid ids and unregistered cases before any execution',async()=>{
+test('generalizeRetest rejects invalid ids, seeds and unregistered cases before any execution',async()=>{
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'eval-retest-guard-'));
   await assert.rejects(()=>generalizeRetest('..','generated_x','connected_groups_variant',dir),/invalid run id/);
   await assert.rejects(()=>generalizeRetest('run-a','../../x','connected_groups_variant',dir),/invalid tool id/);
   await assert.rejects(()=>generalizeRetest('run-a','generated_x','../toy',dir),/invalid case id/);
   await assert.rejects(()=>generalizeRetest('run-a','generated_x','no_such_case',dir),/只能选择登记的 toy 案例/);
+  await assert.rejects(()=>generalizeRetest('run-a','generated_x','connected_groups_variant',dir,{seeds:[7,7]}),/不能重复/);
+  await assert.rejects(()=>generalizeRetest('run-a','generated_x','connected_groups_variant',dir,{seeds:[]}),/1 到 10 个整数/);
+});
+
+test('syncReceipts rejects invalid run and task ids before any execution',async()=>{
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'eval-sync-guard-'));
+  const task='remote-'+'a'.repeat(24);
+  await assert.rejects(()=>syncReceipts('..',task,dir),/invalid run id/);
+  await assert.rejects(()=>syncReceipts('a/b',task,dir),/invalid run id/);
+  await assert.rejects(()=>syncReceipts('run-a','../'+task,dir),/invalid task id/);
+  await assert.rejects(()=>syncReceipts('run-a','plan-'+'b'.repeat(24),dir),/invalid task id/);
 });
 
 test('generalize HTTP endpoint validates input and serves the case list',async()=>{
